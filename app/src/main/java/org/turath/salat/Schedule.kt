@@ -50,7 +50,9 @@ object Schedule {
         val off = ZoneOffset.ofTotalSeconds((tz * 3600).roundToLong().toInt())
         fun at(h: Double): ZonedDateTime {
             val sec = if (h.isNaN()) 0L else (h * 3600).roundToLong()
-            return OffsetDateTime.of(date.atStartOfDay(), off).plusSeconds(sec).atZoneSameInstant(zone)
+            val z = OffsetDateTime.of(date.atStartOfDay(), off).plusSeconds(sec).atZoneSameInstant(zone)
+            // a forced daylight-saving choice changes the clock reading: keep the clock time computed with the chosen offset
+            return if (prefs.dst == "auto") z else z.toOffsetDateTime().withOffsetSameInstant(off).toLocalDateTime().atZone(zone)
         }
         fun adj(p: P, z: ZonedDateTime) = if (useUserAdjust) z.plusMinutes(prefs.adjust(p).toLong()) else z
         val fajr = adj(P.FAJR, at(r.fajr))
