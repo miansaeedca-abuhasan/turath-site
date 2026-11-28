@@ -297,3 +297,4 @@ Owner's JSON `Tazkra_Al_Muhaddiseen_Vol1_Mukammal.json` (55 entries) + `Vol2_Muk
 **28-11-2026 (13:47, owner)**: banner headings (`.bni`) are sized to the text (`width:fit-content`, min 14rem, max 100%, centred) – NEVER full width (he has said it many times). In chat always English digits and the full book name.
 
 **28-11-2026 (13:55, owner)**: single-volume page-number banner made smaller (`.pgno.pgs` width min(8.2rem,48%), number .78rem) so ring and banner look proportionate. His screenshot once showed an EMPTY ring on one row (not reproduced here – number shows on all rows tested).
+**28-11-2026 (13:58, owner)**: single-volume page-number banner is small (`.pgno.pgs` width min(7.4rem,44%)) with a BIG ring (diameter ≈ 84 % of the banner height, as his own white circle in the screenshot).
