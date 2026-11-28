@@ -74,7 +74,7 @@ a.btn.jfull{text-decoration:none;color:var(--accent);font-weight:600;background:
 :root[data-theme=dark] .sr{--srb:#8cc4f4;--srg:#d9b45a;--srm:#e08a8f;--srr:#e59ab8;--srbg:#16233a;--srtan:#2a2618;--srem:#5fd0b0}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sr{--srb:#8cc4f4;--srg:#d9b45a;--srm:#e08a8f;--srr:#e59ab8;--srbg:#16233a;--srtan:#2a2618;--srem:#5fd0b0}}
 .sr .sr-h{position:relative;margin:1.1rem 0 .45rem;color:var(--srb);font:700 1.25rem/1.9 var(--urduhead)}.sr .sr-h:before{content:"◆";font-size:.55em;margin-inline-end:.5rem;color:var(--srg);vertical-align:.25em}
-.sr .sr-p{margin:.25rem 0;text-align:justify}.sr sup.fnm{background:var(--srb);color:#fff;border-radius:50%;min-width:1.35em;height:1.35em;display:inline-flex;align-items:center;justify-content:center;font-size:.62em;margin:0 .15em;vertical-align:.5em}
+.fnm{min-width:1.35em;height:1.35em;line-height:1.35em;font-size:.62em;margin:0 .15em;vertical-align:.5em;padding:0}.sr .sr-p{margin:.25rem 0;text-align:justify}.sr sup.fnm{background:var(--srb);color:#fff;border-radius:50%;min-width:1.35em;height:1.35em;display:inline-flex;align-items:center;justify-content:center;font-size:.62em;margin:0 .15em;vertical-align:.5em}
 .sr .sr-ayah{margin:.7rem 0 .2rem;padding:.55rem .9rem;background:linear-gradient(var(--srbg),transparent);border:1px solid var(--srg);border-radius:.8rem;box-shadow:inset 0 0 0 3px var(--card,#fff),inset 0 0 0 4px rgba(184,146,58,.45);color:var(--srm);font:1.35em/2.3 var(--quran);text-align:center}.sr .sr-ayah .qayah{color:var(--srm)}
 .sr .sr-vtr,.sr .sr-q{margin:.2rem .6rem .7rem;padding:.35rem .9rem;border-inline-start:3px solid var(--srg);background:var(--srtan);border-radius:.4rem}
 .sr .sr-ar{margin:.6rem 0;padding:.5rem .9rem;border:1px solid var(--srr);border-radius:.7rem;background:linear-gradient(135deg,rgba(168,69,107,.07),transparent);color:var(--srr);text-align:center;font:1.3em/2.3 var(--arabic)}.sr .sr-ar p{margin:.05rem 0}
@@ -83,6 +83,20 @@ a.btn.jfull{text-decoration:none;color:var(--accent);font-weight:600;background:
 .sr .sr-ref{margin:.2rem 0 .8rem;text-align:center;color:var(--muted);font-size:.85em}
 .sr .sr-fig{margin:.9rem 0;padding:.35rem;border:1px solid var(--srg);border-radius:.7rem;background:var(--card,#fff);box-shadow:0 1px 8px rgba(20,40,70,.10)}.sr .sr-fig img{display:block;width:100%;border-radius:.5rem}
 .sr .sr-fig figcaption{padding:.35rem .6rem;font-size:.88em;line-height:1.9;color:var(--ink,#222)}.sr .sr-fc{display:inline-block;margin-inline-end:.5rem;padding:0 .6em;border-radius:1em;background:var(--srb);color:#fff;font-size:.78em}.sr .sr-leg{margin:.1rem .6rem;font-size:.82em;color:var(--muted)}
+/* BANNER HEADINGS (owner 28-11-2026, from his reference pictures; saved style library). Opt-in per book: body[data-bk="<key>"] — or add class bn-plaque / bn-pill / bn-arrow to any heading. Now used on: saheefaaliur (plaque). */
+.bn-plaque,body[data-bk="saheefaaliur"] .bkitem .subh,body[data-bk="saheefaaliur"] .bkitem .phead{position:relative;isolation:isolate;width:fit-content;max-width:100%;box-sizing:border-box;margin:1.1em auto .7em;padding:.35em 2.6em;text-align:center;color:#fff;background:#d4a93c;border:0;font-size:1.02em;line-height:1.8;clip-path:polygon(0 50%,1.3em 0,calc(100% - 1.3em) 0,100% 50%,calc(100% - 1.3em) 100%,1.3em 100%)}
+.bn-plaque::before,body[data-bk="saheefaaliur"] .bkitem .subh::before,body[data-bk="saheefaaliur"] .bkitem .phead::before{content:"";position:absolute;inset:2px;z-index:-1;margin:0;background:radial-gradient(circle at 12% 50%,rgba(255,255,255,.16) 0 2.2em,transparent 2.3em),radial-gradient(circle at 88% 50%,rgba(255,255,255,.16) 0 2.2em,transparent 2.3em),linear-gradient(#1a9db4,#0d6f84);clip-path:polygon(0 50%,1.3em 0,calc(100% - 1.3em) 0,100% 50%,calc(100% - 1.3em) 100%,1.3em 100%)}
+.bn-pill{position:relative;width:fit-content;max-width:100%;box-sizing:border-box;margin:1.1em auto .7em;padding:.3em 2.2em;text-align:center;color:#fff;border-radius:999px;border:3px solid #d4a93c;background:radial-gradient(circle,#c0285a,#6e0f2a);box-shadow:0 0 0 2px #fff inset,0 0 0 3px #d4a93c inset}
+.bn-pill::before,.bn-pill::after{content:"\2741";position:absolute;top:50%;transform:translateY(-50%);color:#f0d27a;font-size:1.2em}.bn-pill::before{inset-inline-start:.6em}.bn-pill::after{inset-inline-end:.6em}
+.bn-arrow{position:relative;width:fit-content;max-width:100%;box-sizing:border-box;margin:1.1em 0 .7em;padding:.35em 1.6em .35em 3.2em;color:#fff;background:linear-gradient(#168a6a,#0f6a52);border:2px solid #d4a93c;clip-path:polygon(0 0,calc(100% - 1em) 0,100% 50%,calc(100% - 1em) 100%,0 100%)}
+.bn-arrow::before{content:"\2736";position:absolute;inset-inline-start:.5em;top:50%;transform:translateY(-50%);width:1.8em;height:1.8em;line-height:1.8em;text-align:center;border-radius:50%;background:#d4a93c;color:#0f6a52}
+.sr-toc{line-height:1.7}.sr-toch{text-align:center;margin:.4rem 0 1rem;font-size:1.5em;color:var(--srg);border-bottom:3px double var(--srg);width:fit-content;margin-inline:auto;padding:0 1.6em}
+.sr-tg{margin:0 0 1.2rem;border-radius:1rem;overflow:hidden;border:1px solid var(--tc);background:var(--srbg)}
+.sr-tgh{margin:0;padding:.6rem 1rem;color:#fff;background:var(--tc);font-size:1.02em;line-height:1.6}
+.sr-tl{column-count:2;column-gap:1.2rem;padding:.6rem .9rem}@media(min-width:900px){.sr-tl{column-count:3}}@media(max-width:380px){.sr-tl{column-count:1}}
+.sr-te{display:flex;justify-content:space-between;gap:.5rem;break-inside:avoid;padding:.25rem .1rem;border-bottom:1px dotted rgba(128,128,128,.35);color:inherit;text-decoration:none;font-size:.92em;line-height:1.6}
+.sr-te:hover{color:var(--tc)}.sr-tp{flex:none;color:var(--tc);font-size:.85em}
+.sr-tc0{--tc:#2f86c8}.sr-tc1{--tc:#0f8a6a}.sr-tc2{--tc:#b8923a}.sr-tc3{--tc:#a8456b}.sr-tc4{--tc:#6b4fb8}.sr-tc5{--tc:#c4622d}.sr-tc6{--tc:#3a7d3a}.sr-tc7{--tc:#8b1a2b}
 .sr-hero{margin:.2rem 0 1rem;padding:1.4rem 1rem 1.2rem;border-radius:1.1rem;text-align:center;color:#fff;background:radial-gradient(circle at 50% 0,rgba(217,180,90,.35),transparent 60%),linear-gradient(160deg,#0f5c4a,#0a3d33);border:2px solid var(--srg);box-shadow:inset 0 0 0 4px rgba(255,255,255,.08)}
 .sr-medal{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:5.2rem;height:5.2rem;border-radius:50%;border:2px solid var(--srg);background:rgba(0,0,0,.25);line-height:1.5}.sr-bab{font-size:.9rem;color:#f0d78a}.sr-no{font-size:1.8rem;font-weight:700;color:#fff}
 .sr-ht{margin:.7rem 0 .4rem;font:700 1.6rem/1.9 var(--urduhead);color:#fff}.sr-hi{margin:0;font-size:.95em;line-height:2.1;color:#e6f2ee}
@@ -1506,7 +1520,7 @@ function udig(root){textNodes(root,'.ud,.fnm').forEach(n=>{const s=n.nodeValue;U
 function fnm(root){textNodes(root,'.fnm').forEach(n=>{const s=n.nodeValue,re=/\((\d{1,3})\)/g;if(!re.test(s))return;re.lastIndex=0;const f=document.createDocumentFragment();let i=0,m;while((m=re.exec(s))){if(m.index>i)f.append(s.slice(i,m.index));f.append(el('sup',{class:'fnm'},m[1]));i=m.index+m[0].length;}if(i<s.length)f.append(s.slice(i));n.replaceWith(f);});return root;}
 window.fnm=fnm;window.udig=udig;
 // a footnote mark opens its twin: the mark in the text leads to the note, the number of the note leads back to the place in the text
-document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('sup.fnm');if(!s)return;const root=s.closest('article,details.intro,.card')||document,list=x=>!!x.closest('.pfnrun')||(x.parentElement&&x.parentElement.firstChild===x),me=list(s),k=s.textContent.trim();
+document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('sup.fnm');if(!s)return;const root=s.closest('.bkitem,article,details.intro,.card')||document,list=x=>!!x.closest('.pfnrun')||(x.parentElement&&x.parentElement.firstChild===x),me=list(s),k=s.textContent.trim();
   const t=[...root.querySelectorAll('sup.fnm')].find(x=>x!==s&&x.textContent.trim()===k&&list(x)!==me);if(!t)return;e.preventDefault();
   try{t.scrollIntoView({block:'center',behavior:'smooth'});}catch(_){t.scrollIntoView();}t.classList.add('fnhi');setTimeout(()=>t.classList.remove('fnhi'),1600);});
 /* a chapter title that holds a verse ﴿…﴾ or Arabic words: they stand in the Arabic font (Urdu UI), not in the title's Urdu font */
@@ -1644,6 +1658,9 @@ function srIsAr(x){const t=x.replace(/[^؀-ۿ]/g,'');return t.length>8&&!SR_URD.
 function seerItem(r,n,F){
   const lines0=(r[1]||'').split('\n').map(x=>x.trim()).filter(Boolean),opn=lines0.slice(0,3).some(x=>/^§?باب\s*\d+$/.test(x)),lines=lines0.map((x,k)=>x[0]==='§'&&((opn&&k<4)||/^§(باب\s*\d+|سیرت انسائیکلوپیڈیا)$/.test(x))?x.slice(1):x),ext=r[3]||{},v=Math.floor((ext.v||0)/100000);
   const b=el('div',{class:'bkitem sr sr-v'+v,lang:'ur',dir:'rtl'});
+  if(ext.toc){b.classList.add('sr-toc');b.append(el('h3',{class:'sr-toch'},'فہرست'));
+    ext.toc.forEach((c,ci)=>{if(!c[1].length)return;const g=el('div',{class:'sr-tg sr-tc'+(ci%8)},el('h4',{class:'sr-tgh'},c[0]));
+      const ul=el('div',{class:'sr-tl'});c[1].forEach(x=>ul.append(el('a',{class:'sr-te',href:'#/s/seeratency/n/'+x[1]},el('span',{class:'sr-tt'},x[0]),el('span',{class:'sr-tp ud'},String(x[2]).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]))))); g.append(ul);b.append(g);});return b;}
   const pg=F&&F.pg&&F.pg();if(pg)b.append(pg);
   if(!ext.mp&&ext.im&&ext.im[0]&&SR_IMG[v])b.append(el('button',{class:'sr-pgb',type:'button',on:{click:()=>{const o=el('div',{class:'lbx sr-lbx'},el('img',{src:'seerat/img/'+ext.im[0],alt:''}));o.addEventListener('click',()=>o.remove());document.body.append(o);if(window.BKL)window.BKL(o);}}},'اصل صفحہ دیکھیں'));
   const P=t=>{const p=paraEl(t,'ur');p.classList.add('sr-p');return F&&F.fn?F.fn(p,r):p;};
@@ -5273,7 +5290,8 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
   if (I.ar) Object.assign(I.ar, {sxTitle: 'الشروح', sxMore: 'اقرأ الشرح كاملاً', sxLess: 'أقل', sxOpen: 'افتح في الكتاب', sxBab: 'شرح الباب', sxHad: 'شرح هذا الحديث', sxNone: 'تعذّر تحميل الشرح.'});
   ['bn', 'hi', 'gu', 'fr'].forEach(l => { if (I[l]) Object.assign(I[l], {sxTitle: {bn: 'ব্যাখ্যা', hi: 'शरहें', gu: 'શરહો', fr: 'Commentaires'}[l], sxMore: {bn: 'পূর্ণ ব্যাখ্যা পড়ুন', hi: 'पूरी शरह पढ़ें', gu: 'પૂરી શરહ વાંચો', fr: 'Lire le commentaire complet'}[l], sxLess: {bn: 'কম', hi: 'कम', gu: 'ઓછું', fr: 'Moins'}[l], sxOpen: {bn: 'বইয়ে খুলুন', hi: 'किताब में खोलें', gu: 'કિતાબમાં ખોલો', fr: 'Ouvrir dans le livre'}[l], sxBab: {bn: 'অধ্যায়ের ব্যাখ্যা', hi: 'अध्याय की शरह', gu: 'પ્રકરણની શરહ', fr: 'Commentaire du chapitre'}[l], sxHad: {bn: 'এই হাদীসের ব্যাখ্যা', hi: 'इस हदीस की शरह', gu: 'આ હદીસની શરહ', fr: 'Commentaire de ce hadith'}[l], sxNone: {bn: 'লোড হয়নি।', hi: 'लोड नहीं हो सकी।', gu: 'લોડ થઈ શકી નથી.', fr: 'Chargement impossible.'}[l]}); });
   const C = {idx: null, data: {}, loading: {}, rev: {}};
-  window.COLLS = list => { C.idx = list; list.forEach(b => { if (!b.an) b.an = {}; if (b.an && b.an._r) { const r = b.an._r; delete b.an._r; for (const [n, v, c] of r) for (let i = 0; i < c; i++) b.an[n + i] = String(v + i); } const r = {}; for (const n in b.an) { const p = parseInt(b.an[n], 10); if (!(p in r)) r[p] = +n; } C.rev[b.key] = r; }); };
+  const HIDE_FOUNDER=['seeratency'],isFounder=()=>{try{return !!localStorage.getItem('tk_founder')}catch(e){return false}},pubOnly=l=>isFounder()?l:l.filter(b=>!HIDE_FOUNDER.includes(b.key));   /* owner 28-11-2026: Seerat Encyclopedia hidden from the public, visible to the founder */
+  window.COLLS = list => { list = pubOnly(list); C.idx = list; list.forEach(b => { if (!b.an) b.an = {}; if (b.an && b.an._r) { const r = b.an._r; delete b.an._r; for (const [n, v, c] of r) for (let i = 0; i < c; i++) b.an[n + i] = String(v + i); } const r = {}; for (const n in b.an) { const p = parseInt(b.an[n], 10); if (!(p in r)) r[p] = +n; } C.rev[b.key] = r; }); };
   C.fixes = {};
   window.COLLINTRO = (k, ps) => { (window._CI = window._CI || {})[k] = ps; };
   window.COLLNT = (k, m) => { const t = (window._CN = window._CN || {})[k] = window._CN[k] || {}; Object.assign(t, m); };   /* chapter notes (khulasa, introductory paragraphs) of a hadith book: {chapter number: [paragraphs]}, loaded only when a chapter is opened */   /* long narrator introductions of a book, loaded only when its «راویوں کا تعارف» box is opened */
@@ -5286,7 +5304,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
   const once = (id, src) => C.loading[id] || (C.loading[id] = load(src).catch(e => { delete C.loading[id]; throw e; }));
   async function index() { if (!C.idx) await once('index', 'coll/index.js'); return C.idx; }
   // the book lists need only the light copy (name, languages, count ...), 75 KB instead of the whole 2 MB index; the full index loads when a book is opened
-  window.COLITE = list => { C.lite = list; };
+  window.COLITE = list => { C.lite = pubOnly(list); };
   async function liteIndex() { if (C.idx) return C.idx; if (!C.lite) { try { await once('lite', 'coll/lite.js'); } catch (e) { return index(); } } return C.lite || index(); }
   const bookOf = k => (C.idx || []).find(b => b.key === k);
   // a phone may still hold an older copy of coll/index.js (file names that no longer exist): when a data file cannot be loaded, the index is fetched fresh once and the new file names are used
@@ -7017,7 +7035,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       if (/^#\/s\/rijal\/all/.test(h)) { const nm3 = h.match(/[?&]n=([^&]*)/); const lm = h.match(/[?&]l=([^&]*)/), rm2 = h.match(/[?&]r=([^&]*)/); const bm2 = h.match(/[?&]b=([^&]*)/); return showRijalAll(lm ? decodeURIComponent(lm[1]) : '', rm2 ? decodeURIComponent(rm2[1]) : '', bm2 ? bm2[1] : '', nm3 ? decodeURIComponent(nm3[1]) : ''); }
       { const rm = h.match(/^#\/s\/rijal\/(\d+)/); if (rm) return showRijalMaster(+rm[1]); }
       if (/^#\/s\/rijal(?:\?|$)/.test(h)) { const qq = h.match(/[?&]q=([^&]*)/); const cc = h.match(/[?&]c=([^&]*)/); return showRijal(qq ? decodeURIComponent(qq[1]) : '', cc ? decodeURIComponent(cc[1]).split('|') : null); }
-      const m = h.match(/^#\/s\/([a-z0-9]+)(?:\/(n\/)?(\d+))?/); let b = m && bookOf(m[1]);
+      const m = h.match(/^#\/s\/([a-z0-9]+)(?:\/(n\/)?(\d+))?/); document.body.setAttribute('data-bk', m ? m[1] : ''); let b = m && bookOf(m[1]);
       if (m && !b) { try { await load1('coll/index.js?r=' + Date.now()); b = bookOf(m[1]); } catch (e) {} }   // an old copy of the registry does not know a newly added book: fetched fresh once
       if (!b) { $('#list').replaceChildren(el('p', {class: 'note'}, T('nf'))); return; }
       if (b.ext) { bar(bname(b), '', true); $('#list').replaceChildren(el('div', {class: 'card'}, el('p', {}, T('cExt')), el('a', {class: 'btn lbtn', href: b.ext + '#/s/' + b.key, target: '_blank', rel: 'noopener'}, T('cOpenExt')))); return; }

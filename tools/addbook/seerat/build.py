@@ -84,7 +84,7 @@ def head(l,prev,nxt,first):
 files=sorted(glob.glob(SRC+'/*SeeratEncyclopediaVol*_Mukammal*.json'),key=lambda f:int(re.search(r'Vol(\d)',f).group(1)))
 assert len(files)==7
 cnt=0;mk_unplaced=0
-MISS={1:list(range(10,29))}   # images: v1 = PDF page p, v3 = PDF page p+2 (checked by content)
+MISS={}   # owner 28-11-2026: no page-scan image rows (jild 1 pp.10-28 removed)   # images: v1 = PDF page p, v3 = PDF page p+2 (checked by content)
 # jild 3 printed 258 259 262 263 266 267 270 271 274 275 278 279 282 283 286 287 and jild 2 printed 468 469 are NOT in the owner's PDFs (jild 3 pp.260-291 of the PDF are duplicate scans);
 # the owner supplied photos of the printed pages (28-11-2026), transcribed by hand from the photos -> owner_pages.json ({v,page,content,images}); the page picture is the photo itself
 OWNER=json.load(open(os.path.join('tools/addbook/seerat','owner_pages.json'),encoding='utf-8'))
@@ -99,6 +99,7 @@ for f in files:
     d.sort(key=lambda e:e['page'])
     for e in d:
         p=e['page'];L=[l.strip() for l in e['content'].split('\n') if l.strip()]
+        if v==1 and p==6: L=L[:1]   # owner 28-11-2026: Dar-us-Salam phone numbers / e-mails / addresses deleted, only the copyright line stays
         body,notes,tail=split_notes(L)
         # chapter opener
         sect=None
@@ -138,6 +139,22 @@ for f in files:
         rows.append([cnt,'\n'.join(out),'',ext]);pgv.append(v*100000+p)
 for i,s in enumerate(secs):
     s[0]=i+1;s[3]=(secs[i+1][2]-1) if i+1<len(secs) else len(rows)
+# contents (owner 28-11-2026): row 1 = «فہرست», built from the book's own headings (§ lines), grouped by chapter; the printed contents wait for the revised edition
+toc=[]
+for s_ in secs:
+    items=[]
+    for r in rows[s_[2]-1:s_[3]]:
+        for l in r[1].split('\n'):
+            if l[:1]!='§': continue
+            t=l[1:].strip()
+            if len(t)<4 or re.match(r'^(باب\s*\d+|سیرت انسائیکلوپیڈیا)$',t): continue
+            if not items or items[-1][0]!=t: items.append([t,r[0]+1,r[3]['v']%100000])
+    toc.append([s_[1],items])
+for r in rows: r[0]+=1
+for s_ in secs: s_[2]+=1;s_[3]+=1
+rows.insert(0,[1,'§فہرست','',{'v':0,'toc':toc}]);pgv.insert(0,None)
+secs.insert(0,[0,'فہرست',1,1,''])
+for i,s_ in enumerate(secs): s_[0]=i+1
 # write coll files
 def jd(x): return json.dumps(x,ensure_ascii=False,separators=(',',':'))
 for fn in glob.glob('coll/%s_*'%KEY): os.remove(fn)
@@ -154,7 +171,7 @@ flush()
 # pg labels
 import align
 R=[[r[0]] for r in rows]
-pgfile,pgsz=align.write(KEY,R,[(x//100000,x%100000) for x in pgv])
+pgfile,pgsz=align.write(KEY,R,[None if x is None else (x//100000,x%100000) for x in pgv])
 entry={"key":KEY,"ar":"سیرت انسائیکلوپیڈیا (اللؤلؤ المكنون)","ur":"سیرت انسائیکلوپیڈیا (اللؤلؤ المکنون)","en":"Seerat Encyclopedia (al-Lu'lu' al-Maknun)",
 "sub":{"ur":"7 جلدیں — نگران اعلیٰ: عبدالمالک مجاہد؛ دار السلام","ar":"7 مجلدات — إشراف: عبد المالك مجاهد؛ دار السلام","en":"7 volumes — supervised by Abdul Malik Mujahid; Darussalam"},
 "sections":secs,"prose":True,"langs":["ur"],"files":{"ur":[[a,b,n] for a,b,n,_,_ in fl]},"count":len(rows),"pg":pgfile,

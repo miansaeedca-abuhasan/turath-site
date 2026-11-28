@@ -1,0 +1,18 @@
+// Seerat hidden from the public (founder only), footnote size site-wide, footnote click limited to its own page row (owner 28-11-2026)
+const {chromium}=require('playwright');(async()=>{let bad=0;const ok=(c,m)=>{if(!c){bad++;console.log('FAIL',m)}};
+const b=await chromium.launch();
+{const p=await b.newPage({viewport:{width:390,height:844}});await p.addInitScript(()=>{localStorage.ui='ur';localStorage.nosplash='1'});
+await p.goto('http://localhost:8765/index.html#/s/seeratency/1');await p.waitForTimeout(3500);
+ok(await p.evaluate(()=>!document.querySelector('.sr-toc')&&!document.querySelector('.bkitem.sr')),'public visitor: no Seerat Encyclopedia content');
+await p.goto('http://localhost:8765/index.html#/sec/seerah');await p.waitForTimeout(2500);
+ok(!(await p.evaluate(()=>document.body.innerText)).includes('سیرت انسائیکلوپیڈیا'),'public: not in Seerah folder');await p.close();}
+{const p=await b.newPage({viewport:{width:390,height:844}});await p.addInitScript(()=>{localStorage.ui='ur';localStorage.nosplash='1';localStorage.tk_founder='{}'});
+await p.goto('http://localhost:8765/index.html#/s/seeratency/1');await p.waitForTimeout(3500);
+const r=await p.evaluate(()=>({toc:!!document.querySelector('.sr-toc .sr-tg'),cols:getComputedStyle(document.querySelector('.sr-tl')).columnCount,first:(document.querySelector('.sr-te')||{}).getAttribute&&document.querySelector('.sr-te').getAttribute('href')}));
+ok(r.toc&&r.cols==='2'&&/#\/s\/seeratency\/n\/\d+/.test(r.first),'founder sees contents, 2 columns, links '+JSON.stringify(r));
+await p.goto('http://localhost:8765/index.html#/s/seeratency/n/'+r.first.split('/').pop());await p.waitForTimeout(2500);
+ok(await p.evaluate(()=>!!document.querySelector('.bkitem.sr')),'contents entry opens its page');
+const fs=await p.evaluate(()=>{const e=document.createElement('sup');e.className='fnm';e.textContent='1';document.body.append(e);const c=getComputedStyle(e);return [c.height,c.minWidth]});
+ok(fs[0]!=='0px'&&parseFloat(fs[0])<30,'footnote mark small '+fs);
+await p.close();}
+await b.close();console.log(bad?'FAILED '+bad:'OK');process.exit(bad?1:0)})();
