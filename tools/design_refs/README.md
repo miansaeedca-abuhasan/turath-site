@@ -1,0 +1,4 @@
+Owner's reference artwork for banners / headings (28-11-2026). Originals resized to 1800 px (webp). Not linked from the site.
+ref01 = first dark-green plaque (first set); ref02-05, ref08-15 = illustrated banner sheets (pointed-leaf ends, round-medallion ends, ornate scroll ends, long-end panels, arch-window cards, bookmark tags); ref06/07 = the 4 sheets of colour variants.
+Rules from the owner: the calligraphy strips «سبحان اللہ / والحمد للہ / ولا الہ الا اللہ / واللہ اکبر» and «عید الفطر» are NOT to be used; the bookmark tags may be used; the sheet with the big circle in the middle (ornate scroll banner with a gold ring) may be used, with a SMALLER circle, for the page number of single-volume books.
+Already cut and in use: `banners/b1a..b4b.webp` (4 designs x 2 colourings, used by CSS classes `bni*`).
