@@ -28,6 +28,9 @@
     var n = BAB[book]; return n && ord <= n ? [book, ord] : null;
   };
   var babUrl = function (book, ord) { var f = fileOf(book, ord); return f ? BAB_BASE + 'book' + ('0' + f[0]).slice(-2) + '_chapter' + ('000' + f[1]).slice(-4) + '.mp3' : null; };
+  /* Bengali chapter-title audio (owner set 28-11-2026, archive.org item book1-67_chapter1-end-bengali): files are numbered by the SITE chapter position, so no mapping is needed; BN_TOC = chapters per kitab, BN_MISS = positions without a file */
+  var BN_BASE = 'https://archive.org/download/book1-67_chapter1-end-bengali/', BN_TOC = {"1":13,"2":359,"3":77,"4":52,"5":19,"6":19,"7":45,"8":9,"9":421,"10":48,"11":22,"12":46,"13":216,"14":131,"15":145,"16":248,"17":186,"18":14,"19":10,"20":21,"21":27,"22":17,"23":23,"24":139,"25":29,"26":4,"27":15,"28":4,"29":11,"30":8,"31":44,"32":49,"33":41,"34":6,"35":49,"36":30,"37":13,"38":17,"39":3,"40":50,"41":20,"42":46,"43":149,"44":22,"45":41,"46":32,"47":104,"48":675,"49":291,"50":19,"51":5,"52":52,"53":30,"54":199,"55":23,"56":15,"57":46,"58":15,"59":46,"60":1135,"61":467,"62":55,"63":91,"64":16,"65":113,"66":51,"67":100}, BN_MISS = {"48":[28,109],"60":[13,14,15,23,24,25,26,27,28,36,37,38,47,48,52,104,735,774,787]};
+  var bnUrl = function (book, ord) { book = +book; var n = BN_TOC[book]; if (!n || !(ord >= 1) || ord > n || (BN_MISS[book] || []).indexOf(ord) >= 0) return null; return BN_BASE + 'book' + ('0' + book).slice(-2) + '_chapter' + ('000' + ord).slice(-4) + '.mp3'; };
   var T = function (k) { return (L[UI()] || L.en)[k]; };
   var DG = function (n) { return UI() === 'ur' ? String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }) : String(n); };
   function load(src, cb) { var s = document.createElement('script'); s.src = src; s.onload = cb; s.onerror = function () { cb(); }; document.head.append(s); }
@@ -62,7 +65,7 @@
   }
   function chLang(book, ord) {
     var b = IDX && IDX.bn && IDX.bn.books && IDX.bn.books[String(book)];
-    return UI() === 'bn' && b && b.c && b.c[ord] ? 'bn' : 'en';
+    return UI() === 'bn' && ((b && b.c && b.c[ord]) || bnUrl(book, ord)) ? 'bn' : 'en';
   }
   var has = function (num) { return !!pick(num); };
   var hurl = function (lg, num) { return cfg(lg).hbase + num + '.mp3'; };
@@ -169,13 +172,14 @@
     chapter: async function (book, ord, nums) {
       await idx(); var lg = chLang(book, ord), c = cfg(lg), b = c.books[book]; stopAll(); mode = 'chapter'; Q = [];
       if (b && b.c && b.c[ord]) Q.push({url: c.cbase + book + '/' + ('0' + ord).slice(-2) + '.mp3', label: T('title')});
+      else if (lg === 'bn' && bnUrl(book, ord)) Q.push({url: bnUrl(book, ord), label: T('title')});
       else if (lg === 'en' && babUrl(book, ord)) Q.push({url: babUrl(book, ord), label: T('title')});
       nums.forEach(function (n) { var pk = pick(n); if (pk) Q.push({url: hurl(pk.lg, n), label: T('had') + ' ' + DG(n), num: n}); });
       if (Q.length) play(0);
     },
     chapterInfo: async function (book, ord, nums) {
       await idx(); var b = (cfg(chLang(book, ord)).books || {})[String(book)], own = !!(b && b.c && b.c[ord]);
-      if (!own && !(chLang(book, ord) === 'en' && babUrl(book, ord))) return null;
+      if (!own && !(chLang(book, ord) === 'bn' && bnUrl(book, ord)) && !(chLang(book, ord) === 'en' && babUrl(book, ord))) return null;
       var sec = own ? b.c[ord] : 0, k = 0; nums.forEach(function (n) { var s = b && b.h && b.h[n]; if (s) { sec += s; k++; } });
       return {minutes: sec ? Math.max(1, Math.round(sec / 60)) : 0, count: k};
     },
@@ -194,6 +198,7 @@
       return bt;
     },
     babUrl: babUrl,
+    bnUrl: bnUrl,
     stop: stopAll
   };
   idx();
