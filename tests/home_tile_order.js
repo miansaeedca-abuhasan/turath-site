@@ -7,7 +7,7 @@ const t=await p.evaluate(()=>[...document.querySelectorAll('.tiles .tile')].map(
 ck(!t.includes('saved_ayat')&&!t.includes('saved_hadith'),'no saved tiles on home: '+t);
 ck(t.slice(0,4).join()==='quran,tilawat_audio,tafsir,seerah','row1 '+t.slice(0,4));
 ck(t.slice(4,8).join()==='hadith_books,jami_full,talkhis,sahaba','row2 '+t.slice(4,8));
-ck(t[8]==='siyar_salaf'&&t[9]==='topics'&&t[10]==='tuhfa_sharh','row3 '+t.slice(8,12));
+ck(t[8]==='siyar_salaf'&&t[9]==='topics'&&t[10]==='tazkira'&&!t.includes('tuhfa_sharh'),'row3 '+t.slice(8,12));ck(t.indexOf('misc_pdf')===t.indexOf('rijal_search')+1,'misc_pdf tile where tazkira stood: '+t);
 await p.goto('http://localhost:8765/index.html#/q');await p.waitForTimeout(1500);ck(await p.evaluate(()=>!!document.querySelector('a[href="#/q/bm"]')),'saved verses still in the Quran page');
 await p.goto('http://localhost:8765/index.html#/hb');await p.waitForTimeout(1500);ck(await p.evaluate(()=>!!document.querySelector('a[href="#/bm"]')),'saved hadith still in the hadith books page');
 console.log(bad?'FAIL':'PASS home_tile_order');await b.close();process.exit(bad)})();

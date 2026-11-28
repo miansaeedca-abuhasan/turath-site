@@ -2079,13 +2079,14 @@ const auName=a=>a[0]==='jami'?(AZ[ui]||AZ.en):auNm(a)+(a[4]?' '+deathTxt(a[4]):'
 
 /* the Seerah and the Fazail-e-Sahaba tiles: a list that starts with our own book (by the method of the muhaddithin) and goes on with the other books on the subject */
 const TWP=[['mujamawsat','sh28171'],['mujamsaghir','sh13068'],['ibnkhuzaymahur','ibnkhuzaymah'],['musnadsarrajur','sarraj'],['humaydiur','humaydi'],['musnadishaq','sh13159'],['fazailnasai','sh6601'],['khalqafaalur','sh9697'],['silsila','sh9442'],['sahihjamiur','sh10757'],['dalailur','dalail'],['muwattaansar','sh28107'],['sharhsunnaur','sharhsunna'],['shuabimanur','shuabiman'],['asabahur','sh9767'],['asadghabaur','sh1110'],['tabaqatur','sh146']];   // one work = one row: [translated edition, plain Arabic book]
-const SEC_KEYS={seerah:['seerah','raheeq','sh23833','sh9862','dalailur','dalail','sh9241','sh1342','shamail','seeratency'],sahaba:['fazail','fadailahmad','sh6601','sh8238','sh9434','sh597','sh23100','sh13178','sh10490','sh9767','sh12288','sh1110','sh21481','sh133','sh30089','sh30046','sh151153','sh20761','sh6347','sh9628','sh5802','sh26595','sh4151','sh608','sh1590','sh30044','sh11291','fazailnasai','shaansahabaur','asabahur','asadghabaur','tabaqatur','difaesahabaur'],tazkira:['muhaddithmadinaur','andulusur','tazkiramuhaddithinur']};
+const SEC_KEYS={misc:[],seerah:['seerah','raheeq','sh23833','sh9862','dalailur','dalail','sh9241','sh1342','shamail','seeratency'],sahaba:['fazail','fadailahmad','sh6601','sh8238','sh9434','sh597','sh23100','sh13178','sh10490','sh9767','sh12288','sh1110','sh21481','sh133','sh30089','sh30046','sh151153','sh20761','sh6347','sh9628','sh5802','sh26595','sh4151','sh608','sh1590','sh30044','sh11291','fazailnasai','shaansahabaur','asabahur','asadghabaur','tabaqatur','difaesahabaur'],tazkira:['muhaddithmadinaur','andulusur','tazkiramuhaddithinur']};
 async function showSection(kind){
-  const box=$('#list');box.replaceChildren();bar(kind==='seerah'?T('seerahT'):kind==='tazkira'?({ur:'تذکرہ مشاہیر',ar:'تراجم المشاهير',en:'Biographies of Notables'})[ui]||({ur:'تذکرہ مشاہیر',ar:'تراجم المشاهير'})[ui]||'Biographies of Notables':T('navFazail'),'',false);
+  const box=$('#list');box.replaceChildren();bar(kind==='seerah'?T('seerahT'):kind==='misc'?({ur:'متفرق pdf کتب',ar:'كتب PDF متفرقة',en:'Miscellaneous PDF Books',bn:'বিবিধ PDF বই',hi:'विविध PDF पुस्तकें',gu:'વિવિધ PDF પુસ્તકો',fr:'Livres PDF divers'})[ui]||'Miscellaneous PDF Books':kind==='tazkira'?({ur:'تذکرہ مشاہیر',ar:'تراجم المشاهير',en:'Biographies of Notables'})[ui]||({ur:'تذکرہ مشاہیر',ar:'تراجم المشاهير'})[ui]||'Biographies of Notables':T('navFazail'),'',false);
   const colls=await COLL.list().catch(()=>[]),by=new Map(colls.map(c=>[c.key,c]));
   const rows=SEC_KEYS[kind].map(k=>by.get(k)).filter(Boolean);
   if(ui!=='ar')TWP.forEach(([t,a])=>{const rt=rows.find(r=>r.key===t),ra=rows.find(r=>r.key===a);if(rt&&ra&&(rt.langs||[]).includes(ui)&&!(ra.langs||[]).includes(ui))rows.splice(rows.indexOf(ra),1);});   // owner 27-11-2026: a complete translation in the reader's language: its Arabic twin is not listed
   {const tr=c=>ui==='ar'?(c.langs||[]).length>1:(c.langs||[]).includes(ui);const o=rows.map((c,i)=>[c,i]).sort((a,b)=>(tr(a[0])?0:1)-(tr(b[0])?0:1)||a[1]-b[1]).map(x=>x[0]);rows.length=0;rows.push(...o);}   // books translated into the reader's language first, then the others; inside each part the older books first, newly added ones after them (owner 26-11-2026; Seerah the same)
+  if(!rows.length)box.append(el('p',{class:'muted',style:'text-align:center;padding:1.5rem 1rem'},({ur:'اس زمرے میں کتب جلد شامل کی جائیں گی۔',ar:'ستُضاف الكتب إلى هذا القسم قريبًا.',en:'Books will be added to this section soon.'})[ui]||'Books will be added to this section soon.'));
   rows.forEach((c,i)=>{const lg=hbLg(c.langs),nm=EN()?c.en:ui==='ar'?c.ar:(c.ur||c.en);
     box.append(el('a',{class:'card srow2 hbrow jsubrow',href:'#/s/'+c.key,'data-k':c.key},el('span',{class:'snum'},ui==='ar'?ad(i+1):String(i+1)),
       el('span',{class:'sinfo'},el('span',{class:'ct'+(ui==='ar'?' arname':''),dir:'auto',lang:ui==='ar'?'ar':null},nm,lg.length>1?el('span',{class:'hblg'},' ('+lg.map(l=>(l==='ur'&&ui==='ur'?'اُردو':(LGN[ui]||LGN.en)[l]||l)).join('+')+')'):null,window.NEWS_NEW&&window.NEWS_NEW.has(c.key)?el('span',{class:'newtag'},ui==='ur'?'نئی':ui==='ar'?'جديد':'New'):null),ui==='ur'&&c.ar&&c.ar!==nm?el('span',{class:'sar',lang:'ar'},c.ar):'')));});
@@ -2747,7 +2748,7 @@ function route(){
   if(!/^#\/h\//.test(h))HONE=false;if(/^#\/h\/-?\d+\?one/.test(h))HONE=true;
   const sc=/^#\/s\//.test(h),x=h.match(/^#\/x\/([^/]+)\/(\d+)/),m=h.match(/^#\/h\/(-?\d+)/),k=h.match(/^#\/k\/(\d+)$/),c=h.match(/^#\/c\/(\d+)\/(\d+)/);
   const td=h.startsWith('#/t/'),qz=h.startsWith('#/quiz'),hz=h.startsWith('#/hifz'),vf=h==='#/verify',ow=h==='#/owner',nr=h==='#/nar'||/^#\/n\/\d+/.test(h),rb=/^#\/rb(\/|$)/.test(h),ab=/^#\/ab(\/|$)/.test(h),tp=/^#\/tp(\/|$)/.test(h),quran=sec==='q'||sec==='home'||td||qz||hz||vf||ow||nr||rb||ab||tp;
-  const cm=h.startsWith('#/cmp'),gs=h==='#/search',hs=h==='#/hs',qa=h==='#/qa'&&!!window.SHOW_QA,sx=h.match(/^#\/sec\/(seerah|sahaba|tazkira)$/),hb=!!sx||h==='#/hb'||/^#\/hb\/(t|c\/\d+|a(\/[a-z0-9]+)?)$/.test(h),home=!quran&&!sc&&!hb&&!gs&&!hs&&!qa&&!cm&&!x&&!m&&!k&&!c&&h!=='#/bm';hbRemember(h);
+  const cm=h.startsWith('#/cmp'),gs=h==='#/search',hs=h==='#/hs',qa=h==='#/qa'&&!!window.SHOW_QA,sx=h.match(/^#\/sec\/(seerah|sahaba|tazkira|misc)$/),hb=!!sx||h==='#/hb'||/^#\/hb\/(t|c\/\d+|a(\/[a-z0-9]+)?)$/.test(h),home=!quran&&!sc&&!hb&&!gs&&!hs&&!qa&&!cm&&!x&&!m&&!k&&!c&&h!=='#/bm';hbRemember(h);
   $('#searchrow').hidden=!home;$('#list').hidden=quran||!!(x||m);$('#view').hidden=quran||!(x||m);$('#qv').hidden=!quran;
   document.body.classList.toggle('vfpage',vf);
   if(ow)OWNER.route();
@@ -4140,15 +4141,16 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       tile('img:seerah', T('seerahT'), '#/sec/seerah'), tile('img:sahaba', T('navFazail'), '#/sec/sahaba'),
       tile('img:siyar_salaf', T('navSalaf'), '#/s/siyar'), tile('img:shadharat', T('navShFull'), '#/s/shadharat'),
       tile('img:rijal_search', ui === 'en' ? 'Hadith narrators' : (window.UL || {})[ui] || 'Hadith narrators', '#/s/rijal'),
+      tile('img:misc_pdf', ({ur:'متفرق pdf کتب',ar:'كتب PDF متفرقة',en:'Miscellaneous PDF Books',bn:'বিবিধ PDF বই',hi:'विविध PDF पुस्तकें',gu:'વિવિધ PDF પુસ્તકો',fr:'Livres PDF divers'})[ui] || 'Miscellaneous PDF Books', '#/sec/misc'),
       tile('img:tazkira', ({ur: 'تذکرہ مشاہیر', ar: 'تراجم المشاهير', en: 'Biographies of Notables', bn: 'বিশিষ্টজনের জীবনী', hi: 'मशाहीर की जीवनियाँ', gu: 'મશાહીરની જીવનકથાઓ', fr: 'Biographies des illustres'})[ui] || 'Biographies of Notables', '#/sec/tazkira'),
       tile('img:narrators', window.NAR ? NAR.title() : 'Narrators', '#/nar'), tile('img:hifz', window.HIFZ ? HIFZ.title() : 'Hifz', '#/hifz'), tile('img:quiz', T('quizT'), '#/quiz'), tile('img:verify', window.VERIFY ? VERIFY.title() : 'Verify', '#/verify'), tile('img:tarbiyat', ({ur: 'تربیہ', ar: 'التربية', en: 'Tarbiyah', bn: 'তারবিয়াত', hi: 'तरबियत'})[ui] || 'Tarbiyah', 'tarbiyat.html'));
     if (window.ABK && ABK.on()) { const ta = [...g.children].find(x => x.getAttribute('href') === '#/q/audio'); if (ta) ta.after(tile('img:audiobooks', ABK.title(), '#/ab')); }
     // fixed order of the home tiles, row by row (4 per row; rows of 3 get an empty slot at the end)
     { const key = c => { const i = c.querySelector('img'); return i ? i.getAttribute('src').replace(/^.*\//, '').replace(/\.png$/, '') : ''; }, by = {}; [...g.children].forEach(c => { by[key(c)] = c; });
       const gap = () => el('span', {class: 'tile', 'aria-hidden': 'true', style: 'visibility:hidden'});
-      const ord = ['quran', 'tilawat_audio', 'tafsir', 'seerah', 'hadith_books', 'jami_full', 'talkhis', 'sahaba', 'siyar_salaf', 'topics', 'tuhfa_sharh', 'audiobooks|', 'shadharat', 'narrators', 'rijal_search', 'tazkira', 'hifz', 'quiz', 'verify', 'tarbiyat'];
+      const ord = ['quran', 'tilawat_audio', 'tafsir', 'seerah', 'hadith_books', 'jami_full', 'talkhis', 'sahaba', 'siyar_salaf', 'topics', 'tazkira', 'audiobooks|', 'shadharat', 'narrators', 'rijal_search', 'misc_pdf', 'hifz', 'quiz', 'verify', 'tarbiyat'];
       const out = []; ord.forEach(k => { const c = by[k.replace('|', '')]; if (c) { out.push(c); delete by[k.replace('|', '')]; } else if (k.includes('|')) out.push(gap()); });
-      Object.values(by).forEach(c => out.push(c)); g.replaceChildren(...out); }
+      delete by.tuhfa_sharh; Object.values(by).forEach(c => out.push(c)); g.replaceChildren(...out); }
     v.append(el('img', {class: 'hbanner', src: 'home-banner.jpg', alt: 'تراث خیرالقرون — Turath Khair Al-Quroon', width: 1024, height: 495}));
     if (window.getBadges) { const bd = getBadges(); if (bd) v.append(bd); }
     if (window.mkDateBar) v.append(mkDateBar());
