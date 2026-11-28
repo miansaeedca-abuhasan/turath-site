@@ -8,4 +8,6 @@ ok(r&&r.cp.startsWith('polygon')&&r.c==='rgb(255, 255, 255)'&&!r.over,'plaque he
 await p.screenshot({path:'/tmp/bn_saheefa.png'});
 await p.goto('http://localhost:8765/index.html#/s/difaesahabaur/1');await p.waitForTimeout(3000);
 ok(await p.evaluate(()=>{const h=document.querySelector('.bkitem .subh,.bkitem .phead');return !h||getComputedStyle(h).clipPath==='none'}),'other books unchanged');
+for(const [k,col] of [['difaesahabaur','rgb(246, 231, 176)'],['shaansahabaur','rgb(255, 255, 255)']]){await p.goto('http://localhost:8765/index.html#/s/'+k+'/2');await p.waitForTimeout(3000);
+ok(await p.evaluate(c=>{const h=document.querySelector('.bkitem .subh,.bkitem .phead');return !!h&&getComputedStyle(h).color===c&&getComputedStyle(h,'::before').content==='none'},col),'banner heading on '+k);}
 await b.close();console.log(bad?'FAILED '+bad:'OK');process.exit(bad?1:0)})();
