@@ -16,6 +16,6 @@ for(const ui of ['ur','en']){
  await p.addInitScript(u=>{localStorage.ui=u;localStorage.newsDay=String(new Date().toDateString())},ui);
  await p.goto('http://localhost:8765/#/s/sh9767/n/300');await p.waitForSelector('.pgno',{timeout:30000});
  const t=await p.$eval('.pgno',e=>e.innerText.replace(/\s+/g,' '));
- ck(/^الجزء ١ .* الصفحة ٢٢٩$/.test(t),ui+': Isaba no.300 label «'+t+'»');
+ ck(/^الجزء ١ الصفحة ٢٢٩\/١$/.test(t)&&await p.$eval('.pgno.pgm .pgb b',e=>e.textContent==='٢٢٩/١'&&e.dir==='ltr')&&await p.$eval('.pgno.pgm .pgb',e=>getComputedStyle(e).backgroundImage.indexOf('pg2.webp')>0),ui+': Isaba no.300 label «'+t+'»');
  ck(await p.$eval('.pgno',e=>e.getAttribute('lang')==='ar'&&getComputedStyle(e).direction==='rtl'),ui+': Arabic label');}
 await b.close();console.log(bad?'FAILED':'OK');process.exit(bad?1:0)})();
