@@ -2,7 +2,7 @@
 const {chromium}=require('playwright'),fs=require('fs');(async()=>{
 let bad=0;const ok=(c,m)=>{if(!c){bad++;console.log('FAIL',m)}};
 const reg=fs.readFileSync(__dirname+'/../coll/index.js','utf8'),A=JSON.parse(reg.slice(reg.indexOf('COLLS(')+6,reg.lastIndexOf(')'))),E=A.find(e=>e.key==='seeratency');
-ok(E&&E.count===3635&&E.sections.length===58&&E.pg,'registry');ok(A[A.length-1].key==='seeratency','registry end');
+ok(E&&E.count===3635&&E.sections.length===58&&E.pg,'registry');ok(A.map(x=>x.key).indexOf('seeratency')>=A.length-3,'registry end');
 const rows=[];E.files.ur.forEach(x=>{const t=fs.readFileSync(__dirname+'/../coll/'+x[2],'utf8');rows.push(...JSON.parse(t.slice(t.indexOf(',[[')+1,t.lastIndexOf(')'))))});
 ok(rows.length===3635&&rows.every((r,i)=>r[0]===i+1),'ids sequential');
 const vols={};rows.forEach(r=>{const v=Math.floor(r[3].v/100000);vols[v]=(vols[v]||0)+1});

@@ -13,7 +13,7 @@ const f=E.files.ur[0][2],t=fs.readFileSync(__dirname+'/../coll/'+f,'utf8');
 ok(/\[1,"§مصنفہ کا تعارف/.test(t)&&t.includes('جمیلہ شوکت'),'author intro first row');
 ok(!/\\"/.test(t),'no straight quotes');
 let heads=0;E.files.ur.forEach(x=>{heads+=(fs.readFileSync(__dirname+'/../coll/'+x[2],'utf8').match(/\\n§|\[\d+,"§/g)||[]).length});ok(heads>=200,'headings '+heads);
-ok(/tazkira:\['muhaddithmadinaur','andulusur'\]/.test(fs.readFileSync(__dirname+'/../index.html','utf8')),'SEC_KEYS');
+ok(/tazkira:\['muhaddithmadinaur','andulusur'/.test(fs.readFileSync(__dirname+'/../index.html','utf8')),'SEC_KEYS');
 await p.goto('http://localhost:8765/index.html#/sec/tazkira');await p.waitForTimeout(2500);
 ok(await p.locator('a[href="#/s/andulusur"]').count()===1,'folder lists the book');
 // copy/share footer names THIS book (not Talkhis) and the headings match the printed contents

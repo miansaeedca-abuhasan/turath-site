@@ -1,0 +1,11 @@
+mark value above note count kept literal in «امام مالک | تصنیفات»
+SKIPPED mark 1 (note unnumbered) in «امام ابوداؤد طیالسی | بعض اعتراضات اور ان کا جو»
+UNMARKED note(s) in «امام ابو عیسی ترمذی | پیدائش»: 1
+UNMARKED note(s) in «امام ابو عبدالرحمن ن | فقہ و تفسیر»: 1
+UNMARKED note(s) in « | »: 2
+mark value above note count kept literal in «امام حسن صفانی | ہندوستانی شروح و تراجم»
+SKIPPED mark 3 (note unnumbered) in «شیخ علی متقی (متوفی  | مہدویت سے تعلق و انقطاع»
+SKIPPED mark 3 (note unnumbered) in «شیخ عبد الحق محدث دہ | شیخ سیف الدین»
+mark value above note count kept literal in «شیخ عبد الحق محدث دہ | وفات اور مقبرہ»
+ambiguous quote alternated: کا یہ ارشاد سن کر فرمایا " اے اللہ کے رس
+rows 524, sections 91, notes 2795

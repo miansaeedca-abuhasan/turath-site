@@ -13,7 +13,7 @@ ok(/«\u2060وقد سئلت كثيرا من مختلف الفئات فقالوا
 ok((all.match(/«\u2060/g)||[]).length>=90,'Arabic passages marked');
 ok(!/[➀➁➂]/.test(all),'dingbat marks left');
 ok(/ابو حسن میاں سعید عفی اللہ عنہ/.test(all),'owner signature');
-ok(/SEC_KEYS=\{[^}]*tazkira:\['muhaddithmadinaur','andulusur'\]/.test(fs.readFileSync(__dirname+'/../index.html','utf8')),'first in Tazkira folder');
+ok(/SEC_KEYS=\{[^}]*tazkira:\['muhaddithmadinaur','andulusur'/.test(fs.readFileSync(__dirname+'/../index.html','utf8')),'first in Tazkira folder');
 const b=await chromium.launch(),p=await b.newPage({viewport:{width:420,height:900}});await p.addInitScript(()=>{localStorage.ui='ur';localStorage.nosplash='1'});
 await p.goto('http://localhost:8765/index.html#/hb');await p.waitForSelector('.hbrow',{timeout:30000});await p.waitForTimeout(5000);
 ok(!(await p.evaluate(()=>[...document.querySelectorAll('#list a')].some(a=>/ہندو سے محدث مدینہ/.test(a.textContent)))),'in hadith list');
