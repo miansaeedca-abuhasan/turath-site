@@ -237,6 +237,9 @@ sup.fnm{cursor:pointer}.hblg{font-size:.8em;color:var(--muted,#888);font-weight:
 .pgno .pgp{display:inline-flex;align-items:baseline;gap:.4rem;padding:.14rem .95rem;color:var(--pgc);font-size:1rem}.pgno .pgp small{font-size:.72em;font-weight:600;opacity:.9}.pgno .pgp b{font-weight:800}
 .pgno .pgp:first-child:not(:last-child){background:var(--pgc);color:var(--pgt)}.pgno em{display:inline-flex;align-items:center;padding:0 .15rem;color:#c59a35;font-style:normal;font-size:.8em;background:var(--pgb)}
 /* page number of SINGLE-volume books (owner 28-11-2026): ornate banner with a small ring holding the number; the word stays for screen readers/copy */
+.pdfbar{position:sticky;top:0;z-index:5;display:flex;gap:.6rem;align-items:center;justify-content:center;padding:.45rem .6rem;background:var(--card,#fff);border-bottom:1px solid rgba(128,128,128,.3)}
+.pdfb{font:inherit;min-width:2.4rem;padding:.3rem .7rem;border:1.5px solid #c59a35;border-radius:.7rem;background:transparent;color:inherit;text-decoration:none;font-size:1rem;cursor:pointer}.pdfi{min-width:5rem;text-align:center;font-weight:700}
+.pdfwrap{overflow-x:auto;text-align:center;padding:.4rem 0}.pdfp{margin:.5rem auto;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.25);border-radius:2px;overflow:hidden}.pdfp canvas{display:block}.pdfmsg{text-align:center;padding:2rem 1rem}
 .pgno.pgs{display:block;margin:.9rem auto .5rem;width:min(7.4rem,44%)}
 .pgno.pgs .pgl,.pgno.pgs em{display:none}
 .pgno.pgs .pgb{display:flex;align-items:center;justify-content:center;border:0;border-radius:0;background:url(banners/pg1.webp) center/100% 100% no-repeat;box-shadow:none;aspect-ratio:596/202;width:100%;position:relative}
@@ -2086,18 +2089,24 @@ const MISC_PDF=[
 ['اجراء اُصول حدیث','إجراء أصول الحديث','Ijra-e-Usul al-Hadith','مولانا عبد اللہ بن محمد لاجپوری','مولانا عبد الله بن محمد لاجبوري','Maulana Abdullah bin Muhammad Lajpuri','BestUrduBooks1217/IJRA-E-USOOL_E_HADITH.pdf'],
 ['علوم الحدیث اور اس کے متعلقات','علوم الحديث ومتعلقاتها','Ulum al-Hadith and Its Related Subjects','مقالہ نگار: مدارس گجرات کے مؤقر محدثین عظام','كتّاب المقالات: كبار المحدثين في مدارس غجرات','Authors: eminent hadith scholars of the madrasas of Gujarat','dumbooks/ULOOM_UL_HADITH.pdf']];
 const SEC_KEYS={misc:[],seerah:['seerah','raheeq','sh23833','sh9862','dalailur','dalail','sh9241','sh1342','shamail','seeratency'],sahaba:['fazail','fadailahmad','sh6601','sh8238','sh9434','sh597','sh23100','sh13178','sh10490','sh9767','sh12288','sh1110','sh21481','sh133','sh30089','sh30046','sh151153','sh20761','sh6347','sh9628','sh5802','sh26595','sh4151','sh608','sh1590','sh30044','sh11291','fazailnasai','shaansahabaur','asabahur','asadghabaur','tabaqatur','difaesahabaur'],tazkira:['muhaddithmadinaur','andulusur','tazkiramuhaddithinur']};
+// in-app PDF reader (owner 28-11-2026): pdfreader.js + pdfjs/ are fetched only when a PDF is opened; the file comes through /api/pdf?b=<n>; the reading place is remembered (pdfpos_<n>)
+async function showPdf(n){
+  const m=MISC_PDF[n];const box=$('#list');box.replaceChildren();
+  if(!m){bar('','',false);location.hash='#/sec/misc';return;}
+  const nm=m[ui==='ur'?0:ui==='ar'?1:2]||m[2];bar(nm,m[ui==='ur'?3:ui==='ar'?4:5]||m[5],true);
+  const L={ur:{of:'از',page:'صفحہ',zoomIn:'بڑا کریں',zoomOut:'چھوٹا کریں',newWin:'نئی ونڈو میں کھولیں',loading:'کتاب کھل رہی ہے…',fail:'یہ کتاب یہاں نہیں کھل سکی۔'},ar:{of:'من',page:'الصفحة',zoomIn:'تكبير',zoomOut:'تصغير',newWin:'فتح في نافذة جديدة',loading:'جارٍ فتح الكتاب…',fail:'تعذّر فتح الكتاب هنا.'},en:{of:'of',page:'Page',zoomIn:'Zoom in',zoomOut:'Zoom out',newWin:'Open in a new window',loading:'Opening the book…',fail:'This book could not be opened here.'}}[ui]||null;
+  const T=Object.assign({dir:ui==='ur'||ui==='ar'?'rtl':'ltr',url:'/api/pdf?b='+n,direct:'https://archive.org/download/'+m[6]},L||{of:'of',page:'Page',zoomIn:'Zoom in',zoomOut:'Zoom out',newWin:'Open in a new window',loading:'Opening the book…',fail:'This book could not be opened here.'});
+  if(!window.PDFR)await new Promise(ok=>{const sc=document.createElement('script');sc.src='pdfreader.js';sc.onload=ok;sc.onerror=ok;document.head.append(sc);});
+  if(window.PDFR&&location.hash==='#/pdf/'+n)PDFR.open(n,box,T);else box.append(el('p',{class:'muted'},T.fail));
+}
 async function showSection(kind){
   const box=$('#list');box.replaceChildren();bar(kind==='seerah'?T('seerahT'):kind==='misc'?({ur:'متفرق pdf کتب',ar:'كتب PDF متفرقة',en:'Miscellaneous PDF Books',bn:'বিবিধ PDF বই',hi:'विविध PDF पुस्तकें',gu:'વિવિધ PDF પુસ્તકો',fr:'Livres PDF divers'})[ui]||'Miscellaneous PDF Books':kind==='tazkira'?({ur:'تذکرہ مشاہیر',ar:'تراجم المشاهير',en:'Biographies of Notables'})[ui]||({ur:'تذکرہ مشاہیر',ar:'تراجم المشاهير'})[ui]||'Biographies of Notables':T('navFazail'),'',false);
-  if(kind==='misc'){   // owner 28-11-2026: miscellaneous PDF books open straight from their link (nothing stored on the site)
-    const AD='https://archive.org/download/dumbooks/',L='مولانا عبد اللہ بن محمد لاجپوری';
-    [['امام بخاری کے جرح و تعدیل کے قواعد و ضوابط اصول حدیث اور ائمہ نقد کے اقوال کی روشنی میں',L,AD+'IMAM_BUKHARI_K_JARH_O_TADIL_K_QAWAID.pdf'],['اخبار آحاد اور ان کی استدلالی حیثیت',L,AD+'AKHBAR_E_AHAAD_AUR_UNKI_ISTIDLALI_HAISIYAT.pdf'],['اجراء اُصول حدیث',L,'https://archive.org/download/BestUrduBooks1217/IJRA-E-USOOL_E_HADITH.pdf'],['علوم الحدیث اور اس کے متعلقات','مقالہ نگار: مدارس گجرات کے مؤقر محدثین عظام',AD+'ULOOM_UL_HADITH.pdf']].forEach((b,i)=>box.append(el('a',{class:'card srow2 hbrow jsubrow miscpdf',href:b[2],target:'_blank',rel:'noopener'},el('span',{class:'snum'},ui==='ar'?ad(i+1):String(i+1)),el('span',{class:'sinfo'},el('span',{class:'ct',lang:'ur',dir:'rtl'},b[0],el('span',{class:'hblg'},' (PDF)')),el('span',{class:'sar',lang:'ur',dir:'rtl'},b[1])))));
-    return;}
   const colls=await COLL.list().catch(()=>[]),by=new Map(colls.map(c=>[c.key,c]));
   const rows=SEC_KEYS[kind].map(k=>by.get(k)).filter(Boolean);
   if(ui!=='ar')TWP.forEach(([t,a])=>{const rt=rows.find(r=>r.key===t),ra=rows.find(r=>r.key===a);if(rt&&ra&&(rt.langs||[]).includes(ui)&&!(ra.langs||[]).includes(ui))rows.splice(rows.indexOf(ra),1);});   // owner 27-11-2026: a complete translation in the reader's language: its Arabic twin is not listed
   {const tr=c=>ui==='ar'?(c.langs||[]).length>1:(c.langs||[]).includes(ui);const o=rows.map((c,i)=>[c,i]).sort((a,b)=>(tr(a[0])?0:1)-(tr(b[0])?0:1)||a[1]-b[1]).map(x=>x[0]);rows.length=0;rows.push(...o);}   // books translated into the reader's language first, then the others; inside each part the older books first, newly added ones after them (owner 26-11-2026; Seerah the same)
   if(kind==='misc'){const A='https://archive.org/download/';MISC_PDF.forEach((m,i)=>{const nm=m[ui==='ur'?0:ui==='ar'?1:2]||m[2],au=m[ui==='ur'?3:ui==='ar'?4:5]||m[5];
-    box.append(el('a',{class:'card srow2 hbrow jsubrow',href:A+m[6],target:'_blank',rel:'noopener'},el('span',{class:'snum'},ui==='ar'?ad(i+1):String(i+1)),el('span',{class:'sinfo'},el('span',{class:'ct'+(ui==='ar'?' arname':''),dir:'auto'},nm),el('span',{class:'sar',lang:ui==='ar'?'ar':ui==='ur'?'ur':'en'},au))));});return;}
+    box.append(el('a',{class:'card srow2 hbrow jsubrow',href:'#/pdf/'+i,'data-pdf':A+m[6]},el('span',{class:'snum'},ui==='ar'?ad(i+1):String(i+1)),el('span',{class:'sinfo'},el('span',{class:'ct'+(ui==='ar'?' arname':''),dir:'auto'},nm),el('span',{class:'sar',lang:ui==='ar'?'ar':ui==='ur'?'ur':'en'},au))));});return;}
   if(!rows.length)box.append(el('p',{class:'muted',style:'text-align:center;padding:1.5rem 1rem'},({ur:'اس زمرے میں کتب جلد شامل کی جائیں گی۔',ar:'ستُضاف الكتب إلى هذا القسم قريبًا.',en:'Books will be added to this section soon.'})[ui]||'Books will be added to this section soon.'));
   rows.forEach((c,i)=>{const lg=hbLg(c.langs),nm=EN()?c.en:ui==='ar'?c.ar:(c.ur||c.en);
     box.append(el('a',{class:'card srow2 hbrow jsubrow',href:'#/s/'+c.key,'data-k':c.key},el('span',{class:'snum'},ui==='ar'?ad(i+1):String(i+1)),
@@ -2751,7 +2760,7 @@ Object.assign(I.hi, {tafsirs: 'तफ़सीरें', hMore: 'और से�
 Object.assign(I.gu, {tafsirs: 'તફસીરો', hMore: 'વધુ સેટિંગ (આખો ભાગ દોહરાવવો, વિરામ, કારી)', pTakh: 'તહકીક અને તખરીજ'});
 Object.assign(I.fr, {tafsirs: 'Tafsirs', hMore: 'Plus de réglages (répéter toute la plage, pause, récitateur)', pTakh: 'Vérification et sources'});
 function route(){
-  const h=location.hash,sec=navBar();if(lastRouted!==h){lastRouted=h;histMark();}else isRestore=false;
+  const h=location.hash,sec=navBar();if(window.PDFR&&!/^#\/pdf\//.test(h))PDFR.close();if(lastRouted!==h){lastRouted=h;histMark();}else isRestore=false;
   if(!h.startsWith('#/hifz')&&window.HIFZ&&HIFZ.leave)HIFZ.leave();
   if(sec!=='q'||!/^#\/q\/[sjr]\//.test(h))QURAN.leave();
   else QURAN.hideBar();
@@ -2760,7 +2769,7 @@ function route(){
   if(!/^#\/h\//.test(h))HONE=false;if(/^#\/h\/-?\d+\?one/.test(h))HONE=true;
   const sc=/^#\/s\//.test(h),x=h.match(/^#\/x\/([^/]+)\/(\d+)/),m=h.match(/^#\/h\/(-?\d+)/),k=h.match(/^#\/k\/(\d+)$/),c=h.match(/^#\/c\/(\d+)\/(\d+)/);
   const td=h.startsWith('#/t/'),qz=h.startsWith('#/quiz'),hz=h.startsWith('#/hifz'),vf=h==='#/verify',ow=h==='#/owner',nr=h==='#/nar'||/^#\/n\/\d+/.test(h),rb=/^#\/rb(\/|$)/.test(h),ab=/^#\/ab(\/|$)/.test(h),tp=/^#\/tp(\/|$)/.test(h),quran=sec==='q'||sec==='home'||td||qz||hz||vf||ow||nr||rb||ab||tp;
-  const cm=h.startsWith('#/cmp'),gs=h==='#/search',hs=h==='#/hs',qa=h==='#/qa'&&!!window.SHOW_QA,sx=h.match(/^#\/sec\/(seerah|sahaba|tazkira|misc)$/),hb=!!sx||h==='#/hb'||/^#\/hb\/(t|c\/\d+|a(\/[a-z0-9]+)?)$/.test(h),home=!quran&&!sc&&!hb&&!gs&&!hs&&!qa&&!cm&&!x&&!m&&!k&&!c&&h!=='#/bm';hbRemember(h);
+  const cm=h.startsWith('#/cmp'),gs=h==='#/search',hs=h==='#/hs',qa=h==='#/qa'&&!!window.SHOW_QA,sx=h.match(/^#\/sec\/(seerah|sahaba|tazkira|misc)$/),pdm=h.match(/^#\/pdf\/(\d+)$/),hb=!!sx||!!pdm||h==='#/hb'||/^#\/hb\/(t|c\/\d+|a(\/[a-z0-9]+)?)$/.test(h),home=!quran&&!sc&&!hb&&!gs&&!hs&&!qa&&!cm&&!x&&!m&&!k&&!c&&h!=='#/bm';hbRemember(h);
   $('#searchrow').hidden=!home;$('#list').hidden=quran||!!(x||m);$('#view').hidden=quran||!(x||m);$('#qv').hidden=!quran;
   document.body.classList.toggle('vfpage',vf);
   if(ow)OWNER.route();
@@ -2774,6 +2783,7 @@ function route(){
   else if(td)TODAY.route(h);
   else if(quran)QURAN.route(h);
   else if(sc)COLL.route(h);
+  else if(pdm)showPdf(+pdm[1]);
   else if(sx)showSection(sx[1]);
   else if(hb)showBookList((h.match(/^#\/hb\/c\/(\d+)/)||[])[1],(h.match(/^#\/hb\/a\/([a-z0-9]+)/)||[])[1],h==='#/hb/a',h==='#/hb/t');
   else if(gs)COLL.showSearch();
