@@ -6,7 +6,8 @@ const FILES = [
   'dumbooks/AKHBAR_E_AHAAD_AUR_UNKI_ISTIDLALI_HAISIYAT.pdf',
   'BestUrduBooks1217/IJRA-E-USOOL_E_HADITH.pdf',
   'dumbooks/ULOOM_UL_HADITH.pdf',
-  'nabi-e-rehmat-ke-mojazat-aur-pesheengoiya-n'   // item id (no «/»): the PDF file name is read from the item's metadata
+  'nabi-e-rehmat-ke-mojazat-aur-pesheengoiya-n',   // item id (no «/»): the PDF file name is read from the item's metadata
+  'bmar26/SHAH_E_KAONAIN_[SAW]_KI_SHAHZADIAN.pdf'
 ];
 const COPY = ['content-length', 'content-range', 'accept-ranges', 'etag', 'last-modified'];
 export async function onRequest({request}) {
@@ -23,11 +24,11 @@ export async function onRequest({request}) {
       const ps = (m.files || []).filter(x => /\.pdf$/i.test(x.name || ''));
       const pick = ps.find(x => x.source === 'original') || ps[0];
       if (!pick) return new Response('no pdf', {status: 404});
-      path = f + '/' + pick.name.split('/').map(encodeURIComponent).join('/');
+      path = f + '/' + pick.name;
     } catch (e) { return new Response('upstream', {status: 502}); }
   }
   let r;
-  try { r = await fetch('https://archive.org/download/' + path, {method: request.method, headers: h, redirect: 'follow'}); } catch (e) { return new Response('upstream', {status: 502}); }
+  try { r = await fetch('https://archive.org/download/' + path.split('/').map(encodeURIComponent).join('/'), {method: request.method, headers: h, redirect: 'follow'}); } catch (e) { return new Response('upstream', {status: 502}); }
   if (!r.ok && r.status !== 206) return new Response('upstream ' + r.status, {status: 502});
   const o = new Headers({'Content-Type': 'application/pdf', 'Cache-Control': 'public, max-age=86400', 'X-Content-Type-Options': 'nosniff', 'Accept-Ranges': 'bytes'});
   COPY.forEach(k => { const v = r.headers.get(k); if (v) o.set(k, v); });
