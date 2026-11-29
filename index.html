@@ -863,6 +863,22 @@ a.btn.lbtn.toc,a.btn.lbtn.toc:visited{text-decoration:none;color:var(--accent,#0
 .qzopt.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
 .qzk{flex:none;width:2rem;height:2rem;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent);font-size:.95rem}
 .qzopt.sel .qzk{background:var(--accent);color:#fff}
+/* quiz look (owner 28-11-2026): question pill + gold frame, answer bars with a coloured end and a colourful ring; Urdu/Arabic ring on the right, other languages mirrored */
+.qzv2{display:flex;flex-direction:column;gap:.9rem}
+.qzpillw{display:flex;justify-content:center;margin-bottom:-.5rem;position:relative;z-index:0}
+.qzpillw .qzcount{margin:0;height:2.7rem;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-width:9rem;padding:0 .2rem .15rem;color:#fff;font-weight:700;font-size:1.02rem;line-height:1.6;overflow:visible;text-shadow:0 1px 2px rgba(0,0,0,.45);border-style:solid;border-width:0 2.9rem;border-image:url(banners/qpill.webp) 0 96 0 96 fill/0 2.9rem 0 2.9rem stretch;background:none}
+.qzbox{position:relative;z-index:1;border-style:solid;border-width:1.2rem 2.5rem;border-image:url(banners/qbox.webp) 60 128 60 128 fill/1.2rem 2.5rem 1.2rem 2.5rem stretch;padding:.15rem 0 .25rem;color:#17202a}
+.qzbox .qztext{margin:0;font-size:1.2rem;line-height:2.1;text-align:center;color:#17202a}
+.qzv2 .qzopts{gap:.95rem}
+.qzv2 .qzopt{position:relative;isolation:isolate;min-height:3.3rem;border:0;background:none;border-radius:0;padding:.3rem 0;padding-inline-start:4.3rem;padding-inline-end:4.4rem;color:#17202a;font-size:1.12rem;line-height:1.8;text-align:start;gap:0}
+.qzv2 .qzopt::before{content:'';position:absolute;inset:0;z-index:-1;border-style:solid;border-width:.7rem .55rem .7rem 5rem;border-image:url(banners/qopt1.webp) 26 19 26 194 fill/.7rem .55rem .7rem 5rem stretch;transition:filter .2s}
+.qzv2[dir=ltr] .qzopt::before{transform:scaleX(-1)}
+.qzv2 .qzo2::before{border-image-source:url(banners/qopt2.webp)}.qzv2 .qzo3::before{border-image-source:url(banners/qopt3.webp)}.qzv2 .qzo4::before{border-image-source:url(banners/qopt4.webp)}
+.qzv2 .qzopt .qzk{position:absolute;inset-inline-start:-.35rem;top:50%;transform:translateY(-50%);width:4rem;height:4rem;border-radius:0;background:url(banners/qring.webp) center/contain no-repeat;color:#1d6b3a;font-weight:700;font-size:1.3rem;line-height:1;padding-bottom:.1rem;transition:transform .2s}
+.qzv2 .qzopt.sel{background:none}.qzv2 .qzopt.sel .qzk{background:url(banners/qring.webp) center/contain no-repeat;color:#a3262e;transform:translateY(-50%) scale(1.08)}
+.qzv2 .qzopt.sel::before{filter:drop-shadow(0 0 5px rgba(232,170,40,.95)) saturate(1.15)}
+.qzv2 .qzopt>span:last-child{flex:1}
+.qzbox .red,.qzbox .saw,.qzv2 .qzopt .red,.qzv2 .qzopt .saw{color:#b3261e!important}
 .qznav{display:flex;justify-content:space-between}
 .qzres{text-align:center}.qzscore{font-size:3.2rem;font-weight:700;color:var(--accent);line-height:1.3}.qzscore small{font-size:1.4rem;color:var(--muted,#777)}
 .qzres .qzstars{font-size:2rem}.qzlvn{font-family:var(--urduhead);color:var(--accent);font-size:1.15rem;margin:.2rem 0}
@@ -9491,9 +9507,10 @@ Object.assign(I.fr, {
       bar(L().cats[c], L().level + ' ' + UD(lv) + ' — ' + lvName(w, lv), true);
       const it = items[i];
       page(el('div', {class: 'qzprog'}, el('span', {style: 'width:' + (i / items.length * 100) + '%'})),
-        el('p', {class: 'cs qzcount'}, L().qOf(UD(i + 1), UD(items.length))),
-        el('div', {class: 'card qzq', lang, dir: DIR(lang)}, el('p', {class: 'qztext'}, ...R(it.q, lang)),
-          el('div', {class: 'qzopts'}, ...it.opts.map((o, k) => el('button', {class: 'qzopt' + (ans[i] === o ? ' sel' : ''), type: 'button', on: {click: e => {
+        el('div', {class: 'qzq qzv2', lang, dir: DIR(lang)},   // owner design 28-11-2026: green pill + gold question frame + answer bars with coloured ends and rings (banners/q*.webp)
+          el('div', {class: 'qzpillw'}, el('p', {class: 'cs qzcount'}, L().qOf(UD(i + 1), UD(items.length)))),
+          el('div', {class: 'qzbox'}, el('p', {class: 'qztext'}, ...R(it.q, lang))),
+          el('div', {class: 'qzopts'}, ...it.opts.map((o, k) => el('button', {class: 'qzopt qzo' + (k + 1) + (ans[i] === o ? ' sel' : ''), type: 'button', on: {click: e => {
             if (ans[i] != null) return;   // one choice only: once chosen, an answer cannot be changed
             ans[i] = o; e.currentTarget.parentNode.querySelectorAll('.qzopt').forEach(b => b.classList.remove('sel')); e.currentTarget.classList.add('sel');
             setTimeout(() => { if (i < items.length - 1) { i++; draw(); } else finish(); }, 350);
