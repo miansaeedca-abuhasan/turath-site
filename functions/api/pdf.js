@@ -44,7 +44,12 @@ const FILES = [
   'FadhayluRahmatIlilAalameen/Talaaq_Ke_Masail.pdf',
   'FadhayluRahmatIlilAalameen/Tauheed_K_Masail.pdf',
   'FadhayluRahmatIlilAalameen/fazele_quran_majeed.pdf',
-  'FadhayluRahmatIlilAalameen/janaze_ke_masayel.pdf'
+  'FadhayluRahmatIlilAalameen/janaze_ke_masayel.pdf',
+  'Besturdubooks217/MUHAMMAD-E-ARABI-ENCYCLOPEDIA.pdf',
+  'QuranEHakeemEncyclopedia/Quran E Hakeem Encyclopedia By Dr. Zulfiqar Kazim.pdf',
+  'Besturdubooks317/ANBIYA-KIRAM-ENCYCLOPEDIA.pdf',
+  'Besturdubooks217/SAHABA-KIRAAM-ENCYCLOPEDIA.pdf',
+  'Besturdubooks317/AZWAJ-E-MUTAHHARAT-O-SAHABIYAAT-ENCYCLOPEDIA.pdf'
 ];
 const COPY = ['content-length', 'content-range', 'accept-ranges', 'etag', 'last-modified'];
 export async function onRequest({request}) {

@@ -9,16 +9,16 @@ const mk=async founder=>{const ctx=await b.newContext({viewport:{width:420,heigh
  return {p,get saved(){return saved}};};
 // public reader: no delete buttons
 let X=await mk(false);await X.p.goto('http://localhost:8765/index.html#/sec/misc');await X.p.waitForSelector('.mrow');
-ck(await X.p.$$eval('.mdel',a=>a.length)===0,'public: no delete button');ck(await X.p.$$eval('.mrow',a=>a.length)===43,'public: 43 books');
+ck(await X.p.$$eval('.mdel',a=>a.length)===0,'public: no delete button');ck(await X.p.$$eval('.mrow',a=>a.length)===48,'public: 48 books');
 // founder
 X=await mk(true);const p=X.p;await p.goto('http://localhost:8765/index.html#/sec/misc');await p.waitForSelector('.mrow .mdel');
-ck(await p.$$eval('.mdel',a=>a.length)===43,'founder: delete button on every book');
+ck(await p.$$eval('.mdel',a=>a.length)===48,'founder: delete button on every book');
 const name3=await p.$eval('.mrow:nth-child(4) .ct',x=>x.textContent);   // 3rd book (bar is first child)
 await p.click('.mrow:nth-child(4) .mdel');ck(/پکا/.test(await p.$eval('.mrow:nth-child(4) .mdel',x=>x.textContent)),'first tap asks to confirm');
 await p.click('.mrow:nth-child(4) .mdel');await p.waitForTimeout(800);
 ck(JSON.stringify(X.saved&&X.saved.v)==='[2]'&&X.saved.k==='misc_del','saved misc_del=[2]');
-ck(await p.$$eval('.mrow',a=>a.length)===42,'42 books left');
-ck(await p.$$eval('.mrow .snum',a=>a.map(x=>x.textContent).join(','))===Array.from({length:42},(_,i)=>i+1).join(','),'numbers run 1..42 again');
+ck(await p.$$eval('.mrow',a=>a.length)===47,'47 books left');
+ck(await p.$$eval('.mrow .snum',a=>a.map(x=>x.textContent).join(','))===Array.from({length:47},(_,i)=>i+1).join(','),'numbers run 1..47 again');
 ck(!(await p.$$eval('.mrow .ct',a=>a.map(x=>x.textContent))).includes(name3),'deleted name is gone');
 ck(await p.$$eval('.mrow a',a=>a.map(x=>x.getAttribute('href')).includes('#/pdf/3')&&!a.map(x=>x.getAttribute('href')).includes('#/pdf/2')),'other books keep their ids');
 // news line removed

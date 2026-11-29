@@ -3,8 +3,8 @@ const {chromium}=require('playwright');const fs=require('fs');let bad=0;const ck
 (async()=>{const b=await chromium.launch();const p=await b.newPage();
 await p.addInitScript(()=>{window.__sh=[];Object.defineProperty(navigator,'share',{value:async d=>{window.__sh.push(d.text)},configurable:true});localStorage.ui='ur';localStorage.lang='ur';localStorage.newsSeen='20261129a';localStorage.newsDay=new Date().toDateString();});
 await p.goto('http://localhost:8765/#/sec/misc');await p.waitForSelector('.mrow');
-ck(await p.$$eval('.mrow',a=>a.length)===43,'43 rows each with a share button');
-ck(await p.$$eval('.mrow .mshare',a=>a.length)===43,'row share buttons');
+ck(await p.$$eval('.mrow',a=>a.length)===48,'48 rows each with a share button');
+ck(await p.$$eval('.mrow .mshare',a=>a.length)===48,'row share buttons');
 ck(await p.$eval('.mscbar button',x=>!!x),'folder share button');
 await p.click('.mrow:nth-child(9) .mshare');await p.waitForTimeout(300);
 const t=await p.evaluate(()=>window.__sh[0]||'');ck(/تقلید آئمہ اربعہ/.test(t)&&/turathkhairalquroon\.com/.test(t),'row share text has title + app link (the page address with #/pdf/7 is built by appLink on the live host): '+t.slice(-80).replace(/\n/g,' '));
