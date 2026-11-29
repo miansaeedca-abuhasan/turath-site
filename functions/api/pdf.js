@@ -8,7 +8,8 @@ const FILES = [
   'dumbooks/ULOOM_UL_HADITH.pdf',
   'nabi-e-rehmat-ke-mojazat-aur-pesheengoiya-n',   // item id (no «/»): the PDF file name is read from the item's metadata
   'bmar26/SHAH_E_KAONAIN_[SAW]_KI_SHAHZADIAN.pdf',
-  '20260207_20260207_1007'   // item id: the PDF file name is read from the item's metadata
+  '20260207_20260207_1007',   // item id: the PDF file name is read from the item's metadata
+  'https://assunnah.live/wp-content/uploads/2021/05/Taqleed-Aaema-arbaa-ki-Nazr-Mein.pdf'   // full https URL: only this exact allow-listed address is fetched
 ];
 const COPY = ['content-length', 'content-range', 'accept-ranges', 'etag', 'last-modified'];
 export async function onRequest({request}) {
@@ -18,6 +19,14 @@ export async function onRequest({request}) {
   if (!f) return new Response('not found', {status: 404});
   const h = new Headers(), rg = request.headers.get('Range');
   if (rg && /^bytes=\d*-\d*$/.test(rg)) h.set('Range', rg);
+  if (/^https:\/\//.test(f)) {
+    let r2;
+    try { r2 = await fetch(f, {method: request.method, headers: h, redirect: 'follow'}); } catch (e) { return new Response('upstream', {status: 502}); }
+    if (!r2.ok && r2.status !== 206) return new Response('upstream ' + r2.status, {status: 502});
+    const o2 = new Headers({'Content-Type': 'application/pdf', 'Cache-Control': 'public, max-age=86400', 'X-Content-Type-Options': 'nosniff', 'Accept-Ranges': 'bytes'});
+    COPY.forEach(k => { const v = r2.headers.get(k); if (v) o2.set(k, v); });
+    return new Response(r2.body, {status: r2.status, headers: o2});
+  }
   let path = f;
   if (f.indexOf('/') < 0) {   // item id → find its PDF (the original upload, else the first .pdf)
     try {
