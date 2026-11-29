@@ -864,9 +864,13 @@ a.btn.lbtn.toc,a.btn.lbtn.toc:visited{text-decoration:none;color:var(--accent,#0
 .qzk{flex:none;width:2rem;height:2rem;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent);font-size:.95rem}
 .qzopt.sel .qzk{background:var(--accent);color:#fff}
 /* quiz look (owner 28-11-2026): question pill + gold frame, answer bars with a coloured end and a colourful ring; Urdu/Arabic ring on the right, other languages mirrored */
+.qzwrap{width:var(--qzw,100%);max-width:100%;margin-inline:auto;display:flex;flex-direction:column;gap:.9rem}/* owner 28-11-2026: ribbons/frames fit the longest text of the level, never the full page */
 .qzv2{display:flex;flex-direction:column;gap:.9rem}
+.qzwrap .qzbox{min-height:var(--qzh,0);box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.qzwrap .qzopt{min-height:var(--qzoh,3.3rem);box-sizing:border-box}
+.qzprobe{position:absolute;left:-99999px;top:0;visibility:hidden;pointer-events:none}
 .qzpillw{display:flex;justify-content:center;margin-bottom:-.5rem;position:relative;z-index:0}
-.qzpillw .qzcount{margin:0;height:2.7rem;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-width:9rem;padding:0 .2rem .15rem;color:#fff;font-weight:700;font-size:1.02rem;line-height:1.6;overflow:visible;text-shadow:0 1px 2px rgba(0,0,0,.45);border-style:solid;border-width:0 2.9rem;border-image:url(banners/qpill.webp) 0 96 0 96 fill/0 2.9rem 0 2.9rem stretch;background:none}
+.qzpillw .qzcount{margin:0;height:3.1rem;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-width:9rem;padding:0 .4rem .2rem;color:#fff;font-weight:700;font-size:1.3rem;line-height:1.7;word-spacing:.3em;white-space:nowrap;overflow:visible;text-shadow:0 1px 2px rgba(0,0,0,.45);border-style:solid;border-width:0 2.9rem;border-image:url(banners/qpill.webp) 0 96 0 96 fill/0 2.9rem 0 2.9rem stretch;background:none}
 .qzbox{position:relative;z-index:1;border-style:solid;border-width:1.2rem 2.5rem;border-image:url(banners/qbox.webp) 60 128 60 128 fill/1.2rem 2.5rem 1.2rem 2.5rem stretch;padding:.15rem 0 .25rem;color:#17202a}
 .qzbox .qztext{margin:0;font-size:1.2rem;line-height:2.1;text-align:center;color:#17202a}
 .qzv2 .qzopts{gap:.95rem}
@@ -9202,7 +9206,7 @@ Object.assign(I.fr, {
       sumDone: (d, t, s) => 'آپ ' + d + ' مرحلے مکمل کر چکے ہیں اور ' + t + ' میں سے ' + s + ' جوابات درست دیے ہیں۔',
       sumNew: 'پہلے مرحلے سے شروع کریں۔ ہر مرحلے کے آخر میں آپ کو اپنے جوابات اور نتیجہ دکھایا جائے گا۔',
       reset: 'نتائج مٹائیں اور نئے سرے سے شروع کریں', resetQ: 'اس زمرے کے تمام نتائج مٹا دیے جائیں؟', level: 'مرحلہ', result: 'کا نتیجہ',
-      qOf: (i, n) => 'سوال ' + i + ' از ' + n, prev: '→ پچھلا سوال', next: 'اگلا سوال ←', keys: ['الف', 'ب', 'ج', 'د'],
+      qOf: (i, n) => 'سوال نمبر ' + i + ' از ' + n, prev: '→ پچھلا سوال', next: 'اگلا سوال ←', keys: ['الف', 'ب', 'ج', 'د'],
       kGood: (n, s) => 'ماشاءاللہ! آپ نے بہت اچھی محنت کی اور ' + n + ' میں سے ' + s + ' جوابات درست دیے۔ اللہ تعالی آپ کے علمِ نافع میں برکتیں عطا فرمائے اور آپ کے والدین کو بھی جزائے خیر عطا فرمائے جنہوں نے آپ کی اچھی تربیت کی، آمین یا رب۔',
       kTry: (n, s) => 'شاباش! آپ نے کوشش کی اور ' + n + ' میں سے ' + s + ' جوابات درست دیے۔ اللہ تعالی آپ کے علم میں برکت عطا فرمائے، آمین۔',
       kMore: 'مزید محنت کریں اور اپنی کارکردگی کو بہتر بنائیں۔ نیچے درست جوابات دیکھ کر یہ مرحلہ دوبارہ کھیلیں، ان شاء اللہ آپ اور اچھا کریں گے!',
@@ -9502,11 +9506,34 @@ Object.assign(I.fr, {
     if (!qs.length) return showLevels(w, c);
     if (w === 'm' && lv > 2 && !(await mOpen(c))) return showLevels(w, c);   // the gate is also checked here, not only on the levels page
     const items = qs.map(q => ({q: q[0], right: q[1], opts: shuffle(q.slice(1, 5)), ref: q[5]})), ans = new Array(items.length).fill(null);
-    let i = 0;
+    try { await document.fonts.ready; } catch (e) {}
+    let i = 0, QW = null;
+    /* owner 28-11-2026: one size for the whole level – frame and answer bars follow the LONGEST question / answer (never the full page) */
+    const fit = () => {
+      const host = qv(); if (!host) return null;
+      const avail = host.clientWidth || 360, rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, cap = Math.min(avail, 40 * rem);
+      const mk = (w, nowrap) => {
+        const pr = el('div', {class: 'qzprobe quiz'}, el('div', {class: 'qzv2', lang, dir: DIR(lang), style: 'width:' + w + 'px'},
+          ...items.map(it => el('div', {}, el('div', {class: 'qzbox', style: nowrap ? 'width:max-content;white-space:nowrap' : ''}, el('p', {class: 'qztext'}, ...R(it.q, lang))),
+            ...it.opts.map((o, k) => el('button', {class: 'qzopt qzo' + (k + 1), type: 'button', style: nowrap ? 'width:max-content;white-space:nowrap' : ''}, el('span', {class: 'qzk'}, L().keys[k]), el('span', {}, ...R(o, lang))))))));
+        host.appendChild(pr); return pr;
+      };
+      let pr = mk(cap, true), W = 15 * rem;
+      pr.querySelectorAll('.qzbox,.qzopt').forEach(n => { W = Math.max(W, n.getBoundingClientRect().width); });
+      pr.remove(); W = Math.ceil(Math.min(W, cap));
+      pr = mk(W, false); let H = 0, HO = 0;
+      pr.querySelectorAll('.qzbox').forEach(n => { H = Math.max(H, n.getBoundingClientRect().height); });
+      pr.querySelectorAll('.qzopt').forEach(n => { HO = Math.max(HO, n.getBoundingClientRect().height); });
+      pr.remove(); return {w: W, h: Math.ceil(H), oh: Math.ceil(HO)};
+    };
+    const vars = () => QW ? '--qzw:' + QW.w + 'px;--qzh:' + QW.h + 'px;--qzoh:' + QW.oh + 'px' : '';
+    const refit = () => { const wr = document.querySelector('.qzwrap'); if (!wr) { removeEventListener('resize', onRs); return; } QW = fit(); if (QW) wr.setAttribute('style', vars()); };
+    let rt = 0; const onRs = () => { clearTimeout(rt); rt = setTimeout(refit, 150); };
     const draw = () => {
+      if (!QW) { try { QW = fit(); } catch (e) { QW = null; } }
       bar(L().cats[c], L().level + ' ' + UD(lv) + ' — ' + lvName(w, lv), true);
       const it = items[i];
-      page(el('div', {class: 'qzprog'}, el('span', {style: 'width:' + (i / items.length * 100) + '%'})),
+      page(el('div', {class: 'qzwrap', style: vars()}, el('div', {class: 'qzprog'}, el('span', {style: 'width:' + (i / items.length * 100) + '%'})),
         el('div', {class: 'qzq qzv2', lang, dir: DIR(lang)},   // owner design 28-11-2026: green pill + gold question frame + answer bars with coloured ends and rings (banners/q*.webp)
           el('div', {class: 'qzpillw'}, el('p', {class: 'cs qzcount'}, L().qOf(UD(i + 1), UD(items.length)))),
           el('div', {class: 'qzbox'}, el('p', {class: 'qztext'}, ...R(it.q, lang))),
@@ -9514,9 +9541,9 @@ Object.assign(I.fr, {
             if (ans[i] != null) return;   // one choice only: once chosen, an answer cannot be changed
             ans[i] = o; e.currentTarget.parentNode.querySelectorAll('.qzopt').forEach(b => b.classList.remove('sel')); e.currentTarget.classList.add('sel');
             setTimeout(() => { if (i < items.length - 1) { i++; draw(); } else finish(); }, 350);
-          }}}, el('span', {class: 'qzk'}, L().keys[k]), el('span', {}, ...R(o, lang)))))),
+          }}}, el('span', {class: 'qzk'}, L().keys[k]), el('span', {}, ...R(o, lang))))))),
         '');   // no Previous / Next buttons: each question is answered once and there is no way back to change it
-      scrollTo(0, 0);
+      scrollTo(0, 0); removeEventListener('resize', onRs); addEventListener('resize', onRs);
     };
     const finish = () => {
       const score = items.reduce((a, it, k) => a + (ans[k] === it.right ? 1 : 0), 0), st = store(w, c), prev = st[lv - 1], old = st[lv];
