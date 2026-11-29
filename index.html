@@ -2294,7 +2294,9 @@ async function showBookList(cat,aut,authors,topics){
   // only books of narrations are counted (categories: ajza, akhlaq, amali, zuhd, sunan, seerah, sahih, creed (athar), musnads, musannafat, mu'jams, manaqib, mawdu'at); biographies, tafsir, Quran sciences, hadith sciences, fiqh/sharh books, rijal books, the other edition of a book already counted and compilations of other books are not;
   // a book of the six is counted by the hadith that are really in its Arabic text (its printed total differs a little)
   const HCNT=window.HB_COUNT_CATS,HDUP=new Set(['sh28171','jamjawami','sh12748']),HEXTRA=new Set('sh14119 sh9442 sh23100 sh12051 fadailahmad sh13092 sh13090 sh13091 sh5597 adabbayhaqi sh12980 sh8209 sh6601 sh13032 sh13013 sh13026 sh13018 sh13001 sh26514 sh26823 sh13062 sh13146 sh9862 sh9241 sh1342 sh6023 sh26517 sh8226 sh9434 sh9449 sh22418 sh6418 sh13124'.split(' ')),HREAL={bukhari:7580,abudawud:5272,tirmidhi:3924,nasai:5679,ibnmajah:4338,malik:1829};
-  const others=colls.filter(c=>!c.jami&&!NOTH.has(c.key)&&!HDUP.has(c.key)&&(HB_CAT[c.key]?HCNT.has(HB_CAT[c.key]):HEXTRA.has(c.key))),oSum=others.reduce((a,c)=>a+(HREAL[c.key]||Math.max(0,(c.count||0)-(c.nc||Object.keys(c.nn||{}).length))),0)+rbT.h,oN=others.length+rbT.b,tot=(cnt.jami||0)+oSum;
+  const others0=colls.filter(c=>!c.jami&&!NOTH.has(c.key)&&!HDUP.has(c.key)&&(HB_CAT[c.key]?HCNT.has(HB_CAT[c.key]):HEXTRA.has(c.key)));
+  const ok0=new Set(others0.map(c=>c.key)),others=others0.filter(c=>!TWP.some(p=>p[0]===c.key&&ok0.has(p[1])));
+  const oSum=others.reduce((a,c)=>a+(HREAL[c.key]||Math.max(0,(c.count||0)-(c.nc||Object.keys(c.nn||{}).length))),0)+rbT.h,oN=others.length+rbT.b,tot=(cnt.jami||0)+oSum;   // one work counted once: a translated edition is not added again when its Arabic twin (list TWP) is already counted
   const G=n=>{const t=Number(n).toLocaleString('en-US');return EN()?t:ad(t.replace(/,/g,'٬')).replace(/٬/g,'٬');};
   const totCard=el('div',{class:'card totcard'},el('div',{class:'totn'},T('totAll')(G(tot))),
     el('div',{class:'cs'},T('totParts')(G(cnt.jami||0),G(oSum),N(oN))),
