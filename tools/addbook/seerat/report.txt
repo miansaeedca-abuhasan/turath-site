@@ -405,4 +405,318 @@ v7 p491: no marks -> notes dropped back to body
 v7 p492: no marks -> notes dropped back to body
 v7 p493: no marks -> notes dropped back to body
 v7 p522: no marks -> notes dropped back to body
-rows 3617 sections 59 unplaced marks 78
+v8 p28: no marks -> notes dropped back to body
+v8 p31: no marks -> notes dropped back to body
+v8 p35: no marks -> notes dropped back to body
+v8 p37: no marks -> notes dropped back to body
+v8 p38: no marks -> notes dropped back to body
+v8 p40: marks 1 notes 3
+v8 p45: no marks -> notes dropped back to body
+v8 p64: no marks -> notes dropped back to body
+v8 p65: no marks -> notes dropped back to body
+v8 p66: no marks -> notes dropped back to body
+v8 p68: marks 1 notes 3
+v8 p69: no marks -> notes dropped back to body
+v8 p70: no marks -> notes dropped back to body
+v8 p71: no marks -> notes dropped back to body
+v8 p77: no marks -> notes dropped back to body
+v8 p81: no marks -> notes dropped back to body
+v8 p86: no marks -> notes dropped back to body
+v8 p88: no marks -> notes dropped back to body
+v8 p96: no marks -> notes dropped back to body
+v8 p101: no marks -> notes dropped back to body
+v8 p102: no marks -> notes dropped back to body
+v8 p103: no marks -> notes dropped back to body
+v8 p105: marks 1 notes 2
+v8 p106: no marks -> notes dropped back to body
+v8 p109: marks 1 notes 3
+v8 p110: no marks -> notes dropped back to body
+notes rejected (1)
+v8 p116: no marks -> notes dropped back to body
+v8 p118: no marks -> notes dropped back to body
+v8 p121: no marks -> notes dropped back to body
+v8 p122: marks 1 notes 3
+v8 p125: no marks -> notes dropped back to body
+v8 p128: no marks -> notes dropped back to body
+v8 p129: no marks -> notes dropped back to body
+v8 p132: no marks -> notes dropped back to body
+v8 p136: marks 1 notes 2
+v8 p137: no marks -> notes dropped back to body
+v8 p138: no marks -> notes dropped back to body
+v8 p139: marks 1 notes 2
+v8 p140: no marks -> notes dropped back to body
+v8 p142: no marks -> notes dropped back to body
+v8 p147: no marks -> notes dropped back to body
+v8 p149: no marks -> notes dropped back to body
+v8 p150: no marks -> notes dropped back to body
+v8 p157: no marks -> notes dropped back to body
+v8 p159: no marks -> notes dropped back to body
+v8 p160: no marks -> notes dropped back to body
+v8 p162: no marks -> notes dropped back to body
+v8 p163: no marks -> notes dropped back to body
+v8 p164: no marks -> notes dropped back to body
+v8 p166: no marks -> notes dropped back to body
+v8 p167: no marks -> notes dropped back to body
+v8 p174: marks 1 notes 2
+v8 p178: no marks -> notes dropped back to body
+v8 p194: no marks -> notes dropped back to body
+notes rejected (2)
+v8 p196: no marks -> notes dropped back to body
+v8 p200: no marks -> notes dropped back to body
+v8 p201: no marks -> notes dropped back to body
+v8 p207: no marks -> notes dropped back to body
+v8 p210: no marks -> notes dropped back to body
+v8 p218: no marks -> notes dropped back to body
+v8 p219: marks 1 notes 2
+v8 p226: no marks -> notes dropped back to body
+v8 p229: no marks -> notes dropped back to body
+v8 p231: no marks -> notes dropped back to body
+v8 p237: no marks -> notes dropped back to body
+v8 p245: no marks -> notes dropped back to body
+v8 p251: no marks -> notes dropped back to body
+notes rejected (1)
+v8 p255: no marks -> notes dropped back to body
+v8 p260: no marks -> notes dropped back to body
+v8 p261: no marks -> notes dropped back to body
+v8 p266: no marks -> notes dropped back to body
+v8 p267: no marks -> notes dropped back to body
+v8 p272: no marks -> notes dropped back to body
+v8 p276: no marks -> notes dropped back to body
+v8 p279: no marks -> notes dropped back to body
+v8 p284: no marks -> notes dropped back to body
+v8 p286: no marks -> notes dropped back to body
+v8 p292: no marks -> notes dropped back to body
+v8 p294: no marks -> notes dropped back to body
+v8 p298: no marks -> notes dropped back to body
+v8 p300: no marks -> notes dropped back to body
+v8 p301: no marks -> notes dropped back to body
+v8 p303: no marks -> notes dropped back to body
+v8 p309: marks 1 notes 2
+v8 p310: no marks -> notes dropped back to body
+v8 p312: no marks -> notes dropped back to body
+v8 p314: no marks -> notes dropped back to body
+notes rejected (1)
+v8 p319: marks 1 notes 4
+v8 p323: marks 1 notes 2
+v8 p329: no marks -> notes dropped back to body
+v8 p336: no marks -> notes dropped back to body
+v8 p340: no marks -> notes dropped back to body
+v8 p345: no marks -> notes dropped back to body
+v8 p346: no marks -> notes dropped back to body
+v8 p347: no marks -> notes dropped back to body
+v8 p353: no marks -> notes dropped back to body
+v8 p354: no marks -> notes dropped back to body
+v8 p355: no marks -> notes dropped back to body
+v8 p367: no marks -> notes dropped back to body
+v8 p368: no marks -> notes dropped back to body
+v8 p374: no marks -> notes dropped back to body
+v8 p375: no marks -> notes dropped back to body
+v8 p380: no marks -> notes dropped back to body
+v8 p392: no marks -> notes dropped back to body
+v8 p400: no marks -> notes dropped back to body
+v8 p402: marks 1 notes 2
+v8 p404: marks 1 notes 2
+v8 p405: no marks -> notes dropped back to body
+v8 p409: no marks -> notes dropped back to body
+v8 p410: no marks -> notes dropped back to body
+notes rejected (2)
+v8 p421: no marks -> notes dropped back to body
+v8 p427: no marks -> notes dropped back to body
+v8 p437: no marks -> notes dropped back to body
+v8 p438: no marks -> notes dropped back to body
+v8 p444: no marks -> notes dropped back to body
+v8 p447: no marks -> notes dropped back to body
+v8 p448: no marks -> notes dropped back to body
+v8 p449: no marks -> notes dropped back to body
+v8 p450: no marks -> notes dropped back to body
+v8 p453: no marks -> notes dropped back to body
+v8 p454: marks 1 notes 2
+notes rejected (1)
+v8 p463: no marks -> notes dropped back to body
+v8 p469: marks 1 notes 3
+v8 p471: marks 1 notes 2
+v8 p483: no marks -> notes dropped back to body
+v8 p488: no marks -> notes dropped back to body
+v8 p489: no marks -> notes dropped back to body
+v8 p497: no marks -> notes dropped back to body
+v8 p508: no marks -> notes dropped back to body
+v8 p515: no marks -> notes dropped back to body
+v8 p518: no marks -> notes dropped back to body
+v8 p524: no marks -> notes dropped back to body
+v9 p27: no marks -> notes dropped back to body
+v9 p28: no marks -> notes dropped back to body
+v9 p29: no marks -> notes dropped back to body
+v9 p30: no marks -> notes dropped back to body
+v9 p49: no marks -> notes dropped back to body
+v9 p56: no marks -> notes dropped back to body
+v9 p70: no marks -> notes dropped back to body
+v9 p72: no marks -> notes dropped back to body
+v9 p73: no marks -> notes dropped back to body
+v9 p74: no marks -> notes dropped back to body
+v9 p75: no marks -> notes dropped back to body
+v9 p81: no marks -> notes dropped back to body
+v9 p90: no marks -> notes dropped back to body
+v9 p91: no marks -> notes dropped back to body
+v9 p92: marks 1 notes 2
+v9 p97: no marks -> notes dropped back to body
+v9 p100: marks 1 notes 3
+v9 p101: no marks -> notes dropped back to body
+v9 p113: no marks -> notes dropped back to body
+v9 p120: no marks -> notes dropped back to body
+v9 p128: no marks -> notes dropped back to body
+v9 p137: marks 1 notes 3
+v9 p138: no marks -> notes dropped back to body
+v9 p146: no marks -> notes dropped back to body
+v9 p147: no marks -> notes dropped back to body
+v9 p149: no marks -> notes dropped back to body
+v9 p155: no marks -> notes dropped back to body
+v9 p157: no marks -> notes dropped back to body
+v9 p158: no marks -> notes dropped back to body
+v9 p167: marks 1 notes 2
+v9 p194: no marks -> notes dropped back to body
+v9 p197: marks 1 notes 5
+v9 p200: no marks -> notes dropped back to body
+notes rejected (1)
+v9 p207: no marks -> notes dropped back to body
+v9 p209: marks 1 notes 2
+v9 p216: no marks -> notes dropped back to body
+v9 p217: no marks -> notes dropped back to body
+v9 p221: no marks -> notes dropped back to body
+v9 p222: no marks -> notes dropped back to body
+v9 p229: no marks -> notes dropped back to body
+notes rejected (2)
+v9 p237: no marks -> notes dropped back to body
+v9 p239: marks 1 notes 2
+v9 p251: no marks -> notes dropped back to body
+v9 p253: no marks -> notes dropped back to body
+v9 p256: no marks -> notes dropped back to body
+notes rejected (1)
+notes rejected (2)
+v9 p280: no marks -> notes dropped back to body
+notes rejected (2)
+v9 p291: no marks -> notes dropped back to body
+v9 p294: no marks -> notes dropped back to body
+v9 p296: no marks -> notes dropped back to body
+notes rejected (1)
+v9 p302: no marks -> notes dropped back to body
+v9 p304: no marks -> notes dropped back to body
+v9 p307: no marks -> notes dropped back to body
+v9 p314: no marks -> notes dropped back to body
+notes rejected (3)
+v9 p328: no marks -> notes dropped back to body
+v9 p333: no marks -> notes dropped back to body
+v9 p337: no marks -> notes dropped back to body
+notes rejected (4)
+v9 p340: no marks -> notes dropped back to body
+v9 p343: no marks -> notes dropped back to body
+v9 p351: no marks -> notes dropped back to body
+v9 p364: no marks -> notes dropped back to body
+v9 p367: no marks -> notes dropped back to body
+v9 p382: no marks -> notes dropped back to body
+v9 p394: no marks -> notes dropped back to body
+v9 p404: no marks -> notes dropped back to body
+v9 p405: no marks -> notes dropped back to body
+v9 p408: no marks -> notes dropped back to body
+v9 p425: no marks -> notes dropped back to body
+v9 p432: no marks -> notes dropped back to body
+v9 p441: no marks -> notes dropped back to body
+v9 p445: no marks -> notes dropped back to body
+v9 p454: marks 1 notes 2
+v9 p459: no marks -> notes dropped back to body
+v9 p460: no marks -> notes dropped back to body
+v9 p461: no marks -> notes dropped back to body
+v9 p462: no marks -> notes dropped back to body
+v9 p463: no marks -> notes dropped back to body
+v9 p467: no marks -> notes dropped back to body
+v9 p474: no marks -> notes dropped back to body
+v9 p475: no marks -> notes dropped back to body
+v9 p487: marks 1 notes 2
+v9 p494: no marks -> notes dropped back to body
+v9 p495: no marks -> notes dropped back to body
+v9 p497: no marks -> notes dropped back to body
+notes rejected (4)
+v9 p503: no marks -> notes dropped back to body
+v9 p508: no marks -> notes dropped back to body
+v9 p510: no marks -> notes dropped back to body
+v9 p517: no marks -> notes dropped back to body
+v9 p523: no marks -> notes dropped back to body
+v9 p524: no marks -> notes dropped back to body
+notes rejected (1)
+v9 p550: no marks -> notes dropped back to body
+v9 p555: no marks -> notes dropped back to body
+v9 p558: no marks -> notes dropped back to body
+v9 p561: no marks -> notes dropped back to body
+v9 p571: no marks -> notes dropped back to body
+v9 p574: no marks -> notes dropped back to body
+v9 p576: marks 1 notes 2
+v9 p577: no marks -> notes dropped back to body
+v9 p579: no marks -> notes dropped back to body
+v9 p580: no marks -> notes dropped back to body
+v9 p581: no marks -> notes dropped back to body
+v9 p587: no marks -> notes dropped back to body
+v9 p588: marks 1 notes 2
+v10 p32: no marks -> notes dropped back to body
+v10 p33: no marks -> notes dropped back to body
+v10 p34: no marks -> notes dropped back to body
+v10 p35: no marks -> notes dropped back to body
+v10 p36: no marks -> notes dropped back to body
+v10 p38: no marks -> notes dropped back to body
+v10 p42: marks 1 notes 2
+v10 p44: no marks -> notes dropped back to body
+v10 p50: marks 1 notes 2
+v10 p59: no marks -> notes dropped back to body
+v10 p60: no marks -> notes dropped back to body
+v10 p62: marks 1 notes 2
+v10 p80: no marks -> notes dropped back to body
+v10 p89: no marks -> notes dropped back to body
+v10 p114: no marks -> notes dropped back to body
+v10 p120: no marks -> notes dropped back to body
+v10 p123: no marks -> notes dropped back to body
+notes rejected (1)
+v10 p156: no marks -> notes dropped back to body
+v10 p164: no marks -> notes dropped back to body
+v10 p175: no marks -> notes dropped back to body
+v10 p178: no marks -> notes dropped back to body
+v10 p182: no marks -> notes dropped back to body
+v10 p197: no marks -> notes dropped back to body
+v10 p228: no marks -> notes dropped back to body
+v10 p232: no marks -> notes dropped back to body
+v10 p239: no marks -> notes dropped back to body
+v10 p272: no marks -> notes dropped back to body
+v10 p284: no marks -> notes dropped back to body
+v10 p290: no marks -> notes dropped back to body
+v10 p295: no marks -> notes dropped back to body
+v10 p298: no marks -> notes dropped back to body
+v10 p310: no marks -> notes dropped back to body
+v10 p318: no marks -> notes dropped back to body
+v10 p326: no marks -> notes dropped back to body
+v10 p332: no marks -> notes dropped back to body
+v10 p334: no marks -> notes dropped back to body
+notes rejected (1)
+v10 p342: no marks -> notes dropped back to body
+v10 p354: no marks -> notes dropped back to body
+v10 p358: no marks -> notes dropped back to body
+v10 p363: no marks -> notes dropped back to body
+v10 p386: no marks -> notes dropped back to body
+v10 p390: no marks -> notes dropped back to body
+v10 p393: no marks -> notes dropped back to body
+v10 p401: no marks -> notes dropped back to body
+v10 p403: no marks -> notes dropped back to body
+v10 p410: no marks -> notes dropped back to body
+notes rejected (6)
+v10 p419: no marks -> notes dropped back to body
+notes rejected (5)
+v10 p431: no marks -> notes dropped back to body
+v10 p449: no marks -> notes dropped back to body
+v10 p450: marks 1 notes 3
+v10 p452: no marks -> notes dropped back to body
+v10 p458: no marks -> notes dropped back to body
+v10 p462: no marks -> notes dropped back to body
+v10 p490: no marks -> notes dropped back to body
+v10 p491: no marks -> notes dropped back to body
+v10 p493: no marks -> notes dropped back to body
+v10 p494: no marks -> notes dropped back to body
+v10 p506: no marks -> notes dropped back to body
+v10 p508: no marks -> notes dropped back to body
+v10 p514: no marks -> notes dropped back to body
+rows 5184 sections 76 unplaced marks 123

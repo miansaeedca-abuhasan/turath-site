@@ -64,6 +64,16 @@ def mark_body(body,k):
             text=text[:a]+'(%d)'%n+text[m.end():];used=[u+(len('(%d)'%n)-(m.end()-a)) if u>a else u for u in used]+[a];placed+=1;break
     return text.split('\n'),placed
 def quotes(l):
+    l=quotes0(l)
+    if '"' not in l: return l
+    o=False;r=[];i=0
+    while i<len(l):
+        if l.startswith('’’',i): o=True;r.append('’’');i+=2
+        elif l.startswith('‘‘',i): o=False;r.append('‘‘');i+=2
+        elif l[i]=='"': r.append('‘‘' if o else '’’');o=not o;i+=1
+        else: r.append(l[i]);i+=1
+    return ''.join(r)
+def quotes0(l):
     l=re.sub(r'[”“]([^”“\n]*)[”“]',lambda m:'’’'+m.group(1)+'‘‘',l)
     if '’’' in l or '‘‘' in l: return re.sub(r'"([^"]*)"',lambda m:'’'+m.group(1)+'‘',l)
     n=l.count('"')
@@ -81,15 +91,15 @@ def head(l,prev,nxt,first):
     if first and not (nxt and len(nxt)>55 and (prev is None)): return False
     if nxt is None: return False
     return True
-files=sorted(glob.glob(SRC+'/*SeeratEncyclopediaVol*_Mukammal*.json'),key=lambda f:int(re.search(r'Vol(\d)',f).group(1)))
-assert len(files)==7
+files=sorted(glob.glob(SRC+'/*SeeratEncyclopediaVol*_Mukammal*.json'),key=lambda f:int(re.search(r'Vol(\d+)',f).group(1)))
+assert len(files)==10   # jild 1-7 (corrected files) + 8-10 (tools/addbook/seerat/convert_new.py, 29-11-2026)
 cnt=0;mk_unplaced=0
 MISS={}   # owner 28-11-2026: no page-scan image rows (jild 1 pp.10-28 removed)   # images: v1 = PDF page p, v3 = PDF page p+2 (checked by content)
 # jild 3 printed 258 259 262 263 266 267 270 271 274 275 278 279 282 283 286 287 and jild 2 printed 468 469 are NOT in the owner's PDFs (jild 3 pp.260-291 of the PDF are duplicate scans);
 # the owner supplied photos of the printed pages (28-11-2026), transcribed by hand from the photos -> owner_pages.json ({v,page,content,images}); the page picture is the photo itself
 OWNER=json.load(open(os.path.join('tools/addbook/seerat','owner_pages.json'),encoding='utf-8'))
 for f in files:
-    v=int(re.search(r'Vol(\d)',f).group(1));d=json.load(open(f,encoding='utf-8'))
+    v=int(re.search(r'Vol(\d+)',f).group(1));d=json.load(open(f,encoding='utf-8'))
     chap=0;gloss=False;started=False;cur=None
     # pages the JSON lacks: image-only rows (page scans rendered from the owner's PDF; PDF page = printed + off)
     for pp in MISS.get(v,[]): d.append({'page':pp,'content':'','images':['v%d_p%d.jpg'%(v,pp)],'mp':1})
@@ -173,7 +183,7 @@ import align
 R=[[r[0]] for r in rows]
 pgfile,pgsz=align.write(KEY,R,[None if x is None else (x//100000,x%100000) for x in pgv])
 entry={"key":KEY,"ar":"سیرت انسائیکلوپیڈیا (اللؤلؤ المكنون)","ur":"سیرت انسائیکلوپیڈیا (اللؤلؤ المکنون)","en":"Seerat Encyclopedia (al-Lu'lu' al-Maknun)",
-"sub":{"ur":"7 جلدیں — نگران اعلیٰ: عبدالمالک مجاہد؛ دار السلام","ar":"7 مجلدات — إشراف: عبد المالك مجاهد؛ دار السلام","en":"7 volumes — supervised by Abdul Malik Mujahid; Darussalam"},
+"sub":{"ur":"10 جلدیں — نگران اعلیٰ: عبدالمالک مجاہد؛ دار السلام","ar":"10 مجلدات — إشراف: عبد المالك مجاهد؛ دار السلام","en":"10 volumes — supervised by Abdul Malik Mujahid; Darussalam"},
 "sections":secs,"prose":True,"langs":["ur"],"files":{"ur":[[a,b,n] for a,b,n,_,_ in fl]},"count":len(rows),"pg":pgfile,
 "pub":{"ur":"دار السلام","ar":"دار السلام","en":"Darussalam"},"showpub":True}
 s=open('coll/index.js',encoding='utf-8').read();A=json.loads(s[s.index('COLLS(')+6:s.rindex(')')]);A=[e for e in A if e['key']!=KEY];A.append(entry)

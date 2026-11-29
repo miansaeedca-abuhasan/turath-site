@@ -1,18 +1,22 @@
-// Seerat Encyclopedia (seeratency): 7 volumes, one row per printed page, volume/page labels, chapter hero, verses, notes (owner 27-11-2026)
+// Seerat Encyclopedia (seeratency): 10 volumes (8-10 from the raw hawashi files, 29-11-2026; jild 11 incomplete -> not added), one row per printed page, volume/page labels, chapter hero, verses, notes (owner 27-11-2026)
 const {chromium}=require('playwright'),fs=require('fs');(async()=>{
 let bad=0;const ok=(c,m)=>{if(!c){bad++;console.log('FAIL',m)}};
 const reg=fs.readFileSync(__dirname+'/../coll/index.js','utf8'),A=JSON.parse(reg.slice(reg.indexOf('COLLS(')+6,reg.lastIndexOf(')'))),E=A.find(e=>e.key==='seeratency');
-ok(E&&E.count===3617&&E.sections.length===59&&E.pg,'registry');ok(A.map(x=>x.key).indexOf('seeratency')>=A.length-3,'registry end');
+ok(E&&E.count===5184&&E.sections.length===76&&E.pg,'registry');ok(A.map(x=>x.key).indexOf('seeratency')>=A.length-3,'registry end');
 const rows=[];E.files.ur.forEach(x=>{const t=fs.readFileSync(__dirname+'/../coll/'+x[2],'utf8');rows.push(...JSON.parse(t.slice(t.indexOf(',[[')+1,t.lastIndexOf(')'))))});
-ok(rows.length===3617&&rows.every((r,i)=>r[0]===i+1),'ids sequential');
+ok(rows.length===5184&&rows.every((r,i)=>r[0]===i+1),'ids sequential');
 const vols={};rows.forEach(r=>{const v=Math.floor(r[3].v/100000);vols[v]=(vols[v]||0)+1});
-ok(JSON.stringify(vols)===JSON.stringify({0:1,1:507,2:588,3:498,4:486,5:540,6:494,7:503}),'rows per volume '+JSON.stringify(vols));
+ok(JSON.stringify(vols)===JSON.stringify({0:1,1:507,2:588,3:498,4:486,5:540,6:494,7:503,8:504,9:569,10:494}),'rows per volume '+JSON.stringify(vols));
 ok(rows.every((r,i)=>i===0||r[3].v>rows[i-1][3].v||Math.floor(r[3].v/100000)>Math.floor(rows[i-1][3].v/100000)),'pages ascend');
 ok(rows.find(r=>r[3].v===100148)[1].includes('قطع کرتی ہیں جن میں سے اہم وادی الرمہ'),'jild 1 p148 text');
 ok(rows.find(r=>r[3].v===300239)[1].includes('اللہ تعالیٰ کی طرف سے صبر کی تلقین'),'jild 3 p239 text');
 ok(E.sections.some(s=>s[1].startsWith('جلد 3 — باب 5')),'jild 3 chapter 5 section');
 ok(!rows.some(r=>/[ﷺؓؒؑ]/.test(r[1])),'no honorific symbols');
 ok(!rows.some(r=>/"/.test(r[1].split('\n').filter(l=>!/^\[تصویر|^\d|[A-Za-z]{3}/.test(l)).join(''))),'no straight quotes in Urdu text');
+// jild 8-10 (29-11-2026): chapters from the printed contents, no site watermark, no contents-page noise
+for(const t of ['جلد 8 — باب 1: غزوہ حدیبیہ','جلد 8 — باب 5: عمرۃ القضاء سے پہلے کے سرایا','جلد 9 — باب 5: غزوہ تبوک','جلد 10 — باب 4: رسول اللہ صلی اللہ علیہ وسلم کا خاندان']) ok(E.sections.some(s=>s[1]===t),'section '+t);
+ok(!rows.some(r=>/KitaboSunnat|Kitabosunnat/i.test(r[1])),'no site watermark');
+ok(!E.sections.some(s=>/جلد (11)/.test(s[1])),'jild 11 not added (incomplete file)');
 // 28-11-2026: the 18 pages the owner's PDFs lacked (jild 3 printed 258 259 262 263 266 267 270 271 274 275 278 279 282 283 286 287, jild 2 printed 468 469) from the owner's photos
 for(const [v,pg,sw] of [[3,258,''],[3,259,''],[3,262,''],[3,263,''],[3,266,''],[3,267,''],[3,270,''],[3,271,'ستم رانیاں'],[3,274,''],[3,275,''],[3,278,''],[3,279,''],[3,282,'انتالیس'],[3,283,'ہجرت حبشہ'],[3,286,'بوانہ'],[3,287,'آل یاسر'],[2,468,''],[2,469,'']]){
  const r=rows.find(x=>x[3].v===v*100000+pg);ok(!!r,'owner page v'+v+' p'+pg);if(!r)continue;
