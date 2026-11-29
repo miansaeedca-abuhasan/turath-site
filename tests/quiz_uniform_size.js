@@ -14,6 +14,6 @@ ck(new Set(a.os.concat(c.os)).size===1,ui+vw+': all answer bars same height');
 ck(a.prog[0]===a.box[0],ui+vw+': progress bar as wide as the frame');
 ck(vw<600||a.box[0]<=40*16+2,ui+vw+': not full page on desktop ('+a.box[0]+')');
 ck(a.box[0]<=vw,ui+vw+': fits screen');
-if(ui==='ur')ck(/^سوال نمبر /.test(a.pill),'pill says «سوال نمبر»');
+if(ui==='ur')ck(/^سوال نمبر \d+ از \d+$/.test(a.pill),'pill says «سوال نمبر»');
 ck(!errs.length,ui+vw+': no page errors '+errs.join('|'));await p.close()}
 await b.close();console.log(bad?'FAILED':'OK');process.exit(bad)})();
