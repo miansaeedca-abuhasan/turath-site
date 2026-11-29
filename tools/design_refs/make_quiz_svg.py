@@ -26,9 +26,9 @@ def fin(x,s):   # finial on the left (s=1) or right (s=-1): two nested diamonds
     d1=f'M{X(0)} 30L{X(17)} 11L{X(34)} 30L{X(17)} 49Z'
     d2=f'M{X(7)} 30L{X(17)} 19L{X(27)} 30L{X(17)} 41Z'
     return f'<path d="{d1}" fill="url(#g)" stroke="#9a6400" stroke-width="1"/><path d="{d2}" fill="#0f5a36" stroke="#9a6400" stroke-width="1"/>'
-pill=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 60" width="300" height="60"><defs>{G}<linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f7a45"/><stop offset=".55" stop-color="#0a6236"/><stop offset="1" stop-color="#084d2b"/></linearGradient></defs>
+pill=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 60" width="300" height="60"><defs>{G}<linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03652f"/><stop offset=".5" stop-color="#01762e"/><stop offset="1" stop-color="#005a24"/></linearGradient></defs>
 {fin(0.5,1)}{fin(299.5,-1)}
 <rect x="28" y="3.5" width="244" height="53" rx="17" fill="url(#g)"/><rect x="28" y="3.5" width="244" height="53" rx="17" fill="none" stroke="#8a5a00" stroke-width=".9"/>
 <rect x="32" y="7.5" width="236" height="45" rx="13.5" fill="url(#p)"/><rect x="32" y="7.5" width="236" height="45" rx="13.5" fill="none" stroke="#f6d56a" stroke-width="1.1"/>
-<rect x="37" y="12" width="226" height="36" rx="10" fill="none" stroke="#3fae7a" stroke-opacity=".35" stroke-width=".8"/></svg>'''
+<rect x="37" y="12" width="226" height="36" rx="10" fill="none" stroke="#2fb86a" stroke-opacity=".3" stroke-width=".8"/></svg>'''
 open('banners/qpill.svg','w').write(pill)
