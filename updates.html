@@ -46,7 +46,9 @@ var H=T[ui]||T.en, rtl=(ui==='ur'||ui==='ar');
 document.documentElement.lang=ui;document.documentElement.dir=rtl?'rtl':'ltr';
 document.title=H;document.getElementById('h').textContent=H;
 if(ui==='ur'){document.getElementById('m').classList.add('ur');document.getElementById('h').classList.add('ur');}
-fetch('news.json').then(function(r){return r.json()}).then(function(N){
+Promise.all([fetch('news.json').then(function(r){return r.json()}),fetch('api/owner?a=pub',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}})]).then(function(P){
+  var N=P[0],del=(P[1]&&Array.isArray(P[1].misc_del)?P[1].misc_del:[]).map(String);
+  N.forEach(function(n){if(!n.l)return;var keep=n.l.map(function(x){var m=/^#\/pdf\/(\d+)$/.exec(x||'');return !(m&&del.indexOf(m[1])>=0)});var l0=n.l;n.l=l0.filter(function(x,i){return keep[i]});for(var k in n.i)n.i[k]=n.i[k].filter(function(x,i){return keep[i]!==false})});
   var L=document.getElementById('list');
   N.forEach(function(n){
     var a=document.createElement('article'),d=document.createElement('time');d.textContent=n.d;a.append(d);

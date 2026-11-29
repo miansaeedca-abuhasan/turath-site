@@ -9,7 +9,42 @@ const FILES = [
   'nabi-e-rehmat-ke-mojazat-aur-pesheengoiya-n',   // item id (no «/»): the PDF file name is read from the item's metadata
   'bmar26/SHAH_E_KAONAIN_[SAW]_KI_SHAHZADIAN.pdf',
   '20260207_20260207_1007',   // item id: the PDF file name is read from the item's metadata
-  'https://assunnah.live/wp-content/uploads/2021/05/Taqleed-Aaema-arbaa-ki-Nazr-Mein.pdf'   // full https URL: only this exact allow-listed address is fetched
+  'https://assunnah.live/wp-content/uploads/2021/05/Taqleed-Aaema-arbaa-ki-Nazr-Mein.pdf',
+  '20260811_20260811_0920',
+  '20260811_20260811_0501',
+  '20260630_20260630_0942',
+  '20260629_20260629_1153',
+  'FadhayluRahmatIlilAalameen/AhkamESatrOHijaabByMuhammadIqbalKilani.pdf',
+  'FadhayluRahmatIlilAalameen/Asaan Lughat Al Quraan.pdf',
+  'FadhayluRahmatIlilAalameen/Dosti aur Dushmani-Alwala wal Bara By Muhammad Iqbal Kilani.pdf',
+  'FadhayluRahmatIlilAalameen/Dosti-Aur-Dushmani-Ka-Islami-Mayar.pdf',
+  'FadhayluRahmatIlilAalameen/Dua_Key_Masail.pdf',
+  'FadhayluRahmatIlilAalameen/Durood_Sharif_ke_Masael.pdf',
+  'FadhayluRahmatIlilAalameen/Fadhayl_us_Sahaba.pdf',
+  'FadhayluRahmatIlilAalameen/Fadhaylu_Rahmat_ilil_Aalameen.pdf',
+  'FadhayluRahmatIlilAalameen/Hajj_aur_Umra_Ke_Masayal.pdf',
+  'FadhayluRahmatIlilAalameen/Huqooq_rahmatull_lil_aalameen.pdf',
+  'FadhayluRahmatIlilAalameen/Jahannam_Ka_Bayaan.pdf',
+  'FadhayluRahmatIlilAalameen/Jannat_Ka_Bayaan.pdf',
+  'FadhayluRahmatIlilAalameen/Kitab_ul_Amri_bil_Maroofi_wan_Nahi_anil_Munkari.pdf',
+  'FadhayluRahmatIlilAalameen/Kitab_ul_Kabayr_was_Saghayr.pdf',
+  'FadhayluRahmatIlilAalameen/Kitab_ul_Libas.pdf',
+  'FadhayluRahmatIlilAalameen/Kitab_ul_Masajid.pdf',
+  'FadhayluRahmatIlilAalameen/Kitab_ul_Shafa.pdf',
+  'FadhayluRahmatIlilAalameen/Kitab_un_Nikah.pdf',
+  'FadhayluRahmatIlilAalameen/Kitab_uz_Zakat.pdf',
+  'FadhayluRahmatIlilAalameen/Kitabu_Ahwal_il_Qabr.pdf',
+  'FadhayluRahmatIlilAalameen/Kitabu_Ahwal_issaah.pdf',
+  'FadhayluRahmatIlilAalameen/Kitabu_Ashrat_is_Saah.pdf',
+  'FadhayluRahmatIlilAalameen/Kitabu_Ittiba_us_Sunnah.pdf',
+  'FadhayluRahmatIlilAalameen/Kitabu_Taleemat_il_Quran_il_Majeed.pdf',
+  'FadhayluRahmatIlilAalameen/Nimaz_K_Masail.pdf',
+  'FadhayluRahmatIlilAalameen/Rozoun_K_Masail.pdf',
+  'FadhayluRahmatIlilAalameen/Tahaarat_K_Masayal.pdf',
+  'FadhayluRahmatIlilAalameen/Talaaq_Ke_Masail.pdf',
+  'FadhayluRahmatIlilAalameen/Tauheed_K_Masail.pdf',
+  'FadhayluRahmatIlilAalameen/fazele_quran_majeed.pdf',
+  'FadhayluRahmatIlilAalameen/janaze_ke_masayel.pdf'
 ];
 const COPY = ['content-length', 'content-range', 'accept-ranges', 'etag', 'last-modified'];
 export async function onRequest({request}) {
