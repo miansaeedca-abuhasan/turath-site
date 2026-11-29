@@ -7,7 +7,8 @@ const FILES = [
   'BestUrduBooks1217/IJRA-E-USOOL_E_HADITH.pdf',
   'dumbooks/ULOOM_UL_HADITH.pdf',
   'nabi-e-rehmat-ke-mojazat-aur-pesheengoiya-n',   // item id (no «/»): the PDF file name is read from the item's metadata
-  'bmar26/SHAH_E_KAONAIN_[SAW]_KI_SHAHZADIAN.pdf'
+  'bmar26/SHAH_E_KAONAIN_[SAW]_KI_SHAHZADIAN.pdf',
+  '20260207_20260207_1007'   // item id: the PDF file name is read from the item's metadata
 ];
 const COPY = ['content-length', 'content-range', 'accept-ranges', 'etag', 'last-modified'];
 export async function onRequest({request}) {
