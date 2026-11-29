@@ -1,7 +1,7 @@
 // owner 29-11-2026: share button on the «متفرق pdf کتب» folder and on every book; the 8th book (assunnah.live) is allow-listed in /api/pdf
 const {chromium}=require('playwright');const fs=require('fs');let bad=0;const ck=(c,m)=>{if(!c){bad=1;console.log('FAIL',m)}else console.log('ok',m)};
 (async()=>{const b=await chromium.launch();const p=await b.newPage();
-await p.addInitScript(()=>{window.__sh=[];Object.defineProperty(navigator,'share',{value:async d=>{window.__sh.push(d.text)},configurable:true});localStorage.setItem('lang','ur');});
+await p.addInitScript(()=>{window.__sh=[];Object.defineProperty(navigator,'share',{value:async d=>{window.__sh.push(d.text)},configurable:true});localStorage.ui='ur';localStorage.lang='ur';localStorage.newsSeen='20261129a';localStorage.newsDay=new Date().toDateString();});
 await p.goto('http://localhost:8765/#/sec/misc');await p.waitForSelector('.mrow');
 ck(await p.$$eval('.mrow',a=>a.length)===8,'8 rows each with a share button');
 ck(await p.$$eval('.mrow .mshare',a=>a.length)===8,'row share buttons');
