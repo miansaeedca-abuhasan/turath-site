@@ -6,5 +6,5 @@ ok(await p.evaluate(()=>{const h=document.querySelector('.bkitem .subh,.bkitem .
 await p.goto('http://localhost:8765/index.html#/s/difaesahabaur/2');await p.waitForTimeout(3000);
 ok(await p.evaluate(()=>{const h=document.querySelector('.bkitem .subh,.bkitem .phead');return !h||getComputedStyle(h).borderImageSource==='none'}),'no banner on other books');
 await p.goto('http://localhost:8765/index.html#/s/amalyawm/3');await p.waitForTimeout(3500);
-ok(await p.evaluate(()=>{const e=document.querySelector('.pgno.pgs .pgb');return !!e&&getComputedStyle(e).backgroundImage.indexOf('pg1.webp')>0&&/الصفحة/.test(document.querySelector('.pgno.pgs').innerText)}),'single-volume page number uses banner ring and keeps its word');
+ok(await p.evaluate(()=>{const e=document.querySelector('.pgno.pgs .pgb');return !!e&&getComputedStyle(e).backgroundImage.indexOf('pg2.webp')>0&&/الصفحة/.test(document.querySelector('.pgno.pgs').innerText)}),'single-volume page number uses the same rectangle banner as multi-volume and keeps its word');
 await b.close();console.log(bad?'FAILED '+bad:'OK');process.exit(bad?1:0)})();
