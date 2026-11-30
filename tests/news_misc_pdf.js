@@ -7,5 +7,5 @@ for(const l of ['ur','ar','en','bn','hi','gu','fr'])ck(c.i[l].length===8&&c.l.le
 ck(c.l[1]==='#/sec/misc'&&c.l.slice(2).every((x,i)=>x==='#/pdf/'+i),'links: section + each book');
 ck(c.i.ur.slice(2).every(x=>/متفرق pdf کتب» میں شامل ہو چکی ہے/.test(x)),'every Urdu book line says it is now in the section');
 ck(h.includes('"id":"20261128a"')&&h.includes('#/pdf/5'),'inline copy in index.html updated');
-const c2=n.find(x=>x.id==='20261129a');ck(c2&&c2.l.length===42&&c2.l[0]==='#/pdf/6'&&c2.l[41]==='#/pdf/47'&&['ur','ar','en','bn','hi','gu','fr'].every(l=>c2.i[l].length===42)&&/متفرق pdf کتب» میں شامل ہو چکی ہے/.test(c2.i.ur[0])&&h.includes('"id":"20261129a"'),'7th..43rd book card 20261129a');
+const c2=n.find(x=>x.id==='20261129a');ck(c2&&c2.l.length===44&&c2.l[0]==='#/pdf/6'&&c2.l[41]==='#/pdf/47'&&['ur','ar','en','bn','hi','gu','fr'].every(l=>c2.i[l].length===44)&&/متفرق pdf کتب» میں شامل ہو چکی ہے/.test(c2.i.ur[0])&&h.includes('"id":"20261129a"'),'7th..43rd book card 20261129a');
 console.log(bad?'FAILED':'OK');process.exit(bad)
