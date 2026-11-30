@@ -8,6 +8,7 @@
 .ftabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 .3rem}
 .ftab{font:inherit;font-size:.85rem;cursor:pointer;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:transparent;color:var(--accent);border-radius:99px;padding:.1rem .75rem;line-height:1.7;display:inline-flex;align-items:center;gap:.3rem}
 .mdel{flex:none;border:1px solid #b3261e;background:#fff;color:#b3261e;border-radius:.6rem;padding:.3rem .55rem;font-size:.8rem;cursor:pointer}.mdel.sure{background:#b3261e;color:#fff}.mdel2{color:#b3261e}
+.mrow .sar[lang=ur]{font-family:"Mehr Nastaliq Web","Noto Nastaliq Urdu",serif;line-height:2.1}
 .mrow{display:flex;align-items:center;gap:.4rem}.mrow>a{flex:1;min-width:0}.mshare{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--gold,#c9a24b);background:var(--card,#fff);color:inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.mscbar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;justify-content:center}
 .bkshare{margin:.3rem 0 .6rem}.bkshare .btn{display:inline-flex;align-items:center;gap:.3rem}
 .tbox{border:0;border-radius:0;padding:0;margin:.5rem 0}.tbox .tr{border-top:0;padding-top:.2rem}
@@ -239,8 +240,8 @@ sup.fnm{cursor:pointer}.hblg{font-size:.8em;color:var(--muted,#888);font-weight:
 .pgno .pgp{display:inline-flex;align-items:baseline;gap:.4rem;padding:.14rem .95rem;color:var(--pgc);font-size:1rem}.pgno .pgp small{font-size:.72em;font-weight:600;opacity:.9}.pgno .pgp b{font-weight:800}
 .pgno .pgp:first-child:not(:last-child){background:var(--pgc);color:var(--pgt)}.pgno em{display:inline-flex;align-items:center;padding:0 .15rem;color:#c59a35;font-style:normal;font-size:.8em;background:var(--pgb)}
 /* page number of SINGLE-volume books (owner 28-11-2026): ornate banner with a small ring holding the number; the word stays for screen readers/copy */
-.pdfbar{position:sticky;top:0;z-index:5;display:flex;gap:.6rem;align-items:center;justify-content:center;padding:.45rem .6rem;background:var(--card,#fff);border-bottom:1px solid rgba(128,128,128,.3)}
-.pdfb{font:inherit;min-width:2.4rem;padding:.3rem .7rem;border:1.5px solid #c59a35;border-radius:.7rem;background:transparent;color:inherit;text-decoration:none;font-size:1rem;cursor:pointer}.pdfi{min-width:5rem;text-align:center;font-weight:700}
+.pdfbar{position:sticky;top:0;z-index:5;display:flex;gap:.35rem;align-items:center;justify-content:center;padding:.15rem .4rem;margin:0 auto -2rem;width:fit-content;max-width:100%;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border:1px solid rgba(197,154,53,.55);border-radius:1rem;opacity:.75;transition:opacity .2s}.pdfbar:hover,.pdfbar:focus-within{opacity:1}
+.pdfb{font:inherit;min-width:1.7rem;height:1.7rem;padding:0 .4rem;border:1px solid #c59a35;border-radius:.6rem;background:transparent;color:inherit;text-decoration:none;font-size:.85rem;line-height:1.5;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.pdfb.on{background:rgba(197,154,53,.3)}.pdfbar .mshare{width:1.7rem;height:1.7rem}.pdfbar .mshare svg{width:.9rem;height:.9rem}.pdfi{min-width:3.6rem;text-align:center;font-weight:700;font-size:.85rem;direction:ltr}
 .pdfwrap{overflow-x:auto;text-align:center;padding:.4rem 0}.pdfp{margin:.5rem auto;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.25);border-radius:2px;overflow:hidden}.pdfp canvas{display:block}.pdfmsg{text-align:center;padding:2rem 1rem}
 .pgno.pgs{display:block;margin:.9rem auto .5rem;width:min(7.4rem,44%)}
 .pgno.pgs .pgl,.pgno.pgs em{display:none}
@@ -2170,7 +2171,7 @@ async function showPdf(n){
   const L={ur:{of:'از',page:'صفحہ',zoomIn:'بڑا کریں',zoomOut:'چھوٹا کریں',newWin:'نئی ونڈو میں کھولیں',loading:'کتاب کھل رہی ہے…',fail:'یہ کتاب یہاں نہیں کھل سکی۔'},ar:{of:'من',page:'الصفحة',zoomIn:'تكبير',zoomOut:'تصغير',newWin:'فتح في نافذة جديدة',loading:'جارٍ فتح الكتاب…',fail:'تعذّر فتح الكتاب هنا.'},en:{of:'of',page:'Page',zoomIn:'Zoom in',zoomOut:'Zoom out',newWin:'Open in a new window',loading:'Opening the book…',fail:'This book could not be opened here.'}}[ui]||null;
   const T=Object.assign({dir:ui==='ur'||ui==='ar'?'rtl':'ltr',url:'/api/pdf?b='+n,direct:pdfDirect(m[6])},L||{of:'of',page:'Page',zoomIn:'Zoom in',zoomOut:'Zoom out',newWin:'Open in a new window',loading:'Opening the book…',fail:'This book could not be opened here.'});
   if(!window.PDFR)await new Promise(ok=>{const sc=document.createElement('script');sc.src='pdfreader.js';sc.onload=ok;sc.onerror=ok;document.head.append(sc);});
-  if(window.PDFR&&location.hash==='#/pdf/'+n){PDFR.open(n,box,T);const sb=el('div',{class:'bkshare mscbar'},miscShBtn(miscShare('#/pdf/'+n,nm,m[ui==='ur'?3:ui==='ar'?4:5]||m[5])));const bd=window.getBadges&&getBadges();if(bd)sb.append(bd);box.prepend(sb);}else box.append(el('p',{class:'muted'},T.fail));
+  if(window.PDFR&&location.hash==='#/pdf/'+n){T.shareEl=miscShBtn(miscShare('#/pdf/'+n,nm,m[ui==='ur'?3:ui==='ar'?4:5]||m[5]),'mshare');T.auto=({ur:'آہستہ خودکار اسکرول',ar:'تمرير تلقائي بطيء',en:'Slow auto-scroll'})[ui]||'Slow auto-scroll';PDFR.open(n,box,T);const bd=window.getBadges&&getBadges();if(bd)box.prepend(el('div',{class:'bkshare mscbar'},bd));}else box.append(el('p',{class:'muted'},T.fail));
 }
 async function showSection(kind){
   if(kind==='misc'&&window.OWNER&&OWNER.load)await OWNER.load().catch(()=>0);
