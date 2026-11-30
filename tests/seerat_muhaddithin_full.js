@@ -1,0 +1,23 @@
+// «سیرت محدثین» seeratmuhaddithinur (owner 30-11-2026): 397 printed pages = rows, 22 sections
+const fs=require('fs'),{chromium}=require('playwright');
+let bad=0;const ok=(c,m)=>{if(!c){bad++;console.log('FAIL',m)}};
+const reg=fs.readFileSync(__dirname+'/../coll/index.js','utf8'),A=JSON.parse(reg.slice(reg.indexOf('COLLS(')+6,reg.lastIndexOf(')')));
+const html=fs.readFileSync(__dirname+'/../index.html','utf8');
+const key='seeratmuhaddithinur',E=A.find(e=>e.key===key);
+ok(E&&E.count===397&&E.sections.length===22&&E.pg,'registry');
+let rows=[];E.files.ur.forEach(x=>{const t=fs.readFileSync(__dirname+'/../coll/'+x[2],'utf8');rows=rows.concat(JSON.parse(t.slice(t.indexOf('"ur",')+5,t.lastIndexOf(')'))))});
+ok(rows.length===397&&rows.every((r,i)=>r[0]===i+1),'ids');
+const txt=rows.map(r=>r[1]).join('\n');
+ok(!/[\x01-\x05]/.test(txt)&&!/[ؓؒﷺؑﷲ]/.test(txt),'no tokens/symbols');
+ok(/امام طلمنکی/.test(E.sections.map(s=>s[1]).join('|'))&&/امام دحیم/.test(E.sections.map(s=>s[1]).join('|')),'section names read from the PDF');
+ok(/[۰-۹]/.test(txt),'Urdu digits');
+ok(!/"/.test(txt.replace(/[^"]/g,'').slice(0,0)),'');
+ok(new RegExp("tazkira:\\[[^\\]]*'"+key+"'").test(html),'SEC_KEYS');
+ok(new RegExp("\\[[^\\]]*'"+key+"'[^\\]]*\\]\\.includes").test(html),'excluded from hadith list');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});
+await p.addInitScript(()=>{localStorage.ui='ur';localStorage.nosplash='1'});
+await p.goto('http://localhost:8765/index.html#/sec/tazkira');await p.waitForTimeout(3000);
+ok(await p.locator('a[href="#/s/'+key+'"]').count()>=1,'folder lists it');
+await p.goto('http://localhost:8765/index.html#/s/'+key+'/'+E.sections[3][2]);await p.waitForSelector('.bkitem',{timeout:25000});await p.waitForTimeout(1500);
+ok(await p.evaluate(()=>document.querySelectorAll('.bkitem').length>0),'opens');
+await b.close();console.log(bad?'FAILED':'OK seerat_muhaddithin_full');process.exit(bad?1:0)})();

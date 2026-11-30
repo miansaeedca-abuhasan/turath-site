@@ -1,0 +1,25 @@
+// «حدیث اور محدثین» hadithmuhaddithinur (owner 30-11-2026)
+const fs=require('fs'),{chromium}=require('playwright');
+let bad=0;const ok=(c,m)=>{if(!c){bad++;console.log('FAIL',m)}};
+const reg=fs.readFileSync(__dirname+'/../coll/index.js','utf8'),A=JSON.parse(reg.slice(reg.indexOf('COLLS(')+6,reg.lastIndexOf(')')));
+const html=fs.readFileSync(__dirname+'/../index.html','utf8');
+const key='hadithmuhaddithinur',E=A.find(e=>e.key===key);
+ok(E&&E.count===446&&E.sections.length===316&&E.pg,'registry');
+let rows=[];E.files.ur.forEach(x=>{const t=fs.readFileSync(__dirname+'/../coll/'+x[2],'utf8');rows=rows.concat(JSON.parse(t.slice(t.indexOf('"ur",')+5,t.lastIndexOf(')'))))});
+ok(rows.length===446&&rows.every((r,i)=>r[0]===i+1),'ids');
+const txt=rows.map(r=>r[1]).join('\n'),all=txt+'\n'+rows.map(r=>r[3]?r[3].fn:'').join('\n');
+ok(!/[\x01-\x05]/.test(all),'no tokens');
+ok(!/[ؓؒﷺؑﷲ]/.test(all),'no honorific symbols');
+ok(!/\[[0-9]{1,2}\]/.test(txt),'no raw [n] marks');
+let miss=0;rows.forEach(r=>{const fn=r[3]?r[3].fn:'';const nl=fn.split('\n').filter(l=>/^\(\d+\) /.test(l));const m=(r[1].match(/\((\d+)\)/g)||[]);if(m.length!==nl.length)miss++});
+ok(miss<=15,'marks = notes rows, mismatches '+miss);
+ok(/آپ ① مالِ تجارت/.test(txt)&&/③ اباطیل و موضوعات/.test(txt),'hand-fixed pages 467/359');
+ok(new RegExp("tazkira:\\[[^\\]]*'"+key+"'").test(html),'SEC_KEYS');
+ok(new RegExp("\\[[^\\]]*'"+key+"'[^\\]]*\\]\\.includes").test(html),'excluded from hadith list');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});
+await p.addInitScript(()=>{localStorage.ui='ur';localStorage.nosplash='1'});
+await p.goto('http://localhost:8765/index.html#/sec/tazkira');await p.waitForTimeout(3000);
+ok(await p.locator('a[href="#/s/'+key+'"]').count()>=1,'folder lists it');
+await p.goto('http://localhost:8765/index.html#/s/'+key+'/'+E.sections[40][2]);await p.waitForSelector('.bkitem',{timeout:25000});await p.waitForTimeout(1500);
+ok(await p.evaluate(()=>document.querySelectorAll('.bkitem').length>0),'opens');
+await b.close();console.log(bad?'FAILED':'OK hadith_muhaddithin_full');process.exit(bad?1:0)})();
