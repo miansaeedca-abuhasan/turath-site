@@ -1,0 +1,28 @@
+--- mashhoor
+(10, 'note without mark -> lead line', 2, 'امام بخاری کے کمال علم کی نسبت اشعۃ اللم')
+(33, 'note without mark -> lead line', 1, 'متون متن کی جمع ہے۔')
+(93, 'odd single quotes left', '2- ہارون رشید نے امام شافعی سے')
+'rows 132, sections 14, notes 2, sayyidna 0'
+--- azam
+(31, 'note without mark -> lead line', 52, 'ھدی الساری (ص ۲۸۰) و سیر اعلام النبلاء (')
+(31, 'note without mark -> lead line', 53, 'سیر اعلام النبلاء (ج ۱۲ ص ۲۳۸) و تاریخ ب')
+(31, 'note without mark -> lead line', 54, 'مرقاۃ المفاتیح شرح مشکاۃ المصابیح (ج ۱ ص')
+(41, 'note without mark -> lead line', 82, 'ھدی الساری (ص ۲۹۰) و سیر اعلام النبلاء (')
+(44, 'note without mark -> lead line', 89, 'تاریخ بغداد (ج ۲ ص ۳۲) وطبقات السبکی (ج ')
+(44, 'note without mark -> lead line', 90, 'تحقیق کے لیے دیکھیے کشف الباری (ص ۱۴۹) م')
+(51, 'note without mark -> lead line', 5, 'دیکھیے تاریخ بغداد (ج ۲ ص ۱۴) وسیر اعلام')
+(54, 'note without mark -> lead line', 116, 'مقدمۃ فتح الباری (ص ۴۶۹) میں متابعات کی ')
+(54, 'note without mark -> lead line', 117, 'دیکھیے فتح الباری (ج ۱۳ ص ۵۴۳) خاتمہ۔')
+(69, 'note without mark -> lead line', 4, 'دیکھیے اصل (۱۷) شق (ب)۔')
+(77, 'note without mark -> lead line', 4, 'دیکھیے لغت نامہ دہخدا ج ۲۸/ ۱۰۰۸۔')
+(77, 'note without mark -> lead line', 5, 'دائرہ معارف اسلامیہ اردو، ج ۲۰ ص ۱۵۷ - ۱')
+(116, 'note without mark -> lead line', 6, 'سیر اعلام النبلاء: ۱۴/ ۱۲۳۔')
+(128, 'note without mark -> lead line', 4, 'سیر اعلام النبلاء: ۱۳۱/۱۴، تذکرۃ الحفاظ:')
+(140, 'note without mark -> lead line', 4, 'سیر: ۲۱۵/۱۳۔')
+(148, 'note without mark -> lead line', 1, 'النکت علی کتاب ابن الصلاح: ۱/۳۲۴۔')
+(163, 'note without mark -> lead line', 1, 'امام ترمذی کے حالات کے لیے دیکھیے: سیر ا')
+(167, 'note without mark -> lead line', 5, 'العرف الشذی مطبوع مع جامع الترمذی: ۲/۱، ')
+(238, 'note without mark -> lead line', 3, 'تہذیب التہذیب: ۳۰۰/۱۱، ۳۰۱۔')
+(252, 'odd single quotes left', "(۱) آپ کی سب سے بڑی تصنیف 'کتا")
+(257, 'odd single quotes left', "إسحاق الخ' (۱) یہاں بھی وہی مس")
+'rows 257, sections 10, notes 812, sayyidna 0'
