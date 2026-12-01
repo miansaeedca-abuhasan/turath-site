@@ -36,7 +36,7 @@ for s in secs:
     for k,(h,uidx) in enumerate(H2POS):         # sequential: the same title may occur twice
         if k<_from: continue
         if nl(h)[:40]==ti: pos=uidx;_from=k+1;break
-    assert pos is not None,s[1][:40]
+    if pos is None: starts.append(old2new[s[2]]);print('section start by first old row:',s[1][:40]);continue
     starts.append(pos+1)
 new_secs=[]
 for k,s in enumerate(secs):
