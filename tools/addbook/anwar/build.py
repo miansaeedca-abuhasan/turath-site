@@ -25,11 +25,17 @@ def adig(s): return ''.join(AD[ord(c)-0x6f0] if '۰'<=c<='۹' else (AD[int(c)] i
 LET=str.maketrans({'ک':'ك','ی':'ي','ہ':'ه','ۃ':'ة','ے':'ي','ھ':'ه','ں':'ن'})
 HAR=re.compile('[ً-ْٰ]')
 # ---------------------------------------------------------------- patches (verified spots; every one is reported)
-PATCH={(2063,'arabic'):[('((Y))','((لا))')],      # OCR read the ligature «لا» as Y (printed: لا تَصُومُوا يَوْمَ السَّبْتِ)
+PATCH={(1569,'takhrij'):[('صراحت نہیں ہے۔','صراحت نہیں ہے)۔')],      # closing bracket lost by the OCR (the opening one is printed)
+       (2063,'arabic'):[('((Y))','((لا))')],      # OCR read the ligature «لا» as Y (printed: لا تَصُومُوا يَوْمَ السَّبْتِ)
        (2561,'sharh'):[('ze we ذَلِکَ - مُتَّفِقٌ عَلَیْہِ','')],        # tail of the Arabic hadith line pulled into the commentary by the OCR, nothing printed
        (1741,'sharh'):[(' ۲۸ ۰ ۹ e ہو وء صہیب صہی مسکرة المصباح - ۲ ۱۲۶۰۰۰ و-- --و- و-- ہ و','')],  # end of page: OCR noise of the page border (checked on the printed page 125)
        (2992,'sharh'):[(' ܬܵܐ النبي العالم و','')]}
 REPORT=[]
+# Urdu words of the printed interlinear glosses that the scan/OCR mixed into the Arabic hadith line (owner 01-12-2026: removed, nothing added)
+JUNK={1323:[],1713:[' قبرستان',' داؤد نسائي','اور ابن '],1979:['ما چاند '],1981:[' چاند',' شهر',' جمع',' ان ان ملاقات','فتويٰ پر '],2003:['اپنا '],2016:['لگانا مكروه محض '],2026:['پهنچا '],
+2072:['مگر ان فرماتا '],2110:['ال پر '],2116:['ان بچه '],2123:['خرچه ','آج '],2124:['اپنا سر او '],2132:['ان پر '],2137:[' تحت الفاظ و حلت و دعاء ١٠٠ الف ٤٨٩٩٢ ٢٥٥٨٩ ك ١٠٠٠ كلمات ٨٦٤٣٠ حروق ١٢٢٢٨ ٣٣٥٢٠ ١٠٦٢٨ ١٦٠٧٠ ٢٠٠٨٣ ٢٦٥١٥ ٢٥٩٠٩ ١٢٢٤٠ ٤٤١٩٠ كل حرف ب اتقان ف لفظ و ان مگر حرف” لا ان و'],2139:[],
+2158:['پچاس ','پر قرضه هو'],2195:['ممبر پر '],2203:['پر '],2212:['پر '],2244:['، وَ واپس ابوداؤ'],2267:['پروردگار '],2277:['لوگ رسول '],2327:['لوگ '],2333:['پروردگار فرما تا '],
+2341:['لوگ '],2412:['مانگتا '],2451:['چاند '],2463:['پروردگار '],2476:['و پوجا '],2481:['مانگتا '],2494:['پاس '],2495:['پاؤ'],2500:['مانگتا'],2527:['بناؤ سنگار '],2592:['لوگ آج ',' انه محمد بن']}
 def patch(t,n,fld):
     for a,b in PATCH.get((n,fld),[]):
         assert a in t,('patch missing',n,fld,a)
@@ -126,6 +132,9 @@ def AR(t,n):
     t=ar_clean(t).replace('\n',' ')
     t=fixyeh(t); t=t.translate(LET); t=adig(t)
     t=t.replace('۔','.')
+    for j in JUNK.get(n,[]):
+        if j in t: t=t.replace(j,'',1); REPORT.append(('urdu gloss removed',n,j))
+        else: REPORT.append(('JUNK NOT FOUND',n,j))
     t=re.sub(r'\s+([\.،:؟])',r'\1',t); t=re.sub(r'\s+',' ',t).strip()
     if t and not re.search(r'[\.:؟»\)\]]$',t): t+='.'
     return t
