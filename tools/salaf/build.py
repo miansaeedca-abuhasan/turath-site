@@ -29,6 +29,41 @@ def label(pg):
     for j,ps in byj.items():
         ps=sorted(set(ps));out.append('%d/%s'%(j,'، '.join(str(p) for p in ps)))
     return 'مصدر: سیر اعلام النبلاء ('+'؛ '.join(out)+')'
+
+# one scholar's statement = one line (owner 30-11-2026): a sentence that opens a NEW attribution
+# («X کہتے ہیں:», «X نے کہا:», «(امام ذہبی نے) فرمایا:») starts a new paragraph; a continuation by the same
+# speaker («انہوں نے کہا:», «اور کہا:») stays with it. Quotes ’’…‘‘ and {{notes}} are never cut.
+_SV=r'(?:کہتے\s+ہیں|کہتے\s+سنا|کہتے\s+تھے|نے\s+کہا|نے\s+فرمایا|فرماتے\s+ہیں|فرماتے\s+سنا|بیان\s+کرتے\s+ہیں|نے\s+بیان\s+کیا|نے\s+بتایا|بتایا|نے\s+لکھا|لکھتے\s+ہیں|فرمایا|کہا|سے\s+سنا)'
+_CONT=re.compile(r'^\s*(?:انہوں\s+نے|اور\s+(?:کہا|فرمایا|انہوں|ان)|پھر|اس\s+پر|وہ\s|ان\s)')
+def split_para(s):
+    parts=[];depth=0;i=0;start=0;n=len(s)
+    cuts=[]
+    while i<n:
+        c=s[i]
+        if s.startswith('{{',i):
+            j=s.find('}}',i)
+            i=(j+2) if j>=0 else n;continue
+        if c=='’' and s.startswith('’’',i): depth+=1;i+=2;continue
+        if c=='‘' and s.startswith('‘‘',i): depth=max(0,depth-1);i+=2;continue
+        if depth==0 and c in '۔!؟':
+            j=i+1
+            if s.startswith('{{',j):
+                k=s.find('}}',j);j=(k+2) if k>=0 else n
+            while j<n and s[j] in ' \n': j+=1
+            if j<n and j>i+1 or (j<n and s[i+1:j]==''): pass
+            cuts.append((i+1 if not s.startswith('{{',i+1) else j,j))
+        i+=1
+    out=[];last=0
+    for a,b in cuts:
+        if b>=n or b<=last: continue
+        rest=s[b:]
+        head=rest.split(':',1)[0] if ':' in rest[:140] else ''
+        if not head or _CONT.match(rest) or len(head)>130 or re.search('[۔!؟]',head) or re.match(r'\s*(?:میں|فرمایا|کہا|جب|تو|ہم|تب|یعنی|اور\s+میں)\b',rest): continue
+        if not re.search(_SV,head) and not re.match(r'\s*\(?\s*امام\s+ذہبی',rest): continue
+        if len(s[last:a].strip())<25: continue
+        out.append(s[last:a].strip());last=b
+    out.append(s[last:].strip())
+    return [x for x in out if x]
 def main():
     meta=json.load(open(B+'meta.json',encoding='utf8'))
     ar=L(B+'siyar_ar.js');ur=L(B+'siyar_ur.js')
@@ -58,7 +93,7 @@ def main():
             lines=[]
             for part in P['parts']:
                 lines.append('§'+part['h'])
-                for para in part['p']:
+                for para in [q for pp in part['p'] for q in split_para(pp)]:
                     s=re.sub(r'\{\{(.+?)\}\}',conv,para,flags=re.S)
                     s=s.translate(UD)
                     lines.append(re.sub('\x01(\\d+)\x02',lambda m:'('+m.group(1).translate(str.maketrans('۰۱۲۳۴۵۶۷۸۹','0123456789'))+')',s))
