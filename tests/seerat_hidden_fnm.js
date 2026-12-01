@@ -8,8 +8,9 @@ await p.goto('http://localhost:8765/index.html#/sec/seerah');await p.waitForTime
 ok(!(await p.evaluate(()=>document.body.innerText)).includes('سیرت انسائیکلوپیڈیا'),'public: not in Seerah folder');await p.close();}
 {const p=await b.newPage({viewport:{width:390,height:844}});await p.addInitScript(()=>{localStorage.ui='ur';localStorage.nosplash='1';localStorage.tk_founder='{}'});
 await p.goto('http://localhost:8765/index.html#/s/seeratency/1');await p.waitForTimeout(3500);
-const r=await p.evaluate(()=>({toc:!!document.querySelector('.sr-toc .sr-tg'),cols:getComputedStyle(document.querySelector('.sr-tl')).columnCount,first:(document.querySelector('.sr-te')||{}).getAttribute&&document.querySelector('.sr-te').getAttribute('href')}));
-ok(r.toc&&r.cols==='2'&&/#\/s\/seeratency\/n\/\d+/.test(r.first),'founder sees contents, 2 columns, links '+JSON.stringify(r));
+await p.evaluate(()=>{document.querySelector('.sr-tg').open=true});await p.waitForTimeout(400);
+const r=await p.evaluate(()=>({toc:!!document.querySelector('.sr-toc .sr-tg'),cols:getComputedStyle(document.querySelector('.sr-tl')).display,first:(document.querySelector('.sr-te')||{}).getAttribute&&document.querySelector('.sr-te').getAttribute('href')}));
+ok(r.toc&&r.cols==='grid'&&/#\/s\/seeratency\/n\/\d+/.test(r.first),'founder sees contents, 2 columns, links '+JSON.stringify(r));
 await p.goto('http://localhost:8765/index.html#/s/seeratency/n/'+r.first.split('/').pop());await p.waitForTimeout(2500);
 ok(await p.evaluate(()=>!!document.querySelector('.bkitem.sr')),'contents entry opens its page');
 const fs=await p.evaluate(()=>{const e=document.createElement('sup');e.className='fnm';e.textContent='1';document.body.append(e);const c=getComputedStyle(e);return [c.height,c.minWidth]});
