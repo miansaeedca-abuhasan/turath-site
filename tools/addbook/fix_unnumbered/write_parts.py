@@ -13,13 +13,15 @@ for u in units:
     if u['old']: R.append([u['id'],((u.get('pre') or '')+' '+u['rtext']).strip() if u.get('prefixed') else u['rtext']])
     else: R.append([u['id'],u['text']])
 body='COLLDATA("%s","ar",%s)'%(KEY,json.dumps(R,ensure_ascii=False,separators=(',',':')))
-fn='%s_ar_1_%s.js'%(KEY,md5(body.encode(),6));os.remove('coll/sh13035_ar_1_bc5618.js');open('coll/'+fn,'w',encoding='utf8').write(body)
+fn='%s_ar_1_%s.js'%(KEY,md5(body.encode(),6));[os.remove('coll/'+_o) for _o in OLDFILES];open('coll/'+fn,'w',encoding='utf8').write(body)
 files_new={'ar':[[1,N,fn]]}
 # ---- jx (cross references to al-Jami: keys = row ids) --------------------
-jt=open('coll/jx_sh13035_c3900d.js',encoding='utf8').read();jd=json.loads(jt[jt.index(',[[')+1:jt.rindex(')')])
-jd=[[old2new[k],v] for k,v in jd];jb='COLLDATA("%s","jx",%s)'%(KEY,json.dumps(jd,ensure_ascii=False,separators=(',',':')))
-jfn='jx_%s_%s.js'%(KEY,md5(jb.encode(),6));os.remove('coll/jx_sh13035_c3900d.js');open('coll/'+jfn,'w',encoding='utf8').write(jb)
-files_new['jx']=[[0,10000000,jfn]]
+_jx=B['files'].get('jx');jfn=None
+if _jx:
+    jt=open('coll/'+_jx[0][2],encoding='utf8').read();jd=json.loads(jt[jt.index(',[[')+1:jt.rindex(')')])
+    jd=[[old2new[k],v] for k,v in jd];jb='COLLDATA("%s","jx",%s)'%(KEY,json.dumps(jd,ensure_ascii=False,separators=(',',':')))
+    jfn='jx_%s_%s.js'%(KEY,md5(jb.encode(),6));os.remove('coll/'+_jx[0][2]);open('coll/'+jfn,'w',encoding='utf8').write(jb)
+    files_new['jx']=[[0,10000000,jfn]]
 # ---- printed numbers (an) ---------------------------------------------
 pn=[(u['id'],u['num']) for u in units if u['num'] is not None]
 rr=[]
@@ -27,12 +29,13 @@ for i,n in pn:
     if rr and rr[-1][0]+rr[-1][2]==i and rr[-1][1]+rr[-1][2]==n: rr[-1][2]+=1
     else: rr.append([i,n,1])
 # ---- sections ------------------------------------------------------------
-secs=B['sections'];starts=[]
+secs=B['sections'];starts=[];_from=0
 for s in secs:
     if s[0]==1: starts.append(1);continue
     ti=nl(s[1])[:40];pos=None
-    for k,(h,uidx) in enumerate(H2POS):
-        if nl(h)[:40]==ti: pos=uidx;break
+    for k,(h,uidx) in enumerate(H2POS):         # sequential: the same title may occur twice
+        if k<_from: continue
+        if nl(h)[:40]==ti: pos=uidx;_from=k+1;break
     assert pos is not None,s[1][:40]
     starts.append(pos+1)
 new_secs=[]
@@ -43,38 +46,40 @@ for k,s in enumerate(secs):
 for s,ns in zip(secs,new_secs):
     assert old2new[s[2]]>=ns[2] and old2new[s[3]]<=ns[3],(s[:1],ns[:1])
 # ---- chapters (idb/ch) ---------------------------------------------------
-ct=open('idb/ch_sh13035.js',encoding='utf8').read();pre=ct[:ct.index(',')+1];CH=json.loads(ct[ct.index(',')+1:ct.rindex(')')])
-r=CH['r'];T=CH['t'];C=CH['c']
-def old_chap(row):
-    lo,hi,at=0,len(r)//2-1,-1
-    while lo<=hi:
-        m=(lo+hi)//2
-        if r[2*m]<=row: at=m;lo=m+1
-        else: hi=m-1
-    return -1 if at<0 else r[2*at+1]
-tix={}
-for i,t_ in enumerate(T): tix.setdefault(nl(t_)[:30],i)
-cidx={tuple(c):i for i,c in enumerate(C)}
-chap=[-1]*(N+1);newc=0;unmatched=[]
-for u in units:
-    i=u['id']
-    if u['old']: chap[i]=old_chap(u['rid']);continue
-    c=chap[i-1] if i>1 else -1
-    if u.get('h1'):
-        title=u['title'];T.append(title);C.append([len(T)-1]);c=len(C)-1;newc+=1
-    else:
-        for h in u['heads']:
-            k=tix.get(nl(h)[:30])
-            if k is not None and (k,) in cidx: c=cidx[(k,)]
-            elif nl(h)[:30]: unmatched.append(h[:50])
-    chap[i]=c
-nr=[];prev=None
-for i in range(1,N+1):
-    if chap[i]!=prev: nr+= [i,chap[i]];prev=chap[i]
-CH['r']=nr
-cb=pre+json.dumps(CH,ensure_ascii=False,separators=(',',':'))+');'
-open('idb/ch_sh13035.js','w',encoding='utf8').write(cb)
-print('chapters: new',newc,'headings with no title in the list:',unmatched)
+if os.path.exists('idb/ch_%s.js'%KEY):
+    ct=open('idb/ch_%s.js'%KEY,encoding='utf8').read();pre=ct[:ct.index(',')+1];CH=json.loads(ct[ct.index(',')+1:ct.rindex(')')])
+    r=CH['r'];T=CH['t'];C=CH['c']
+    def old_chap(row):
+        lo,hi,at=0,len(r)//2-1,-1
+        while lo<=hi:
+            m=(lo+hi)//2
+            if r[2*m]<=row: at=m;lo=m+1
+            else: hi=m-1
+        return -1 if at<0 else r[2*at+1]
+    tix={}
+    for i,t_ in enumerate(T): tix.setdefault(nl(t_)[:30],i)
+    cidx={tuple(c):i for i,c in enumerate(C)}
+    chap=[-1]*(N+1);newc=0;unmatched=[]
+    for u in units:
+        i=u['id']
+        if u['old']: chap[i]=old_chap(u['rid']);continue
+        c=chap[i-1] if i>1 else -1
+        if u.get('h1'):
+            title=u['title'];T.append(title);C.append([len(T)-1]);c=len(C)-1;newc+=1
+        else:
+            for h in u['heads']:
+                k=tix.get(nl(h)[:30])
+                if k is not None and (k,) in cidx: c=cidx[(k,)]
+                elif nl(h)[:30]: unmatched.append(h[:50])
+        chap[i]=c
+    nr=[];prev=None
+    for i in range(1,N+1):
+        if chap[i]!=prev: nr+= [i,chap[i]];prev=chap[i]
+    CH['r']=nr
+    cb=pre+json.dumps(CH,ensure_ascii=False,separators=(',',':'))+');'
+    open('idb/ch_%s.js'%KEY,'w',encoding='utf8').write(cb)
+    print('chapters: new',newc,'headings with no title in the list:',unmatched)
+
 # ---- registry --------------------------------------------------------------
 B['sections']=new_secs;B['files']=files_new;B['count']=N;B['an']={'_r':rr}
 nums={i for i,n in pn};B['nn']={str(u['id']):1 for u in units if u['id'] not in nums}
@@ -83,7 +88,7 @@ open('coll/index.js','w',encoding='utf8').write('COLLS('+json.dumps(REG,ensure_a
 # ---- offline.json --------------------------------------------------------------
 o=json.load(open('offline.json',encoding='utf8'));g=[g for g in o['groups'] if g['id']=='c_'+KEY][0]
 keep=[f for f in g['f'] if '/pg/' in f[0]]
-g['f']=[['coll/'+f_,md5(open('coll/'+f_,'rb').read(),10),'coll/'+f_,os.path.getsize('coll/'+f_)] for f_ in (jfn,fn)]+keep;g['b']=sum(f[3] for f in g['f'])
+g['f']=[['coll/'+f_,md5(open('coll/'+f_,'rb').read(),10),'coll/'+f_,os.path.getsize('coll/'+f_)] for f_ in ((jfn,fn) if jfn else (fn,))]+keep;g['b']=sum(f[3] for f in g['f'])
 open('offline.json','w',encoding='utf8').write(json.dumps(o,ensure_ascii=False,separators=(',',':')))
 # ---- word index coll/ix: postings of sh13035 -------------------------------------
 import unicodedata
