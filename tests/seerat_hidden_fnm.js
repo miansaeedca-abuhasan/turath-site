@@ -1,11 +1,11 @@
-// Seerat hidden from the public (founder only), footnote size site-wide, footnote click limited to its own page row (owner 28-11-2026)
+// Seerat Encyclopedia (6 volumes) public since 01-12-2026, footnote size site-wide, footnote click limited to its own page row (owner 28-11-2026)
 const {chromium}=require('playwright');(async()=>{let bad=0;const ok=(c,m)=>{if(!c){bad++;console.log('FAIL',m)}};
 const b=await chromium.launch();
 {const p=await b.newPage({viewport:{width:390,height:844}});await p.addInitScript(()=>{localStorage.ui='ur';localStorage.nosplash='1'});
 await p.goto('http://localhost:8765/index.html#/s/seeratency/1');await p.waitForTimeout(3500);
-ok(await p.evaluate(()=>!document.querySelector('.sr-toc')&&!document.querySelector('.bkitem.sr')),'public visitor: no Seerat Encyclopedia content');
+ok(await p.evaluate(()=>!!document.querySelector('.sr-toc')),'public visitor sees the Seerat Encyclopedia contents (published 01-12-2026)');
 await p.goto('http://localhost:8765/index.html#/sec/seerah');await p.waitForTimeout(2500);
-ok(!(await p.evaluate(()=>document.body.innerText)).includes('سیرت انسائیکلوپیڈیا'),'public: not in Seerah folder');await p.close();}
+ok((await p.evaluate(()=>document.body.innerText)).includes('سیرت انسائیکلوپیڈیا'),'public: listed in Seerah folder');await p.close();}
 {const p=await b.newPage({viewport:{width:390,height:844}});await p.addInitScript(()=>{localStorage.ui='ur';localStorage.nosplash='1';localStorage.tk_founder='{}'});
 await p.goto('http://localhost:8765/index.html#/s/seeratency/1');await p.waitForTimeout(3500);
 await p.evaluate(()=>{document.querySelector('.sr-tg').open=true});await p.waitForTimeout(400);
