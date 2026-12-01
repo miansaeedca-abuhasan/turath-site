@@ -61,7 +61,24 @@ for v in range(1,7):
     pages=[p for p in pages if not (len(cl[p])<12 and re.search('darussalam',' '.join(cl[p]),re.I) and p>5)]   # back covers (publisher ad / ISBN / web address)
     for p in pages:
         L=cl[p];e=P[p]
-        if v==1 and p==3: L=L[:1] if L else L
+        # owner 01-12-2026: vol 1 pp.2-3 (running head, copyright/address) are removed; p.1 loses the publisher lines and is a centred starred cover;
+        # p.4 (credits page) is shown as the owner's picture (installed by hand as vol1_p0004.jpg)
+        if v==1 and p in (2,3): continue
+        # owner 01-12-2026: the JSON breaks many running paragraphs in the middle of a sentence (line wraps) -> join them.
+        # Not joined: headings, verses/vocalised Arabic, list markers, footnote-like lines, short lines, the cover page.
+        if not (v==1 and p<=4):
+            M=[]
+            for l in L:
+                if M:
+                    a=M[-1]
+                    hd=lambda x:x.rstrip().endswith('|') or norm(fixt(x)) in topics or babno(x) or x.startswith(('﴿','«','[','•','■','§')) or re.match(r'^\(?[\d۰-۹]+[\)\-\.۔]',x)
+                    if (len(a)>60 and not re.search(r'[۔\.؟\?!:؛\|\)\]»”“’‘﴾"…]\s*$',a) and not hd(a) and not hd(l)
+                        and len(re.findall('[\u064B-\u0652]',a))<8 and len(re.findall('[\u064B-\u0652]',l))<8 and not a.startswith('﴿')):
+                        M[-1]=a.rstrip()+' '+l.lstrip();continue
+                M.append(l)
+            L=M
+        if v==1 and p==1: L=[l for l in L if not re.search(r'دار\s*السلام|جلد|DARUSSALAM',l,re.I)]
+        if v==1 and p==4: L=['[تصویر]']
         if p==3: L=[l for l in L if 'حقوق' in l][:1]
         sect=None
         if p in opener:
@@ -95,6 +112,8 @@ for v in range(1,7):
         nm='vol%d_p%04d.jpg'%(v,p)
         if IMGSRC and os.path.exists(os.path.join(IMGSRC,nm)): ext['im']=[nm];imgs.add(nm)
         if p in opener: ext['bab']=opener[p]
+        if v==1 and p==1: ext['cov']=1
+        if v==1 and p==4: ext['mp']=1
         if not out and not fn: imgs.discard(nm); continue   # blank page (also ruled note pages)
         rows.append([len(rows)+1,'\n'.join(out),'',ext]);pgv.append(v*100000+p)
     # toc of this volume
