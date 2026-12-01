@@ -58,7 +58,7 @@ def split_para(s):
         if b>=n or b<=last: continue
         rest=s[b:]
         head=rest.split(':',1)[0] if ':' in rest[:140] else ''
-        if not head or _CONT.match(rest) or len(head)>130 or re.search('[۔!؟]',head) or re.match(r'\s*(?:میں|فرمایا|کہا|جب|تو|ہم|تب|یعنی|اور\s+میں)\b',rest): continue
+        if not head or _CONT.match(rest) or len(head)>130 or re.search('[۔!؟]',head) or re.match(r'\s*(?:\((?!\s*امام)|اور\s+کچھ|میں|فرمایا|کہا|جب|تو|ہم|تب|یعنی|اور\s+میں)\b',rest): continue
         if not re.search(_SV,head) and not re.match(r'\s*\(?\s*امام\s+ذہبی',rest): continue
         if len(s[last:a].strip())<25: continue
         out.append(s[last:a].strip());last=b
