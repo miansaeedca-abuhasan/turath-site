@@ -10,6 +10,8 @@ ok(!(await p.evaluate(()=>document.body.innerText)).includes('سیرت انسا�
 await p.goto('http://localhost:8765/index.html#/s/seeratency/1');await p.waitForTimeout(3500);
 await p.evaluate(()=>{document.querySelector('.sr-tg').open=true});await p.waitForTimeout(400);
 const r=await p.evaluate(()=>({toc:!!document.querySelector('.sr-toc .sr-tg'),cols:getComputedStyle(document.querySelector('.sr-tl')).display,first:(document.querySelector('.sr-te')||{}).getAttribute&&document.querySelector('.sr-te').getAttribute('href')}));
+const lt=await p.evaluate(()=>{const h=document.querySelector('.sr-tgh');const m=getComputedStyle(h).backgroundColor.match(/[\d.]+/g).map(Number);const w=document.querySelector('.sr-tgh .saw');const k=/srgb/.test(getComputedStyle(h).backgroundColor)?255:1;return {lum:k*(m[0]+m[1]+m[2])/3,saw:w?getComputedStyle(w).textShadow:'none'}});
+ok(lt.lum>200,'bab card colour is light '+lt.lum);
 ok(r.toc&&r.cols==='grid'&&/#\/s\/seeratency\/n\/\d+/.test(r.first),'founder sees contents, 2 columns, links '+JSON.stringify(r));
 await p.goto('http://localhost:8765/index.html#/s/seeratency/n/'+r.first.split('/').pop());await p.waitForTimeout(2500);
 ok(await p.evaluate(()=>!!document.querySelector('.bkitem.sr')),'contents entry opens its page');
