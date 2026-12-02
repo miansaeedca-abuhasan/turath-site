@@ -20,6 +20,7 @@ html[lang=ur] .tklab{font-family:var(--uhead);font-weight:400;font-size:1rem}
 .trtabs{display:contents}.trlab{font-size:.85rem;color:var(--muted,#888)}
 .trbtn{font:inherit;font-size:.85rem;cursor:pointer;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:transparent;color:var(--accent);padding:.1rem .75rem;border-radius:99px;line-height:1.7}
 .gemnote{font-size:.78rem;color:#b4aea4;margin-top:.4rem}.gemmsg{margin:.3rem 0;color:var(--muted,#888)}.gemmsg.bad{color:#b3261e}
+.chip.static{cursor:default;pointer-events:none}
 .trbtn.on{background:var(--accent);color:#fff}.trbtn.static{cursor:default}
 html[lang=ur] .trbtn,html[lang=ur] .trlab{font-family:var(--uhead);font-weight:400;font-size:1.02rem}
 .ftab::after{content:'▾';font-size:.8em;transition:transform .2s}
@@ -5517,7 +5518,9 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
   const getSel = b => { if (oneTr(b)) return [ui]; if (b.trtabs) return b.langs.filter(l => l !== 'ar');   // a book with translation tabs (Urdu | English): every translation is always there, the reader taps the tab
     let v = null; try { v = JSON.parse(localStorage['csel_' + ui] || 'null'); } catch (e) {}
     if (!Array.isArray(v)) v = ui !== 'ar' && b.langs.includes(ui) ? [ui] : [];
-    return v.filter(l => l !== 'ar' && b.langs.includes(l)); };
+    v = v.filter(l => l !== 'ar' && b.langs.includes(l));
+    if (ui !== 'ar' && b.langs.includes(ui) && !v.includes(ui)) v = [ui, ...v];   /* owner 01-12-2026: the translation in the reader's own language is NEVER switched off (a stored empty choice from another book used to hide every translation) */
+    return v; };
   const getLang = b => { const v = getSel(b); return v.includes(ui) ? ui : (v[0] || null); };
   const getExtras = b => { const p = getLang(b); return getSel(b).filter(l => l !== p); };
   const setSel = v => { try { localStorage['csel_' + ui] = JSON.stringify(v); } catch (e) {} };
@@ -5532,8 +5535,9 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     const box = el('div', {class: 'chips lchips'}), cur = getSel(b);
     if (b.langs.length < 2 || b.trtabs || oneTr(b)) return box;
     box.append(el('span', {class: 'cs lchl'}, (TRL[ui] || TRL.en) + ':'));
-    b.langs.filter(l => l !== 'ar').forEach(l => { const on = cur.includes(l);
-      box.append(el('button', {class: 'chip' + (on ? ' on' : ''), type: 'button', 'aria-pressed': String(on), on: {click: () => { setSel(on ? cur.filter(x => x !== l) : [...cur, l]); redraw(); }}}, (on ? '✓ ' : '') + ((b.trn && (b.trn[l] || (l === 'ur' && b.trn.ur))) || LNAME[l] || l))); });
+    b.langs.filter(l => l !== 'ar').forEach(l => { const on = cur.includes(l), nm = ((b.trn && (b.trn[l] || (l === 'ur' && b.trn.ur))) || LNAME[l] || l);
+      if (l === ui) { box.append(el('span', {class: 'chip on static', 'aria-pressed': 'true'}, '✓ ' + nm)); return; }   /* the reader's own language: always on, not a button */
+      box.append(el('button', {class: 'chip' + (on ? ' on' : ''), type: 'button', 'aria-pressed': String(on), on: {click: () => { setSel(on ? cur.filter(x => x !== l) : [...cur, l]); redraw(); }}}, (on ? '✓ ' : '') + nm)); });
     return box;
   }
   // small tab with the translator's name above a translation: «ترجمہ: name» (book.trn = {lang: name})
