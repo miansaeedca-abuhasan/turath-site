@@ -20,7 +20,8 @@ await p.goto('http://localhost:8765/#/s/tafsirnoor?idx');await p.reload();await 
 await p.click('#hsbtn');await p.waitForSelector('.pgtabs',{timeout:20000});
 const tb=await p.evaluate(()=>document.querySelector('.pgtabs').innerText);ck(/جلد اور صفحہ/.test(tb),name+': jump tab «'+tb.replace(/\n/g,' ')+'»');
 await p.click('.pgtabs button:last-child');await p.waitForFunction(()=>{const i=document.querySelector('.pgin');return i&&i.placeholder},null,{timeout:20000});
-const ins=await p.$$('.pgin');await ins[0].fill('5');await ins[1].fill('30');await p.click('.pgjump .lbtn');
+for(let k=0;k<5;k++){const ins=await p.$$('.pgin');await ins[0].fill('5');await ins[1].fill('30');await p.waitForTimeout(600);if(await p.evaluate(()=>{const b=document.querySelector('.pgjump .lbtn');return b&&!b.disabled}))break;}
+await p.click('.pgjump .lbtn');
 await p.waitForFunction(()=>/#\/s\/tafsirnoor\/n\/\d+/.test(location.hash),null,{timeout:20000}).catch(()=>{});
 const h=await p.evaluate(()=>location.hash);ck(/\/n\/\d+$/.test(h),name+': jump opens a row '+h);
 await p.waitForSelector('.pgno',{timeout:20000}).catch(()=>{});const lb=await p.evaluate(()=>(document.querySelector('.pgno')||{}).innerText||'');ck(/جلد\s*۵/.test(lb)&&/صفحہ\s*۲/.test(lb)&&/۳۰ اس عنوان/.test(await p.evaluate(()=>document.body.innerText)),name+': row of vol 5 p.30 «'+lb.replace(/\n/g,' ')+'»');
