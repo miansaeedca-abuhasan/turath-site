@@ -7,6 +7,13 @@ src=open(D+'/build.py',encoding='utf8').read()
 js=src[src.index("js=r'''")+7:src.index("'''",src.index("js=r'''")+7)]
 d=json.loads(subprocess.check_output(['node','-e',js]));rows=d['rows'];secs=d['secs']
 exec(src[src.index('def norm'):src.index('R_=[]')])
+GL={'u':'علیہ السلام','p':'علیہ السلام','i':'علیہما السلام','o':'علیہم السلام','e':'صلی اللہ علیہ وسلم','t':'رضی اللہ عنہ','y':'رضی اللہ عنہم','w':'رضی اللہ عنہما','r':'رضی اللہ عنہا','g':'رضی اللہ عنہن','a':'رحمہ اللہ','S':'رحمہم اللہ','s':'رحمہ اللہ','q':'علی صاحبہا الصلاۃ والسلام'}
+def glyphs(h):
+    # InPage honorific letters glued to names (owner 02-12-2026); only a lone Latin letter next to Urdu text
+    h=re.sub(r'(?<![A-Za-z])([upioeytwrgaSsq])(?![A-Za-z])',lambda m:' '+GL[m.group(1)]+' ',h)
+    for k,v in {'ؒ':'رحمہ اللہ','ؓ':'رضی اللہ عنہ','ؑ':'علیہ السلام'}.items(): h=h.replace(k,' '+v+' ')
+    h=re.sub(r'\s+',' ',h).strip()
+    return re.sub(r' ([،۔:؛])',r'\1',h)
 os.makedirs('coll/ntoc',exist_ok=True)
 for f in os.listdir('coll/ntoc'):
     if f.startswith('tafsirnoor_'):os.remove('coll/ntoc/'+f)
@@ -15,7 +22,7 @@ for p in range(1,31):
     v=(p+1)//2;a,b=secs[p-1][2],secs[p-1][3]
     R=[r for r in rows if a<=r[0]<=b];Ep=[e for e in ent[v] if e[0]==p];al=align(R,Ep)
     inv={j:R[i][0] for i,j in al.items()}
-    L=[[e[1].strip(),e[2],inv.get(j,0)] for j,e in enumerate(Ep)]
+    L=[[glyphs(e[1]),e[2],inv.get(j,0)] for j,e in enumerate(Ep)]
     tot+=len(L);link+=sum(1 for x in L if x[2])
     body='NOORTOC(%d,%s)'%(p,json.dumps(L,ensure_ascii=False,separators=(',',':')))
     h=hashlib.md5(body.encode()).hexdigest()[:6];fn='tafsirnoor_%d_%s.js'%(p,h)
