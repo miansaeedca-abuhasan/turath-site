@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();
+const p=await(await b.newContext({viewport:{width:412,height:880},deviceScaleFactor:4})).newPage();
+await p.addInitScript(()=>{localStorage.ui='ur';localStorage.newsDay=String(new Date().toDateString())});
+await p.goto('http://localhost:8765/#/quiz');await p.waitForTimeout(2200);await p.evaluate(()=>document.querySelectorAll('.sheetbg').forEach(e=>e.remove()));
+await p.click('.qzwk');await p.waitForTimeout(1000);await p.click('.qzcat');await p.waitForTimeout(1000);await p.click('.qzlv');await p.waitForTimeout(1800);
+const els={k:'.qzopt .qzk',opt:'.qzopt',pill:'.qzcount',box:'.qzbox'};
+const rects=await p.evaluate(()=>[...document.querySelectorAll('.qzk')].map(e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.width,r.height]}).concat([[...document.querySelectorAll('.qzcount')].map(e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.width,r.height]})[0]]));
+console.log(JSON.stringify(rects));
+await p.screenshot({path:process.argv[2]});await b.close()})();

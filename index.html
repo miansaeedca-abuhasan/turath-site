@@ -449,6 +449,7 @@ body.withplayer{padding-bottom:calc(8rem + env(safe-area-inset-bottom,0px))}
 .bnav .navgap{flex:1}.bnav .nico{display:flex}
 .bnav a.navhome .nico{background:var(--accent);color:#fff;border-radius:50%;width:2.6rem;height:2.6rem;align-items:center;justify-content:center;margin-top:-1.1rem;box-shadow:0 2px 8px rgba(12,92,110,.35);border:3px solid var(--card)}
 .bnav a.navhome .nico svg{width:1.4rem;height:1.4rem}
+.bnav a.navhome{overflow:visible}.bnav{overflow:visible}
 #player{position:fixed;left:0;right:0;bottom:calc(3.6rem + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:.1rem;background:var(--bar);color:#fff;padding:.25rem .5rem;box-shadow:0 -2px 10px rgba(0,0,0,.18)}
 #player{transition:transform .35s ease}
 #player.shut{transform:translateX(-105%)}
@@ -886,7 +887,7 @@ a.btn.lbtn.toc,a.btn.lbtn.toc:visited{text-decoration:none;color:var(--accent,#0
 .qzwrap .qzopt{min-height:var(--qzoh,3.3rem);box-sizing:border-box}
 .qzprobe{position:absolute;left:-99999px;top:0;visibility:hidden;pointer-events:none}
 .qzpillw{display:flex;justify-content:center;margin:.2rem 0 -1.15rem;position:relative;z-index:3}
-.qzpillw .qzcount{margin:0;height:3.5rem;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-width:8rem;padding:0 .2rem .25rem;color:#fff;font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;font-weight:700;font-size:1.3rem;line-height:2;word-spacing:.35em;white-space:nowrap;text-shadow:0 2px 3px rgba(0,0,0,.5);border-style:solid;border-width:0 2.72rem;border-image:url(banners/qpill.webp) 0 87 0 87 fill/0 2.72rem 0 2.72rem stretch;background:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
+.qzpillw .qzcount{margin:0;height:3.5rem;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-width:8rem;padding:0 .2rem;color:#fff;font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;font-weight:700;font-size:1.3rem;line-height:2;word-spacing:.35em;white-space:nowrap;text-shadow:0 2px 3px rgba(0,0,0,.5);border-style:solid;border-width:0 2.72rem;border-image:url(banners/qpill.webp) 0 87 0 87 fill/0 2.72rem 0 2.72rem stretch;background:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
 .qzpillw .qzcount:lang(en),.qzpillw .qzcount:lang(fr),.qzpillw .qzcount:lang(bn),.qzpillw .qzcount:lang(hi),.qzpillw .qzcount:lang(gu),.qzpillw .qzcount:lang(ne){font-family:inherit;line-height:1.6;font-size:1.15rem}
 .qzbox{position:relative;z-index:1;border-style:solid;border-width:1.2rem 2.5rem;border-image:url(banners/qbox.webp) 60 128 60 128 fill/1.2rem 2.5rem 1.2rem 2.5rem stretch;padding:.9rem 0 .9rem;color:#17202a}
 .qzbox .qztext{margin:0;font-size:1.2rem;line-height:2.1;text-align:center;color:#17202a}
@@ -895,7 +896,7 @@ a.btn.lbtn.toc,a.btn.lbtn.toc:visited{text-decoration:none;color:var(--accent,#0
 .qzv2 .qzopt::before{content:'';position:absolute;inset:0;inset-inline-start:2rem;z-index:-1;border-style:solid;border-width:.7rem .55rem .7rem 5rem;border-image:url(banners/qopt1.webp) 26 19 26 194 fill/.7rem .55rem .7rem 5rem stretch;transition:filter .2s}
 .qzv2[dir=ltr] .qzopt::before{transform:scaleX(-1)}
 .qzv2 .qzo2::before{border-image-source:url(banners/qopt2.webp)}.qzv2 .qzo3::before{border-image-source:url(banners/qopt3.webp)}.qzv2 .qzo4::before{border-image-source:url(banners/qopt4.webp)}
-.qzv2 .qzopt .qzk{position:absolute;inset-inline-start:-.1rem;top:50%;transform:translateY(-50%);width:4.1rem;height:4.1rem;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.65rem;color:#0f6a3f;line-height:1;padding-bottom:.35rem;box-sizing:border-box;background:url(banners/qring.webp) center/100% 100% no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3));z-index:1}
+.qzv2 .qzopt .qzk{position:absolute;inset-inline-start:-.1rem;top:50%;transform:translateY(-50%);width:4.1rem;height:4.1rem;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.25rem;color:#0f6a3f;line-height:1;padding:0;box-sizing:border-box;--qkdy:0px;background:url(banners/qring.webp) center/100% 100% no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3));z-index:1}
 .qzv2 .qzopt.sel{background:none}.qzv2 .qzopt.sel .qzk{transform:translateY(-50%) scale(1.08);filter:drop-shadow(0 0 6px rgba(232,170,40,.95));color:#a3262e}
 .qzv2 .qzopt.sel::before{filter:drop-shadow(0 0 5px rgba(232,170,40,.95)) saturate(1.15)}
 .qzv2 .qzopt>span:last-child{flex:1}
@@ -9692,6 +9693,34 @@ Object.assign(I.fr, {
           }}}, el('span', {class: 'qzk'}, L().keys[k]), el('span', {}, ...R(o, lang))))))),
         '');   // no Previous / Next buttons: each question is answered once and there is no way back to change it
       scrollTo(0, 0); removeEventListener('resize', onRs); addEventListener('resize', onRs);
+      qzCenter();
+    };
+    /* owner 02-12-2026: the INK of the letters (الف ب ج د), of «سوال نمبر» and of each one-line answer is centred exactly in its ring / plate / bar (fonts differ in baseline and descenders, so the ink is measured, not guessed) */
+    const qzCenter = () => {
+      try {
+        const cv = document.createElement('canvas').getContext('2d');
+        const probe = (T) => { const r = document.createRange(); r.selectNodeContents(T); const rs = [...r.getClientRects()].filter(x => x.width > 0); if (!rs.length) return null;
+          const ln = new Set(rs.map(x => Math.round(x.top / 4))); if (ln.size > 1) return null;   // several lines: left as the layout makes them
+          const m = document.createElement('i'); m.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+          const fl = /flex/.test(getComputedStyle(T).display), w = fl ? document.createElement('span') : T;   // inside a flex box the probe would be a flex item, not on the text baseline
+          if (fl) { while (T.firstChild) w.appendChild(T.firstChild); T.appendChild(w); }
+          w.insertBefore(m, w.firstChild); const base = m.getBoundingClientRect().bottom; m.remove();
+          if (fl) { while (w.firstChild) T.insertBefore(w.firstChild, w); w.remove(); }
+          const cs = getComputedStyle(T); cv.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; cv.textAlign = 'left'; cv.direction = 'ltr';
+          const mt = cv.measureText(T.textContent.replace(/\s+/g, ' ').trim());
+          const left = Math.min(...rs.map(x => x.left)), right = Math.max(...rs.map(x => x.right));
+          return {cy: base + (mt.actualBoundingBoxDescent - mt.actualBoundingBoxAscent) / 2, cx: (left + right) / 2, mt}; };
+        const fix = (T, box, horiz) => {
+          T.style.paddingTop = T.style.paddingBottom = T.style.paddingLeft = T.style.paddingRight = '';
+          const pr = probe(T); if (!pr) return; const b = box.getBoundingClientRect();
+          const dy = (b.top + b.height / 2) - pr.cy; if (Math.abs(dy) > 0.2) { if (dy > 0) T.style.paddingTop = (2 * dy) + 'px'; else T.style.paddingBottom = (-2 * dy) + 'px'; }
+          if (horiz) { const cs = getComputedStyle(T), inkc = pr.cx; /* glyph ink box vs advance box */
+            const abl = pr.mt.actualBoundingBoxLeft, abr = pr.mt.actualBoundingBoxRight, adv = pr.mt.width, inkMid = (abr - abl) / 2, advMid = adv / 2;
+            const dx = (b.left + b.width / 2) - (inkc + (inkMid - advMid)); if (Math.abs(dx) > 0.2) { if (dx > 0) T.style.paddingLeft = (2 * dx) + 'px'; else T.style.paddingRight = (-2 * dx) + 'px'; } } };
+        document.querySelectorAll('.qzv2 .qzopt').forEach(o => { const k = o.querySelector('.qzk'), t = o.querySelector('span:last-child'); if (k) fix(k, k, true);
+          if (t) { t.style.position = 'relative'; t.style.top = ''; const pr = probe(t); if (pr) { const b = o.getBoundingClientRect(); t.style.top = ((b.top + b.height / 2) - pr.cy) + 'px'; } } });
+        const pill = document.querySelector('.qzv2 .qzcount'); if (pill) fix(pill, pill, false);
+      } catch (e) {}
     };
     const finish = () => {
       const score = items.reduce((a, it, k) => a + (ans[k] === it.right ? 1 : 0), 0), st = store(w, c), prev = st[lv - 1], old = st[lv];
