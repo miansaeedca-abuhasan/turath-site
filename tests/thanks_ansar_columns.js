@@ -3,7 +3,7 @@ const {chromium}=require('playwright');let bad=0;const ck=(c,m)=>{if(!c){bad++;c
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:412,height:900}});
 await p.goto('http://localhost:8765/thanks.html');
 const r=await p.evaluate(()=>[...document.querySelectorAll('ol.bk')].map(o=>{const l=[...o.children];const xs=l.map(x=>Math.round(x.getBoundingClientRect().left));const u=[...new Set(xs)];return {n:l.length,cols:u.length}}));
-ck(r.length===3,'3 lists');r.forEach(x=>{ck(x.n===20,'20 books '+x.n);ck(x.cols===2,'2 aligned columns '+x.cols)});
+ck(r.length===3,'3 lists');r.forEach(x=>{ck(x.n===25,'25 books '+x.n);ck(x.cols===2,'2 aligned columns '+x.cols)});
 const ur=await p.evaluate(()=>[...document.querySelector('section.ur ol.bk').children].map(x=>x.textContent));
 ck(ur.every(x=>/ \(اردو\)$/.test(x)&&!/ترجمہ/.test(x)&&!/[يكة]/.test(x)),'urdu list: (اردو) once, no Arabic letters '+ur.filter(x=>!/ \(اردو\)$/.test(x)||/[يكة]/.test(x)));
 ck(!ur.some(x=>/اطراف/.test(x)),'no fahras');
