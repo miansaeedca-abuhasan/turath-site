@@ -3,7 +3,7 @@
 # Usage: bash tools/check.sh   (stops at the first failure and says which test broke)
 cd "$(dirname "$0")/.."
 curl -s -o /dev/null http://localhost:8765/ || { (python3 -m http.server 8765 >/dev/null 2>&1 &); sleep 1; }
-CORE="translation_never_off anwar_masabih_full anwar_muqaddima_urdu noor_intro_fix noor_para_toc noor_page_numbers contents_cards_ur list_back_scroll back_closes_top_layer note_sheet_back old_safari_no_lookbehind book_order_23nov book_order_rules one_work_one_row_1127 tafsir_verses_noor_lines sahih_jami_albani humaydi_tabs_ui fix_unnumbered_books seerat_encyclopedia_full no_mixed_language home_tile_order home_button_not_clipped quiz_centered quiz_design quiz_uniform_size thanks_ansar_all_books"
+CORE="translation_never_off anwar_masabih_full anwar_muqaddima_urdu noor_intro_fix noor_para_toc noor_page_numbers contents_cards_ur list_back_scroll back_closes_top_layer note_sheet_back old_safari_no_lookbehind book_order_23nov book_order_rules one_work_one_row_1127 tafsir_verses_noor_lines sahih_jami_albani humaydi_tabs_ui fix_unnumbered_books seerat_encyclopedia_full no_mixed_language home_tile_order home_button_not_clipped quiz_centered quiz_design quiz_uniform_size thanks_ansar_all_books mishkat_urdu_second_translation"
 bad=0
 for t in $CORE; do
   [ -f tests/$t.js ] || continue
