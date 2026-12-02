@@ -1,6 +1,6 @@
-"""Mishkat al-Masabih — second (Urdu) translation, vol 1 + vol 3 (owner 02-12-2026).
+"""Mishkat al-Masabih — second (Urdu) translation, vol 1 + 2 + 3 (owner 02-12-2026).
 Translator Abu Anas Muhammad Sarwar Gohar, takhrij/tahqiq Hafiz Zubair Ali Zai, Maktaba Islamiyya Lahore.
-Usage: python3 tools/addbook/mishkat_ur/build.py <Vol1.json> <Vol3.json>  (then tools/rehash.py, bump sw.js)
+Usage: python3 tools/addbook/mishkat_ur/build.py <Vol1.json> <Vol2.json> <Vol3.json>  (then tools/rehash.py, bump sw.js)
 The site's Arabic Mishkat (source ohd, 5306 rows, ids 1..5306) is NOT renumbered: every new hadith is matched to an existing row by its
 Arabic text (3-word shingles, restricted to the same kitab; one new hadith <-> one row; ties by score) and its Urdu + takhrij are written
 as the `ur` rows of that id. Hadith without a row (kitab al-Adab 527, kitab ar-Riqaq 224 are not in the site's Arabic at all; others are
@@ -22,13 +22,13 @@ def grams(x,n=3):
     w=x.split();return set(' '.join(w[i:i+n]) for i in range(max(1,len(w)-n+1)))
 AG=[grams(norm(r[1])) for r in ar]
 N=[]
-for f in sys.argv[1:3]:
+for f in sys.argv[1:4]:
     d=json.load(open(f,encoding='utf8'))
     for k in d['kutub']:
         for b in k['abwab']:
             for h in b['hadiths']:N.append((k['name'],h))
 # kitab -> row range (0-based) in the site's Mishkat
-RG=[('مقدمہ',0,0),('الايمان|الإيمان',1,187),('العلم',188,261),('الطهار',262,519),('الصلو|الصلا',520,1440),('الجنائز',1441,1683),('الزكو|الزكا',1684,1863),('الصوم',1864,2011),('فضايل القران|فضائل القرآن|فضائل القران|فَضَائِلِ الْقُرْآنِ',2012,2123),('الفتن',4431,4571),('أحوال القيامة|احوال القيامة|أَحْوَالِ',4572,4778),('الفضائل والشمائل|الْفَضَائِلِ',4779,5305)]
+RG=[('مقدمہ',0,0),('الايمان|الإيمان',1,187),('العلم',188,261),('الطهار',262,519),('الصلو|الصلا',520,1440),('الجنائز',1441,1683),('الزكو|الزكا',1684,1863),('الصوم',1864,2011),('فضايل القران|فضائل القرآن|فضائل القران|فَضَائِلِ الْقُرْآنِ',2012,2123),('الدعوات',2124,2395),('المناسك',2396,2641),('البيوع',2642,2915),('الفر[اآ]ئض',2916,2952),('النكاح',2953,3245),('العتق',3246,3308),('القصاص',3309,3408),('الحدود',3409,3502),('الإمارة|الامارة',3503,3623),('الجهاد',3624,3896),('الصيد',3897,3989),('الأطعمة|الاطعمة',3990,4124),('اللباس',4125,4322),('الطب',4323,4410),('الرؤيا|الرويا',4411,4430),('الفتن',4431,4571),('أحوال القيامة|احوال القيامة|أَحْوَالِ',4572,4778),('الفضائل والشمائل|الْفَضَائِلِ',4779,5305)]
 def rng(name):
     n=re.sub(r'[ً-ٰٟ]','',name)
     for pat,a,b in RG:
@@ -97,7 +97,7 @@ o=json.load(open('offline.json'));g=[x for x in o['groups'] if x['id']=='c_'+KEY
 g['f']=[x for x in g['f'] if '_ur_' not in x[0]]+[['coll/'+n,h,'coll/'+n,sz] for a,b,n,sz,h in files];g['b']=sum(x[3] for x in g['f'])
 json.dump(o,open('offline.json','w'),ensure_ascii=False,separators=(',',':'))
 un=[i for i in range(len(N)) if i not in mp]
-rep=['Mishkat Urdu (Abu Anas Muhammad Sarwar Gohar) vol 1 + 3: %d hadith in the files, %d matched to a site row, %d not matched'%(len(N),len(mp),len(un))]
+rep=['Mishkat Urdu (Abu Anas Muhammad Sarwar Gohar) vol 1 + 2 + 3: %d hadith in the files, %d matched to a site row, %d not matched'%(len(N),len(mp),len(un))]
 c=collections.Counter(N[i][0].split()[0]+' '+N[i][0].split()[1] if len(N[i][0].split())>1 else N[i][0] for i in un);rep+=['  %s: %d'%x for x in c.items()]
 rep+=['unmatched numbers (printed numbers of the new edition):']+[' '.join(str(N[i][1]['number']) for i in un[a:a+25]) for a in range(0,len(un),25)]
 open('tools/addbook/mishkat_ur/report.txt','w',encoding='utf8').write('\n'.join(rep))
