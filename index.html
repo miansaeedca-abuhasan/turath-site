@@ -5861,7 +5861,24 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       if (tkNum) { const kl = xf.k.split('\n').map(t => t.replace(/^\s*\(\d+\)\s*/, '')).filter(t => t.trim()); if (d.grade && kl.length) { kl[0] = String(d.grade).replace(/\s*\n\s*/g, ' ').replace(/[:：]\s*$/, '') + ': ' + kl[0]; if (gEl) gEl.remove(); }
         bx().append(tkRow(kl.map((t, i) => i === 0 && d.grade ? tint(paraEl(t, lang), d.grade) : paraEl(t, lang)), lang, b)); }
       const noTk = t => tkNum ? t.replace(new RegExp('\\s*\\(' + tkNum + '\\)\\s*$'), '') : t;
-      if (xf && !Array.isArray(xf) && xf.u2 && b.trn2) {
+      if (b.eds && xf && !Array.isArray(xf) && xf.ed) {
+        // several Urdu editions of one book (Mishkat: Gohar / Sadiq Khalil / Bastawi): a tab for each edition that HAS this hadith (owner 03-12-2026)
+        const nmOf = o => o ? shortTr(o[ui] || o.ur || '') : '', pbOf = o => o ? (o[ui] || o.ur || '') : '';
+        const SP = xf.ed.split('').map((ch, i) => { const e = b.eds.find(z => z.id === ch) || b.eds[0], oo = (xf.o || {})[ch] || [];
+          return {id: ch, text: i === 0 ? d.content.translation[lang][0] : (oo[0] || ''), w: i === 0 ? xf.e : oo[1], nm: nmOf(e.trn), pb: pbOf(e.pub)}; }).filter(p => p.text);
+        let pref = ''; try { pref = localStorage['mkpub_' + b.key] || localStorage['trtab_' + b.key] || ''; } catch (e) {}
+        const cur0 = SP.some(p => p.id === pref) ? pref : SP[0].id, wrap = el('div', {class: 'trwrap'}), bar = el('span', {class: 'trtabs', role: 'tablist'}), box = el('div', {class: 'trbox'}), pan = {}, btn = {};
+        const show = id => { SP.forEach(p => { pan[p.id].hidden = p.id !== id; btn[p.id].classList.toggle('on', p.id === id); btn[p.id].setAttribute('aria-selected', String(p.id === id)); }); };
+        wrap._show = show;
+        SP.forEach(p => { const pn = el('section', {class: 'trpanel ' + p.id, lang, dir: DIR(lang), hidden: ''});
+          pn.append(el('div', {class: 'tr'}, ...p.text.split('\n').filter(t => t.trim()).map(t => paraEl(t, lang))));
+          if (p.w) pn.append(...foldTabs(b, n, [{k: 'e', label: T('pExpl'), by: p.nm ? (({ur: 'مترجم', ar: 'المترجم', en: 'Translator'})[ui] || 'Translator') + ': ' + p.nm : '', nodes: p.w.replace(/^وضاحت\s*[:：]?\s*/, '').split('\n').filter(t => t.trim()).map(t => paraEl(t, lang)), lang}]));
+          if (p.pb) pn.append(el('p', {class: 'cs pubnote', lang: ui === 'ar' ? 'ar' : ui, dir: DIR(ui)}, (({ur: 'ناشر', ar: 'الناشر', en: 'Publisher'})[ui] || 'Publisher') + ': ' + p.pb));
+          pan[p.id] = pn; box.append(pn);
+          btn[p.id] = el('button', {class: 'trbtn ' + p.id, type: 'button', role: 'tab', lang, on: {click: () => { try { localStorage['trtab_' + b.key] = p.id; } catch (e) {} document.querySelectorAll('.trwrap').forEach(w => w._show && w._show(p.id)); }}}, p.nm || LNAME[lang] || lang);
+          bar.append(btn[p.id]); });
+        wrap.append(el('div', {class: 'trrow'}, el('span', {class: 'trlab'}, T('pTr') + (SP.length === 1 ? ': ' + SP[0].nm : ' :')), SP.length > 1 ? bar : ''), box); bx().append(wrap); show(cur0); addExtras();
+      } else if (xf && !Array.isArray(xf) && xf.u2 && b.trn2) {
         // a second Urdu translation of the same book (its own translator, with his notes): two tabs, the choice is kept for the other hadith
         const nmOf = o => o ? shortTr(o[ui] || o.ur || '') : '', SP = [{id: lang, text: d.content.translation[lang][0], nm: nmOf(b.trn), f: null}, {id: 'u2', text: xf.u2, nm: nmOf(b.trn2), f: xf.f2}];
         let pref = ''; try { pref = localStorage['trtab_' + b.key] || ''; } catch (e) {}
@@ -6598,6 +6615,12 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     const ar = arRows(); if (ar.length) bx.append(el('details', {class: 'sbio-arab'}, el('summary', {}, {ur: 'عربی متن (ماخذ کی عبارتیں)', en: 'Arabic text of the sources'}[ui] || 'Arabic text of the sources'), ...ar));
     return bx;
   }
+  // publisher choice of a book with several Urdu editions (b.eds): '' = all, else the edition id (owner 03-12-2026)
+  const pubSel = b => { try { return localStorage['mkpub_' + b.key] || ''; } catch (e) { return ''; } };
+  const hidePub = (b, lang, n) => { if (!b.eds || lang !== 'ur') return false; const p = pubSel(b); if (!p) return false; const r = row(b, 'ur', n), ed = (r && r[3] && !Array.isArray(r[3]) && r[3].ed) || 'g'; return !r || ed.indexOf(p) < 0; };
+  const pubBar = (b, lang, rr) => { if (!b.eds || lang !== 'ur') return ''; const cur = pubSel(b), L = {ur: ['ناشر', 'تمام'], ar: ['الناشر', 'الكل'], en: ['Publisher', 'All']}[ui] || ['Publisher', 'All'];
+    const opts = [['', L[1]]].concat(b.eds.map(e => [e.id, e.pub[ui] || e.pub.ur || e.pub.en]));
+    return el('div', {class: 'trrow pubbar'}, el('span', {class: 'trlab'}, L[0] + ' :'), el('span', {class: 'trtabs', role: 'tablist'}, ...opts.map(([id, t]) => el('button', {class: 'trbtn' + (cur === id ? ' on' : ''), type: 'button', role: 'tab', 'aria-selected': String(cur === id), on: {click: () => { try { localStorage['mkpub_' + b.key] = id; } catch (e) {} rr(); }}}, t)))); };
   async function showSection(b, no) {
     const s = b.sections.find(x => String(x[0]) === String(no)), box = $('#list'); box.replaceChildren(); await needChap(b);
     if (!s) {   // a remembered / old link to a chapter number the book (as registered now) does not have: open the book's first chapter instead of a dead end
@@ -6614,6 +6637,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     // a section may show a range of another book (سیر: the Khulafa' and the ten from Fazail as-Sahaba)
     const B = (s[5] && s[5].src && bookOf(s[5].src)) || b, lang = getLang(B);
     const PROSE = !!B.prose;
+    box.append(pubBar(B, lang, () => showSection(b, no)));
     box.append(B.langs.filter(x => x !== 'ar').length > 1 ? langChips(B, () => showSection(b, no)) : '', PROSE || s[2] > s[3] || (b.key === 'siyar' && !(s[5] && s[5].src)) ? '' : el('p', {class: 'cs'}, RNG(B)(s[2], s[3])));
     // books to read like a book: only the Urdu translation, one hadith after the other (Seerah, Fada'il as-Sahabah, Fitan)
     const BKK = ['seerah', 'fazail', 'fitan', 'adabaali'].includes(B.key) && B.langs.some(x => x !== 'ar'), BL = lang && B.langs.includes(lang) ? lang : TD_KEYS.test(B.key) ? B.langs[0] : 'ur';
@@ -6648,7 +6672,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
         for (let n = at; n <= to; n++) {
           if (BKM) { const ur = row(B, BL, n); if (ur && ur[1]) { if (!PROSE && !hd) { hd = true; if (s[4]) list.append(el('div', {class: 'babbox ar', lang: 'ar', dir: 'rtl'}, s[4])); if (s[1] && s[1] !== s[4] && !/^[A-Za-z]/.test(s[1])) list.append(el('div', {class: 'babtr', lang: 'ur', dir: 'rtl'}, s[1])); }
             list.append(B.key === 'seeratency' ? seerItem(ur, n, {fn: proseFn, box: proseFnBox, pg: () => B.pg && pgLabel(B, n)}) : TD_KEYS.test(B.key) ? tadItem(ur, n, BL) : B.key === 'qenc' && BL === 'ur' ? qencItem(ur, n) : B.key === 'qencen' ? qencEnItem(ur, n) : el('div', {class: 'bkitem' + (HB_CAT[B.key] === 5 ? ' tfq' : ''), lang: BL, dir: DIR(BL)}, PROSE ? (B.pg && pgLabel(B, n) || '') : el('span', {class: 'bkn'}, fmtN(n)), ...ur[1].split('\n').filter(x => x.trim()).map(x => proseFn(B.key === 'andulusur' ? tzkP(paraEl(x, BL)) : paraEl(x, BL), ur)), ...proseFnBox(ur, BL))); got++; } }
-          else if (row(B, 'ar', n)) { window.__SECV = true; try { list.append(card(B, n, lang)); } finally { window.__SECV = false; } got++; } }
+          else if (row(B, 'ar', n) && !hidePub(B, lang, n)) { window.__SECV = true; try { list.append(card(B, n, lang)); } finally { window.__SECV = false; } got++; } }
         at = to + 1;
       }
       if (at > s[3]) more.remove();
@@ -6681,7 +6705,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     const lang = getLang(b); await needRange(b, 'ar', n, n); if (lang) await needRange(b, lang, n, n); await needChap(b);
     const s = b.sections.find(x => !(x[5] && x[5].src) && x[2] <= n && n <= x[3]);
     bar(bname(b), T(b.key === 'shadharat' ? 'cNasNo' : b.key === 'siyar' ? 'cParaNo' : 'hadith')(fmtN(n)), true);
-    box.append(langChips(b, () => showOne(b, n)));
+    box.append(langChips(b, () => showOne(b, n)), pubBar(b, lang, () => showOne(b, n)));
     if (s) box.append(el('a', {class: 'grp', href: '#/s/' + b.key + '/' + s[0], dir: 'auto'}, ...ttl(fmtN(secNo(b, s)) + '. ' + secT(b, s))));
     const own = b.key === 'shadharat' || b.key === 'siyar';
     const pager = () => { const a = Math.max(1, Math.min(n - 2, b.count - 4)), z = Math.min(b.count, a + 4), r = el('div', {class: 'hpg'});
