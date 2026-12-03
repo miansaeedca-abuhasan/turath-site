@@ -24,8 +24,11 @@ if __name__=='__main__':
 def locate(segs_,n=40):
     """pages (juz,page) of every sentence of a row, scanning forward from the page where the row starts"""
     P=load();k0=N(segs_[0])[:n];cur=None
-    for i,p in enumerate(P):
-        if k0 in p[2]: cur=i;break
+    for nn in (n,30,25):
+        k0=N(segs_[0])[:nn]
+        for i,p in enumerate(P):
+            if k0 in p[2]: cur=i;break
+        if cur is not None: break
     if cur is None: raise SystemExit('row start not found')
     out=[]
     for s in segs_:
