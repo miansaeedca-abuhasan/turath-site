@@ -14,14 +14,5 @@ ck(E&&E.count===6273&&E.sections.length===294&&E.sections[0][2]===1&&E.sections[
 ck(E.showpub&&/بستوی/.test(E.trn.ur)&&/قدوسیہ/.test(E.pub.ur),'translator, publisher');ck(E.heads.length===31&&E.vols.length===5,'31 kitabs, 5 volumes');ck(ur.filter(r=>r[3]&&r[3].k).length>5000,'takhrij present');ck(!ar.some(r=>r[0]!==2139&&r[0]!==3329&&/[پچگ]|\b(لوگ|چاند|پروردگار|مانگتا)\b/.test(r[1])),'no Urdu glosses in Arabic');
 ck(A.indexOf(E)>=A.length-3,'among the newest books at the end (owner 26-11-2026)');
 ck(/anwarmasabihur":13/.test(fs.readFileSync('index.html','utf8')),'HB_CAT');
-ck(/anwarmasabihur/.test(fs.readFileSync('news.json','utf8')),'announced in card 20261201b');
-(async()=>{const b=await chromium.launch();
-for(const [name,o] of [['phone',{...devices['Pixel 5']}],['desktop',{viewport:{width:1280,height:900}}]]){
-const c=await b.newContext({...o,serviceWorkers:'block'});const p=await c.newPage();
-await p.addInitScript(()=>{try{localStorage.setItem('newsSeen','20261201b');localStorage.setItem('ui','ur')}catch(e){}});
-const open=async(h,re)=>{await p.goto('http://localhost:8765/#'+h);await p.reload();await p.waitForFunction(r=>new RegExp(r).test(document.body.innerText),re,{timeout:40000}).catch(()=>{});return p.evaluate(()=>document.body.innerText)};
-let t=await open('/s/anwarmasabihur/n/1','نیتوں');
-ck(/نیتوں/.test(t),name+': hadith 1 opens');
-t=await open('/s/anwarmasabihur/n/6273','6273');ck(/6273/.test(t),name+': hadith 6273 opens');
-await c.close()}
-await b.close();if(bad)process.exit(1);console.log('PASS anwar_masabih_full')})();
+ck(/GONE=\['anwarmasabihur'\]/.test(fs.readFileSync('index.html','utf8')),'no separate row: hidden, it lives inside Mishkat (owner 03-12-2026)');
+if(bad)process.exit(1);console.log('PASS anwar_masabih_full');

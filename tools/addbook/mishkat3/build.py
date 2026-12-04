@@ -107,9 +107,13 @@ for i,j in gmp.items():
     put(ar[j][0],'g',tx,str(h.get('sharh','')).strip(),h['takhrij'].strip())
 for i,j in smp.items():
     if SK[i]['ur'].strip():put(ar[j][0],'s',quotes(SK[i]['ur']),SK[i]['w'])
+def bx(r):
+    x=r[3] if len(r)>3 and isinstance(r[3],dict) else {}
+    return str(x.get('e','')).strip(),str(x.get('k','')).strip()
 for i,j in bmp.items():
     r=bur.get(bar[i][0])
-    if r and r[1].strip():put(ar[j][0],'b',BN_(r[1]))
+    if r and r[1].strip():
+        e_,k_=bx(r);put(ar[j][0],'b',BN_(r[1]),e_,k_)
 # ---------------- Adab / Riqaq (not in the site's Arabic) -> new rows
 def isnew(k):return bool(re.search(r'آداب|الآداب|الْآدَابِ|رقاق|الرِّقَاقِ',re.sub(r'[ً-ٰٟ]','',k)) or re.search(r'آداب|رقاق',k))
 newG=[i for i,(k,h) in enumerate(G) if i not in gmp and isnew(k)]
@@ -163,7 +167,9 @@ for i in newG:
     num=int(str(h['number']).translate(D));tx=quotes(h['urdu'].strip())
     ED[nid]={'g':[tx,str(h.get('sharh','')).strip(),h['takhrij'].strip()]}
     if i in SKnew and SK[SKnew[i]]['ur'].strip():ED[nid]['s']=[quotes(SK[SKnew[i]]['ur']),SK[SKnew[i]]['w'],'']
-    if i in BN and BN[i][1].strip():ED[nid]['b']=[BN_(BN[i][1]),'','']
+    if i in BN:
+        ru=bur.get(BN[i][0])      # the URDU row of that Anwar hadith (the old code took the Arabic row by mistake)
+        if ru and ru[1].strip():e_,k_=bx(ru);ED[nid]['b']=[BN_(ru[1]),e_,k_]
     newar.append([nid,h['arabic'].strip()]);newan.append((nid,num))
     nid+=1
 last=nid-1
@@ -181,8 +187,9 @@ for i in sorted(ED):
     if len(eds)>1 or eds[0]!='g':ex['ed']=''.join(eds)
     if 'g' in d and d['g'][2]:ex['k']=d['g'][2]
     if f[1]:ex['e']=f[1]
+    if eds[0]=='b' and d['b'][2]:ex['kb']=d['b'][2]       # Bastawi's own takhrij when his edition stands first
     if len(eds)>1:
-        ex['o']={c:([d[c][0],d[c][1]] if d[c][1] else [d[c][0]]) for c in eds[1:]}
+        ex['o']={c:([d[c][0],d[c][1],d[c][2]] if (d[c][1] or d[c][2]) and c=='b' and d[c][2] else ([d[c][0],d[c][1]] if d[c][1] else [d[c][0]])) for c in eds[1:]}
     rows.append([i,f[0],"",ex] if ex else [i,f[0]])
 ids=[r[0] for r in rows];assert len(set(ids))==len(ids)
 def writefiles(prefix,lang,rs,limit):

@@ -17,6 +17,13 @@ ck(tabs>=3,'first hadith has translator tabs '+tabs);
 ck(await p.$$eval('.pubbar button',e=>e.length)===4,'publisher bar: all + 3');
 const t=await p.evaluate(()=>[...document.querySelectorAll('.trwrap')][0].innerText);
 ck(/گوہر/.test(t)&&/صادق خلیل/.test(t)&&/بستوی/.test(t),'three translator names');
+// owner 03-12-2026 (second pass): 3 translator tabs + English as the 4th, no language chips on top, no English grade under the Arabic, no Arabic sharh box, no separate Anwar row
+ck(await p.$$eval('.trwrap .trtabs button',e=>e.length)>=4,'English is the 4th translation tab');
+ck(await p.$$eval('.lchips .chip',e=>e.length)===0,'no translator/language chips on top of the Mishkat page');
+const vis=await p.evaluate(()=>[...document.querySelectorAll('#list')].map(x=>x.innerText).join('\n'));
+ck(!/درجہ\s*[:：]?\s*Sah/.test(vis)&&!/Zubair `Aliza/.test(await p.evaluate(()=>[...document.querySelectorAll('#list article > .mt, #list article > p.cs')].map(x=>x.innerText).join('|'))),'no English grade under the Arabic');
+ck(await p.$$eval('#list .shbox, #list .shr, #list [class*=shurooh]',e=>e.length)===0&&!/شروح\s*\(/.test(vis),'no Arabic sharh box in the Urdu Mishkat');
+ck(await p.$$eval('.trpanel.g .tkrow',e=>e.length)>10,'Gohar takhrij shown inside his tab');
 // choose Sadiq Khalil: the first card opens on his tab
 await p.evaluate(()=>[...document.querySelectorAll('.pubbar button')][2].click());await p.waitForTimeout(3500);
 const on=await p.$eval('.trwrap .trtabs button.on',e=>e.textContent);ck(/صادق/.test(on),'publisher choice opens that edition: '+on);
