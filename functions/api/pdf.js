@@ -49,7 +49,21 @@ const FILES = [
   'QuranEHakeemEncyclopedia/Quran E Hakeem Encyclopedia By Dr. Zulfiqar Kazim.pdf',
   'Besturdubooks317/ANBIYA-KIRAM-ENCYCLOPEDIA.pdf',
   'Besturdubooks217/SAHABA-KIRAAM-ENCYCLOPEDIA.pdf',
-  'Besturdubooks317/AZWAJ-E-MUTAHHARAT-O-SAHABIYAAT-ENCYCLOPEDIA.pdf'
+  'Besturdubooks317/AZWAJ-E-MUTAHHARAT-O-SAHABIYAAT-ENCYCLOPEDIA.pdf',
+  '8Watermark',
+  '20220613_20220613_2145',
+  '20220613_20220613_2150',
+  '20220613_20220613_2136',
+  '20220613_20220613_2130',
+  '20220613_20220613_2133',
+  'muahidaat-e-nabwi-ka-fiqhi-mutalia',
+  'sahaabiyat-ki-muasharti-sargarmiyan',
+  '20210411_20210411_1322',
+  '20210301_20210301_2053',
+  'mushtaqkhan_20190527_2354',
+  'mushtaqkhan_20190527',
+  'mushtaqkhan_20190120',
+  'mushtaqkhan_201901'
 ];
 const COPY = ['content-length', 'content-range', 'accept-ranges', 'etag', 'last-modified'];
 export async function onRequest({request}) {
