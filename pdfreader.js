@@ -89,7 +89,7 @@
       p.d.addEventListener('pointermove', e => {
         if (e.pointerId !== id) return; if (ers) { erase(e); return; } if (!it) return;
         const [fx, fy] = pos(e); if (it.t === 'p') it.pts.push([fx, fy]); else { it.c2 = fx; it.d = fy; }
-        p.s.lastChild.remove(); p.s.append(itemEl(it, p.d.offsetWidth, p.d.offsetHeight));
+        if (p.s.lastChild) p.s.lastChild.remove(); p.s.append(itemEl(it, p.d.offsetWidth, p.d.offsetHeight));
       });
       const up = e => {
         if (e.pointerId !== id) return; id = null; if (ers) { ers = false; return; } if (!it) return;
@@ -170,7 +170,7 @@
       const task = lib.getDocument({url: T.url, isEvalSupported: false, disableAutoFetch: true, wasmUrl: 'pdfjs/wasm/', useSystemFonts: false});
       pdf = await task.promise; if (dead) return;
       total = pdf.numPages; try { const f = await pdf.getPage(1); const v = f.getViewport({scale: 1}); ratio = v.height / v.width; } catch (e) {}
-      msg.remove(); info.textContent = '1 / ' + total;
+      if (msg) msg.remove(); info.textContent = '1 / ' + total;
       for (let i = 1; i <= total; i++) { const d = el('div', {class: 'pdfp'}); const p = {i, d, r: ratio, c: null, on: false, v: 0, s: document.createElementNS('http://www.w3.org/2000/svg', 'svg'), t: null}; p.s.setAttribute('class', 'pdfann'); d.append(p.s); d.__p = p; size(p); bindDraw(p); pages.push(p); wrap.append(d); }
       place(Math.min(total, Math.max(1, +saved.p || 1)), +saved.f || 0); watch(); remember();
     } catch (e) {
