@@ -569,6 +569,8 @@ body.withplayer .resume.float{display:none}
 .grpbox>summary::-webkit-details-marker{display:none}.grpbox[open]>summary{background:var(--wash)}
 .grpbox .gt{display:block;font:600 1.15rem/2 var(--urdu);color:var(--accent)}.grpbox summary .ca{font-size:1.1rem;color:var(--ink)}
 .grpbox>.srow2{box-shadow:none;border-radius:0;margin:0;border-top:1px solid var(--line)}
+.arw>summary{position:relative;padding-inline-end:2.4rem}.arw>summary::after{content:'';position:absolute;inset-inline-end:1rem;top:50%;width:.55rem;height:.55rem;border:solid var(--accent);border-width:0 2.5px 2.5px 0;transform:translateY(-70%) rotate(45deg);transition:transform .2s}.arw[open]>summary::after{transform:translateY(-25%) rotate(225deg)}
+.sy-tabs{margin:.5rem 0}.sy-pill{min-width:5.2rem}.sy-tb{display:inline-flex;flex-direction:column;align-items:center;line-height:1.5;padding:.3rem .8rem}.sy-t2{font-size:.72em;opacity:.8}.sy-pill.on{background:#2f86c8;color:#fff}.sy-panel{margin:.4rem 0 1rem}.sy-panel .srow2{margin:.4rem 0}.sy-box>.srow2.pcard{margin:.45rem .6rem}
 .bcover{display:block;width:min(260px,70%);height:auto;margin:.4rem auto 1rem;border-radius:10px;box-shadow:var(--shadow)}
 .hbgrp .ca{font-size:1.15rem;color:var(--ink)}.srow2 .ca{font-size:1.2rem;color:var(--ink);opacity:.85}
 .intro summary{cursor:pointer;font-weight:600;color:var(--accent)}.intro p{margin:.6rem 0}
@@ -6064,7 +6066,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     const box = $('#list'); box.replaceChildren(); await needChap(b);
     if (b.asx) return asabahFront(b, box);
     const OURS = !b.prose && b.grp === 'ar' && !Object.keys(b.an || {}).length;   // no printed numbers kept for this book: the hadith are numbered by this site
-    bar(bname(b), (subOf(b) ? subOf(b) + ' — ' : '') + (b.showpub && b.pub ? (b.pub[ui] || (ui === 'ar' ? b.pub.ar : b.pub.en || b.pub.ur)) + ' — ' : '') + CNT(b)(fmtN(b.count)) + (OURS ? ' — ترقیم تراث خیرالقرون' : ''), true);
+    bar(bname(b), (subOf(b) ? subOf(b) + (b.key === 'siyar' ? '' : ' — ') : '') + (b.showpub && b.pub ? (b.pub[ui] || (ui === 'ar' ? b.pub.ar : b.pub.en || b.pub.ur)) + ' — ' : '') + (b.key === 'siyar' ? '' : CNT(b)(fmtN(b.count))) + (OURS ? ' — ترقیم تراث خیرالقرون' : ''), true);
     bookShare(b);
     // a book whose Urdu translation lives on another site: credit + links (b.ref = {ur, en, ar: [text, credit], u: [[label, url], ...]})
     const refCard = () => { const r = b.ref; if (!r) return []; const t = r[ui] || r.ur, L = DIR(ui) === 'rtl' ? ui : ui;
@@ -6103,9 +6105,9 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       hs.forEach((h, i) => {
         const to = i + 1 < hs.length ? hs[i + 1][0] : Infinity, byH = hs[hs.length - 1][0] > b.sections.length, kk = s => byH ? s[2] : s[0], mine = b.sections.filter(s => kk(s) >= h[0] && kk(s) < to);   // heads may count hadith (Adab al-Ali) or sections
         const n = mine.reduce((a, s) => a + HN(b, s[2], s[3]), 0);
-        const d = el('details', {class: 'card grpbox'}, el('summary', {}, el('span', {class: 'gt'}, (b.headsL && b.headsL[ui] && b.headsL[ui][i]) || h[1]), h[2] ? el('span', {class: 'ca', lang: 'ar'}, h[2]) : '', el('span', {class: 'cs'}, CNT(b)(fmtN(n)) + '، ' + fmtN(mine.length) + ' ' + T(b.key === 'shadharat' || b.key === 'siyar' ? 'cPeople' : 'cBabs'))));
+        const d = el('details', {class: 'card grpbox arw'}, el('summary', {}, el('span', {class: 'gt'}, (b.headsL && b.headsL[ui] && b.headsL[ui][i]) || h[1]), h[2] ? el('span', {class: 'ca', lang: 'ar'}, h[2]) : '', el('span', {class: 'cs'}, CNT(b)(fmtN(n)) + '، ' + fmtN(mine.length) + ' ' + T(b.key === 'shadharat' || b.key === 'siyar' ? 'cPeople' : 'cBabs'))));
         let filled = false;
-        d.addEventListener('toggle', () => { if (d.open && !filled) { d.append(...mine.map(row)); filled = true; } if (d.open) try { localStorage['g:' + b.key] = i; } catch (e) {} });
+        d.addEventListener('toggle', () => { if (d.open && !filled) { d.append(...mine.map((s, k) => { const a = row(s); if (ui === 'ur' && b.langs && b.langs.includes('ur')) a.classList.add('pcard', 'sr-tc' + (k % 8)); return a; })); filled = true; } if (d.open) try { localStorage['g:' + b.key] = i; } catch (e) {} });
         boxes.push(d);
       });
       let last = null; try { last = localStorage['g:' + b.key]; } catch (e) {}
@@ -6122,7 +6124,32 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     const isEnd = d => /^(کتاب کا اختتام|اختتامیہ)$/.test(((d.firstChild && d.firstChild.textContent) || '').trim());
     const intro = () => introAll().filter(d => !isEnd(d)), introEnd = () => introAll().filter(isEnd);
     const secs = () => { secs0(); pcStyle(b, out); };
-    const secs0 = () => { if (b.heads && b.heads.length) return out.replaceChildren(...cover(), ...totalLine(), ...intro(), ...grouped(), ...introEnd());
+    const siyarFront = () => {
+      const G = {g: ['Companions', 'Tabiʿun', 'Followers of the Tabiʿun'], h: ['The Companions (best of generations)', 'The Tabiʿun (best of generations)', 'Followers of the Tabiʿun (best of generations)'], t: n => 'Tier ' + n, y: (a, z) => a + '–' + z + ' AH'};
+      const L = {ur: {g: ['صحابہ', 'تابعین', 'تبع تابعین'], h: ['صحابہ و صحابیات کرام(خیرالقرون)', 'تابعین کرام(خیرالقرون)', 'تبع تابعین کرام(خیرالقرون)'], t: n => 'طبقہ ' + n, y: (a, z) => a + ' تا ' + z + ' ھ'},
+        ar: {g: ['الصحابة', 'التابعون', 'أتباع التابعين'], h: ['الصحابة والصحابيات (خير القرون)', 'التابعون (خير القرون)', 'أتباع التابعين (خير القرون)'], t: n => 'الطبقة ' + n, y: (a, z) => a + ' - ' + z + ' هـ'}}[ui] || G;
+      const fixed = {1: 13, 2: 23, 3: 35, 4: 40, 5: 36, 6: 36, 7: 55, 8: 32, 9: 18, 10: 51}, S = b.sections, yr = []; let last = 0;
+      S.forEach(s => { const ptr = s[5] && s[5].src; let y = fixed[s[0]] || 0; const m = /ت\s*([٠-٩0-9]+)/.exec(s[4] || ''); if (m) y = +m[1].replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)); if (y) last = y; else if (!ptr) y = last; yr.push(y); });
+      const grp = s => s[0] <= 31 ? 0 : s[0] <= 534 ? 1 : 2, band = y => Math.max(1, Math.ceil(y / 50));
+      const mk = (s, k) => { const a = row(s); a.querySelector('.cs').textContent = ''; if (ui === 'ur') a.classList.add('pcard', 'sr-tc' + (k % 8)); return a; };
+      const panel = el('div', {class: 'sy-panel', hidden: true}), boxes = [], gp = [], tp = [];
+      const clear = () => { [...gp, ...tp].forEach(x => x.classList.remove('on')); };
+      [0, 1, 2].forEach(g => {
+        const mine = S.filter(s => grp(s) === g);
+        const d = el('details', {class: 'card grpbox arw sy-box'}, el('summary', {}, el('span', {class: 'gt'}, L.h[g]), el('span', {class: 'cs'}, fmtN(mine.length))));
+        let filled = false; d.addEventListener('toggle', () => { if (d.open && !filled) { d.append(...mine.map(mk)); filled = true; } });
+        boxes.push(d);
+        gp.push(el('button', {type: 'button', class: 'pc-vt sy-pill', on: {click: () => { clear(); gp[g].classList.add('on'); panel.hidden = true; boxes.forEach((x, j) => { x.open = j === g; }); d.scrollIntoView({block: 'start', behavior: 'smooth'}); }}}, L.g[g]));
+      });
+      const nb = band(Math.max(...yr)), dg = x => ui === 'ur' || ui === 'ar' ? String(x).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : String(x);
+      for (let n = 1; n <= nb; n++) {
+        const mine = S.filter((s, i) => yr[i] && band(yr[i]) === n); if (!mine.length) continue;
+        tp.push(el('button', {type: 'button', class: 'pc-vt sy-pill sy-tb', on: {click: ev => { clear(); ev.currentTarget.classList.add('on'); boxes.forEach(x => { x.open = false; }); panel.replaceChildren(...mine.map(mk)); panel.hidden = false; panel.scrollIntoView({block: 'nearest'}); }}},
+          el('span', {class: 'sy-t1'}, L.t(fmtN(n))), el('span', {class: 'sy-t2'}, L.y(dg((n - 1) * 50 + 1), dg(n * 50)))));
+      }
+      return [el('div', {class: 'pc-vtabs sy-tabs'}, ...gp), el('div', {class: 'pc-vtabs sy-tabs sy-tbs'}, ...tp), panel, ...boxes];
+    };
+    const secs0 = () => { if (b.key === 'siyar') return out.replaceChildren(...cover(), ...siyarFront(), ...introEnd()); if (b.heads && b.heads.length) return out.replaceChildren(...cover(), ...totalLine(), ...intro(), ...grouped(), ...introEnd());
       out.replaceChildren(...cover(), ...intro(), ...b.sections.flatMap(s => (HD[s[0]] ? [el('h3', {class: 'grp hbgrp'}, HD[s[0]][1], HD[s[0]][2] ? el('small', {class: 'ca', lang: 'ar', style: 'display:block'}, HD[s[0]][2]) : '')] : []).concat(el('a', {class: 'card srow2', href: '#/s/' + b.key + '/' + s[0]},
       el('span', {class: 'snum'}, fmtN(secNo(b, s))), el('span', {class: 'sinfo'}, el('span', {class: 'ct', dir: 'auto'}, ...ttl(secT(b, s))), s[4] ? el('span', {class: 'ca', lang: 'ar'}, s[4]) : '', el('span', {class: 'cs'}, s[2] > s[3] ? '' : [b.prose ? '' : RNG(b)(s[2], s[3]), CNT(b)(fmtN(HN(b, s[2], s[3])))].filter(Boolean).join('  ،  ')))))), ...introEnd()); };
     let tm;
