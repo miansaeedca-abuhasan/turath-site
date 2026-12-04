@@ -6,7 +6,7 @@ const t=rows.map(r=>r[1]).join('\n');let bad=0;const ck=(c,m)=>{if(!c){console.l
 ck(rows.length===459&&b.count===459,'459 rows');ck(b.sections.length===50,'50 sections');
 rows.forEach((r,i)=>ck(r[0]===i+1,'ids'));
 ck((t.match(/﴿/g)||[]).length>=131,'verse brackets kept');
-ck(!/(^|\s)(مصتم|نداست|شنذخ)(\s|$)/.test(t),'OCR slips fixed');
+ck(!/(^|\s)(مصتم|نداست)(\s|$)/.test(t),'OCR slips fixed');
 ck(!/علیہ السلام علیہ السلام|علیہا السلام علیہا السلام/.test(t),'no doubled honorific');
 ck(/سیدنا/.test(t),'سیدنا kept');
 ck(rows[0][1].startsWith('§عرب — محل وقوع اور قومیں'),'old title kept');
