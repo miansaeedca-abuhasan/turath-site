@@ -2800,7 +2800,7 @@ async function showHadith(num){
   v.append(...refBlock(d));
   if(window.COLL_SH){const shh=el('div',{class:'shhold'});v.append(shh);COLL_SH.forRefs(d.refs).then(bx=>{if(bx)shh.append(bx);});}
   if(ui==='ur'&&window.TODAY){const u=TODAY.urOf(d.num);if(u){d.content=d.content||{};d.content.translation=Object.assign({},d.content.translation,{ur:[u]});}}
-  const kinds=book==='jamik'?[]:KIND_ORDER.filter(k=>d.content[k]);
+  const kinds=book==='jamik'?KIND_ORDER.filter(k=>k==='translation'&&d.content&&d.content[k]):KIND_ORDER.filter(k=>d.content[k]);   /* Al-Jami al-Kamil: only the translation (owner 04-12-2026), the same one the chapter list shows */
   if(kinds.length){
     const pref=(TL()?[TL()]:[]).concat((ui==='bn'||ui==='hi'||ui==='gu'||ui==='fr'||ui==='ne')?[ui,'en','ar','ur']:ui==='ar'?['ar','ur','en']:LTR()?['en','ar','ur']:['ur','en','ar']);
     let lang=pref.find(l=>kinds.some(k=>d.content[k][l])),kind=null;
