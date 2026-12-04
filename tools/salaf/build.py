@@ -100,7 +100,9 @@ def main():
             fnl=[P['fnlead']] if P.get('fnlead') else []
             fnl+=['(%d) %s'%(i+1,re.sub(r'(?<=[۰-۹])/(?=[۰-۹])','؍',x.translate(UD))) for i,x in enumerate(fns)]
             ur2.append([n,'\n'.join(lines),'',{'fn':'\n'.join(fnl)}])
-            A=P['arabic'];S=segs(row(A['row']));PG=locate(S);ps=[];cur=None
+            A=P['arabic'];S=segs(row(A['row']));PG=locate(S);
+            if A.get('upto'): S=S[:A['upto']]
+            ps=[];cur=None
             for i,sg in enumerate(S):
                 c=clean(sg)
                 if not c: continue
