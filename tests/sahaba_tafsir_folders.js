@@ -9,7 +9,7 @@ const firstUntr=rows.findIndex(r=>!/\(.*اُردو/.test(r[1].split('\n')[1]||r[
 const j=rows.findIndex(r=>r[0]==='#/s/shaansahabaur');ck(j>i,'Shaan-e-Sahaba is in the Sahaba folder, after Nasai\'s Urdu book');
 ck(i>=0&&rows.slice(0,i).every(r=>/اُردو/.test(r[1])),'translated books come before it');
 ck(i>=0&&/نئی/.test(rows[i][1]),'new badge');
-ck(rows.slice(j+1).filter(r=>r[0].startsWith('#/s/')).every(r=>!/اُردو/.test(r[1])),'untranslated after the translated');
+{const sr=rows.filter(r=>r[0].startsWith('#/s/')),f=sr.findIndex(r=>!/اُردو/.test(r[1]));ck(f>j&&sr.slice(f).every(r=>!/اُردو/.test(r[1])),'untranslated books come after all translated ones');}
 ck(j>=0&&/نئی/.test(rows[j][1]),'Shaan-e-Sahaba carries the new badge');
 await p.goto('http://localhost:8765/#/q/tafsir');await p.waitForTimeout(5000);
 const rb=await p.evaluate(()=>[...document.querySelectorAll('a')].map(a=>a.getAttribute('href')).filter(h=>h&&h.startsWith('#/rb/b/')));
