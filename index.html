@@ -2900,6 +2900,7 @@ Object.assign(I.gu, {tafsirs: 'તફસીરો', hMore: 'વધુ સેટ�
 Object.assign(I.fr, {tafsirs: 'Tafsirs', hMore: 'Plus de réglages (répéter toute la plage, pause, récitateur)', pTakh: 'Vérification et sources'});
 function route(){
   const h=location.hash,sec=navBar();if(window.PDFR&&!/^#\/pdf\//.test(h))PDFR.close();if(lastRouted!==h){lastRouted=h;histMark();}else isRestore=false;
+  {const st=history.state||{};if(isRestore&&st.bk&&st.bk!==book&&/^#\/(h|c|k|b)(\/|$)/.test(h)){book=st.bk;try{localStorage.book=book}catch(e){}if($('#book'))$('#book').value=book;}else if(st.bk!==book){try{history.replaceState(Object.assign({},st,{bk:book}),'',location.href)}catch(e){}}}   // Back/forward returns to the book (Talkhis / full Jami) the page was opened in
   if(!h.startsWith('#/hifz')&&window.HIFZ&&HIFZ.leave)HIFZ.leave();
   if(sec!=='q'||!/^#\/q\/[sjr]\//.test(h))QURAN.leave();
   else QURAN.hideBar();
