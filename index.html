@@ -1931,7 +1931,7 @@ async function fullHadith(d,box){
   let best=null;
   const isRbk=r=>/^rb\d+$/.test(r.key)&&window.RB&&RB.on;
   for(const r of (d.refs||[]).filter(r=>COLL.has(r.key)||isRbk(r)).slice(0,8)){
-    try{let it;if(isRbk(r)){const hh=await RB.hit(+r.key.slice(2),r.n||RBN(r.key,r.number));it=hh?{text:hh.text}:null;}else it=await COLL.item(r.key,r.number,r.n);if(!it||!it.text)continue;
+    try{let it;if(isRbk(r)){const hh=await RB.hit(+r.key.slice(2),r.n||await RBP(r.key,r.number));it=hh?{text:hh.text}:null;}else it=await COLL.item(r.key,r.number,r.n);if(!it||!it.text)continue;
       const raw=it.text.split(/\s+/).filter(Boolean),nt=raw.map(w=>NRM(w).replace(/\s+/g,''));
       const inn=new Array(raw.length).fill(false);let hit=0;
       for(let i=0;i+2<nt.length;i++)if(grams.has(nt[i]+' '+nt[i+1]+' '+nt[i+2])){[i,i+1,i+2].forEach(k=>{if(!inn[k]){inn[k]=true;hit++;}});}
@@ -2649,7 +2649,7 @@ if(d.refs.length){const chips=el('div',{class:'chips'}),rb=el('div',{class:'refb
       if(openBtn===btn){rb.hidden=true;rb.replaceChildren();btn.setAttribute('aria-expanded','false');openBtn=null;return;}   // the same reference again: closes
       if(openBtn)openBtn.setAttribute('aria-expanded','false');openBtn=btn;btn.setAttribute('aria-expanded','true');
       rb.hidden=false;rb.replaceChildren(el('b',{},nm+' ('+r.number+')'));
-      if(isRb){try{const bid=+r.key.slice(2),n=RBN(r.key,r.number),h=n?await RB.hit(bid,n):null;if(h){const cd=RB.hitCard(bid,n,h),no=cd.querySelector('.rbno');if(no&&n!==parseInt(r.number,10))no.textContent=no.textContent.replace(/[\d٠-٩]+/,r.number);rb.append(cd);if(window.SAWIFY)SAWIFY(rb);return;}}catch(e){}rb.append(el('p',{class:'note'},T('nobook')));return;}
+      if(isRb){try{const bid=+r.key.slice(2),n=await RBP(r.key,r.number),h=n?await RB.hit(bid,n):null;if(h){const cd=RB.hitCard(bid,n,h),no=cd.querySelector('.rbno');if(no&&n!==parseInt(r.number,10))no.textContent=no.textContent.replace(/[\d٠-٩]+/,r.number);rb.append(cd);if(window.SAWIFY)SAWIFY(rb);return;}}catch(e){}rb.append(el('p',{class:'note'},T('nobook')));return;}
        if(inColl&&await COLL.refBox(r.key,r.number,rb,r.n))return;
       if(r.available){const x=await api('ref?book='+encodeURIComponent(r.key)+'&num='+r.number);rb.append(el('p',{class:'ar'},x.matn||''),el('a',{href:'#/x/'+encodeURIComponent(r.key)+'/'+r.number},T('open')));}
       else rb.append(el('p',{class:'note'},T('nobook')));}}},nm+' '+r.number);chips.append(btn);});
@@ -2664,6 +2664,7 @@ const rxCh=c=>c===' '?'\\s+':({'ا':'[اأإآ]','ي':'[يى]','ه':'[هة]'}[c]
 const RALRX=RAL2.map(a=>[...a[0]].map(rxCh).join('[\\u064b-\\u065f\\u0670\\u0640]*')+'[\\u064b-\\u065f\\u0670\\u0640]*').join('|');
 const RRE=(()=>{const P='(?<=^|[\\s،,.:؛(«"“–\\-]|[\\s،(]و|^و|[\\s،(]ف)',P2='(?:^|[\\s،,.:؛(«"“–\\-]|[\\s،(]و|^و|[\\s،(]ف)',R='('+RALRX+')(["”»]?(?:\\s+أيضا[ًا]?)?(?:\\s+(?:في|فى)\\s+[^()،.:؛\\d\\ue000\\ue001]{1,45}?)?\\s*)([\\ue000\\ue001\\ue004\\ue006\\ue008]?)\\(([^()]{1,48})\\)([\\ue001\\ue005\\ue007\\ue009]?)';try{return new RegExp(P+R,'g')}catch(e){const g=new RegExp('('+P2+')'+R,'g');return{get lastIndex(){return g.lastIndex},set lastIndex(v){g.lastIndex=v},exec(s){const q=g.exec(s);if(!q)return null;const k=q[1].length,r=[q[0].slice(k),...q.slice(2)];r.index=q.index+k;r.input=s;return r}}}})();
 const RBN=(k,n)=>(TD().rbfix||{})[k+'|'+n]||parseInt(n,10);
+const RBP=async(k,n)=>{const f=(TD().rbfix||{})[k+'|'+n];if(f)return f;return window.RB&&RB.pos?await RB.pos(+k.slice(2),n):parseInt(n,10);};   // printed number cited in a takhrij -> row of the library book
 const RKEY=Object.fromEntries(RAL2);
 const DIG10=t=>t.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
 const MKS_=/[\ue000\ue001\ue004-\ue009]/g;
@@ -2700,7 +2701,7 @@ function refRich(t,jn){
     const anyCl=pr.some(x=>x.n&&x.cl);pr.forEach(({seg,n,cl})=>{
       if(n&&(cl||!anyCl))out.push(el('a',{class:'rlink'+(cl?' '+cl:''),href:'#',title:T('cmpRefs'),on:{click:async e=>{e.preventDefault();const p=e.target.closest('p')||e.target.parentNode;
         let box=p.nextElementSibling;if(!(box&&box.classList.contains('rinl')&&box.dataset.k===key+n)){box=el('div',{class:'refbox rinl','data-k':key+n});p.after(box);
-          box.append(el('b',{},(/^rb\d+$/.test(key)?bn:(COLL.name(key)||bn))+' ('+n+')'));if(/^rb\d+$/.test(key)){let ok=false;try{const bid=+key.slice(2),nn=RBN(key,n),hh=window.RB?await RB.hit(bid,nn):null;if(hh){const cd=RB.hitCard(bid,nn,hh),no=cd.querySelector('.rbno');if(no&&nn!==+n)no.textContent=no.textContent.replace(/[\d٠-٩]+/,n);box.append(cd);if(window.SAWIFY)SAWIFY(box);ok=true;}}catch(e){}if(!ok)box.append(el('p',{class:'note'},T('nobook')));}else if(!await COLL.refBox(key,+n,box,refLinked(jn,key,n)))box.append(el('p',{class:'note'},T('nobook')));}
+          box.append(el('b',{},(/^rb\d+$/.test(key)?bn:(COLL.name(key)||bn))+' ('+n+')'));if(/^rb\d+$/.test(key)){let ok=false;try{const bid=+key.slice(2),nn=await RBP(key,n),hh=window.RB?await RB.hit(bid,nn):null;if(hh){const cd=RB.hitCard(bid,nn,hh),no=cd.querySelector('.rbno');if(no&&nn!==+n)no.textContent=no.textContent.replace(/[\d٠-٩]+/,n);box.append(cd);if(window.SAWIFY)SAWIFY(box);ok=true;}}catch(e){}if(!ok)box.append(el('p',{class:'note'},T('nobook')));}else if(!await COLL.refBox(key,+n,box,refLinked(jn,key,n)))box.append(el('p',{class:'note'},T('nobook')));}
         else box.remove();}}},seg));else out.push(seg);});
     out.push(')');last=m.index+m[0].length;}
   if(last<t.length)out.push(...rich(t.slice(last),'ar'));return out;}
@@ -12006,6 +12007,11 @@ i.hzw{font-style:normal;letter-spacing:.1em}
     const r = await fetch(BASE() + key + '.json'); if (!r.ok) throw new Error(r.status);
     const d = await r.json(); chunkCache.set(key, d); if (chunkCache.size > 12) chunkCache.delete(chunkCache.keys().next().value); return d;
   }
+  /* printed numbers (idb/pn/<bid>.js, made by tools/rbnum from the owner's EPUBs): row position -> number printed in the book; rows with no sure match show «٭» */
+  const PNIDS = new Set([58,73,83,658,703,728,761,1306]), PN = {}, PNP = {};
+  const pnLoad = bid => { if (!PNIDS.has(bid)) return Promise.resolve(null); if (PN[bid]) return Promise.resolve(PN[bid]); return PNP[bid] || (PNP[bid] = new Promise(ok => { window.RBPN = (b, a) => { PN[b] = a; }; const s = document.createElement('script'); s.src = 'idb/pn/' + bid + '.js'; s.onload = () => { s.remove(); ok(PN[bid] || null); }; s.onerror = () => { s.remove(); ok(null); }; document.head.appendChild(s); })); };
+  const pnTxt = (bid, pos) => { const a = PN[bid]; if (!a) return String(pos); const v = a[pos - 1]; return !v ? '٭' : Array.isArray(v) ? v[0] + '–' + v[1] : String(v); };
+  const pnPos = async (bid, n) => { const a = await pnLoad(bid); n = parseInt(n, 10); if (!a) return n; for (let i = 0; i < a.length; i++) { const v = a[i]; if (v === n || (Array.isArray(v) && n >= v[0] && n <= v[1])) return i + 1; } return n; };
   /* turns the stored markup into safe nodes: narrators become links to their page, the matn gets a light background */
   function render(html) {
     const doc = new DOMParser().parseFromString('<body>' + html + '</body>', 'text/html'), out = document.createDocumentFragment();
@@ -12022,16 +12028,16 @@ i.hzw{font-style:normal;letter-spacing:.1em}
     const pages = Math.ceil(r[4] / C.ch), k = Math.min(Math.max(page, 0), pages - 1);
     bar(r[1], r[3] && C.a[r[3]] ? auLine(C, r[3]) : '', true);
     v.replaceChildren(el('p', {class: 'cs'}, T.loading));
-    let rows; try { rows = await chunk(bid, k); } catch (e) { v.replaceChildren(el('p', {class: 'note'}, T.err)); return; }
+    let rows; try { await pnLoad(bid); rows = await chunk(bid, k); } catch (e) { v.replaceChildren(el('p', {class: 'note'}, T.err)); return; }
     const nav = () => {
       const go = el('input', {type: 'number', class: 'nsearch rbgo', min: 1, max: r[4], placeholder: T.go});
-      go.onkeydown = e => { if (e.key === 'Enter' && go.value) location.hash = '#/rb/b/' + bid + '/' + Math.floor((Math.min(+go.value, r[4]) - 1) / C.ch); };
+      go.onkeydown = async e => { if (e.key === 'Enter' && go.value) { const ps = await pnPos(bid, go.value); location.hash = '#/rb/b/' + bid + '/' + Math.floor((Math.min(ps, r[4]) - 1) / C.ch) + '#' + ps; } };
       return el('div', {class: 'rbnav'}, k > 0 ? el('a', {class: 'btn', href: '#/rb/b/' + bid + '/' + (k - 1)}, T.prev) : el('span'), el('span', {class: 'cs'}, T.of(N(k + 1), N(pages))), k < pages - 1 ? el('a', {class: 'btn', href: '#/rb/b/' + bid + '/' + (k + 1)}, T.next) : el('span'), go);
     };
     const cards = rows.map((h, i) => {
       const body = el('p', {class: 'rbtxt ar', lang: 'ar', dir: 'rtl'}, render(h[1]));
-      const cp = el('button', {class: 'btn rbcp', type: 'button', on: {click: async () => { try { await navigator.clipboard.writeText(body.textContent + '\n\n— ' + r[1] + ' (' + (k * C.ch + i + 1) + ')'); cp.textContent = T.copied; setTimeout(() => cp.textContent = T.copy, 1500); } catch (e) {} }}}, T.copy);
-      body.prepend(el('span', {class: 'rbno hn'}, (ui === 'ar' ? ad(k * C.ch + i + 1) : String(k * C.ch + i + 1)) + '-'), ' ');
+      const cp = el('button', {class: 'btn rbcp', type: 'button', on: {click: async () => { try { await navigator.clipboard.writeText(body.textContent + '\n\n— ' + r[1] + ' (' + pnTxt(bid, k * C.ch + i + 1) + ')'); cp.textContent = T.copied; setTimeout(() => cp.textContent = T.copy, 1500); } catch (e) {} }}}, T.copy);
+      body.prepend(el('span', {class: 'rbno hn'}, (ui === 'ar' ? ad(pnTxt(bid, k * C.ch + i + 1)) : pnTxt(bid, k * C.ch + i + 1)) + '-'), ' ');
       return el('article', {class: 'card rbh', id: 'rbh' + (k * C.ch + i + 1)}, el('div', {class: 'rbhd'}, cp), body);
     });
     v.replaceChildren(nav(), ...cards, nav(), el('p', {class: 'cs'}, T.note)); window.scrollTo(0, 0);
@@ -12046,13 +12052,13 @@ i.hzw{font-style:normal;letter-spacing:.1em}
   const isNew = () => Date.now() < new Date(2026, 10, 22).getTime();
   const sortAu = (C, rs) => rs.slice().sort((a, b) => (C.a[a[3]] ? C.a[a[3]][1] || 9999 : 9999) - (C.a[b[3]] ? C.a[b[3]][1] || 9999 : 9999) || a[1].localeCompare(b[1], 'ar'));
   // search pages: the text of hadith number n (1-based) of book bid, and its card
-  async function hit(bid, n) { const C = await cat(), k = Math.floor((n - 1) / C.ch), rows = await chunk(bid, k), h = rows[(n - 1) % C.ch]; return h ? {html: h[1], text: h[1].replace(/<[^>]+>/g, ' '), page: k} : null; }
+  async function hit(bid, n) { await pnLoad(bid); const C = await cat(), k = Math.floor((n - 1) / C.ch), rows = await chunk(bid, k), h = rows[(n - 1) % C.ch]; return h ? {html: h[1], text: h[1].replace(/<[^>]+>/g, ' '), page: k} : null; }
   function hitCard(bid, n, h) {
     const T = L(), body = el('p', {class: 'rbtxt ar', lang: 'ar', dir: 'rtl'}, render(h.html));
-    body.prepend(el('a', {class: 'rbno hn', href: '#/rb/b/' + bid + '/' + h.page + '#' + n}, (ui === 'ar' ? ad(n) : String(n)) + '-'), ' ');
+    body.prepend(el('a', {class: 'rbno hn', href: '#/rb/b/' + bid + '/' + h.page + '#' + n}, (ui === 'ar' ? ad(pnTxt(bid, n)) : pnTxt(bid, n)) + '-'), ' ');
     return el('article', {class: 'card rbh'}, body);
   }
-  window.RB = {route, on: ON, isNew, hubRow: (C, r, sfx) => hubRowOf(C, r, sfx), hit, hitCard, catalog: () => cat().catch(() => null), rows: (C, rs) => bookRows(C, sortAu(C, rs), L()), match: (r, q) => BQM(q, r[1]), total: () => cat().then(C => { const K = window.HB_COUNT_CATS, bs = C.b.filter(r => !K || K.has(r[2])); return {b: bs.length, h: bs.reduce((a, r) => a + r[4], 0)}; }).catch(() => ({b: 0, h: 0})), title: () => L().title, count: () => CAT && CAT.then ? 0 : 0, preload: () => cat().then(C => C.b.length).catch(() => 0),
+  window.RB = {pos: pnPos, route, on: ON, isNew, hubRow: (C, r, sfx) => hubRowOf(C, r, sfx), hit, hitCard, catalog: () => cat().catch(() => null), rows: (C, rs) => bookRows(C, sortAu(C, rs), L()), match: (r, q) => BQM(q, r[1]), total: () => cat().then(C => { const K = window.HB_COUNT_CATS, bs = C.b.filter(r => !K || K.has(r[2])); return {b: bs.length, h: bs.reduce((a, r) => a + r[4], 0)}; }).catch(() => ({b: 0, h: 0})), title: () => L().title, count: () => CAT && CAT.then ? 0 : 0, preload: () => cat().then(C => C.b.length).catch(() => 0),
     parent: h => { let m; if ((m = h.match(/^#\/rb\/b\/(\d+)\/\d+$/))) return '#/rb/b/' + m[1]; if ((m = h.match(/^#\/rb\/b\/(\d+)$/))) return '#/hb/c/' + (window.__rbcat && window.__rbcat[m[1]] || ''); return '#/hb'; }};
   cat().then(C => { window.__rbcat = {}; C.b.forEach(r => window.__rbcat[r[0]] = r[2]); }).catch(() => {});
 })();
