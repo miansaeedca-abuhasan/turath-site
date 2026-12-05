@@ -2585,7 +2585,7 @@ $('#uilang').addEventListener('click',langMenu);
 /* ---------- back: every screen except Home has it; it returns to where you came from, or one level up ---------- */
 const isHome=()=>{const h=location.hash;return h===''||h==='#/'||h==='#/home';};
 /* history with scroll memory: back returns to the exact entry you came from, at the same scroll position (works on every screen) */
-let SCR={};try{SCR=JSON.parse(sessionStorage.scr||'{}')}catch(e){}
+let SCR={},UPTO=null;try{SCR=JSON.parse(sessionStorage.scr||'{}')}catch(e){}
 let HDEPTH=0;try{HDEPTH=+sessionStorage.hdepth||0}catch(e){}
 try{history.scrollRestoration='manual'}catch(e){}
 let isRestore=false;
@@ -2617,10 +2617,10 @@ function goBack(){
   const sh=document.querySelector('.sheetbg');if(sh){sh.remove();return;}
   if(location.hash==='#/b'&&$('#q').value.trim()){$('#q').value='';showHome();return;}
   {const m=location.hash.match(/^#\/s\/([a-z0-9]+)(\/\d+|\?idx)$/);   // a chapter -> the book's contents; the contents -> home (subject books) or the hadith library
-   if(m&&m[1]!=='rijal'){location.hash=m[2]==='?idx'?(['seerah','fazail','fitan','adabaali','tuhfa','shadharat','siyar'].includes(m[1])?'#/':'#/hb'):'#/s/'+m[1]+'?idx';return;}}
+   if(m&&m[1]!=='rijal'){UPTO=m[2]==='?idx'?(['seerah','fazail','fitan','adabaali','tuhfa','shadharat','siyar'].includes(m[1])?'#/':'#/hb'):'#/s/'+m[1]+'?idx';location.hash=m[2]==='?idx'?(['seerah','fazail','fitan','adabaali','tuhfa','shadharat','siyar'].includes(m[1])?'#/':'#/hb'):'#/s/'+m[1]+'?idx';return;}}
   const st=history.state;if(st&&st.i>1&&history.length>1){history.back();return;}
   const to=parentOf(location.hash);
-  if(to!==location.hash)location.hash=to;
+  if(to!==location.hash){UPTO=to;location.hash=to;}
 }
 $('#back').addEventListener('click',goBack);
 // on hadith search results (#/b with a query) the back arrow clears the search
@@ -2935,7 +2935,7 @@ function route(){
   else if(c)showChapter(c[1],+c[2]);
   else if(h==='#/bm')showBookmarks();
   else showHome();
-  if(!/^#\/q\/[sjr]\/\d+\/\d+/.test(h)){if(isRestore&&SCR[h]>0)restoreScroll(SCR[h]);else scrollTo(0,0);}
+  if(!/^#\/q\/[sjr]\/\d+\/\d+/.test(h)){const up=UPTO===h;UPTO=null;if((isRestore||up)&&SCR[h]>0)restoreScroll(SCR[h]);else scrollTo(0,0);}
 }
 /* the top bar slips away while reading downwards and returns on the slightest scroll up */
 (function(){let y=scrollY,t=0;addEventListener('scroll',()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;const n=scrollY,d=n-y;if(Math.abs(d)<8)return;y=n;
