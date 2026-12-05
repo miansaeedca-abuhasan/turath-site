@@ -6347,7 +6347,37 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     };
     await Promise.all([worker(), worker(), worker()]);
     if (!cur()) return;
+    // after the whole-phrase hits: the hadith that have at least 80% of the typed words (the best ones first, at most 30), so a wording that differs a little still finds its hadith
+    if ((md === 'exact' || md === 'all') && words.length >= 3 && words.some(w => /[\u0600-\u06FF]/.test(w)) && cur()) {
+      try {
+        const seen = new Set(); pools.forEach(pl => { if (pl.b && pl.b.key) (pl.ok || []).forEach(n => seen.add(pl.b.key + '|' + n)); });
+        const near = await nearHits(words, seen, sel);
+        if (near.length && cur()) {
+          site.append(el('div', {class: 'note gsnear'}, GSNEAR[ui] || GSNEAR.en));
+          for (const [k, ns] of near) {
+            if (!cur()) break;
+            const b = isRbKey(k) ? await rbBook(k) : bookOf(k); if (!b) continue;
+            const pool = {b, ok: ns, total: ns.length, more: false}; pools.push(pool);
+            site.append(hitSection(bname(b) + (b.au && b.rb ? ' — ' + b.au[0] : ''), pool, b, null, words, null));
+          }
+        }
+      } catch (e) {}
+    }
     if (pools.length) upd(); else sum.textContent = T('none');
+    return pools.length;
+  }
+  const GSNEAR = {ur: 'قریبی نتائج: وہ احادیث جن میں آپ کے 80 فیصد یا زیادہ الفاظ ملتے ہیں (سب سے قریب پہلے)', ar: 'نتائج قريبة: أحاديث فيها 80% أو أكثر من كلماتك (الأقرب أولًا)', en: 'Close matches: hadith that contain 80% or more of your words (closest first)', bn: 'কাছাকাছি ফলাফল: যে হাদীসে আপনার ৮০% বা বেশি শব্দ আছে (সবচেয়ে কাছেরটি আগে)', hi: 'निकट के परिणाम: वे हदीसें जिनमें आपके 80% या अधिक शब्द हैं (सबसे निकट पहले)', gu: 'નજીકનાં પરિણામો: જેમાં તમારા 80% કે વધુ શબ્દો છે તે હદીસો (સૌથી નજીક પહેલાં)', fr: 'Résultats proches : hadiths contenant 80 % ou plus de vos mots (les plus proches d’abord)'};
+  async function nearHits(words, seen, sel) {
+    const ws = [...new Set(words)], maps = await Promise.all(ws.map(w => ixWord(w).catch(() => new Map())));
+    let common = 0, D = 0; const tally = new Map();
+    maps.forEach(m => { if (m === 0) { common++; D++; return; } if (!m || !m.size) return; D++; for (const [b, ns] of m) for (const n of ns) { const key = b + '|' + n; tally.set(key, (tally.get(key) || 0) + 1); } });
+    if (D < 3) return [];
+    const thr = Math.ceil(D * 0.8), res = [];
+    for (const [key, c] of tally) { if (c + common < thr || seen.has(key)) continue; const i = key.lastIndexOf('|'), b = key.slice(0, i); if (SKIP.has(b) || (sel && !sel.has(b))) continue; res.push([b, +key.slice(i + 1), c]); }
+    res.sort((x, y) => y[2] - x[2] || x[1] - y[1]);
+    const top = res.slice(0, 30), by = new Map();
+    top.forEach(([b, n]) => { if (!by.has(b)) by.set(b, []); by.get(b).push(n); });
+    return [...by.entries()];
   }
   const isRbKey = k => /^rb\d+$/.test(k);
   // the last search page (its input, results and scroll) is kept while the person opens a book and comes back; «clear» resets it
@@ -6460,7 +6490,8 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     box.append(root); KEEP.s = {root, ui, hash: location.hash, y: 0};
     drawTabs(); paint();
     const doRun = async () => {
-      const v = q.value.trim(); if (!v) return;
+      let v = q.value.trim(); if (!v) return;
+      if (/[\u064b-\u0652\u0670\u0640]/.test(v)) { v = v.replace(/[\u064b-\u0652\u0670\u0640]/g, ''); q.value = v; }   // the vowel marks are taken out of the box; the vocalised hadith are still found
       const words = norm(v.replace(/[&+،,]/g, ' ')).split(' ').filter(Boolean); if (!words.length) return;
       const md = /[&+،,]/.test(v) ? 'all' : GSMODE(), tk = ++run;
       pick.open = false; flt.open = false; out.replaceChildren();
