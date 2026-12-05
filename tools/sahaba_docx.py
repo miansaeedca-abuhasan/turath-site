@@ -15,13 +15,18 @@ for f in glob.glob('data/h/*.js'):
 s=open('data/jrs.js',encoding='utf8').read();J=json.loads(s[s.index('(')+1:s.rindex(')')])
 N=[x for x in J['n'] if int(x['i'])==idx][0];nums=sorted(N['h'])
 # no repeats: a hadith repeated in several babs (field rep) is kept once, at its first number
+# repeats = ONLY the book's own `rep` links (connected groups); nothing is merged by text or by guess
+P={n:n for n in H}
+def _f(x):
+    while P[x]!=x:P[x]=P[P[x]];x=P[x]
+    return x
+for n,r in H.items():
+    for m in r.get('rep') or []:P[_f(n)]=_f(m)
 seen=set();keep=[];dup=0
 for n in nums:
-    g={n}|set(H[n].get('rep') or [])
-    if g&seen: dup+=1;continue
-    key=re.sub(r'[\u064B-\u0652\u0670\s\W\d]','',re.sub('[\ue000-\uf8ff]','',''.join(H[n]['matn'])))
-    if key in seen:dup+=1;continue
-    seen|=g;seen.add(key);keep.append(n)
+    c=_f(n)
+    if c in seen:dup+=1;continue
+    seen.add(c);keep.append(n)
 FONT='Traditional Arabic'
 X=json.load(open(WORK+'/jxall.json'));JS=json.load(open(WORK+'/jstruct.json'))
 BAB={}
@@ -115,6 +120,7 @@ for n in keep:
         ms=[m for m in h['matn'] if m];txt='\n'.join(ms);flag.append((n,'Talkhis text (no source row)'))
     elif why:flag.append((n,why+' '+key))
     fall[key]+=1
+    if not re.search('\ue000\\(',h['tks']):flag.append((n,'takhrij has no red number'))
     lines=[x for x in re.sub('[\ue000-\uf8ff]','',txt).split('\n') if x.strip()]
     p=para(doc,WD_ALIGN_PARAGRAPH.JUSTIFY,2,2,True)
     r=p.add_run('%d - '%n);setfont(r,15,True,RGBColor(0x9B,0x1C,0x1C))
@@ -122,7 +128,7 @@ for n in keep:
     for m in lines[1:]:
         q=para(doc,WD_ALIGN_PARAGRAPH.JUSTIFY,0,2,True);body(q,m)
     t=para(doc,WD_ALIGN_PARAGRAPH.LEFT,0,10)
-    marked(t,tkred(h['tks']),13,RGBColor(0,0,0))
+    marked(t,h['tks'],13,RGBColor(0,0,0))
 doc.save(out)
 print(N['nm']['ur'],'listed',len(nums),'kept',len(keep),'repeats removed',dup)
 print('source books',dict(fall));print('flags',len(flag),flag[:12])
