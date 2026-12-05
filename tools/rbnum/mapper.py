@@ -31,7 +31,7 @@ def an_of(c):
     def f(r):
         for s,p,l in runs:
             if s<=r<s+l:return p+(r-s)
-        return None
+        return r
     return f
 if __name__=='__main__':
     t=open('/home/claude/turath-site/coll/index.js',encoding='utf8').read()

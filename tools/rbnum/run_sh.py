@@ -11,6 +11,6 @@ for nm,v in d.items():
     except Exception as x:print(key,'rows err');continue
     ch,tot=align(e,rows);f=an_of(C[key])
     mis=sum(1 for n,r,c in ch if f(r)!=n)
-    out[key]=dict(epub=nm,ents=len(e),rows=len(rows),mapped=len(ch),mis=mis)
+    out[key]=dict(epub=nm,ents=len(e),rows=len(rows),mapped=len(ch),mis=mis,chain=[(n,rr) for n,rr,c in ch])
     print(key,len(e),len(rows),len(ch),mis,flush=True)
 json.dump(out,open('/tmp/rbn/sh_summary.json','w'))
