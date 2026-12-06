@@ -5917,9 +5917,9 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
         wrap.append(el('div', {class: 'trrow'}, el('span', {class: 'trlab'}, T('pTr') + (SP.length === 1 ? ': ' + SP[0].nm : ' :')), SP.length > 1 ? bar : ''), box); bx().append(wrap); show(cur0); addExtras();
       } else if (xf && !Array.isArray(xf) && xf.u2 && b.trn2) {
         // a second Urdu translation of the same book (its own translator, with his notes): two tabs, the choice is kept for the other hadith
-        const nmOf = o => o ? shortTr(o[ui] || o.ur || '') : '', SP = [{id: lang, text: d.content.translation[lang][0], nm: nmOf(b.trn), f: null}, {id: 'u2', text: xf.u2, nm: nmOf(b.trn2), f: xf.f2}];
+        const nmOf = o => o ? shortTr(o[ui] || o.ur || '') : '', SP = xf.only2 ? [{id: 'u2', text: xf.u2, nm: nmOf(b.trn2), f: xf.f2}] : [{id: lang, text: d.content.translation[lang][0], nm: nmOf(b.trn), f: null}, {id: 'u2', text: xf.u2, nm: nmOf(b.trn2), f: xf.f2}];   /* only2: a hadith that has just the second translation (Tirmidhi: Gondalvi) */
         let pref = ''; try { pref = localStorage['trtab_' + b.key] || ''; } catch (e) {}
-        const cur0 = SP.some(p => p.id === pref) ? pref : lang, wrap = el('div', {class: 'trwrap'}), bar = el('span', {class: 'trtabs', role: 'tablist'}), box = el('div', {class: 'trbox'}), pan = {}, btn = {};
+        const cur0 = SP.some(p => p.id === pref) ? pref : SP.some(p => p.id === lang) ? lang : SP[0].id, wrap = el('div', {class: 'trwrap'}), bar = el('span', {class: 'trtabs', role: 'tablist'}), box = el('div', {class: 'trbox'}), pan = {}, btn = {};
         const show = id => { SP.forEach(p => { pan[p.id].hidden = p.id !== id; btn[p.id].classList.toggle('on', p.id === id); btn[p.id].setAttribute('aria-selected', String(p.id === id)); }); };
         wrap._show = show;
         SP.forEach(p => { const pn = el('section', {class: 'trpanel ' + p.id, lang, dir: DIR(lang), hidden: ''});
@@ -5928,7 +5928,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
           pan[p.id] = pn; box.append(pn);
           btn[p.id] = el('button', {class: 'trbtn ' + p.id, type: 'button', role: 'tab', lang, on: {click: () => { try { localStorage['trtab_' + b.key] = p.id; } catch (e) {} document.querySelectorAll('.trwrap').forEach(w => w._show && w._show(p.id)); }}}, p.nm || LNAME[lang] || lang);
           bar.append(btn[p.id]); });
-        wrap.append(el('div', {class: 'trrow'}, el('span', {class: 'trlab'}, T('pTr') + ' :'), bar), box); bx().append(wrap); show(cur0); addExtras();
+        wrap.append(el('div', {class: 'trrow'}, el('span', {class: 'trlab'}, T('pTr') + (SP.length === 1 ? ': ' + SP[0].nm : ' :')), SP.length > 1 ? bar : ''), box); bx().append(wrap); show(cur0); addExtras();
       } else {
       bx().append(trRow(b, lang), el('div', {class: 'tr'}, ...d.content.translation[lang][0].split('\n').filter(x => x.trim()).map(x => paraEl(noTk(x), lang)))); addExtras(); }
       if (xf && !Array.isArray(xf) && xf.f) c.append(...foldTabs(b, n, [{k: 'b', label: T('pBen'), nodes: xf.f.split('\n').filter(t => t.trim() && !/^§\s*فوائد\s*$/.test(t)).map(t => /(^|\n)\(\d+\)/.test(xf.f) ? FN2(paraEl(t, lang)) : paraEl(t, lang)), lang}])); }
@@ -6090,7 +6090,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     const f = el('input', {type: 'search', class: 'filter', placeholder: sPh, 'aria-label': sPh, id: 'csearch'});
     const out = el('div');
     const HD = {}; (b.heads || []).forEach(h => { HD[h[0]] = h; });
-    const noUrIntro = b.jami && (ui === 'en' || ui === 'bn') && !(b.introL && b.introL[ui]);   // owner 27-11-2026: the Urdu publisher / translator notes never show in the English or Bengali interface
+    const noUrIntro = (b.jami && (ui === 'en' || ui === 'bn') && !(b.introL && b.introL[ui])) || (b.introUrOnly && ui !== 'ur');   // owner 27-11-2026: the Urdu publisher / translator notes never show in the English or Bengali interface
     const iL = noUrIntro ? [] : b.introL && (b.introL[ui] || (ui === 'ur' && b.intro && b.intro.length ? null : b.introL.en));   /* Urdu UI: the Urdu intro, never the English one */
     const introAll = () => (iL || b.intro || []).map(([t, ps]) => el('details', {class: 'card intro' + (HB_CAT[b.key] === 5 ? ' tfq' : '')}, el('summary', {}, t), ...ps.map(p => { const nd = paraEl(p, iL ? (b.introL[ui] ? ui : 'en') : 'ur'); if (ps.some(q => /^§\s*حواشی/.test(q)) && window.fnm) window.fnm(nd); return nd; })));
     // audio of the whole book, played from its publisher's own link (not copied here); more parts are added to the list
