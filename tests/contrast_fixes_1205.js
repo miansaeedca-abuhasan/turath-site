@@ -13,4 +13,15 @@ await chk('dark','#/hb','.hbseg a.on',4.5);
 await chk('dark','#/s/siyar?idx','a.readstart',4.5);
 await chk('dark','#/','.newsul a',4.5,'news');
 await chk('light','#/hb','.sau',4.5);
+await chk('dark','#/h/12345','.hmode>.on',4.5);
+await chk('dark','#/h/12345','.cmpgo',4.5);
+await chk('dark','#/h/12345','.rlink',4.5);
+await chk('light','#/h/12345','.g-s',4.5);
+await chk('dark','#/s/qenc/1','.qe-t1',4.5);
+await chk('dark','#/s/qenc/1','.qe-au',4.5);
+await chk('dark','#/s/seeratency/1','.sr-vt.on',4.5);
+{const c=await b.newContext({viewport:{width:390,height:800}});const p=await c.newPage();await p.goto('http://localhost:8765/#/');await p.waitForTimeout(500);
+await p.evaluate(()=>{const s=document.createElement('div');s.className='sheetbg';document.body.append(s);const i=document.createElement('div');i.id='ipop';i.textContent='x';document.body.append(i)});
+const vis=await p.evaluate(()=>getComputedStyle(document.getElementById('ipop')).display);
+if(vis!=='none'){console.log('ipop overlaps sheet');bad++}await c.close()}
 await b.close();if(bad){console.log('FAIL');process.exit(1)}console.log('OK')})();
