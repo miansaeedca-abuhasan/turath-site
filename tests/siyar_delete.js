@@ -1,0 +1,26 @@
+// owner 07-12-2026: founder can delete / restore a person of «سلف صالحین»
+const {chromium}=require('playwright');let bad=0;const ck=(c,m)=>{if(!c){bad=1;console.log('FAIL',m)}else console.log('ok',m)};
+(async()=>{const b=await chromium.launch();
+const mk=async founder=>{const ctx=await b.newContext({viewport:{width:420,height:900}});const p=await ctx.newPage();
+ await p.addInitScript(f=>{localStorage.ui='ur';localStorage.lang='ur';localStorage.newsSeen='99999999z';localStorage.newsDay=new Date().toDateString();if(f)localStorage.tk_founder=JSON.stringify({n:'x'});},founder);
+ let saved=null,del=[];
+ await p.route('**/api/owner?a=pub*',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({siyar_del:del})}));
+ await p.route('**/api/owner?a=save',r=>{saved=JSON.parse(r.request().postData());del=saved.v;r.fulfill({contentType:'application/json',body:'{"ok":true}'})});
+ return {p,get saved(){return saved}};};
+let X=await mk(false);await X.p.goto('http://localhost:8765/index.html#/s/siyar?idx');await X.p.waitForSelector('.sy-box');
+await X.p.click('.sy-box:nth-of-type(2) summary');await X.p.waitForSelector('.sy-box[open] a.srow2');
+ck(await X.p.$$eval('.sydel',a=>a.length)===0,'public: no delete button');
+X=await mk(true);const p=X.p;await p.goto('http://localhost:8765/index.html#/s/siyar?idx');await p.waitForSelector('.sy-box');
+await p.evaluate(()=>{document.querySelectorAll('.sy-box')[1].open=true});await p.waitForSelector('.sy-box[open] .sydel');
+const n0=await p.$$eval('.sy-box[open] a.srow2',a=>a.length);const h0=await p.$eval('.sy-box[open] a.srow2',a=>a.getAttribute('href'));
+await p.click('.sy-box[open] .sydel');ck(/پکا/.test(await p.$eval('.sy-box[open] .sydel',x=>x.textContent)),'first tap asks');
+await p.click('.sy-box[open] .sydel');await p.waitForTimeout(1200);
+const id=+h0.split('/').pop();
+ck(X.saved&&X.saved.k==='siyar_del'&&JSON.stringify(X.saved.v)==='['+id+']','saved siyar_del=['+id+']');
+await p.evaluate(()=>{document.querySelectorAll('.sy-box')[1].open=true});await p.waitForTimeout(300);
+ck(await p.$$eval('.sy-box[open] a.srow2',a=>a.length)===n0-1&&!(await p.$$eval('.sy-box[open] a.srow2',a=>a.map(x=>x.getAttribute('href')))).includes(h0),'person gone from list');
+ck(await p.$$eval('.syrest',a=>a.length)===1,'restore button');
+await p.goto('http://localhost:8765/index.html#/s/siyar/'+id);await p.waitForTimeout(1500);ck(/\?idx/.test(await p.evaluate(()=>location.hash)),'old link goes back to list');
+await p.goto('http://localhost:8765/index.html#/s/siyar?idx');await p.waitForSelector('.syrest');await p.click('.syrest');await p.waitForTimeout(1000);
+ck(JSON.stringify(X.saved.v)==='[]','restore saves []');
+await b.close();console.log(bad?'FAILED':'OK');process.exit(bad)})();

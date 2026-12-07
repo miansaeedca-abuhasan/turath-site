@@ -6136,10 +6136,10 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       const G = {g: ['Companions', 'Tabiʿun', 'Followers of the Tabiʿun', 'After the best generations'], h: ['The Companions (best of generations)', 'The Tabiʿun (best of generations)', 'Followers of the Tabiʿun (best of generations)', 'Salaf after the best generations'], t: n => 'Tier ' + n, y: (a, z) => a + '–' + z + ' AH'};
       const L = {ur: {g: ['صحابہ', 'تابعین', 'تبع تابعین', 'خیرالقرون کے بعد'], h: ['صحابہ و صحابیات کرام (خیرالقرون)', 'تابعین کرام (خیرالقرون)', 'تبع تابعین کرام (خیرالقرون)', 'خیرالقرون کے بعد والے سلف'], t: n => 'طبقہ ' + n, y: (a, z) => a + ' تا ' + z + ' ھ'},
         ar: {g: ['الصحابة', 'التابعون', 'أتباع التابعين', 'من بعد القرون الخيرة'], h: ['الصحابة والصحابيات (خير القرون)', 'التابعون (خير القرون)', 'أتباع التابعين (خير القرون)', 'السلف بعد القرون الخيرة'], t: n => 'الطبقة ' + n, y: (a, z) => a + ' - ' + z + ' هـ'}}[ui] || G;
-      const fixed = {1: 13, 2: 23, 3: 35, 4: 40, 5: 36, 6: 36, 7: 55, 8: 32, 9: 18, 10: 51}, S = b.sections, yr = []; let last = 0;
+      const fixed = {1: 13, 2: 23, 3: 35, 4: 40, 5: 36, 6: 36, 7: 55, 8: 32, 9: 18, 10: 51}, SD = siyarDel(), S = b.sections.filter(s => !SD.includes(s[0])), yr = []; let last = 0;
       S.forEach(s => { const ptr = s[5] && s[5].src; let y = fixed[s[0]] || 0; const m = /ت\s*([٠-٩0-9]+)/.exec(s[4] || ''); if (m) y = +m[1].replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)); if (y) last = y; else if (!ptr) y = last; yr.push(y); });
       const grp = s => s[0] <= 31 ? 0 : s[0] <= 534 ? 1 : (yr[S.indexOf(s)] || 0) > 257 ? 3 : 2, band = y => Math.max(1, Math.ceil(y / 50));
-      const mk = (s, k) => { const a = row(s); a.querySelector('.cs').textContent = ''; if (ui === 'ur') a.classList.add('pcard', 'sr-tc' + (k % 8)); return a; };
+      const mk = (s, k) => { const a = row(s); a.querySelector('.cs').textContent = ''; if (ui === 'ur') a.classList.add('pcard', 'sr-tc' + (k % 8)); return siyarDelWrap(a, s[0]); };
       const panel = el('div', {class: 'sy-panel', hidden: true}), boxes = [], gp = [], tp = [];
       const clear = () => { [...gp, ...tp].forEach(x => x.classList.remove('on')); };
       [0, 1, 2, 3].forEach(g => {
@@ -6155,7 +6155,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
         tp.push(el('button', {type: 'button', class: 'pc-vt sy-pill sy-tb', on: {click: ev => { clear(); ev.currentTarget.classList.add('on'); boxes.forEach(x => { x.open = false; }); panel.replaceChildren(...mine.map(mk)); panel.hidden = false; panel.scrollIntoView({block: 'nearest'}); }}},
           el('span', {class: 'sy-t1'}, L.t(fmtN(n))), el('span', {class: 'sy-t2'}, L.y(dg((n - 1) * 50 + 1), dg(n * 50)))));
       }
-      return [el('div', {class: 'pc-vtabs sy-tabs'}, ...gp), panel, ...boxes];
+      return [el('div', {class: 'pc-vtabs sy-tabs'}, ...gp), panel, ...boxes, ...siyarRestore()];
     };
     const secs0 = () => { if (b.key === 'siyar') return out.replaceChildren(...cover(), ...siyarFront(), ...introEnd()); if (b.heads && b.heads.length) return out.replaceChildren(...cover(), ...totalLine(), ...intro(), ...grouped(), ...introEnd());
       out.replaceChildren(...cover(), ...intro(), ...b.sections.flatMap(s => (HD[s[0]] ? [el('h3', {class: 'grp hbgrp'}, HD[s[0]][1], HD[s[0]][2] ? el('small', {class: 'ca', lang: 'ar', style: 'display:block'}, HD[s[0]][2]) : '')] : []).concat(el('a', {class: 'card srow2', href: '#/s/' + b.key + '/' + s[0]},
@@ -6693,6 +6693,13 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     }
     out.push(s.slice(last).trim()); return out.filter(Boolean);
   }
+  // owner 07-12-2026: the founder can delete a person of «سلف صالحین» (site setting «siyar_del» = section ids; ids never renumbered, old links keep working) and restore him
+  const siyarDel = () => { const d = window.SITECFG && window.SITECFG.siyar_del; return Array.isArray(d) ? d.map(Number) : []; };
+  const siyarFounder = () => { try { return !!localStorage.getItem('tk_founder'); } catch (e) { return false; } };
+  const siyarSaveDel = async v => { const T = ui === 'ur' ? 'حذف نہیں ہو سکا۔ پہلے بانی پینل میں سائن اِن کریں۔' : 'Could not save. Sign in to the founder panel first.'; try { if (window.OWNER && OWNER.save) { const r = await OWNER.save('siyar_del', v); if (r && r.ok) { if (window.SITECFG) window.SITECFG.siyar_del = v; window.dispatchEvent(new HashChangeEvent('hashchange')); return; } } } catch (e) {} toast(T); };
+  const siyarDelBtn = id => { const TX = ui === 'ur' ? {del: 'حذف', sure: 'پکا حذف کریں؟'} : {del: 'Delete', sure: 'Delete for sure?'}; let t = 0; const db = el('button', {class: 'mdel sydel', type: 'button', 'aria-label': TX.del, on: {click: ev => { ev.preventDefault(); ev.stopPropagation(); if (!t) { t = setTimeout(() => { t = 0; db.textContent = TX.del; db.classList.remove('sure'); }, 4000); db.textContent = TX.sure; db.classList.add('sure'); return; } clearTimeout(t); siyarSaveDel(siyarDel().concat(id).filter((x, k, a) => a.indexOf(x) === k).sort((a, b) => a - b)); }}}, TX.del); return db; };
+  const siyarDelWrap = (a, id) => { if (!siyarFounder()) return a; return el('div', {class: 'mrow sywrap'}, a, siyarDelBtn(id)); };
+  const siyarRestore = () => { const d = siyarDel(); if (!siyarFounder() || !d.length) return []; return [el('button', {class: 'btn lbtn syrest', type: 'button', on: {click: () => siyarSaveDel([])}}, (ui === 'ur' ? 'حذف شدہ شخصیات بحال کریں (' : 'Restore deleted persons (') + d.length + ')')]; };
   async function siyarBox(b, s, B) {
     const from = s[2], to = s[3], AR = ui === 'ar', bx = el('div', {class: 'card sbio'});
     await needRange(B, 'ar', from, to); if (!AR) await needRange(B, 'ur', from, to);
@@ -6770,7 +6777,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       }
       if (at > s[3]) more.remove();
     };
-    if (b.key === 'siyar' && !(s[5] && s[5].src)) { list.append(await siyarBox(b, s, B)); more.remove(); } else { more.addEventListener('click', add); await add(); }
+    if (b.key === 'siyar' && !(s[5] && s[5].src)) { if (siyarDel().includes(s[0])) { location.replace('#/s/siyar?idx'); return; } const sbx = await siyarBox(b, s, B); if (siyarFounder()) sbx.prepend(siyarDelBtn(s[0])); list.append(sbx); more.remove(); } else { more.addEventListener('click', add); await add(); }
     if (!list.children.length && !(ntN && s[2] > s[3])) { const rt = {ur: ['اس باب کا متن لوڈ نہیں ہو سکا۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔', 'دوبارہ کوشش کریں'], en: ['This chapter could not be loaded. Check the connection and try again.', 'Try again']}[ui] || ['This chapter could not be loaded. Check the connection and try again.', 'Try again'];
       list.append(el('p', {class: 'note'}, rt[0]), (window.LOADERR && window.LOADERR.length) ? el('p', {class: 'note', dir: 'ltr', style: 'font-size:.75rem;opacity:.7;word-break:break-all'}, window.LOADERR.slice(-2).join(' ; ')) : '', el('button', {class: 'btn lbtn', type: 'button', on: {click: () => location.reload()}}, rt[1])); }
     // reading in order: the previous / next section (person, kitab) at the end

@@ -8,7 +8,7 @@
 const json = (o, s = 200, h = {}) => new Response(JSON.stringify(o), {status: s, headers: {'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...h}});
 import {hmac, same, users, roleOf, makeToken, session, sessionExpiry, SESSION_SECONDS} from '../_lib/owner_auth.js';
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
-const KEYS = {banner: 20000, news: 60000, ticker: 30000, hide: 4000, fixes: 120000, misc_del: 4000};
+const KEYS = {banner: 20000, news: 60000, ticker: 30000, hide: 4000, fixes: 120000, misc_del: 4000, siyar_del: 8000};
 async function ensure(db) {
   await db.prepare('CREATE TABLE IF NOT EXISTS site_cfg (k TEXT PRIMARY KEY, v TEXT NOT NULL)').run();
   await db.prepare('CREATE TABLE IF NOT EXISTS site_pending (id INTEGER PRIMARY KEY AUTOINCREMENT, k TEXT NOT NULL, v TEXT NOT NULL, who TEXT NOT NULL, t INTEGER NOT NULL)').run();
