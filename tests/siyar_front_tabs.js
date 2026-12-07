@@ -4,11 +4,9 @@ await p.goto('http://localhost:8765/index.html#/s/siyar?idx');await p.waitForSel
 let f=0;const ck=(c,m)=>{if(!c){f++;console.log('FAIL',m)}};
 const txt=await p.evaluate(()=>document.body.innerText);
 ck(!/کل شخصیات/.test(txt),'total card gone');ck(/معروف اہل علم کی کتب سے ماخوذ/.test(txt),'new sub');ck(!/سیر اعلام النبلاء \(امام/.test(txt),'old sub gone');
-ck(await p.locator('.sy-box').count()===3,'3 boxes');
-for(const h of ['صحابہ و صحابیات کرام(خیرالقرون)','تابعین کرام(خیرالقرون)','تبع تابعین کرام(خیرالقرون)'])ck(txt.includes(h),h);
-const nt=await p.locator('.sy-tb').count();ck(nt>=5,'tabaqat '+nt);
-await p.locator('.sy-tb').nth(1).click();const n=await p.locator('.sy-panel .srow2').count();ck(n>10,'panel rows '+n);
-ck(await p.locator('.sy-panel .srow2.pcard').count()===n,'pcard');
+ck(await p.locator('.sy-box').count()===4,'4 boxes');
+for(const h of ['صحابہ و صحابیات کرام (خیرالقرون)','تابعین کرام (خیرالقرون)','تبع تابعین کرام (خیرالقرون)','خیرالقرون کے بعد والے سلف'])ck(txt.includes(h),h);
+ck(await p.locator('.sy-pill').count()===3,'3 tabs');ck(await p.locator('.sy-tb').count()===0,'no tabaqa pills');
 await p.locator('.sy-pill').nth(1).click();await p.waitForTimeout(400);ck(await p.locator('.sy-box').nth(1).evaluate(e=>e.open),'box open');
 ck(await p.locator('.sy-box').nth(1).locator('.srow2').count()>100,'box rows');
 ck(errs.length===0,'errors '+errs);

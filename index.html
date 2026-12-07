@@ -6133,21 +6133,21 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     const intro = () => introAll().filter(d => !isEnd(d)), introEnd = () => introAll().filter(isEnd);
     const secs = () => { secs0(); pcStyle(b, out); };
     const siyarFront = () => {
-      const G = {g: ['Companions', 'Tabiʿun', 'Followers of the Tabiʿun'], h: ['The Companions (best of generations)', 'The Tabiʿun (best of generations)', 'Followers of the Tabiʿun (best of generations)'], t: n => 'Tier ' + n, y: (a, z) => a + '–' + z + ' AH'};
-      const L = {ur: {g: ['صحابہ', 'تابعین', 'تبع تابعین'], h: ['صحابہ و صحابیات کرام(خیرالقرون)', 'تابعین کرام(خیرالقرون)', 'تبع تابعین کرام(خیرالقرون)'], t: n => 'طبقہ ' + n, y: (a, z) => a + ' تا ' + z + ' ھ'},
-        ar: {g: ['الصحابة', 'التابعون', 'أتباع التابعين'], h: ['الصحابة والصحابيات (خير القرون)', 'التابعون (خير القرون)', 'أتباع التابعين (خير القرون)'], t: n => 'الطبقة ' + n, y: (a, z) => a + ' - ' + z + ' هـ'}}[ui] || G;
+      const G = {g: ['Companions', 'Tabiʿun', 'Followers of the Tabiʿun'], h: ['The Companions (best of generations)', 'The Tabiʿun (best of generations)', 'Followers of the Tabiʿun (best of generations)', 'Salaf after the best generations'], t: n => 'Tier ' + n, y: (a, z) => a + '–' + z + ' AH'};
+      const L = {ur: {g: ['صحابہ', 'تابعین', 'تبع تابعین'], h: ['صحابہ و صحابیات کرام (خیرالقرون)', 'تابعین کرام (خیرالقرون)', 'تبع تابعین کرام (خیرالقرون)', 'خیرالقرون کے بعد والے سلف'], t: n => 'طبقہ ' + n, y: (a, z) => a + ' تا ' + z + ' ھ'},
+        ar: {g: ['الصحابة', 'التابعون', 'أتباع التابعين'], h: ['الصحابة والصحابيات (خير القرون)', 'التابعون (خير القرون)', 'أتباع التابعين (خير القرون)', 'السلف بعد القرون الخيرة'], t: n => 'الطبقة ' + n, y: (a, z) => a + ' - ' + z + ' هـ'}}[ui] || G;
       const fixed = {1: 13, 2: 23, 3: 35, 4: 40, 5: 36, 6: 36, 7: 55, 8: 32, 9: 18, 10: 51}, S = b.sections, yr = []; let last = 0;
       S.forEach(s => { const ptr = s[5] && s[5].src; let y = fixed[s[0]] || 0; const m = /ت\s*([٠-٩0-9]+)/.exec(s[4] || ''); if (m) y = +m[1].replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)); if (y) last = y; else if (!ptr) y = last; yr.push(y); });
-      const grp = s => s[0] <= 31 ? 0 : s[0] <= 534 ? 1 : 2, band = y => Math.max(1, Math.ceil(y / 50));
+      const grp = s => s[0] <= 31 ? 0 : s[0] <= 534 ? 1 : (yr[S.indexOf(s)] || 0) > 257 ? 3 : 2, band = y => Math.max(1, Math.ceil(y / 50));
       const mk = (s, k) => { const a = row(s); a.querySelector('.cs').textContent = ''; if (ui === 'ur') a.classList.add('pcard', 'sr-tc' + (k % 8)); return a; };
       const panel = el('div', {class: 'sy-panel', hidden: true}), boxes = [], gp = [], tp = [];
       const clear = () => { [...gp, ...tp].forEach(x => x.classList.remove('on')); };
-      [0, 1, 2].forEach(g => {
+      [0, 1, 2, 3].forEach(g => {
         const mine = S.filter(s => grp(s) === g);
         const d = el('details', {class: 'card grpbox arw sy-box'}, el('summary', {}, el('span', {class: 'gt'}, L.h[g]), el('span', {class: 'cs'}, fmtN(mine.length))));
         let filled = false; d.addEventListener('toggle', () => { if (d.open && !filled) { d.append(...mine.map(mk)); filled = true; } });
         boxes.push(d);
-        gp.push(el('button', {type: 'button', class: 'pc-vt sy-pill', on: {click: () => { clear(); gp[g].classList.add('on'); panel.hidden = true; boxes.forEach((x, j) => { x.open = j === g; }); d.scrollIntoView({block: 'start', behavior: 'smooth'}); }}}, L.g[g]));
+        if (g < 3) gp.push(el('button', {type: 'button', class: 'pc-vt sy-pill', on: {click: () => { clear(); gp[g].classList.add('on'); panel.hidden = true; boxes.forEach((x, j) => { x.open = j === g; }); d.scrollIntoView({block: 'start', behavior: 'smooth'}); }}}, L.g[g]));
       });
       const nb = band(Math.max(...yr)), dg = x => ui === 'ur' || ui === 'ar' ? String(x).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : String(x);
       for (let n = 1; n <= nb; n++) {
@@ -6155,7 +6155,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
         tp.push(el('button', {type: 'button', class: 'pc-vt sy-pill sy-tb', on: {click: ev => { clear(); ev.currentTarget.classList.add('on'); boxes.forEach(x => { x.open = false; }); panel.replaceChildren(...mine.map(mk)); panel.hidden = false; panel.scrollIntoView({block: 'nearest'}); }}},
           el('span', {class: 'sy-t1'}, L.t(fmtN(n))), el('span', {class: 'sy-t2'}, L.y(dg((n - 1) * 50 + 1), dg(n * 50)))));
       }
-      return [el('div', {class: 'pc-vtabs sy-tabs'}, ...gp), el('div', {class: 'pc-vtabs sy-tabs sy-tbs'}, ...tp), panel, ...boxes];
+      return [el('div', {class: 'pc-vtabs sy-tabs'}, ...gp), panel, ...boxes];
     };
     const secs0 = () => { if (b.key === 'siyar') return out.replaceChildren(...cover(), ...siyarFront(), ...introEnd()); if (b.heads && b.heads.length) return out.replaceChildren(...cover(), ...totalLine(), ...intro(), ...grouped(), ...introEnd());
       out.replaceChildren(...cover(), ...intro(), ...b.sections.flatMap(s => (HD[s[0]] ? [el('h3', {class: 'grp hbgrp'}, HD[s[0]][1], HD[s[0]][2] ? el('small', {class: 'ca', lang: 'ar', style: 'display:block'}, HD[s[0]][2]) : '')] : []).concat(el('a', {class: 'card srow2', href: '#/s/' + b.key + '/' + s[0]},
