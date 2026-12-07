@@ -9,7 +9,7 @@ ck(await p.$$eval('.sy-box:nth-of-type(3) a.srow2, .sy-box:nth-of-type(4) a.srow
 await p.goto('http://localhost:8765/index.html#/s/siyar/911');await p.waitForSelector('.siybox, .bkitem, .card',{timeout:8000});await p.waitForTimeout(1500);
 const t=await p.evaluate(()=>document.body.innerText);
 ck(/صلہ بن اشیم/.test(t)&&/جہاد اور شہادت/.test(t),'person page shows his biography');
-for(const [id,w] of [[912,/صنابحی/],[913,/ہدیر/],[915,/ابو امامہ/],[917,/محمود بن لبید/]]){await p.goto('http://localhost:8765/index.html#/s/siyar/'+id);await p.waitForTimeout(1500);ck(w.test(await p.evaluate(()=>document.body.innerText)),'sec '+id+' opens');}
+for(const [id,w] of [[912,/صنابحی/],[913,/ہدیر/],[915,/ابو امامہ/],[917,/محمود بن لبید/],[918,/ابو عسیب/],[919,/ابی طلحہ/],[920,/ہشام/],[921,/طارق/],[922,/ام کلثوم/]]){await p.goto('http://localhost:8765/index.html#/s/siyar/'+id);await p.waitForTimeout(1500);ck(w.test(await p.evaluate(()=>document.body.innerText)),'sec '+id+' opens');}
 await p.goto('http://localhost:8765/index.html#/s/siyar?idx');await p.waitForSelector('.sy-box');await p.evaluate(()=>{document.querySelectorAll('.sy-box')[0].open=true});await p.waitForSelector('.sy-box[open] a.srow2');
 ck(await p.$$eval('.sy-box[open] a.srow2',a=>a.some(x=>x.getAttribute('href').endsWith('/914'))),'sec 914 (Companion Rabi\'a b. Ibad) is in the Companions box');
 await b.close();console.log(bad?'FAILED':'OK');process.exit(bad)})();
