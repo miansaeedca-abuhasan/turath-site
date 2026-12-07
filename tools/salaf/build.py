@@ -100,7 +100,7 @@ def main():
                     s=re.sub(r'\{\{(.+?)\}\}',conv,para,flags=re.S)
                     s=s.translate(UD)
                     lines.append(re.sub('\x01(\\d+)\x02',lambda m:'('+m.group(1).translate(str.maketrans('۰۱۲۳۴۵۶۷۸۹','0123456789'))+')',s))
-            fnl=[P['fnlead']] if P.get('fnlead') else []
+            fnl=[]  # owner 07-12-2026: no «نوٹ: جلد اور صفحہ…» lead line, references only
             fnl+=['(%d) %s'%(i+1,re.sub(r'(?<=[۰-۹])/(?=[۰-۹])','؍',x.translate(UD))) for i,x in enumerate(fns)]
             ur2.append([n,'\n'.join(lines),'',{'fn':'\n'.join(fnl)}])
             A=P['arabic'];S=segs(row(A['row']))
