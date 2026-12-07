@@ -1,0 +1,15 @@
+// owner 07-12-2026: persons that had no section in the base list get a new section (911+) and stand in the box given by `grp`
+const {chromium}=require('playwright');let bad=0;const ck=(c,m)=>{if(!c){bad=1;console.log('FAIL',m)}else console.log('ok',m)};
+(async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:420,height:900}})).newPage();
+await p.addInitScript(()=>{localStorage.ui='ur';localStorage.lang='ur';localStorage.newsSeen='99999999z';localStorage.newsDay=new Date().toDateString()});
+await p.goto('http://localhost:8765/index.html#/s/siyar?idx');await p.waitForSelector('.sy-box');
+await p.evaluate(()=>{document.querySelectorAll('.sy-box')[1].open=true});await p.waitForSelector('.sy-box[open] a.srow2');
+ck(await p.$$eval('.sy-box[open] a.srow2',a=>a.some(x=>x.getAttribute('href').endsWith('/911'))),'sec 911 (Silah b. Ashyam) is in the Tabi\'un box');
+ck(await p.$$eval('.sy-box:nth-of-type(3) a.srow2, .sy-box:nth-of-type(4) a.srow2',a=>!a.some(x=>x.getAttribute('href').endsWith('/911'))),'not in the other boxes');
+await p.goto('http://localhost:8765/index.html#/s/siyar/911');await p.waitForSelector('.siybox, .bkitem, .card',{timeout:8000});await p.waitForTimeout(1500);
+const t=await p.evaluate(()=>document.body.innerText);
+ck(/صلہ بن اشیم/.test(t)&&/جہاد اور شہادت/.test(t),'person page shows his biography');
+for(const [id,w] of [[912,/صنابحی/],[913,/ہدیر/],[915,/ابو امامہ/],[917,/محمود بن لبید/]]){await p.goto('http://localhost:8765/index.html#/s/siyar/'+id);await p.waitForTimeout(1500);ck(w.test(await p.evaluate(()=>document.body.innerText)),'sec '+id+' opens');}
+await p.goto('http://localhost:8765/index.html#/s/siyar?idx');await p.waitForSelector('.sy-box');await p.evaluate(()=>{document.querySelectorAll('.sy-box')[0].open=true});await p.waitForSelector('.sy-box[open] a.srow2');
+ck(await p.$$eval('.sy-box[open] a.srow2',a=>a.some(x=>x.getAttribute('href').endsWith('/914'))),'sec 914 (Companion Rabi\'a b. Ibad) is in the Companions box');
+await b.close();console.log(bad?'FAILED':'OK');process.exit(bad)})();

@@ -84,6 +84,9 @@ def main():
             if rep:
                 o=[x for x in sec if x[0]==rep][0];o[2]=first;o[3]=n
             else: sec.append([sid,P['ur'],first,n,P['ar']])
+    # persons that had no section in the base list (owner 07-12-2026): ids continue after the add/ sections (911, 912 …); `grp` 0/1/2 = Companions / Tabi'un / Followers of the Tabi'un (front-page box)
+    NS=json.load(open('tools/salaf/new_sections.json',encoding='utf8'))
+    for x in NS: sec.append([len(sec)+1,x['ur'],0,0,x['ar'],{'grp':x['grp']}])
     for f in sorted(glob.glob('tools/salaf/bio/*.json')):
         for P in json.load(open(f,encoding='utf8')):
             n+=1;rep=P['replace'];first=n
@@ -100,7 +103,10 @@ def main():
             fnl=[P['fnlead']] if P.get('fnlead') else []
             fnl+=['(%d) %s'%(i+1,re.sub(r'(?<=[۰-۹])/(?=[۰-۹])','؍',x.translate(UD))) for i,x in enumerate(fns)]
             ur2.append([n,'\n'.join(lines),'',{'fn':'\n'.join(fnl)}])
-            A=P['arabic'];S=segs(row(A['row']));PG=locate(S);
+            A=P['arabic'];S=segs(row(A['row']))
+            try: PG=locate(S)
+            except SystemExit: PG=locate(S[1:]);PG=[PG[0]]+PG   # the first sentence is not found in the epub (title line differs): it takes the page of the second
+            
             if A.get('upto'): S=S[:A['upto']]
             ps=[];cur=None
             for i,sg in enumerate(S):

@@ -6138,7 +6138,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
         ar: {g: ['الصحابة', 'التابعون', 'أتباع التابعين', 'من بعد القرون الخيرة'], h: ['الصحابة والصحابيات (خير القرون)', 'التابعون (خير القرون)', 'أتباع التابعين (خير القرون)', 'السلف بعد القرون الخيرة'], t: n => 'الطبقة ' + n, y: (a, z) => a + ' - ' + z + ' هـ'}}[ui] || G;
       const fixed = {1: 13, 2: 23, 3: 35, 4: 40, 5: 36, 6: 36, 7: 55, 8: 32, 9: 18, 10: 51}, SD = siyarDel(), S = b.sections.filter(s => !SD.includes(s[0])), yr = []; let last = 0;
       S.forEach(s => { const ptr = s[5] && s[5].src; let y = fixed[s[0]] || 0; const m = /ت\s*([٠-٩0-9]+)/.exec(s[4] || ''); if (m) y = +m[1].replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)); if (y) last = y; else if (!ptr) y = last; yr.push(y); });
-      const grp = s => s[0] <= 31 ? 0 : s[0] <= 534 ? 1 : (yr[S.indexOf(s)] || 0) > 257 ? 3 : 2, band = y => Math.max(1, Math.ceil(y / 50));
+      const grp = s => s[5] && s[5].grp != null ? s[5].grp : s[0] <= 31 ? 0 : s[0] <= 534 ? 1 : (yr[S.indexOf(s)] || 0) > 257 ? 3 : 2, band = y => Math.max(1, Math.ceil(y / 50));
       const mk = (s, k) => { const a = row(s); a.querySelector('.cs').textContent = ''; if (ui === 'ur') a.classList.add('pcard', 'sr-tc' + (k % 8)); return siyarDelWrap(a, s[0]); };
       const panel = el('div', {class: 'sy-panel', hidden: true}), boxes = [], gp = [], tp = [];
       const clear = () => { [...gp, ...tp].forEach(x => x.classList.remove('on')); };
