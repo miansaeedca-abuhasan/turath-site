@@ -10,6 +10,8 @@ very angry when they are broken.
 ## 0. STANDING WORK ORDER (owner 03-12-2026, 09:15 – READ FIRST)
 **Until the owner gives a new task, keep working on «سلف صالحین» (§11) continuously – never stop, never wait for a reply, never end a turn with «now I start X» without actually doing X.** When he gives another task: finish it completely, then go straight back to «سلف صالحین» (next section in order, then new persons, then the «محافظین حدیث» book proposal). Report briefly in Urdu after each finished person and continue in the same turn. (He was angry on 03-12-2026: 13 hours passed with no work after a report that only announced the next person.)
 
+**INCLUSION CRITERION for «سلف صالحین» (owner 06-12-2026 20:26, standing): only Ahl as-Sunnah who acted on Quran and Sunnah and whom Ahl as-Sunnah themselves praised. NEVER include any innovator (bid'ati) or Rafidi, nor anyone who was against Ahl as-Sunnah, nor oppressors such as al-Hajjaj b. Yusuf, Ibn Ziyad, Shimr and the like. Before building a person check his sources' ta'dil; if a section has such a person, do not build it and tell the owner (also review already-built persons with Khariji/Murji'/Qadari/Shi'i charges or tyrants: report the list, remove only on his yes).**
+
 ## 1. How to talk to him
 * Reply in **Urdu**, numbers with **English digits** (1, 2, 3). No English words inside Urdu sentences (words get jumbled for him); put English file/button names on their own line.
 * Never say «آئٹم» (say «احادیث» / «عبارتیں»). Respectful wording: اذان «دی جائے گی / سنائی دے گی» (never «بجتی»), قرآن «پڑھا جائے گا».
