@@ -6,7 +6,7 @@ const txt=await p.evaluate(()=>document.body.innerText);
 ck(!/کل شخصیات/.test(txt),'total card gone');ck(/معروف اہل علم کی کتب سے ماخوذ/.test(txt),'new sub');ck(!/سیر اعلام النبلاء \(امام/.test(txt),'old sub gone');
 ck(await p.locator('.sy-box').count()===4,'4 boxes');
 for(const h of ['صحابہ و صحابیات کرام (خیرالقرون)','تابعین کرام (خیرالقرون)','تبع تابعین کرام (خیرالقرون)','خیرالقرون کے بعد والے سلف'])ck(txt.includes(h),h);
-ck(await p.locator('.sy-pill').count()===3,'3 tabs');ck(await p.locator('.sy-tb').count()===0,'no tabaqa pills');
+ck(await p.locator('.sy-pill').count()===4,'4 tabs');ck(await p.locator('.sy-tb').count()===0,'no tabaqa pills');
 await p.locator('.sy-pill').nth(1).click();await p.waitForTimeout(400);ck(await p.locator('.sy-box').nth(1).evaluate(e=>e.open),'box open');
 ck(await p.locator('.sy-box').nth(1).locator('.srow2').count()>100,'box rows');
 ck(errs.length===0,'errors '+errs);
