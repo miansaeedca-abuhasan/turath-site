@@ -59,7 +59,29 @@ keep=[];j=idxs[-1]
 while j>=0:keep.append(j);j=par[j]
 keep=sorted(keep);res=[res[i] for i in keep]
 d=collections.OrderedDict()
+# span = how many lines after the verse line belong to its translation (a page break can cut the translation in two paragraphs): go on while the line has no end
+# (no «۔ ؟ ! ” ‘‘ )» and no ⟦n⟧ ayah mark) AND it ends in a word that cannot end a sentence (کے کی کا اور نہ …) or is far shorter than a translation of this verse; never into a verse/long commentary line
+LR={rid:[x for x in tx.split('\n') if x.strip()] for rid,tx in rows}
+DONE=re.compile(r'([۔؟!\.\?»”’‘"\)]|⟦\d+⟧)\s*$')
+NOEND=set('کے کی کا کو کہ اور نہ سے میں پر تو ہی بھی ان اس جو یہ وہ پھر یا ہم تم کہ لیے لئے ساتھ بعد پہلے ہمیں انھیں انہیں اپنے اپنی اپنا ایک جب جس جن جنھیں'.split())
+W=lambda x:len(re.sub(r'⟦\d+⟧','',x).split())
+def span(L,i,nxt):
+    aw=max(1,W(L[i]));k=i+1;tot=0
+    if k>=len(L):return 0
+    n=1;cur=W(L[k])
+    while k<len(L) and k+1<nxt and n<4 and not DONE.search(L[k]):
+        lw=re.sub(r'⟦\d+⟧','',L[k]).split()[-1] if L[k].split() else ''
+        if not (lw in NOEND or cur/aw<1.3 or (re.search(r'⟦\d+⟧\s*$',L[k+1]) and W(L[k+1])<=0.6*cur)):break
+        nl=L[k+1]
+        if nl.startswith('﴿') or W(nl)>4*aw or cur+W(nl)>5*aw:break
+        k+=1;n+=1;cur+=W(nl)
+    return n-1
 for rid,i,s,a0,a1 in res:d.setdefault(rid,[]).append([i,s,a0,max(a0,a1)])
+for rid,l in d.items():
+    st=sorted(x[0] for x in l)
+    for x in l:
+        nxt=min([y for y in st if y>x[0]]+[len(LR[rid])]);sp=span(LR[rid],x[0],nxt)
+        if sp:x.append(sp)
 body='NOORAY('+json.dumps({'n':[x[1] for x in M],'e':[x[0] for x in M],'d':d},ensure_ascii=False,separators=(',',':'))+')'
 os.makedirs('coll/ny',exist_ok=True)
 for f in os.listdir('coll/ny'):
