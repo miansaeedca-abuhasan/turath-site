@@ -36,7 +36,7 @@ for rid,i,t in blocks:
     best=None
     for s in range(1,115):
         c=cnt[s-1]
-        for a0 in ([ns[0]-1,ns[0],ns[0]+1] if ns else range(1,c+1)):
+        for a0 in ([ns[0]] if ns else range(1,c+1)):   # the number printed in the verse closes an ayah, so the first number is the first ayah of the block
             if a0<1 or a0>c:continue
             acc=set();a=a0;a1=a0
             while a<=c and a<a0+40:
@@ -44,7 +44,7 @@ for rid,i,t in blocks:
                 if len(bg&acc)/len(bg)>=.9 or (ns and a>=ns[-1]+1):break
                 a+=1
             sc=len(bg&acc)/len(bg)
-            key=(sc,-(abs(s-prev) if s>=prev else 1000+abs(s-prev)))
+            key=(sc,-(abs(s-prev) if s>=prev else 1000+abs(s-prev)),-(a1-a0))
             if best is None or key>best[0]:best=(key,s,a0,a1)
     if best is None or best[0][0]<.6:continue
     res.append((rid,i,best[1],best[2],best[3]));prev=best[1]

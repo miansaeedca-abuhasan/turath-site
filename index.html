@@ -301,6 +301,19 @@ details.intro:not(.tfq)>summary::before,details.intro:not(.tfq) .subh::before{co
 .td-ar .tdlab{font-family:var(--arabic)}.td-en .tdlab{font:700 .95rem/1.9 var(--serif,Georgia,serif);letter-spacing:.02em}
 /* owner 26-11-2026: the other tafsirs get the look of «تدبر و عمل» – gold start accent on the rows, star + gold double line on the group headings, sky-blue accent on the tafsir box under an ayah (tafsir hub / ayah view only; Quran and tafsir text colours untouched) */
 /* tafsir passages (owner 27-11-2026): Tadabbur look — sky-blue framed card, banner label with stars, gold double line between verses and tafsir */
+.nay{margin:1rem 0 1.1rem;padding:.7rem .9rem .8rem;border:1.5px solid #7db4e6;border-radius:16px;background:var(--card,#fff);box-shadow:inset 0 0 0 3px var(--card,#fff),inset 0 0 0 4px #bcd8f2}
+.nay .nayl{display:flex;align-items:center;justify-content:center;gap:.5rem;width:fit-content;max-width:100%;margin:0 auto .6rem;padding:.12rem 1.1rem;border-radius:999px;background:#4fa6e6;color:#fff;font-size:.85em;font-weight:700}
+.nay .nayl:before,.nay .nayl:after{content:"✦";font-size:.7em;opacity:.9}
+.nay>p:nth-child(2){text-align:center;padding-bottom:.55rem;margin-bottom:.6rem;border-bottom:3px double #c9a24a}
+.nay>p:last-child{text-align:start;margin-bottom:0}
+@media (max-width:640px){.nay{padding:.6rem .6rem .7rem}}
+.nayj{padding:.7rem .9rem;margin:.6rem 0}
+.nayj .nayjt{font-weight:700;margin-bottom:.5rem;color:#2d7fc1}
+.nayj .nayjr{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.nayj .nayjs{flex:1 1 11rem;min-width:0}.nayj .nayjn{width:5.5rem}
+.nayj .nayjg{flex:0 0 auto}
+.nay.nayhit{animation:nayflash 2.4s ease-out}
+@keyframes nayflash{0%{box-shadow:0 0 0 4px #f3c94a}100%{box-shadow:inset 0 0 0 3px var(--card,#fff),inset 0 0 0 4px #bcd8f2}}
 .card.tfpass{border:1.5px solid #7db4e6;border-radius:16px;padding:.9rem 1rem 1rem;background:var(--card,#fff);box-shadow:inset 0 0 0 3px var(--card,#fff),inset 0 0 0 4px #bcd8f2}
 .tfpass .tfpl{display:flex;align-items:center;justify-content:center;gap:.5rem;width:fit-content;max-width:100%;margin:.1rem auto .8rem;padding:.15rem 1.1rem;border-radius:999px;background:#4fa6e6;color:#fff;font:700 .95rem/1.9 var(--urduhead,var(--urdu))}
 .tfpass .tfpl:before,.tfpass .tfpl:after{content:"✦";font-size:.7em;opacity:.9}
@@ -5554,6 +5567,26 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
   const pgLabel = (b, n) => { const g = C.pg && C.pg[b.key]; if (!g) return null; const v = g.m.get(n); if (!v) return null; const j = Math.floor(v / 100000), p = v % 100000;
     const PW = b.prose && b.grp !== 'ar', W = PW ? ({ur: ['جلد', 'صفحہ'], ar: ['المجلد', 'الصفحة']}[ui] || ['Volume', 'Page']) : ['الجزء', 'الصفحة'], U = PW ? (x => ui === 'ur' ? String(x).replace(/\d/g, c => '۰۱۲۳۴۵۶۷۸۹'[c]) : ui === 'ar' ? String(x).replace(/\d/g, c => String.fromCharCode(0x660 + +c)) : String(x)) : (x => String(x).replace(/\d/g, c => String.fromCharCode(0x660 + +c))), part = (w, v) => el('span', {class: 'pgp'}, el('small', {}, w), el('b', {}, U(v)));   // printed numbering of an Arabic book: Arabic words + Arabic-Indic digits in every UI language; of an Urdu prose book (Tafsir Noor al-Huda): the words of the UI language
     return el('div', {class: 'pgno pgs pgm', lang: PW ? (ui === 'ur' || ui === 'ar' ? ui : 'en') : 'ar', dir: PW ? (ui === 'ur' || ui === 'ar' ? 'rtl' : 'ltr') : 'rtl'}, el('i', {class: 'pgl'}), el('span', {class: 'pgb'}, ...(g.multi ? [el('span', {class: 'pgp'}, el('small', {}, W[0] + ' ' + U(j) + ' ' + W[1]), el('b', {dir: 'ltr'}, U(p) + '/' + U(j)))] : [el('span', {class: 'pgp'}, el('small', {}, W[1]), el('b', {dir: 'ltr'}, U(p)))])), el('i', {class: 'pgl'})); };
+  // Tafsir Noor al-Huda (owner 09-12-2026): the ayah(s) being explained stand in a framed verse card above their translation and tafsir; index coll/ny/tafsirnoor_ay_*.js (tools/tafsir_fix/noor_ayah_index.py)
+  window.NOORAY = d => { window.NOORAY_D = d; };
+  async function ensureAy(b) { if (b.ay && !window.NOORAY_D) { try { await once('ay:' + b.key, 'coll/ny/' + b.ay); } catch (e) {} } }
+  // «سورت / آیت» jump of Tafsir Noor al-Huda (owner 09-12-2026): choose a surah and an ayah number, one tap opens that ayah's tafsir
+  const nayJump = b => { if (!b.ay) return [];
+    const sel = el('select', {class: 'filter nayjs', 'aria-label': 'سورت'}), inp = el('input', {type: 'number', min: 1, class: 'filter nayjn', placeholder: 'آیت', 'aria-label': 'آیت', inputmode: 'numeric'}), msg = el('p', {class: 'note nayjm'}), go = el('button', {type: 'button', class: 'btn nayjg'}, 'آیت کی تفسیر کھولیں');
+    const fill = async () => { await ensureAy(b); const D = window.NOORAY_D; if (!D || sel.options.length) return; D.n.forEach((nm, i) => sel.append(el('option', {value: i + 1}, UDg(i + 1) + '. ' + SU(nm)))); };
+    const UDg = x => String(x).replace(/\d/g, c => '۰۱۲۳۴۵۶۷۸۹'[c]);
+    const open = async () => { await ensureAy(b); const D = window.NOORAY_D; if (!D) return; const sr = +sel.value, a = +inp.value || 1; let hit = null;
+      for (const rid in D.d) for (const x of D.d[rid]) if (x[1] === sr && x[2] <= a && a <= x[3]) { hit = [+rid, x]; break; }
+      if (!hit) { msg.textContent = 'اس آیت کی تفسیر اس فہرست میں نہیں ملی۔ کتاب کے الفاظ میں تلاش کر کے دیکھیں۔'; return; }
+      msg.textContent = ''; window.__NAYGOTO = {s: sr, a}; location.hash = '#/s/' + b.key + '/n/' + hit[0]; };
+    go.addEventListener('click', open); inp.addEventListener('keydown', e => { if (e.key === 'Enter') open(); });
+    fill(); sel.addEventListener('focus', fill);
+    return [el('div', {class: 'card nayj', lang: 'ur', dir: 'rtl'}, el('div', {class: 'nayjt'}, 'سورت اور آیت سے تفسیر تک پہنچیں'), el('div', {class: 'nayjr'}, sel, inp, go), msg)]; };
+  const nayGroup = (b, n, els) => { const D = b.ay && window.NOORAY_D; if (!D || !D.d[n]) return els; const out = els.slice(), L = D.d[n], skip = new Set();
+    L.forEach(([i, sr, a0, a1]) => { if (!els[i] || !els[i + 1]) return; const nm = SU(D.n[sr - 1] || ''), UD = x => String(x).replace(/\d/g, c => '۰۱۲۳۴۵۶۷۸۹'[c]), rg = a1 > a0 ? UD(a0) + '–' + UD(a1) : UD(a0);
+      const card = el('div', {class: 'nay', 'data-s': sr, 'data-a0': a0, 'data-a1': a1}, el('div', {class: 'nayl', lang: 'ur', dir: 'rtl'}, 'سورۃ ' + nm + ' · آیت ' + rg), els[i], els[i + 1]);
+      out[i] = card; skip.add(i + 1); });
+    return out.filter((x, i) => !skip.has(i)); };
   // the Arabic kitab / bab of each hadith of the old collections (islam-db), loaded per book: idb/ch_<key>.js
   const CHK = new Set(["abdrazzaq", "abudawud", "adab", "ahmad", "bukhari", "dalail", "darimi", "hakim", "humaydi", "ibnhibban", "ibnjad", "ibnkhuzaymah", "ibnmajah", "kubrabayhaqi", "kubranasai", "malik", "mujamkabir", "muslim", "muslimab", "muslimtr", "nasai", "sarraj", "sh10480", "sh10490", "sh11333", "sh12520", "sh12579", "sh12862", "sh13011", "sh13016", "sh13034", "sh13035", "sh13041", "sh13053", "sh13061", "sh13068", "sh13122", "sh13132", "sh13159", "sh13160", "sh13162", "sh13170", "sh146", "sh1719", "sh21570", "sh22367", "sh22547", "sh22804", "sh236", "sh23764", "sh28107", "sh28171", "sh3525", "sh5930", "sh71", "sh7351", "sh8238", "sh8970", "sh9196", "sh9270", "sh9697", "sh9771", "shamail", "sharhsunna", "shuabiman", "sunnaabdullah", "tawhid", "tayalisi", "tirmidhi", "zuhdmubarak"]);
   C.ch = {}; window.CH = (k, d) => { C.ch[k] = d; };
@@ -6220,7 +6253,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     let totTxt = String(tot); if (b.abno || b.key === 'muslim') { const mx = Math.max(0, ...Object.values(b.an || {}).map(x => parseInt(x, 10) || 0)); if (mx) totTxt = mx + '/' + tot; }
     const ours = OURS;
     const hintEl = (b.prose || b.key === 'siyar' || b.key === 'shadharat') ? '' : el('div', {class: 'fbhint'}, NT[0] + ': ' + (ui === 'ur' ? totTxt : totTxt), ours ? ' · ' + NT[1] : '');
-    box.append(langChips(b, () => showBook(b)), el('div', {class: 'bkrow'}, startBtn, resumeBtn), el('div', {class: 'card pad0 filterbox'}, icon('search'), f), hintEl, out);
+    box.append(langChips(b, () => showBook(b)), el('div', {class: 'bkrow'}, startBtn, resumeBtn), el('div', {class: 'card pad0 filterbox'}, icon('search'), f), ...nayJump(b), hintEl, out);
     secs();
   }
   // all-words search in one book (Arabic text and the chosen translation); q = normalised words
@@ -6792,10 +6825,10 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       let got = 0;
       while (!got && at <= s[3]) {
         const to = Math.min(s[3], at + 19);
-        await needRange(B, 'ar', at, to); if (lang) await needRange(B, lang, at, to); if (BKM) await needRange(B, BL, at, to); if (PROSE && B.pg) await ensurePg(B);
+        await needRange(B, 'ar', at, to); if (lang) await needRange(B, lang, at, to); if (BKM) await needRange(B, BL, at, to); if (PROSE && B.pg) await ensurePg(B); await ensureAy(B);
         for (let n = at; n <= to; n++) {
           if (BKM) { const ur = row(B, BL, n); if (ur && ur[1]) { if (!PROSE && !hd) { hd = true; if (s[4]) list.append(el('div', {class: 'babbox ar', lang: 'ar', dir: 'rtl'}, s[4])); if (s[1] && s[1] !== s[4] && !/^[A-Za-z]/.test(s[1])) list.append(el('div', {class: 'babtr', lang: 'ur', dir: 'rtl'}, s[1])); }
-            list.append(withTools(B.key === 'seeratency' ? seerItem(ur, n, {fn: proseFn, box: proseFnBox, pg: () => B.pg && pgLabel(B, n)}) : TD_KEYS.test(B.key) ? tadItem(ur, n, BL) : B.key === 'qenc' && BL === 'ur' ? qencItem(ur, n) : B.key === 'qencen' ? qencEnItem(ur, n) : el('div', {class: 'bkitem' + (HB_CAT[B.key] === 5 ? ' tfq' : ''), lang: BL, dir: DIR(BL)}, PROSE ? (B.pg && pgLabel(B, n) || '') : el('span', {class: 'bkn'}, fmtN(n)), ...ur[1].split('\n').filter(x => x.trim()).map(x => proseFn(B.key === 'andulusur' ? tzkP(paraEl(x, BL)) : paraEl(x, BL), ur)), ...proseFnBox(ur, BL)), B, n, BL)); got++; } }
+            list.append(withTools(B.key === 'seeratency' ? seerItem(ur, n, {fn: proseFn, box: proseFnBox, pg: () => B.pg && pgLabel(B, n)}) : TD_KEYS.test(B.key) ? tadItem(ur, n, BL) : B.key === 'qenc' && BL === 'ur' ? qencItem(ur, n) : B.key === 'qencen' ? qencEnItem(ur, n) : el('div', {class: 'bkitem' + (HB_CAT[B.key] === 5 ? ' tfq' : ''), lang: BL, dir: DIR(BL)}, PROSE ? (B.pg && pgLabel(B, n) || '') : el('span', {class: 'bkn'}, fmtN(n)), ...nayGroup(B, n, ur[1].split('\n').filter(x => x.trim()).map(x => proseFn(B.key === 'andulusur' ? tzkP(paraEl(x, BL)) : paraEl(x, BL), ur))), ...proseFnBox(ur, BL)), B, n, BL)); got++; } }
           else if (row(B, 'ar', n) && !hidePub(B, lang, n)) { window.__SECV = true; try { list.append(card(B, n, lang)); } finally { window.__SECV = false; } got++; } }
         at = to + 1;
       }
@@ -6818,9 +6851,10 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     const box = $('#list'); box.replaceChildren();
     if (b.prose) { const PL = TD_KEYS.test(b.key) ? b.langs[0] : 'ur'; await needRange(b, PL, n, n); await needChap(b); const ur = row(b, PL, n), s0 = b.sections.find(x => !(x[5] && x[5].src) && x[2] <= n && n <= x[3]); bar(bname(b), '', true);
       if (s0) box.append(el('a', {class: 'grp', href: '#/s/' + b.key + '/' + s0[0], dir: 'auto'}, fmtN(secNo(b, s0)) + '. ' + secT(b, s0)));
-      if (b.pg) await ensurePg(b);
+      if (b.pg) await ensurePg(b); await ensureAy(b);
       if (window.__PGREQ && window.__PGREQ.n === n && !window.__PGREQ.exact) { const q = window.__PGREQ.p, NT = {ur: 'صفحہ ' + String(q).replace(/\d/g, c => '۰۱۲۳۴۵۶۷۸۹'[c]) + ' اس عنوان کے اندر ہے (اس صفحے پر نیا عنوان شروع نہیں ہوتا)', ar: 'الصفحة ' + String(q).replace(/\d/g, c => String.fromCharCode(0x660 + +c)) + ' داخل هذا العنوان (لا يبدأ عنوان جديد فيها)'}[ui] || 'Page ' + q + ' is inside this heading (no new heading starts on it)'; box.append(el('p', {class: 'note pgmsg', lang: ui === 'ur' || ui === 'ar' ? ui : 'en'}, NT)); } window.__PGREQ = null;
-      box.append(withTools(ur && ur[1] && b.key === 'seeratency' ? seerItem(ur, n, {fn: proseFn, box: proseFnBox, pg: () => b.pg && pgLabel(b, n)}) : ur && ur[1] && TD_KEYS.test(b.key) ? tadItem(ur, n, PL) : ur && ur[1] && b.key === 'qenc' ? qencItem(ur, n) : ur && ur[1] && b.key === 'qencen' ? qencEnItem(ur, n) : ur && ur[1] ? el('div', {class: 'bkitem' + (HB_CAT[b.key] === 5 ? ' tfq' : ''), lang: 'ur', dir: 'rtl'}, b.pg ? (pgLabel(b, n) || '') : '', ...ur[1].split('\n').filter(x => x.trim()).map(x => proseFn(b.key === 'andulusur' ? tzkP(paraEl(x, 'ur')) : paraEl(x, 'ur'), ur)), ...proseFnBox(ur, 'ur')) : el('p', {class: 'note'}, T('cNotHere')), b, n, 'ur'));
+      box.append(withTools(ur && ur[1] && b.key === 'seeratency' ? seerItem(ur, n, {fn: proseFn, box: proseFnBox, pg: () => b.pg && pgLabel(b, n)}) : ur && ur[1] && TD_KEYS.test(b.key) ? tadItem(ur, n, PL) : ur && ur[1] && b.key === 'qenc' ? qencItem(ur, n) : ur && ur[1] && b.key === 'qencen' ? qencEnItem(ur, n) : ur && ur[1] ? el('div', {class: 'bkitem' + (HB_CAT[b.key] === 5 ? ' tfq' : ''), lang: 'ur', dir: 'rtl'}, b.pg ? (pgLabel(b, n) || '') : '', ...nayGroup(b, n, ur[1].split('\n').filter(x => x.trim()).map(x => proseFn(b.key === 'andulusur' ? tzkP(paraEl(x, 'ur')) : paraEl(x, 'ur'), ur))), ...proseFnBox(ur, 'ur')) : el('p', {class: 'note'}, T('cNotHere')), b, n, 'ur'));
+      if (window.__NAYGOTO) { const g = window.__NAYGOTO; window.__NAYGOTO = null; setTimeout(() => { const t = [...box.querySelectorAll('.nay')].find(x => +x.dataset.s === g.s && +x.dataset.a0 <= g.a && g.a <= +x.dataset.a1); if (t) { t.scrollIntoView({block: 'start'}); t.classList.add('nayhit'); } }, 60); }
       if (b.pg && !b.asx) { const A = (h, t) => el('a', {class: 'btn lbtn', href: h}, t), PN = {ur: ['پچھلا عنوان', 'اگلا عنوان'], ar: ['العنوان السابق', 'العنوان التالي'], en: ['Previous heading', 'Next heading']}[ui] || ['Previous heading', 'Next heading'];
         box.append(el('div', {class: 'asb-nav', dir: getComputedStyle(document.documentElement).direction}, n > 1 ? A('#/s/' + b.key + '/n/' + (n - 1), PN[0]) : el('span'), n < b.count ? A('#/s/' + b.key + '/n/' + (n + 1), PN[1]) : el('span'))); }
       if (b.asx) { const l = s0 && s0[5] && s0[5].l, A = (h, t, c) => el('a', {class: 'btn lbtn ' + (c || ''), href: h}, t);
