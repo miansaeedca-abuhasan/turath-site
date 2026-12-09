@@ -110,6 +110,7 @@ def main():
             if A.get('upto'): S=S[:A['upto']]
             ps=[];cur=None
             for i,sg in enumerate(S):
+                if i<A.get('from',0): continue
                 c=clean(sg)
                 if not c: continue
                 if cur is not None and PG[i]==cur[0]: cur[1].append(c)
