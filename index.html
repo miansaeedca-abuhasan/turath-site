@@ -290,6 +290,8 @@ html[data-theme=dark] .pgno{--pgc:#4fc3d6;--pgb:rgba(79,195,214,.12);--pgt:#0624
 .tfsearch{margin:.3rem 0 .8rem}.tfsearch .filterbox{display:flex;gap:.4rem;align-items:center}.tfsearch .filterbox .btn{flex:none;padding:.35rem .9rem}.tfhit .qtr{display:block;font-size:calc(var(--qtr)*.9);line-height:1.9}.tfhit mark{background:#ffe9a8;color:inherit;border-radius:3px;padding:0 .1em}:root[data-theme=dark] .tfhit mark{background:#5b4a14}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tfhit mark{background:#5b4a14}}
 .qtr .ayn,.qayah .ayn{min-width:1.15em;height:1.15em;font-size:.48em;border-width:1px;margin:0 .25em;padding:0 .08em}
 .arq{font-family:var(--arabic);direction:rtl;font-size:1.12em}
+:root{--sbarq:#1e88d6}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sbarq:#6ec1ff}}:root[data-theme="dark"]{--sbarq:#6ec1ff}
+.sbio-body .arq{color:var(--sbarq)}   /* owner 09-12-2026: Arabic sayings/poems/advice inside « » in Salaf biographies – own colour, brackets included */
 #t1 .qayah,#t1 .arq{color:inherit;font-family:var(--arabic)}.ct .qayah,.grp .qayah{font-family:var(--arabic);font-size:1.1em;font-weight:400}
 .qtr.tf-ur_bhuttavi .arq{color:#9b5de5}   /* owner 22-11-2026: in Tafsir Bhatwi the Arabic inside the Urdu text (with its « ») is light purple */
 .subh,.phead{border-bottom:0;padding-bottom:.5em;width:fit-content;max-width:100%;padding-inline-end:1.6em;box-sizing:border-box;background:linear-gradient(90deg,transparent,#c59a35 12%,#ecd180 50%,#c59a35 88%,transparent) 0 100%/100% 2px no-repeat,linear-gradient(90deg,transparent,#d9b862 30%,#d9b862 70%,transparent) 0 calc(100% - 6px)/100% 1px no-repeat}
