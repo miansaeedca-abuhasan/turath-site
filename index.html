@@ -6811,6 +6811,18 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     const PROSE = !!B.prose;
     box.append(pubBar(B, lang, () => showSection(b, no)));
     box.append(B.langs.filter(x => x !== 'ar').length > 1 ? langChips(B, () => showSection(b, no)) : '', PROSE || s[2] > s[3] || (b.key === 'siyar' && !(s[5] && s[5].src)) ? '' : el('p', {class: 'cs'}, RNG(B)(s[2], s[3])));
+    // English / Bengali sub-books of Al-Jami al-Kamil: the chapter name as a heading and the chapter-title audio, as on the Talkhis chapter pages
+    if ((ui === 'en' || ui === 'bn') && b.jami && !PROSE && s[2] <= s[3] && (b.langs || []).includes(ui)) {
+      let jn0 = 0; for (let q = s[2]; q <= s[3] && q < s[2] + 60 && !jn0; q++) jn0 = +b.jami[q] || 0;
+      if (jn0) { const hs = el('div', {class: 'jchslot'}); box.append(hs);
+        (async () => { try {
+          const ks = (await api('toc?book=jami')).kitabs || []; let kk = null, ci = -1;
+          for (const k of ks) { const i = k.chapters.findIndex(c => c.nums && c.nums.includes(jn0)); if (i >= 0) { kk = k; ci = i; break; } }
+          if (!kk) return; const c = kk.chapters[ci];
+          const ti = (b.secL && b.secL[ui] && b.secL[ui][s[0] - 1]) || c.en || '';
+          hs.append(el('div', {class: 'chead'}, el('span', {class: 'ct', dir: 'auto'}, ti), c.ar ? el('span', {class: 'ca', lang: 'ar'}, c.ar) : null));
+          if (window.ENAUD) { const bt = await ENAUD.chapterBtn(kk.no, ci + 1, c.nums); if (bt) hs.append(el('p', {}, bt)); }
+        } catch (e) {} })(); } }
     // books to read like a book: only the Urdu translation, one hadith after the other (Seerah, Fada'il as-Sahabah, Fitan)
     const BKK = ['seerah', 'fazail', 'fitan', 'adabaali'].includes(B.key) && B.langs.some(x => x !== 'ar'), BL = lang && B.langs.includes(lang) ? lang : TD_KEYS.test(B.key) ? B.langs[0] : 'ur';
     let BKM = false; try { BKM = BKK && localStorage.bkmode === '1'; } catch (e) {}
