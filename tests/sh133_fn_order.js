@@ -16,4 +16,5 @@ if(withPg){const t=fs.readFileSync('coll/pg/'+b.pg,'utf8');const d=JSON.parse(t.
 await p.addInitScript(()=>{localStorage.ui='ur';localStorage.newsDay=String(new Date().toDateString())});
 await p.goto('http://localhost:8765/#/s/sh133/n/35');await p.waitForSelector('.pfnbox',{timeout:30000});
 ck(await p.$$eval('.pfnbox .fnm',e=>e.length)>=1||await p.$eval('.pfnbox',e=>e.innerText.includes('الإسراء')),'footnote box shows');
+const w=await p.$eval('.mt.ar sup.fnm',e=>e.offsetWidth),w2=await p.$eval('.pfnbox sup.fnm',e=>e.offsetWidth);ck(w<=18&&w2<=18,'footnote circles small (text '+w+'px, box '+w2+'px)');
 await br.close();console.log(bad?'FAILED':'OK');process.exit(bad?1:0)})();
