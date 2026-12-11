@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes bio 2755-2758.
+"""Writes bio 2755-2758."""
 import sys,os,json
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..'))
 sys.path.insert(0,'tools/salaf')
