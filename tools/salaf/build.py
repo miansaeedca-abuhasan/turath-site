@@ -103,7 +103,12 @@ def main():
             fnl=[]  # owner 07-12-2026: no «نوٹ: جلد اور صفحہ…» lead line, references only
             fnl+=['(%d) %s'%(i+1,re.sub(r'(?<=[۰-۹])/(?=[۰-۹])','؍',x.translate(UD))) for i,x in enumerate(fns)]
             ur2.append([n,'\n'.join(lines),'',{'fn':'\n'.join(fnl)}])
-            A=P['arabic'];S=segs(row(A['row']))
+            A=P['arabic']
+            if A.get('text'):
+                ar2.append([n,A['text'],A['label'],[A.get('book','sh12397'),A['row']]]);kind+='0'
+                o=[x for x in sec if x[0]==rep][0];o[2]=first;o[3]=n
+                continue
+            S=segs(row(A['row']))
             try: PG=locate(S)
             except SystemExit: PG=locate(S[1:]);PG=[PG[0]]+PG   # the first sentence is not found in the epub (title line differs): it takes the page of the second
             
