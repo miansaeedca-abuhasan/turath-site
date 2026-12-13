@@ -295,7 +295,7 @@ html[data-theme=dark] .pgno{--pgc:#4fc3d6;--pgb:rgba(79,195,214,.12);--pgt:#0624
 #t1 .qayah,#t1 .arq{color:inherit;font-family:var(--arabic)}.ct .qayah,.grp .qayah{font-family:var(--arabic);font-size:1.1em;font-weight:400}
 .qtr.tfhead{font-weight:800;color:var(--accent);margin:1.2em 0 .4em;padding-bottom:.25rem;border-bottom:3px double color-mix(in srgb,var(--gold,#c9a227) 70%,transparent);width:fit-content;padding-inline-end:1.6em}
 .qtr.tfhead::before{content:'\2726 ';color:var(--gold,#c9a227)}
-.qtr.tf-ar_muharrar .qayah{font-weight:600}
+.qtr.tf-ar_muharrar .qayah{font-weight:600}.qtr .mref{font-size:.68em;font-weight:400;color:#1b5fc9;line-height:1.9}:root[data-theme=dark] .qtr .mref{color:#8fb0ff}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .qtr .mref{color:#8fb0ff}}
 .qtr.tf-ur_bhuttavi .arq{color:#9b5de5}   /* owner 22-11-2026: in Tafsir Bhatwi the Arabic inside the Urdu text (with its « ») is light purple */
 .subh,.phead{border-bottom:0;padding-bottom:.5em;width:fit-content;max-width:100%;padding-inline-end:1.6em;box-sizing:border-box;background:linear-gradient(90deg,transparent,#c59a35 12%,#ecd180 50%,#c59a35 88%,transparent) 0 100%/100% 2px no-repeat,linear-gradient(90deg,transparent,#d9b862 30%,#d9b862 70%,transparent) 0 calc(100% - 6px)/100% 1px no-repeat}
 
@@ -1601,7 +1601,7 @@ function rich0(text,lang){
   text.split(/(﴿[^﴾]*(?:﴾|$)|\{[^{}]{2,}\}|«[^»]*»)/).forEach(seg=>{
     if(!seg)return;
     if(seg[0]==='﴿'){out.push(el('span',{class:'qayah',lang:'ar'},...ayFix(seg,n=>el('span',{class:'ayn ud'},ayDig(n)))));return;}
-    if(seg[0]==='{'&&ARL.test(seg)){out.push(el('span',{class:'qayah',lang:'ar'},seg));return;}
+    if(seg[0]==='{'&&ARL.test(seg)){out.push(el('span',{class:/^\{\s*[\u0648]?(?:\u0623\u062e\u0631\u062c|\u0631\u0648\u0627\u0647|\u0631\u0648\u0649|\u0623\u062e\u0652\u0631\u064e\u062c)/.test(seg.replace(/[\u064b-\u0652\u0670]/g,''))?'qayah mref':'qayah',lang:'ar'},seg));return;}
     if(seg[0]==='«'){const mk=seg[1]==='\u2060';if(mk)seg='«'+seg.slice(2);out.push((mk||(lang==='ur'?seg.split(/\s+/).some(strongAr):(other&&ARL.test(seg))))?el('span',{class:ARQC(seg),lang:'ar'},seg):seg);return;}
     if(lang==='ar'){out.push(seg);return;}
     let run=[],plain=[];
