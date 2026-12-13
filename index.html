@@ -293,6 +293,9 @@ html[data-theme=dark] .pgno{--pgc:#4fc3d6;--pgb:rgba(79,195,214,.12);--pgt:#0624
 :root{--sbarq:#1e88d6}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sbarq:#6ec1ff}}:root[data-theme="dark"]{--sbarq:#6ec1ff}
 .sbio-body .arq{color:var(--sbarq)}   /* owner 09-12-2026: Arabic sayings/poems/advice inside « » in Salaf biographies – own colour, brackets included */
 #t1 .qayah,#t1 .arq{color:inherit;font-family:var(--arabic)}.ct .qayah,.grp .qayah{font-family:var(--arabic);font-size:1.1em;font-weight:400}
+.qtr.tfhead{font-weight:800;color:var(--accent);margin:1.2em 0 .4em;padding-bottom:.25rem;border-bottom:3px double color-mix(in srgb,var(--gold,#c9a227) 70%,transparent);width:fit-content;padding-inline-end:1.6em}
+.qtr.tfhead::before{content:'\2726 ';color:var(--gold,#c9a227)}
+.qtr.tf-ar_muharrar .qayah{font-weight:600}
 .qtr.tf-ur_bhuttavi .arq{color:#9b5de5}   /* owner 22-11-2026: in Tafsir Bhatwi the Arabic inside the Urdu text (with its « ») is light purple */
 .subh,.phead{border-bottom:0;padding-bottom:.5em;width:fit-content;max-width:100%;padding-inline-end:1.6em;box-sizing:border-box;background:linear-gradient(90deg,transparent,#c59a35 12%,#ecd180 50%,#c59a35 88%,transparent) 0 100%/100% 2px no-repeat,linear-gradient(90deg,transparent,#d9b862 30%,#d9b862 70%,transparent) 0 calc(100% - 6px)/100% 1px no-repeat}
 
@@ -1568,6 +1571,8 @@ const AYN=d=>parseInt(d.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-0x660).replace(/[�
 function SU(n){return ui==='ur'&&n?String(n).replace(/ة/g,'ۃ').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/ه/g,'ہ'):n;}
 /* Tafsir as-Saadi (Urdu): the «(1)» in the first paragraph (the translation) are AYAH numbers and the «[1]» opening a commentary paragraph is the number of the ayah it explains (checked on the data, 27-11-2026) -> small circles like everywhere in the Quran pages; other «(n)» (lists inside the commentary) stay as written */
 function tfSplit(key,s){const a=s.split(/\n+/).filter(x=>x.trim());if(key==='ur_saadi')a.forEach((x,i)=>{a[i]=i===0?x.replace(/\((\d{1,3})\)/g,'\u27e6$1\u27e7'):x.replace(/^\s*\[(\d{1,3})\]\s*/,'\u27e6$1\u27e7 ');});return a;}
+function tfHc(x){return x.charAt(0)==='§'?' tfhead':'';}
+function tfHs(x){return x.charAt(0)==='§'?x.replace(/^§\s*/,''):x;}
 function ayDig(n){const s=String(n);return ui==='ar'?s.replace(/\d/g,c=>String.fromCharCode(0x660+(+c))):s;}
 function ayFix(seg,mk){if(seg[seg.length-1]!=='﴾')return [seg];const out=[];let i=0,m;AYR.lastIndex=0;
   while((m=AYR.exec(seg))){if(m[3]&&/^[\u0660-\u0669]+$/.test(m[2])){out.push(seg.slice(i,m.index)+m[1]+' '+m[3]);i=AYR.lastIndex;continue;}   /* an Arabic-Indic digit carrying a waqf mark (١ۙ ١ؕ) is the old Quran-font carrier of the mark, not a verse number */
@@ -4034,7 +4039,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       const rng = g ? (g[0] === g[1] ? (NUM(g[0])) : (LTR() ? g[0] + '–' + g[1] : ad(g[0]) + '–' + ad(g[1]))) : '';
       tlang = t.lang; tparas = g ? tfSplit(t.key, g[2]).map(x => x.replace(/[\ue000\ue001\ue004-\ue009]|\ue010[^\ue011]*\ue011/g, '')) : [];
       body.replaceChildren(el('p', {class: 'cs'}, sName(s) + ' · ' + T('tafsirOf')(rng || (NUM(a)))),
-        ...(g ? tfSplit(t.key, g[2]).map(x => el('p', {class: 'qtr ' + t.lang + ' tf-' + t.key, lang: t.lang, dir: t.lang === 'ur' || t.lang === 'ar' ? 'rtl' : 'ltr'}, ...rich(x, t.lang))) : [el('p', {class: 'note'}, T('noTafsir'))]));
+        ...(g ? tfSplit(t.key, g[2]).map(x => el('p', {class: 'qtr ' + t.lang + ' tf-' + t.key + tfHc(x), lang: t.lang, dir: t.lang === 'ur' || t.lang === 'ar' ? 'rtl' : 'ltr'}, ...rich(tfHs(x), t.lang))) : [el('p', {class: 'note'}, T('noTafsir'))]));
     };
     sheet(T('tafsir') + ' — ' + sName(s) + ' ' + (LTR() ? s + ':' + a : ad(s) + ':' + ad(a)),
       [el('p', {class: 'qar', lang: 'ar', style: 'font-size:calc(var(--qar)*.8)'}, ...arParts(s, a)), chips,
@@ -4322,7 +4327,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       const rng = g[0] === g[1] ? NUM(g[0]) : (LTR() ? g[0] + '–' + g[1] : ad(g[0]) + '–' + ad(g[1]));
       more.before(el('div', {class: 'card tfpass'}, el('p', {class: 'cs tfpl'}, sName(sn) + ' · ' + T('tafsirOf')(rng)),
         el('p', {class: 'qar', lang: 'ar', style: 'font-size:calc(var(--qar)*.8)'}, ...ay),
-        ...tfSplit(t.key, g[2]).map(x => el('p', {class: 'qtr ' + t.lang + ' tf-' + t.key, lang: t.lang, dir: dirOf(t.lang)}, ...rich(x.replace(/[\ue000\ue001\ue004-\ue009]|\ue010[^\ue011]*\ue011/g, ''), t.lang)))));
+        ...tfSplit(t.key, g[2]).map(x => el('p', {class: 'qtr ' + t.lang + ' tf-' + t.key + tfHc(x), lang: t.lang, dir: dirOf(t.lang)}, ...rich(tfHs(x).replace(/[\ue000\ue001\ue004-\ue009]|\ue010[^\ue011]*\ue011/g, ''), t.lang)))));
       }); shown = Math.min(groups.length, shown + 10); if (shown >= groups.length) more.remove(); };
     v.append(more); more.addEventListener('click', add); add();
   }
@@ -4787,7 +4792,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
         if (!(a === g[0] || !(pv && pv[0] === s && pv[1] >= g[0]))) { box.remove(); return; }
         const rng = g[0] === g[1] ? NUM(g[0]) : (LTR() ? g[0] + '–' + g[1] : ad(g[0]) + '–' + ad(g[1]));
         box.append(el('span', {class: 'trname'}, T('tafsir') + ' — ' + tafNm(t) + ' (' + rng + ')'),
-          ...tfSplit(t.key, g[2]).map(x => el('p', {class: 'qtr ' + t.lang + ' tf-' + t.key, lang: t.lang, dir: t.lang === 'ur' || t.lang === 'ar' ? 'rtl' : 'ltr'}, ...rich(x, t.lang))));
+          ...tfSplit(t.key, g[2]).map(x => el('p', {class: 'qtr ' + t.lang + ' tf-' + t.key + tfHc(x), lang: t.lang, dir: t.lang === 'ur' || t.lang === 'ar' ? 'rtl' : 'ltr'}, ...rich(tfHs(x), t.lang))));
       } catch (e) { box.remove(); }
     })();
     return box;

@@ -8,13 +8,19 @@ HAR=re.compile('[ً-ٰٟـۣۖۗۘۙۚۛۜ۟۠ۡۢۤۥۦۧۨ۩۪ۭۖ-ۜ]')
 def norm(w):
     w=HAR.sub('',w)
     w=re.sub('[أإآٱ]','ا',w);w=w.replace('ى','ي').replace('ة','ه').replace('ؤ','و').replace('ئ','ي').replace('ء','')
-    return re.sub(r'[^ء-ي]','',w)
+    w=re.sub(r'[^ء-ي]','',w)
+    return w.replace('ا','').replace('ه','ه')
 q=open('quran/ar_uthmani.js',encoding='utf8').read()
 AY=json.loads(q[q.index('[['):q.rindex(']]')+2].replace('"],[','"],[')) if False else None
 meta=open('quran/meta.js',encoding='utf8').read()
 names=[x[1] for x in json.loads(re.search(r'"surahs":(\[\[.*?\]\]),"juz"',meta).group(1))]
 body=q[q.index('QLOAD(')+6:q.rindex(')')]
-data=json.loads(body)[1]
+flat=json.loads(body)[1]
+SM=json.loads(re.search(r'"surahs":(\[\[.*?\]\]),"juz"',meta).group(1))
+data=[];_o=0
+for x in SM:
+    data.append(flat[_o:_o+x[4]]);_o+=x[4]
+assert _o==len(flat)
 AYC=[len(s) for s in data]
 NK={}
 def nk(n):
@@ -33,41 +39,43 @@ def verse_wrap(txt):
         if nm>114 or a<1 or b>AYC[nm-1] or b<a: st['badref']+=1;continue
         Q=[norm(w) for i in range(a-1,b) for w in data[nm-1][i].split()]
         Q=[w for w in Q if w]
-        pre=txt[pos:m.start()]
+        ps=max(pos,m.start()-1200)
+        pre=txt[ps:m.start()]
+        pre_t=pre.replace('\\n','  ')
         if 'ﷴ' in pre[-3:]: continue
         # tokens with spans
-        toks=[(t.start(),t.end(),norm(t.group())) for t in re.finditer(r'\S+',pre)]
+        toks=[(t.start(),t.end(),norm(t.group())) for t in re.finditer(r'\S+',pre_t)]
         # only the last 90 tokens
         toks=toks[-90:]
         # trailing tokens with empty norm (punct) are skipped from the end
         e=len(toks)
         while e>0 and not toks[e-1][2]: e-=1
         best=None
-        for k in range(min(e,len(Q)+2),1,-1):
+        QS=' '+' '.join(Q)+' '
+        mink=2 if len(Q)<=3 else 3
+        for k in range(min(e,len(Q)+2),mink-1,-1):
             seq=[t[2] for t in toks[e-k:e] if t[2]]
-            if not seq: continue
-            n=len(seq)
-            # contiguous subsequence of Q
-            ok=any(Q[i:i+n]==seq for i in range(len(Q)-n+1))
-            if ok: best=k;break
+            if len(seq)<2: continue
+            if ' '+' '.join(seq)+' ' in QS: best=k;break
         if not best: st['nomatch']+=1;continue
         s=toks[e-best][0];en=toks[e-1][1]
         # strip leading waqf/punct
         seg=pre[s:en]
         pre2=pre[:s]
+        if '\\n' in seg.strip(): st['nl']+=1;continue
         if pre2.rstrip().endswith('﴿'): continue
-        out.append(txt[pos:pos+s]+'﴿'+seg+'﴾'+pre[en:]+m.group(0))
+        out.append(txt[pos:ps+s]+'﴿'+seg+'﴾'+pre[en:]+m.group(0))
         pos=m.end();st['verse']+=1
     out.append(txt[pos:])
     return ''.join(out)
+HRE=re.compile(r'(\\n|\[\d+,\d+,")([^\\"\n]{2,44}?)(?=\\n|"\])')
 def head_mark(txt):
-    ls=txt.split('\\n');ch=0
-    for i,l in enumerate(ls):
-        s=l.strip()
-        if s and len(s)<45 and not s.startswith('§') and norm(s) in HEAD and (not l.startswith('§')):
-            ls[i]='§'+s;ch+=1
-    st['head']+=ch
-    return '\\n'.join(ls)
+    def f(m):
+        x=m.group(2).strip()
+        if x.startswith('§') or norm(x) not in HEAD: return m.group(0)
+        st['head']+=1
+        return m.group(1)+'§'+m.group(2)
+    return HRE.sub(f,txt)
 for f in sorted(glob.glob('quran/tafsir/ar_muharrar_*.js')):
     t=open(f,encoding='utf8').read()
     n=head_mark(verse_wrap(t))
