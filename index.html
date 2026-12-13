@@ -3448,8 +3448,8 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     });
     c.restore();
     // footer: grade + reference, and the site
-    const label = (d.grade ? d.grade + ': ' : '') + d.ref; c.save(); c.textBaseline = 'middle'; c.textAlign = 'center'; c.direction = 'rtl';
-    const ff = '700 ' + 38 * s + 'px ' + F_AR; c.font = ff; const lw = Math.min(W - 2 * m, c.measureText(label).width + 90 * s), lh2 = 70 * s, ly = bot - lh2 / 2;
+    const CLN = x => String(x || '').replace(/[\ue000-\uf8ff\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufffd\ufeff]/g, '').trim(), label = (d.grade ? CLN(d.grade) + ': ' : '') + CLN(d.ref); c.save(); c.textBaseline = 'middle'; c.textAlign = 'center'; c.direction = 'rtl';
+    let fs0 = 38 * s; c.font = '700 ' + fs0 + 'px ' + F_AR; while (fs0 > 18 * s && c.measureText(label).width + 90 * s > W - 2 * m) { fs0 -= s; c.font = '700 ' + fs0 + 'px ' + F_AR; } const ff = c.font; const lw = Math.min(W - 2 * m, c.measureText(label).width + 90 * s), lh2 = 70 * s, ly = bot - lh2 / 2;
     c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 10 * s; c.shadowOffsetY = 3 * s;
     rr(c, W / 2 - lw / 2, ly, lw, lh2, lh2 / 2); c.fillStyle = dark ? '#d6b25a' : '#1d6a52'; c.fill(); c.shadowColor = 'transparent';
     c.lineWidth = 3 * s; c.strokeStyle = dark ? '#fff3c4' : '#ffffff'; c.stroke();
@@ -6042,7 +6042,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
         const tr = {}; ['ur', 'en', 'bn', 'hi', 'gu', 'fr', 'pa'].forEach(l => { const r = row(b, l, n); if (r && r[1] && !(l === 'ar')) tr[l] = strip(r[1]); });
         const jn = b.jami && b.jami[n], g0 = (d.grade || '').trim(), gm = g0.match(/^([^:：]{2,30})[:：]/), gs = gm ? gm[1].trim() : (g0.length <= 30 ? g0 : '');
         const jname = ui === 'ar' ? 'تلخيص الجامع الكامل' : LTR() ? 'Talkhis al-Jami al-Kamil' : 'تلخیص الجامع الکامل';
-        POSTER.open({kind: 'hadith', ar: strip(d.matn[0]).replace(/ﷺ/g, 'صلى الله عليه وسلم'), tr, lang: lang || ui, grade: gs, ref: jn ? jname + '(' + jn + ') ' + bname(b) : bname(b) + (note ? '' : ' (' + n + ')'), name: b.key + '-' + n}); }}}, icon('poster')),
+        POSTER.open({kind: 'hadith', ar: strip(d.matn[0]).replace(/ﷺ/g, 'صلى الله عليه وسلم'), tr, lang: lang || ui, grade: gs, ref: jn ? jname + ' (' + jn + ') ' + String(bname(b)).replace(/\s*[\(（][^)）]*[\)）]\s*$/, '') : bname(b) + (note ? '' : ' (' + n + ')'), name: b.key + '-' + n}); }}}, icon('poster')),
       el('button', {class: 'ab', type: 'button', title: T('copy'), 'aria-label': T('copy'), on: {click: ev => copyPick(ev.currentTarget, hasMore, async m => toast(T(await copyText(withLink(text(m), '#/s/' + b.key + '/n/' + n)) ? 'copied' : 'copyfail')))}}, icon('copy')),
       el('button', {class: 'ab', type: 'button', title: T('share'), 'aria-label': T('share'), on: {click: ev => copyPick(ev.currentTarget, hasMore, async m => { const t = withLink(text(m), '#/s/' + b.key + '/n/' + n); if (navigator.share) { try { await navigator.share({text: t}); return; } catch (e) { if (e && e.name === 'AbortError') return; } } toast(T(await copyText(t) ? 'shared' : 'copyfail')); })}}, icon('share')),
       window.REPORT ? REPORT.button({k: b.key, n, place: bname(b) + ' ' + n}) : '',
