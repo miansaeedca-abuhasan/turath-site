@@ -295,7 +295,10 @@ html[data-theme=dark] .pgno{--pgc:#4fc3d6;--pgb:rgba(79,195,214,.12);--pgt:#0624
 #t1 .qayah,#t1 .arq{color:inherit;font-family:var(--arabic)}.ct .qayah,.grp .qayah{font-family:var(--arabic);font-size:1.1em;font-weight:400}
 .qtr.tfhead{font-weight:800;color:var(--accent);margin:1.2em 0 .4em;padding-bottom:.25rem;border-bottom:3px double color-mix(in srgb,var(--gold,#c9a227) 70%,transparent);width:fit-content;padding-inline-end:1.6em}
 .qtr.tfhead::before{content:'\2726 ';color:var(--gold,#c9a227)}
-.qtr.tf-ar_muharrar .qayah{font-weight:600}.qtr .mref{font-size:.68em;font-weight:400;color:#1b5fc9;line-height:1.9}:root[data-theme=dark] .qtr .mref{color:#8fb0ff}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .qtr .mref{color:#8fb0ff}}
+.qtr.tf-ar_muharrar .qayah{font-weight:600}.tfmtabs{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0 .6rem;direction:rtl}
+.tfmtabs button{font:inherit;font-size:.78rem;padding:.2rem .7rem;border-radius:999px;border:1px solid #c9a24a;background:transparent;color:inherit;cursor:pointer}
+.tfmtabs button.on{background:#1b5fc9;border-color:#1b5fc9;color:#fff}
+.qtr .mref{font-size:.68em;font-weight:400;color:#1b5fc9;line-height:1.9}:root[data-theme=dark] .qtr .mref{color:#8fb0ff}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .qtr .mref{color:#8fb0ff}}
 .qtr.tf-ur_bhuttavi .arq{color:#9b5de5}   /* owner 22-11-2026: in Tafsir Bhatwi the Arabic inside the Urdu text (with its « ») is light purple */
 .subh,.phead{border-bottom:0;padding-bottom:.5em;width:fit-content;max-width:100%;padding-inline-end:1.6em;box-sizing:border-box;background:linear-gradient(90deg,transparent,#c59a35 12%,#ecd180 50%,#c59a35 88%,transparent) 0 100%/100% 2px no-repeat,linear-gradient(90deg,transparent,#d9b862 30%,#d9b862 70%,transparent) 0 calc(100% - 6px)/100% 1px no-repeat}
 
@@ -12806,6 +12809,35 @@ try{history.pushState({bkl:1},'',location.href);pushed=true;}catch(e){}addEventL
   window.TPK = {route, title: () => L().title, parent: h => /^#\/tp\/[a-z0-9]+$/.test(h) ? '#/tp' : '#/'};
 })();
 
+
+/* Tafsir al-Muharrar section tabs (owner 13-12-2026): chips per heading of a passage; observer, no changes at render sites */
+(function(){
+  function run(root){
+    var hs=(root||document).querySelectorAll('p.qtr.tf-ar_muharrar.tfhead:not([data-tb])');
+    for(var i=0;i<hs.length;i++){
+      var h=hs[i]; if(h.dataset.tb) continue;
+      var par=h.parentNode, first=h;
+      while(first.previousElementSibling&&first.previousElementSibling.matches&&first.previousElementSibling.matches('p.qtr.tf-ar_muharrar')) first=first.previousElementSibling;
+      var secs=[],cur=null,n=first;
+      while(n&&n.matches&&n.matches('p.qtr.tf-ar_muharrar')){
+        if(n.classList.contains('tfhead')||!cur){cur={t:n.classList.contains('tfhead')?n.textContent:'',ps:[]};secs.push(cur);}
+        cur.ps.push(n);n.dataset.tb='1';n=n.nextElementSibling;
+      }
+      var tabs=secs.filter(function(x){return x.t;});
+      if(tabs.length<3) continue;
+      var bar=document.createElement('div');bar.className='tfmtabs';bar.dir='rtl';
+      var chips=[];
+      function sel(k){chips.forEach(function(c,j){c.classList.toggle('on',j===k);});
+        secs.forEach(function(sc,j){sc.ps.forEach(function(p){p.hidden=!(k===0||sc===tabs[k-1]||(!sc.t&&false));});});}
+      var all=document.createElement('button');all.type='button';all.textContent='الكل';chips.push(all);bar.appendChild(all);
+      tabs.forEach(function(sc){var b=document.createElement('button');b.type='button';b.textContent=sc.t.replace(/[:：]\s*$/,'');chips.push(b);bar.appendChild(b);});
+      chips.forEach(function(c,k){c.onclick=function(){sel(k);};});
+      sel(0);par.insertBefore(bar,first);
+    }
+  }
+  function go(){try{run(document);}catch(e){}}
+  try{new MutationObserver(function(){go();}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+})();
 </script>
 </body>
 </html>
