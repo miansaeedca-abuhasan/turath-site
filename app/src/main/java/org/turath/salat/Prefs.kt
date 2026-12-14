@@ -100,7 +100,7 @@ data class CalEvent(
             }
         }
         val (yy, mm, dd) = if (hijri) Triple(h.year, h.month, h.day) else Triple(g.year, g.monthValue, g.dayOfMonth)
-        return when (repeat) { "month" -> dd == d; "year" -> dd == d && mm == m; else -> dd == d && mm == m && yy == y }
+        return when (repeat) { "month" -> dd == d; "year" -> dd == d && mm == m && yy >= y; else -> dd == d && mm == m && yy == y }
     }
     companion object {
         fun from(o: JSONObject) = CalEvent(o.getLong("id"), o.optString("label"), o.optBoolean("hijri"), o.optInt("y"), o.optInt("m"), o.optInt("d"),
@@ -275,13 +275,15 @@ class Prefs(ctx: Context) {
 
     private fun defaultReminders() = emptyList<Reminder>()
 
-    /** the user's events; the first time, a default «Zakat» reminder (every year on 1 Ramadan, 9:00) is added — the user may change or delete it */
+    /** the user's events; the first time, a default «Zakat» reminder (every year on the hijri date of the first opening, 9:00) is added — the user may change or delete it */
     var events: List<CalEvent>
         get() {
             val l = sp.getString("events", null)?.let { s -> val a = JSONArray(s); (0 until a.length()).map { CalEvent.from(a.getJSONObject(it)) } } ?: emptyList()
             if (sp.getBoolean("zakatSeed", false)) return l
             Tr.lang = lang.ifEmpty { "en" }
-            val z = l + CalEvent(1448L, Tr["zakat"], true, 1448, 9, 1, "year", 9 * 60, null, 0, Snd.NOTIFY)
+            // every year on the hijri day the app is first opened on (the first reminder one year later); the user may change the date, month, time and sound
+            val hn = runCatching { Schedule.hijriOf(this, java.time.LocalDate.now()) }.getOrNull()
+            val z = l + CalEvent(1448L, Tr["zakat"], true, (hn?.year ?: 1448) + 1, hn?.month ?: 9, hn?.day ?: 1, "year", 9 * 60, null, 0, Snd.NOTIFY)
             sp.edit().putBoolean("zakatSeed", true).putString("events", JSONArray().apply { z.forEach { put(it.json()) } }.toString()).apply()
             return z
         }

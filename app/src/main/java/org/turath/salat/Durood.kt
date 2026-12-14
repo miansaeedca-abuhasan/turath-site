@@ -45,7 +45,7 @@ object Durood {
 
     /** countries where a mosque usually holds two or more Jumu'ah prayers (a crowd too big for one hall): North America, Europe, Oceania, Japan, Singapore */
     val MULTI_JUMUAH = setOf("CA", "US", "GB", "IE", "AU", "NZ", "DE", "FR", "NL", "BE", "LU", "CH", "AT", "SE", "NO", "DK", "FI", "IS", "IT", "ES", "PT", "GR",
-        "PL", "CZ", "HU", "RO", "BG", "HR", "SI", "SK", "LT", "LV", "EE", "JP", "SG")
+        "PL", "CZ", "HU", "RO", "BG", "HR", "SI", "SK", "LT", "LV", "EE", "MT", "CY", "UA", "RS", "BA", "AL", "MK", "ME", "XK", "BY", "MD", "LI", "MC", "AD", "SM")
 
     /** the user's choice: "auto" (by country or by the chosen masjid having two or more Jumu'ah times), "on", "off" */
     fun jumMode(pr: Prefs) = pr.sp.getString("duroodJum", "auto") ?: "auto"
