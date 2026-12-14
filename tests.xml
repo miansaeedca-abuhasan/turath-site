@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.turath.salat.CalcTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-14T01:30:37" hostname="runnervm5g69j" time="0.067">
+  <properties/>
+  <testcase name="makkah" classname="org.turath.salat.CalcTest" time="0.06"/>
+  <testcase name="mississauga" classname="org.turath.salat.CalcTest" time="0.003"/>
+  <testcase name="highLatitude" classname="org.turath.salat.CalcTest" time="0.003"/>
+  <system-out><![CDATA[Makkah: 05:00 06:16 12:06 15:27 17:56 19:26
+Mississauga ISNA Hanafi: 06:14 07:33 13:04 16:50 18:35 19:54
+Oslo June: 02:21 03:54 13:19 18:00 22:44 00:12
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.turath.salat.MosqueSiteTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-14T01:30:37" hostname="runnervm5g69j" time="0.248">
+  <properties/>
+  <testcase name="relativeMaghribAndTypo" classname="org.turath.salat.MosqueSiteTest" time="0.074"/>
+  <testcase name="headerRowThenTimes" classname="org.turath.salat.MosqueSiteTest" time="0.003"/>
+  <testcase name="daysAndRows" classname="org.turath.salat.MosqueSiteTest" time="0.036"/>
+  <testcase name="threeColumnsBeginAdhanIqama" classname="org.turath.salat.MosqueSiteTest" time="0.033"/>
+  <testcase name="iqamahColumnOnly" classname="org.turath.salat.MosqueSiteTest" time="0.004"/>
+  <testcase name="sunriseIsNotFajrIqamah" classname="org.turath.salat.MosqueSiteTest" time="0.024"/>
+  <testcase name="twentyFourHourLines" classname="org.turath.salat.MosqueSiteTest" time="0.002"/>
+  <testcase name="framesOfThePageAreFollowed" classname="org.turath.salat.MosqueSiteTest" time="0.012"/>
+  <testcase name="table" classname="org.turath.salat.MosqueSiteTest" time="0.013"/>
+  <testcase name="boxesAndJunk" classname="org.turath.salat.MosqueSiteTest" time="0.012"/>
+  <testcase name="oddWritings" classname="org.turath.salat.MosqueSiteTest" time="0.009"/>
+  <testcase name="dateColumns" classname="org.turath.salat.MosqueSiteTest" time="0.016"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
