@@ -223,6 +223,9 @@ private fun EventEditor(s: AppState, e0: CalEvent, close: () -> Unit) {
     val h = g?.let { Schedule.hijriOf(s.prefs, it) }
     fun save() {
         val n = mins.filter { it.isDigit() }.toIntOrNull() ?: 0
+        val iv = e.repeat == "days" || e.repeat == "weeks" || e.repeat == "months"
+        // the every-N-days / weeks / months kinds are counted from a Gregorian start date
+        if (iv && e.hijri && g != null) e = e.copy(hijri = false, y = g.year, m = g.monthValue, d = g.dayOfMonth)
         val ne = if (withPrayer) e.copy(base = e.base ?: P.FAJR, offset = if (before) -n else n) else e.copy(base = null, offset = 0, atMin = maxOf(0, e.atMin))
         s.prefs.events = if (exists) s.prefs.events.map { if (it.id == ne.id) ne else it } else s.prefs.events + ne
         s.changed(); close()
@@ -255,7 +258,15 @@ private fun EventEditor(s: AppState, e0: CalEvent, close: () -> Unit) {
                         }
                     }
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        for ((k, n) in listOf("once" to "repOnce", "month" to "repMonth", "year" to "repYear")) ChoiceChip(e.repeat == k, { e = e.copy(repeat = k) }, { Text(Tr[n]) })
+                        for ((k, n) in listOf("once" to "repOnce", "month" to "repMonth", "year" to "repYear", "days" to "repDays", "weeks" to "repWeeks", "months" to "repMonths"))
+                            ChoiceChip(e.repeat == k, {
+                                e = if (k == "days" || k == "weeks" || k == "months") (if (g != null) e.copy(repeat = k, step = if (e.step < 2) 3 else e.step, hijri = false, y = g.year, m = g.monthValue, d = g.dayOfMonth) else e.copy(repeat = k))
+                                else e.copy(repeat = k)
+                            }, { Text(Tr[n]) })
+                    }
+                    if (e.repeat == "days" || e.repeat == "weeks" || e.repeat == "months") {
+                        Stepper(Tr[when (e.repeat) { "days" -> "everyDays"; "weeks" -> "everyWeeks"; else -> "everyMonths" }], e.step, 1, if (e.repeat == "days") 365 else 52, 1) { e = e.copy(step = it) }
+                        Text(Tr["startDay"] + ": " + (g?.let { DateFmt.greg(s.act, s.prefs, it) } ?: ""), fontSize = 14.sp, color = MaterialTheme.colorScheme.primary)
                     }
                     Spacer(Modifier.height(12.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Outlined.Schedule, null); Text("  " + Tr["timing"], fontWeight = FontWeight.Bold) }

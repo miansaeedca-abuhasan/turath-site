@@ -82,13 +82,19 @@ object Events {
                     if (b.isAfter(a)) for (k in 0..2) out += Ev(afterPrayer(a.plusSeconds(java.time.Duration.between(a, b).seconds * k / 2)), "salawat", null, Snd.DUROOD_JUMUAH, "thu")
                 } else if (dow == java.time.DayOfWeek.FRIDAY) {
                     var at = t[P.FAJR].plusHours(2)
-                    while (at.isBefore(t[P.MAGHRIB].minusMinutes(15))) { out += Ev(afterPrayer(at), "salawat", null, Snd.DUROOD_JUMUAH, "fri"); at = at.plusHours(2) }
+                    val pause = Durood.pauseWindow(pr, d, t, zone)
+                    while (at.isBefore(t[P.MAGHRIB].minusMinutes(15))) {
+                        val x = afterPrayer(at)
+                        // from Jumu'ah until the Asr vibration time (two or more Jumu'ah prayers): none
+                        if (pause == null || x.isBefore(pause.first) || !x.isBefore(pause.second)) out += Ev(x, "salawat", null, Snd.DUROOD_JUMUAH, "fri")
+                        at = at.plusHours(2)
+                    }
                 }
             }
             // before / after each prayer
             for (p in FIVE) {
-                if (pr.before(p) > 0) out += Ev(t[p].minusMinutes(pr.before(p).toLong()), "custom", p, pr.prePostSound, Tr.num(pr.before(p)) + " " + Tr["min"] + " " + Tr["before"] + " " + Tr.p(p))
-                if (pr.after(p) > 0) out += Ev(t[p].plusMinutes(pr.after(p).toLong()), "custom", p, pr.prePostSound, Tr.num(pr.after(p)) + " " + Tr["min"] + " " + Tr["after"] + " " + Tr.p(p))
+                if (pr.before(p) > 0) out += Ev(t[p].minusMinutes(pr.before(p).toLong()), "custom", p, pr.prePostSound, Tr.num(pr.before(p)) + " " + Tr["min"] + " " + Tr["before"] + " " + Tr.pf(p, d))
+                if (pr.after(p) > 0) out += Ev(t[p].plusMinutes(pr.after(p).toLong()), "custom", p, pr.prePostSound, Tr.num(pr.after(p)) + " " + Tr["min"] + " " + Tr["after"] + " " + Tr.pf(p, d))
             }
             // takbirat (Snd.TAKBIRAT): Eid al-Fitr from Maghrib of its night until the Eid prayer; the ten days of Dhul-Hijjah now and then;
             // after each prayer from Fajr of Arafah to Asr of the 13th
@@ -117,7 +123,7 @@ object Events {
             }
             // the user's own reminders
             for (r in pr.reminders) if (r.on && (r.days shr (dow.value - 1)) and 1 == 1) for (b in r.bases)
-                out += Ev(t[b].plusMinutes(r.minutes.toLong()), "custom", b, r.sound, r.label.ifEmpty { Tr.num(kotlin.math.abs(r.minutes)) + " " + Tr["min"] + " " + (if (r.minutes < 0) Tr["before"] else Tr["after"]) + " " + Tr.p(b) }, r.id)
+                out += Ev(t[b].plusMinutes(r.minutes.toLong()), "custom", b, r.sound, r.label.ifEmpty { Tr.num(kotlin.math.abs(r.minutes)) + " " + Tr["min"] + " " + (if (r.minutes < 0) Tr["before"] else Tr["after"]) + " " + Tr.pf(b, d) }, r.id)
             // a notification before sunrise, at sunrise (forbidden time begins) and at the zawal time (forbidden time begins)
             out += Ev(t[P.SUNRISE].minusMinutes(15), "info", P.FAJR, text = "sunSoon", extra = t[P.SUNRISE].toInstant().toEpochMilli())
             out += (t.forbidden.firstOrNull { it.first == t[P.SUNRISE] }?.second ?: t[P.SUNRISE].plusMinutes(20)).let { Ev(t[P.SUNRISE], "info", P.SUNRISE, text = "sunNow", extra = it.toInstant().toEpochMilli()) }
@@ -239,7 +245,7 @@ object Alarms {
         when (e.kind) {
             "prayer", "nafl", "custom", "suhoor" -> {
                 val title = when (e.kind) {
-                    "prayer", "nafl" -> Tr["nowIs"].format(place?.name ?: "", Tr.p(e.p!!).substringBefore(" ("))
+                    "prayer", "nafl" -> Tr["nowIs"].format(place?.name ?: "", Tr.pf(e.p!!, e.at.toLocalDate()).substringBefore(" ("))
                     "suhoor" -> Tr["suhoorTitle"]
                     else -> e.text.ifEmpty { Tr["remTitle"] }
                 }
@@ -429,6 +435,9 @@ class ActionReceiver : BroadcastReceiver() {
 class SoundService : Service() {
     private var mp: MediaPlayer? = null
     private var until = 0L
+    private var session: android.media.session.MediaSession? = null
+    private var screenRx: BroadcastReceiver? = null
+    private var startedAt = 0L
 
     companion object {
         /** true while an adhan / alarm sound is playing (the app then shows a stop button) */
@@ -514,10 +523,53 @@ class SoundService : Service() {
                 prepare(); start(); SoundService.playing = true
             }
             Thread { while (mp != null && System.currentTimeMillis() < until) Thread.sleep(500); if (mp != null) stopSelf() }.start()
+            startedAt = System.currentTimeMillis()
+            runCatching { volumeKeys(alarm || Audio.silentNow(this)) }
+            // a press of the power button (the screen goes off, or comes on) stops an adhan; not the suhoor alarm
+            if (!alarm) runCatching { watchPower() }
         } catch (e: Exception) { stopSelf() }
     }
 
-    override fun onDestroy() { mp?.release(); mp = null; playing = false; super.onDestroy() }
+    /** the volume buttons raise / lower the adhan also when the screen is off or the phone is locked:
+     *  a media session that is «playing» receives the volume keys; they move the volume of the stream the adhan plays on */
+    private fun volumeKeys(alarmStream: Boolean) {
+        val am = getSystemService(AudioManager::class.java)
+        val stream = if (alarmStream) AudioManager.STREAM_ALARM else Audio.stream(Prefs(this))
+        val max = am.getStreamMaxVolume(stream)
+        val vp = object : android.media.VolumeProvider(android.media.VolumeProvider.VOLUME_CONTROL_ABSOLUTE, max, am.getStreamVolume(stream)) {
+            override fun onAdjustVolume(direction: Int) {
+                runCatching { am.adjustStreamVolume(stream, if (direction > 0) AudioManager.ADJUST_RAISE else AudioManager.ADJUST_LOWER, 0) }
+                currentVolume = am.getStreamVolume(stream)
+            }
+            override fun onSetVolumeTo(v: Int) {
+                runCatching { am.setStreamVolume(stream, v.coerceIn(0, max), 0) }
+                currentVolume = am.getStreamVolume(stream)
+            }
+        }
+        session = android.media.session.MediaSession(this, "adhan").apply {
+            setPlaybackToRemote(vp)
+            setPlaybackState(android.media.session.PlaybackState.Builder().setActions(0)
+                .setState(android.media.session.PlaybackState.STATE_PLAYING, 0L, 1f).build())
+            isActive = true
+        }
+    }
+
+    private fun watchPower() {
+        screenRx = object : BroadcastReceiver() {
+            override fun onReceive(c: Context, i: Intent) {
+                // the first seconds are the adhan's own notification lighting the screen
+                if (System.currentTimeMillis() - startedAt > 4000) stopSelf()
+            }
+        }
+        registerReceiver(screenRx, IntentFilter().apply { addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_SCREEN_ON) })
+    }
+
+    override fun onDestroy() {
+        mp?.release(); mp = null; playing = false
+        runCatching { screenRx?.let { unregisterReceiver(it) } }; screenRx = null
+        runCatching { session?.isActive = false; session?.release() }; session = null
+        super.onDestroy()
+    }
 }
 
 /** the du'a of the new moon */

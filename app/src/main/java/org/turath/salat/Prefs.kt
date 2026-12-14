@@ -12,7 +12,7 @@ val FIVE = listOf(P.FAJR, P.DHUHR, P.ASR, P.MAGHRIB, P.ISHA)
 
 /** sound for an alarm or reminder; a sound file missing from the app falls back to the phone's alarm tone */
 /** muezzins whose recordings the app has */
-enum class Mu(val city: String) { MULLA("makkah"), DAGHRIRI("makkah"), BUKHARI("madinah"), NABET("other"), MAGHRIBI("other"), BASIT("other"), HARAM("makkah"), SARHI("madinah"), MAJID("madinah"), SAAD("other") }
+enum class Mu(val city: String) { MULLA("makkah"), DAGHRIRI("makkah"), BUKHARI("madinah"), NABET("other"), MAGHRIBI("other"), BASIT("other"), HARAM("makkah"), SARHI("madinah"), MAJID("madinah"), SAAD("other"), ABDULLAH("other"), MALAYSIAN("other"), SYRIAN("other") }
 
 enum class Snd(val raw: String?, val mu: Mu? = null, val phrase: String? = null) {
     // adhans (a «_fajr» file of the same name is used for Fajr when the app has one)
@@ -27,6 +27,7 @@ enum class Snd(val raw: String?, val mu: Mu? = null, val phrase: String? = null)
     IQAMA_AQSA("iqama_aqsa", null, "iqama"), IQAMA_1("iqama_1", null, "iqama"), IQAMA_2("iqama_2", null, "iqama"),
     IQAMA_3("iqama_3", null, "iqama"), IQAMA_4("iqama_4", null, "iqama"),
     ADHAN_SAAD("adhan_saad", Mu.SAAD), ADHAN_BASIT("adhan_basit", Mu.BASIT), ADHAN_NABET("adhan_nabet", Mu.NABET), ADHAN_MAGHRIBI("adhan_maghribi", Mu.MAGHRIBI),
+    ADHAN_ABDULLAH("adhan_abdullah", Mu.ABDULLAH), ADHAN_MALAYSIAN("adhan_malaysian_kid", Mu.MALAYSIAN), ADHAN_SYRIAN("adhan_syrian", Mu.SYRIAN),
     // short calls for alarms and reminders, cut from the adhans: «الصلاة خير من النوم», «حي على الصلاة», «أشهد أن لا إله إلا الله», «الله أكبر»
     KHAYR_MULLA("short_khayr_mulla", Mu.MULLA, "khayr"), KHAYR_BUKHARI("short_khayr_bukhari", Mu.BUKHARI, "khayr"),
     SHORT_HAYYA("short_hayya", Mu.MULLA, "hayya"), HAYYA_DAGHRIRI("short_hayya_daghriri", Mu.DAGHRIRI, "hayya"), HAYYA_BUKHARI("short_hayya_bukhari", Mu.BUKHARI, "hayya"),
@@ -80,19 +81,31 @@ data class Reminder(
 data class CalEvent(
     val id: Long, val label: String, val hijri: Boolean, val y: Int, val m: Int, val d: Int,
     val repeat: String /* "once", "month", "year" */, val atMin: Int /* minutes after midnight, or -1 */,
-    val base: P?, val offset: Int, val sound: Snd, val on: Boolean = true
+    val base: P?, val offset: Int, val sound: Snd, val on: Boolean = true,
+    /** for repeat "days", "weeks" or "months": every [step]-th day / week / month, counted from the date (always a Gregorian one) */
+    val step: Int = 1
 ) {
     fun json() = JSONObject().put("id", id).put("label", label).put("hijri", hijri).put("y", y).put("m", m).put("d", d).put("rep", repeat)
-        .put("at", atMin).put("base", base?.name ?: "").put("off", offset).put("snd", sound.name).put("on", on)
+        .put("at", atMin).put("base", base?.name ?: "").put("off", offset).put("snd", sound.name).put("on", on).put("step", step)
     /** does it fall on this day (gregorian date, with its hijri daytime date) */
     fun on(g: java.time.LocalDate, h: Hijri): Boolean {
+        if (repeat == "days" || repeat == "weeks" || repeat == "months") {
+            val a = runCatching { java.time.LocalDate.of(y, m, d) }.getOrNull() ?: return false
+            if (g.isBefore(a)) return false
+            val n = maxOf(1, step)
+            return when (repeat) {
+                "days" -> java.time.temporal.ChronoUnit.DAYS.between(a, g) % n == 0L
+                "weeks" -> java.time.temporal.ChronoUnit.DAYS.between(a, g) % (7L * n) == 0L
+                else -> { val k = java.time.temporal.ChronoUnit.MONTHS.between(a.withDayOfMonth(1), g.withDayOfMonth(1)); k % n == 0L && g.dayOfMonth == minOf(a.dayOfMonth, g.lengthOfMonth()) }
+            }
+        }
         val (yy, mm, dd) = if (hijri) Triple(h.year, h.month, h.day) else Triple(g.year, g.monthValue, g.dayOfMonth)
         return when (repeat) { "month" -> dd == d; "year" -> dd == d && mm == m; else -> dd == d && mm == m && yy == y }
     }
     companion object {
         fun from(o: JSONObject) = CalEvent(o.getLong("id"), o.optString("label"), o.optBoolean("hijri"), o.optInt("y"), o.optInt("m"), o.optInt("d"),
             o.optString("rep", "once"), o.optInt("at", -1), o.optString("base").takeIf { it.isNotEmpty() }?.let { runCatching { P.valueOf(it) }.getOrNull() },
-            o.optInt("off"), runCatching { Snd.valueOf(o.optString("snd")) }.getOrDefault(Snd.NOTIFY), o.optBoolean("on", true))
+            o.optInt("off"), runCatching { Snd.valueOf(o.optString("snd")) }.getOrDefault(Snd.NOTIFY), o.optBoolean("on", true), o.optInt("step", 1))
     }
 }
 
@@ -262,9 +275,17 @@ class Prefs(ctx: Context) {
 
     private fun defaultReminders() = emptyList<Reminder>()
 
+    /** the user's events; the first time, a default «Zakat» reminder (every year on 1 Ramadan, 9:00) is added — the user may change or delete it */
     var events: List<CalEvent>
-        get() = sp.getString("events", null)?.let { s -> val a = JSONArray(s); (0 until a.length()).map { CalEvent.from(a.getJSONObject(it)) } } ?: emptyList()
-        set(v) = sp.edit().putString("events", JSONArray().apply { v.forEach { put(it.json()) } }.toString()).apply()
+        get() {
+            val l = sp.getString("events", null)?.let { s -> val a = JSONArray(s); (0 until a.length()).map { CalEvent.from(a.getJSONObject(it)) } } ?: emptyList()
+            if (sp.getBoolean("zakatSeed", false)) return l
+            Tr.lang = lang.ifEmpty { "en" }
+            val z = l + CalEvent(1448L, Tr["zakat"], true, 1448, 9, 1, "year", 9 * 60, null, 0, Snd.NOTIFY)
+            sp.edit().putBoolean("zakatSeed", true).putString("events", JSONArray().apply { z.forEach { put(it.json()) } }.toString()).apply()
+            return z
+        }
+        set(v) = sp.edit().putBoolean("zakatSeed", true).putString("events", JSONArray().apply { v.forEach { put(it.json()) } }.toString()).apply()
 
     /** other cities shown with their times (Makkah, Madinah, al-Quds first) */
     val fixedCities = listOf(Place("Makkah", "SA", 21.4225, 39.8262, "Asia/Riyadh"), Place("Madinah", "SA", 24.4672, 39.6111, "Asia/Riyadh"),

@@ -37,6 +37,10 @@ object Tr {
         "mosqueSrc" to arrayOf("ماخذ: OpenStreetMap (© OpenStreetMap contributors). احمدی/قادیانی، بوہری، شیعہ وغیرہ کے مراکز شامل نہیں۔", "المصدر: OpenStreetMap (© مساهمو OpenStreetMap). لا تُدرج مراكز الأحمدية/القاديانية والبهرة والشيعة ونحوها.", "Source: OpenStreetMap (© OpenStreetMap contributors). Ahmadi/Qadiani, Bohra, Shia and similar centres are not listed."),
         "durood" to arrayOf("فون کھولنے پر درود کی یاد دہانی", "تذكير بالصلاة على النبي عند فتح الهاتف", "Salawat reminder when the phone is unlocked"),
         "duroodNote" to arrayOf("ایک قاری کی آواز میں درود کے مختصر الفاظ؛ فون سائلنٹ یا وائبریشن پر ہو یا کال جاری ہو تو آواز نہیں آئے گی", "صيغ قصيرة بصوت قارئ؛ لا صوت إذا كان الهاتف صامتًا أو على الاهتزاز أو أثناء مكالمة", "Short wordings in a reciter's voice; no sound when the phone is silent, on vibrate or in a call"),
+        "duroodJum" to arrayOf("جمعہ: جمعہ کے وقت سے عصر کی وائبریشن تک درود بند", "الجمعة: إيقاف الصلاة على النبي من وقت الجمعة حتى اهتزاز العصر", "Friday: no salawat from Jumu'ah until the Asr vibration time"),
+        "duroodJumAuto" to arrayOf("خودکار (جن ملکوں یا مسجد میں دو یا زیادہ جمعہ ہوں)", "تلقائي (في البلدان أو المساجد التي فيها جمعتان أو أكثر)", "Automatic (countries or masjids with two or more Jumu'ah prayers)"),
+        "duroodJumOn" to arrayOf("ہمیشہ بند رکھیں", "إيقاف دائم", "Always pause"),
+        "duroodJumOff" to arrayOf("بند نہ کریں", "لا تُوقف", "Never pause"),
         "duroodGap" to arrayOf("دو یاد دہانیوں میں کم از کم وقفہ (منٹ)", "أقل فاصل بين تذكيرين (دقائق)", "At least this long between reminders (min)"),
         "tQibla" to arrayOf("قبلہ", "القبلة", "Qibla"), "settings" to arrayOf("ترتیبات", "الإعدادات", "Settings"),
         // home
@@ -292,6 +296,9 @@ object Tr {
         "r_DAGHRIRI" to arrayOf("حمد الدغریری", "حمد الدغريري", "Hamad al-Daghriri"),
         "r_BUKHARI" to arrayOf("عصام بخاری", "عصام بخاري", "Essam Bukhari"),
         "r_SAAD" to arrayOf("حافظ سعد گنگات", "الحافظ سعد گنگات", "Hafiz Saad Gangat"),
+        "r_ABDULLAH" to arrayOf("عبداللہ", "عبد الله", "Abdullah"),
+        "r_MALAYSIAN" to arrayOf("ملائیشیا کا بچہ", "طفل ماليزي", "Malaysian child"),
+        "r_SYRIAN" to arrayOf("شامی مؤذن", "مؤذن سوري", "Syrian muezzin"),
         "r_NABET" to arrayOf("صالح النبت", "صالح النبت", "Saleh al-Nabet"),
         "r_MAGHRIBI" to arrayOf("نور الدین المغربی", "نور الدين المغربي", "Nur ad-Din al-Maghribi"),
         "r_BASIT" to arrayOf("عبدالباسط", "عبد الباسط", "Abdul Basit"),
@@ -417,6 +424,14 @@ object Tr {
         "repOnce" to arrayOf("ایک بار", "مرة واحدة", "Once"),
         "repMonth" to arrayOf("ہر مہینے", "كل شهر", "Every month"),
         "repYear" to arrayOf("ہر سال", "كل سنة", "Every year"),
+        "repDays" to arrayOf("ہر کچھ دن بعد", "كل عدة أيام", "Every few days"),
+        "repWeeks" to arrayOf("ہر کچھ ہفتے بعد", "كل عدة أسابيع", "Every few weeks"),
+        "repMonths" to arrayOf("ہر کچھ مہینے بعد", "كل عدة أشهر", "Every few months"),
+        "everyDays" to arrayOf("ہر کتنے دن بعد", "كل كم يوم", "Every how many days"),
+        "everyWeeks" to arrayOf("ہر کتنے ہفتے بعد", "كل كم أسبوع", "Every how many weeks"),
+        "everyMonths" to arrayOf("ہر کتنے مہینے بعد", "كل كم شهر", "Every how many months"),
+        "startDay" to arrayOf("شروع کی تاریخ (عیسوی)", "تاريخ البداية (ميلادي)", "Start date (Gregorian)"),
+        "zakat" to arrayOf("زکوٰۃ", "الزكاة", "Zakat"),
         "atClock" to arrayOf("گھڑی کا وقت", "وقت محدد", "At a time"),
         "withPrayer" to arrayOf("نماز کے ساتھ", "مع صلاة", "With a prayer"),
         "dTasua" to arrayOf("تاسوعاء — روزہ", "تاسوعاء — صيام", "Tasu'a — fast"),
@@ -550,6 +565,8 @@ object Tr {
     }
 
     fun p(p: P) = get(p.name)
+    /** the prayer's name on a given date: on Friday Dhuhr is written Jumu'ah everywhere */
+    fun pf(p: P, d: java.time.LocalDate) = if (p == P.DHUHR && d.dayOfWeek == java.time.DayOfWeek.FRIDAY) get("JUMUAH") else get(p.name)
 
     /** full day names from Monday (1) to Sunday (7) */
     fun dayName(v: Int) = get("daysCal").split(',', '،')[v - 1]

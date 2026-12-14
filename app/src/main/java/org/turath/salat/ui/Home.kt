@@ -92,7 +92,7 @@ fun HomeScreen(s: AppState) {
             }
         }
         Spacer(Modifier.height(12.dp))
-        Text(Tr.p(cd.prayer).substringBefore(" ("), fontSize = 30.sp, fontWeight = FontWeight.Bold)
+        Text(Tr.pf(cd.prayer, (if (cd.up) st.currentAt!! else st.nextAt).toLocalDate()).substringBefore(" ("), fontSize = 30.sp, fontWeight = FontWeight.Bold)
         Text(s.fmt(if (cd.up) st.currentAt!! else st.nextAt), fontSize = 17.sp, color = MaterialTheme.colorScheme.onBackground.copy(alpha = .65f))
         Text(cd.text, fontSize = 36.sp, fontFamily = FontFamily.Monospace, color = MaterialTheme.colorScheme.primary)
         Text(if (cd.up) Tr["since"] else Tr["until"], fontSize = 12.sp, color = MaterialTheme.colorScheme.onBackground.copy(alpha = .55f))
@@ -116,7 +116,7 @@ fun HomeScreen(s: AppState) {
                     val on = p == cd.prayer
                     Column(Modifier.weight(1f).clip(RoundedCornerShape(8.dp)).background(if (on) MaterialTheme.colorScheme.primary.copy(alpha = .15f) else Color.Transparent).padding(vertical = 6.dp),
                         horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(Tr.p(p).substringBefore(" ("), fontSize = 12.sp, maxLines = 1, color = if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = .7f))
+                        Text(Tr.pf(p, today.date).substringBefore(" ("), fontSize = 12.sp, maxLines = 1, color = if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = .7f))
                         Text(s.fmt(today[p]).substringBefore(" "), fontSize = 14.sp, fontWeight = if (on) FontWeight.Bold else FontWeight.Normal, maxLines = 1)
                     }
                 }

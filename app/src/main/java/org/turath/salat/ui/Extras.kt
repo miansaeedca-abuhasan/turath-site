@@ -215,6 +215,11 @@ fun DuroodPage(s: AppState, back: () -> Unit) {
                 SwitchRow(Tr["duroodRandom"], pr.sp.getBoolean("duroodRandom", true)) { pr.sp.edit().putBoolean("duroodRandom", it).apply(); s.changed() }
             }
         }
+        SectionTitle(Tr["duroodJum"])
+        Card0 {
+            for ((k, l) in listOf("auto" to "duroodJumAuto", "on" to "duroodJumOn", "off" to "duroodJumOff"))
+                ChoiceRow(Durood.jumMode(pr) == k, { Durood.setJumMode(pr, k); s.changed() }) { Text(Tr[l]) }
+        }
         SectionTitle(Tr["duroodWhich"])
         Card0 {
             Durood.PHRASES.forEachIndexed { i, t ->
@@ -285,7 +290,7 @@ fun WorldList(s: AppState, now: ZonedDateTime) {
                 Icon(if (open) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = .6f))
             }
             if (!open) Row(Modifier.padding(top = 8.dp)) {
-                Text(Tr.p(cd.prayer).substringBefore(" (") + "  " + s.fmt(if (cd.up) st.currentAt!! else st.nextAt), Modifier.weight(1f), color = MaterialTheme.colorScheme.primary)
+                Text(Tr.pf(cd.prayer, (if (cd.up) st.currentAt!! else st.nextAt).toLocalDate()).substringBefore(" (") + "  " + s.fmt(if (cd.up) st.currentAt!! else st.nextAt), Modifier.weight(1f), color = MaterialTheme.colorScheme.primary)
                 Text(cd.text, fontFamily = FontFamily.Monospace)
             } else {
                 Spacer(Modifier.height(8.dp))
@@ -296,7 +301,7 @@ fun WorldList(s: AppState, now: ZonedDateTime) {
                         .background(if (on) MaterialTheme.colorScheme.secondaryContainer else androidx.compose.ui.graphics.Color.Transparent)
                         .padding(horizontal = 12.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(s.fmt(t[p]), Modifier.width(100.dp), fontSize = 16.sp, fontWeight = if (on) FontWeight.Bold else FontWeight.Normal)
-                        Text(Tr.p(p).substringBefore(" ("), Modifier.weight(1f), fontSize = 16.sp, fontWeight = if (on) FontWeight.Bold else FontWeight.Normal)
+                        Text(Tr.pf(p, there.toLocalDate()).substringBefore(" ("), Modifier.weight(1f), fontSize = 16.sp, fontWeight = if (on) FontWeight.Bold else FontWeight.Normal)
                         if (on) Text(cd.text, fontFamily = FontFamily.Monospace, fontSize = 15.sp, color = MaterialTheme.colorScheme.primary)
                     }
                 }

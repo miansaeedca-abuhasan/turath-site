@@ -60,9 +60,9 @@ fun TimesScreen(s: AppState) {
                 Row(Modifier.fillMaxWidth().background(zebra(zi++)).padding(horizontal = 10.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(s.fmt(t[p]), fontSize = if (five) 18.sp else 15.sp, fontWeight = if (five) FontWeight.Medium else FontWeight.Normal, modifier = Modifier.width(92.dp), maxLines = 1)
                     Column(Modifier.weight(1f)) {
-                        Text(Tr.p(p).substringBefore(" ("), fontSize = if (five) 17.sp else 14.sp, maxLines = 1,
+                        Text(Tr.pf(p, date).substringBefore(" ("), fontSize = if (five) 17.sp else 14.sp, maxLines = 1,
                             color = when { zawal -> Color(0xFFB3261E); five -> MaterialTheme.colorScheme.onSurface; else -> MaterialTheme.colorScheme.onSurface.copy(alpha = .8f) })
-                        if (Tr.p(p).contains(" (")) Text(Tr.p(p).substringAfter(" (").trimEnd(')'), fontSize = 11.sp, maxLines = 1, color = MaterialTheme.colorScheme.onSurface.copy(alpha = .55f))
+                        if (Tr.pf(p, date).contains(" (")) Text(Tr.pf(p, date).substringAfter(" (").trimEnd(')'), fontSize = 11.sp, maxLines = 1, color = MaterialTheme.colorScheme.onSurface.copy(alpha = .55f))
                     }
                     if (p in FIVE || p == P.ISHRAQ || p == P.CHASHT || p == P.TAHAJJUD) {
                         // three choices, as in Salatuk: the sound (tap again to choose which), a notification only, silent

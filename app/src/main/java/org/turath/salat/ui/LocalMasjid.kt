@@ -229,10 +229,10 @@ fun LocalMasjidPage(s: AppState, back: () -> Unit) {
                     }
                     for (p in listOf(P.FAJR, P.SUNRISE, P.DHUHR, P.ASR, P.MAGHRIB, P.ISHA)) {
                         val hot = st.current == p
-                        if (p == P.SUNRISE) row(Tr.p(p).substringBefore(" ("), s.fmt(day[p]), null, hot, null)
+                        if (p == P.SUNRISE) row(Tr.pf(p, day.date).substringBefore(" ("), s.fmt(day[p]), null, hot, null)
                         else {
                             val k = p.name
-                            row(Tr.p(p).substringBefore(" ("), s.fmt(day[p]), LocalMasjid.iqamah(pr, k), hot, {
+                            row(Tr.pf(p, day.date).substringBefore(" ("), s.fmt(day[p]), LocalMasjid.iqamah(pr, k), hot, {
                                 pick(LocalMasjid.iqamah(pr, k)) { m -> LocalMasjid.setIqamah(pr, k, m); LocalMasjid.applyVibration(pr, k, day[p], m) }
                             })
                         }

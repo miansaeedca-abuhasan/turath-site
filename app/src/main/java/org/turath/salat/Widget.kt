@@ -79,7 +79,7 @@ class Widget : AppWidgetProvider() {
             val now = ZonedDateTime.now(Schedule.zone(place))
             val st = Schedule.state(pr, place, now)
             val t = Schedule.day(pr, place, now.toLocalDate())
-            val line = listOf(P.FAJR, P.SUNRISE, P.DHUHR, P.ASR, P.MAGHRIB, P.ISHA).joinToString("  ") { Tr.p(it).substringBefore(" (") + " " + Alarms.fmt(pr, t[it]).substringBefore(" ") }
+            val line = listOf(P.FAJR, P.SUNRISE, P.DHUHR, P.ASR, P.MAGHRIB, P.ISHA).joinToString("  ") { Tr.pf(it, t.date).substringBefore(" (") + " " + Alarms.fmt(pr, t[it]).substringBefore(" ") }
             val n = android.app.Notification.Builder(ctx, Alarms.CH_NEXT).setSmallIcon(R.drawable.ic_stat).setLargeIcon(Logo.big(ctx))
                 .setContentTitle(pname(st.next, now) + " — " + Alarms.fmt(pr, st.nextAt)).setContentText(line)
                 .setWhen(st.nextAt.toInstant().toEpochMilli()).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true)
