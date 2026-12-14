@@ -260,13 +260,13 @@ private fun EventEditor(s: AppState, e0: CalEvent, close: () -> Unit) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         for ((k, n) in listOf("once" to "repOnce", "month" to "repMonth", "year" to "repYear", "days" to "repDays", "weeks" to "repWeeks", "months" to "repMonths"))
                             ChoiceChip(e.repeat == k, {
-                                e = if (k == "days" || k == "weeks" || k == "months") (if (g != null) e.copy(repeat = k, step = if (e.step < 2) 3 else e.step, hijri = false, y = g.year, m = g.monthValue, d = g.dayOfMonth) else e.copy(repeat = k))
+                                e = if (k == "days" || k == "weeks" || k == "months") (if (g != null) e.copy(repeat = k, step = if (e.step < 2) 3 else e.step) else e.copy(repeat = k))
                                 else e.copy(repeat = k)
                             }, { Text(Tr[n]) })
                     }
                     if (e.repeat == "days" || e.repeat == "weeks" || e.repeat == "months") {
                         Stepper(Tr[when (e.repeat) { "days" -> "everyDays"; "weeks" -> "everyWeeks"; else -> "everyMonths" }], e.step, 1, if (e.repeat == "days") 365 else 52, 1) { e = e.copy(step = it) }
-                        Text(Tr["startDay"] + ": " + (g?.let { DateFmt.greg(s.act, s.prefs, it) } ?: ""), fontSize = 14.sp, color = MaterialTheme.colorScheme.primary)
+                        Text(Tr["startDay"] + ": " + (h?.let { DateFmt.hijri(s.act, s.prefs, it) } ?: "") + "  /  " + (g?.let { DateFmt.greg(s.act, s.prefs, it) } ?: ""), fontSize = 14.sp, color = MaterialTheme.colorScheme.primary)
                     }
                     Spacer(Modifier.height(12.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Outlined.Schedule, null); Text("  " + Tr["timing"], fontWeight = FontWeight.Bold) }
