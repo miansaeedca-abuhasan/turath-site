@@ -92,6 +92,8 @@ class Widget : AppWidgetProvider() {
         fun dim(pr: Prefs) = if (pr.widgetInk >= 0) (Pal.ink(pr.widgetInk) and 0x00FFFFFF) or 0xCC000000.toInt()
             else if (pr.widgetLight) Color.parseColor("#99000000") else Color.parseColor("#CCFFFFFF")
         fun accent(pr: Prefs) = Pal.COLORS[pr.widgetAccent]
+        /** the time of the city: amber, a colour of its own (the day is in the text colour, the city and weather in the main colour) */
+        fun clockColor(pr: Prefs) = if (pr.widgetLight) Color.parseColor("#B26A00") else Color.parseColor("#FFC857")
         /** the moving line: clearly readable on the background (bright amber on dark, deep amber on light) unless the user chose a colour */
         fun tickerColor(pr: Prefs) = if (pr.widgetTicker >= 0) Pal.ink(pr.widgetTicker) else if (pr.widgetLight) Color.parseColor("#00838F") else Color.parseColor("#26C6DA")
         /** the prayer's name; on Fridays Dhuhr is shown as Jumu'ah */
@@ -177,7 +179,7 @@ class Widget : AppWidgetProvider() {
                 v.setString(R.id.clock, "setTimeZone", place.tz)
                 v.setCharSequence(R.id.clock, "setFormat12Hour", if (pr.h24) "HH:mm" else "h:mm a")
                 v.setCharSequence(R.id.clock, "setFormat24Hour", "HH:mm")
-                v.setTextColor(R.id.clock, ink); size(v, R.id.clock, 14f, pr)
+                v.setTextColor(R.id.clock, clockColor(pr)); size(v, R.id.clock, 14f, pr)
                 size(v, R.id.date, 15f, pr); size(v, R.id.date2, 11f, pr)
             }
             v.setOnClickPendingIntent(R.id.root, PendingIntent.getActivity(ctx, 5, Intent(ctx, MainActivity::class.java).putExtra("tab", 0), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
