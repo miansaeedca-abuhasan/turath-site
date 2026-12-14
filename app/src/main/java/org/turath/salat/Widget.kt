@@ -173,6 +173,11 @@ class Widget : AppWidgetProvider() {
                 v.setTextViewText(R.id.date, now.dayOfWeek.getDisplayName(TextStyle.FULL, loc))
                 v.setTextViewText(R.id.date2, Tr.hijri(h) + "   ·   " + org.turath.salat.ui.DateFmt.greg(ctx, pr, now.toLocalDate()))
                 v.setTextColor(R.id.date, ink); v.setTextColor(R.id.date2, dim)
+                // the local time of the city, between the day and the countdown
+                v.setString(R.id.clock, "setTimeZone", place.tz)
+                v.setCharSequence(R.id.clock, "setFormat12Hour", if (pr.h24) "HH:mm" else "h:mm a")
+                v.setCharSequence(R.id.clock, "setFormat24Hour", "HH:mm")
+                v.setTextColor(R.id.clock, ink); size(v, R.id.clock, 14f, pr)
                 size(v, R.id.date, 15f, pr); size(v, R.id.date2, 11f, pr)
             }
             v.setOnClickPendingIntent(R.id.root, PendingIntent.getActivity(ctx, 5, Intent(ctx, MainActivity::class.java).putExtra("tab", 0), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
