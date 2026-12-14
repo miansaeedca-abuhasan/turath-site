@@ -47,14 +47,8 @@ object Durood {
     val MULTI_JUMUAH = setOf("CA", "US", "GB", "IE", "AU", "NZ", "DE", "FR", "NL", "BE", "LU", "CH", "AT", "SE", "NO", "DK", "FI", "IS", "IT", "ES", "PT", "GR",
         "PL", "CZ", "HU", "RO", "BG", "HR", "SI", "SK", "LT", "LV", "EE", "MT", "CY", "UA", "RS", "BA", "AL", "MK", "ME", "XK", "BY", "MD", "LI", "MC", "AD", "SM")
 
-    /** the user's choice: "auto" (by country or by the chosen masjid having two or more Jumu'ah times), "on", "off" */
-    fun jumMode(pr: Prefs) = pr.sp.getString("duroodJum", "auto") ?: "auto"
-    fun setJumMode(pr: Prefs, v: String) = pr.sp.edit().putString("duroodJum", v).apply()
-    fun multiJumuah(pr: Prefs): Boolean = when (jumMode(pr)) {
-        "on" -> true
-        "off" -> false
-        else -> LocalMasjid.jumuah(pr).size >= 2 || (pr.place?.country?.uppercase() in MULTI_JUMUAH)
-    }
+    /** two or more Jumu'ah prayers: the chosen masjid lists two or more times, or the country is one of the list */
+    fun multiJumuah(pr: Prefs): Boolean = LocalMasjid.jumuah(pr).size >= 2 || (pr.place?.country?.uppercase() in MULTI_JUMUAH)
 
     /** on Friday: from the time of Jumu'ah (Dhuhr) until the phone goes on vibrate for Asr (or Asr itself when that is off) no salawat is played; null on other days or where there is one Jumu'ah only */
     fun pauseWindow(pr: Prefs, d: java.time.LocalDate, t: DayTimes, zone: java.time.ZoneId): Pair<java.time.ZonedDateTime, java.time.ZonedDateTime>? {

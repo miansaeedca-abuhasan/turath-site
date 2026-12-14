@@ -215,11 +215,6 @@ fun DuroodPage(s: AppState, back: () -> Unit) {
                 SwitchRow(Tr["duroodRandom"], pr.sp.getBoolean("duroodRandom", true)) { pr.sp.edit().putBoolean("duroodRandom", it).apply(); s.changed() }
             }
         }
-        SectionTitle(Tr["duroodJum"])
-        Card0 {
-            for ((k, l) in listOf("auto" to "duroodJumAuto", "on" to "duroodJumOn", "off" to "duroodJumOff"))
-                ChoiceRow(Durood.jumMode(pr) == k, { Durood.setJumMode(pr, k); s.changed() }) { Text(Tr[l]) }
-        }
         SectionTitle(Tr["duroodWhich"])
         Card0 {
             Durood.PHRASES.forEachIndexed { i, t ->
