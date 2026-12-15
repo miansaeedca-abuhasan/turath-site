@@ -5567,23 +5567,33 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     if (!node || !node.append || !b) return node;
     const bar = el('div', {class: 'rowtools'});
     if (window.REPORT) bar.append(REPORT.button({k: b.key, n, place: bname(b) + ' ' + n}));
-    let fo = false; try { fo = !!localStorage.getItem('tk_founder'); } catch (e) {}
-    if (fo) bar.append(el('button', {type: 'button', class: 'ab rowfix', title: 'تصحیح', 'aria-label': 'تصحیح', on: {click: () => rowFix(b, n, L)}}, '✎ تصحیح'));
+    const fb = fixBtn(b, n, L); if (fb) bar.append(fb);
     node.append(bar); return node;
   };
+  // owner 15-12-2026: EVERY card of a book (hadith books and the others) has «تصحیح» for the founder and the editors; the window lets you pick the language (Arabic / each translation) and edit its text; the founder's save goes live, an editor's save waits for the founder's approval (api/owner)
+  const fixBtn = (b, n, L) => { let fo = false; try { fo = !!localStorage.getItem('tk_founder'); } catch (e) {} if (!fo || !b) return null; return el('button', {type: 'button', class: 'ab rowfix', title: 'تصحیح', 'aria-label': 'تصحیح', on: {click: () => rowFix(b, n, L)}}, '✎ تصحیح'); };
   const rowFix = async (b, n, L) => {
-    const lang = L || 'ur', k = b.key + '|' + lang + '|' + n, row0 = C.data[b.key + '|' + lang] && C.data[b.key + '|' + lang].get(n);
-    const ta = el('textarea', {style: 'width:100%;min-height:50vh;font:inherit;padding:.5rem;box-sizing:border-box', dir: DIR(lang)}); ta.value = row0 ? row0[1] : '';
-    const msg = el('p', {class: 'note'}, 'متن درست کر کے «محفوظ کریں» دبائیں۔ پہلی سطر «§…» عنوان ہے۔');
+    const LN = {ar: 'عربی', ur: 'اردو', en: 'انگریزی', bn: 'بنگلہ', hi: 'ہندی', gu: 'گجراتی', fr: 'فرانسیسی', pa: 'پنجابی', ne: 'نیپالی'};
+    const langs = []; for (const l of ['ar', 'ur', 'en', 'bn', 'hi', 'gu', 'fr', 'pa', 'ne']) { const r = C.data[b.key + '|' + l] && C.data[b.key + '|' + l].get(n); if (r && r[1] != null) langs.push(l); }
+    if (!langs.length) langs.push(L || 'ur');
+    let lang = langs.indexOf(L) >= 0 ? L : langs[0];
+    const rowOf = l => C.data[b.key + '|' + l] && C.data[b.key + '|' + l].get(n);
+    const ta = el('textarea', {style: 'width:100%;min-height:45vh;font:inherit;padding:.5rem;box-sizing:border-box', dir: DIR(lang)});
+    const sel = el('select', {class: 'filter', 'aria-label': 'زبان'}, ...langs.map(l => el('option', {value: l}, LN[l] || l))); sel.value = lang;
+    const put = () => { const r0 = rowOf(lang); ta.value = r0 ? r0[1] : ''; ta.dir = DIR(lang); }; put();
+    sel.onchange = () => { lang = sel.value; put(); };
+    const msg = el('p', {class: 'note'}, 'زبان چن کر متن درست کریں اور «محفوظ کریں» دبائیں۔ پہلی سطر «§…» عنوان ہے۔ ایڈیٹر کی تصحیح بانی کی منظوری کے بعد سائٹ پر آئے گی۔');
     const ok = el('button', {type: 'button', class: 'ab'}, 'محفوظ کریں'), bk = el('div', {class: 'rpbg'}), bx = el('div', {class: 'rpbox', style: 'max-width:46rem;width:100%'});
     const close = () => bk.remove();
     ok.onclick = async () => {
-      const fx = Object.assign({}, (window.SITECFG && window.SITECFG.fixes) || {}); fx[k] = ta.value.trim();
-      try { const r = window.OWNER && OWNER.save ? await OWNER.save('fixes', fx) : null; if (r && r.ok) { if (window.SITECFG) window.SITECFG.fixes = fx; COLL.applyFixes(fx); close(); window.dispatchEvent(new HashChangeEvent('hashchange')); toast('تصحیح محفوظ ہو گئی'); return; } } catch (e) {}
+      const k = b.key + '|' + lang + '|' + n, fx = Object.assign({}, (window.SITECFG && window.SITECFG.fixes) || {}); fx[k] = ta.value.trim();
+      try { const r = window.OWNER && OWNER.save ? await OWNER.save('fixes', fx) : null;
+        if (r && r.ok && r.pending) { close(); toast('تصحیح بانی کو منظوری کے لیے بھیج دی گئی'); return; }
+        if (r && r.ok) { if (window.SITECFG) window.SITECFG.fixes = fx; COLL.applyFixes(fx); close(); window.dispatchEvent(new HashChangeEvent('hashchange')); toast('تصحیح محفوظ ہو گئی'); return; } } catch (e) {}
       msg.textContent = 'محفوظ نہیں ہوئی۔ پہلے بانی پینل میں سائن اِن کریں۔';
     };
     const no = el('button', {type: 'button', class: 'ab'}, 'بند کریں'); no.onclick = close;
-    bx.append(el('h3', {}, bname(b) + ' — ' + n), ta, msg, el('div', {class: 'rprow'}, no, ok)); bk.append(bx); bk.addEventListener('click', e => { if (e.target === bk) close(); }); document.body.append(bk); if (window.BKL) window.BKL(bk);
+    bx.append(el('h3', {}, bname(b) + ' — ' + n), sel, ta, msg, el('div', {class: 'rprow'}, no, ok)); bk.append(bx); bk.addEventListener('click', e => { if (e.target === bk) close(); }); document.body.append(bk); if (window.BKL) window.BKL(bk);
   };
   const pgLabel = (b, n) => { const g = C.pg && C.pg[b.key]; if (!g) return null; const v = g.m.get(n); if (!v) return null; const j = Math.floor(v / 100000), p = v % 100000, ex = g.en && g.en.get(n) || 0, pr = ex ? p + '\u2013' + (p + ex) : null;
     const PW = b.prose && b.grp !== 'ar', W = PW ? ({ur: ['جلد', 'صفحہ'], ar: ['المجلد', 'الصفحة']}[ui] || ['Volume', 'Page']) : ['الجزء', 'الصفحة'], U = PW ? (x => ui === 'ur' ? String(x).replace(/\d/g, c => '۰۱۲۳۴۵۶۷۸۹'[c]) : ui === 'ar' ? String(x).replace(/\d/g, c => String.fromCharCode(0x660 + +c)) : String(x)) : (x => String(x).replace(/\d/g, c => String.fromCharCode(0x660 + +c))), part = (w, v) => el('span', {class: 'pgp'}, el('small', {}, w), el('b', {}, U(v)));   // printed numbering of an Arabic book: Arabic words + Arabic-Indic digits in every UI language; of an Urdu prose book (Tafsir Noor al-Huda): the words of the UI language
@@ -6054,6 +6064,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       el('button', {class: 'ab', type: 'button', title: T('copy'), 'aria-label': T('copy'), on: {click: ev => copyPick(ev.currentTarget, hasMore, async m => toast(T(await copyText(withLink(text(m), '#/s/' + b.key + '/n/' + n)) ? 'copied' : 'copyfail')))}}, icon('copy')),
       el('button', {class: 'ab', type: 'button', title: T('share'), 'aria-label': T('share'), on: {click: ev => copyPick(ev.currentTarget, hasMore, async m => { const t = withLink(text(m), '#/s/' + b.key + '/n/' + n); if (navigator.share) { try { await navigator.share({text: t}); return; } catch (e) { if (e && e.name === 'AbortError') return; } } toast(T(await copyText(t) ? 'shared' : 'copyfail')); })}}, icon('share')),
       window.REPORT ? REPORT.button({k: b.key, n, place: bname(b) + ' ' + n}) : '',
+      fixBtn(b, n, lang) || "",
       el('span', {class: 'sp'}));
     { const pgl = pgLabel(b, n); if (pgl) c.append(pgl); }
     c.append(acts);
