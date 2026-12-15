@@ -54,6 +54,7 @@ html[lang=ur] .trrow .trbtn,html[lang=ur] .trrow .trlab{font-size:.92rem}
 /* takhrij in the style of the full Jami: ruling and the matching reference coloured by the markers, the rest plain */
 
 /* takhrij of the Jami and its sub-books: a calm box with a coloured edge; plain references in the normal ink, their numbers green, the special ones red / blue / orange / purple */
+.tr p.trtk,.trtk{font-family:var(--arabic,'Amiri',serif)!important;font-size:.92rem!important;line-height:2.05;direction:rtl}
 .card .tk.ar,#view>p.tk.ar,.agrade.jtk{background:color-mix(in srgb,var(--tkc) 6%,transparent);border-inline-start:3px solid var(--tkc);border-radius:10px;padding:.55rem .85rem;margin:.7rem 0;line-height:2.05;color:var(--ink)}
 .card .tk.ar .rlink,#view>p.tk.ar .rlink,.agrade.jtk .rlink{font-weight:700;border-bottom:1px dotted currentColor;text-decoration:none}
 @media (prefers-color-scheme:dark){.rlink{color:#5fd08f}}
@@ -1640,6 +1641,11 @@ document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest
 const ttl=t=>ui==='ur'&&/[﴿«]/.test(t||'')?rich(t,'ur'):[t];
 function paraEl(t,lang,tag){
   const h=t[0]==='§',x=h?t.slice(1).trim():t,ar=lang!=='ar'&&isArPara(x),L=ar?'ar':lang;
+  const tkp=!h&&lang==='ur'&&/^تخریج\s*:/.test(x);
+  if(tkp){const M=ui==='ar'?'٠١٢٣٤٥٦٧٨٩':'0123456789',nd2=el(tag||'p',{class:'ur trtk',lang:'ur',dir:'rtl'},...rich(x,'ur'));
+    const tw=document.createTreeWalker(nd2,NodeFilter.SHOW_TEXT),Ls=[];while(tw.nextNode())Ls.push(tw.currentNode);
+    Ls.forEach(t=>{t.nodeValue=t.nodeValue.replace(/[\u06F0-\u06F9\u0660-\u0669]/g,c=>M[c.charCodeAt(0)>=0x6F0?c.charCodeAt(0)-0x6F0:c.charCodeAt(0)-0x660]);});
+    nd2.querySelectorAll('.ud').forEach(u=>u.classList.remove('ud'));return nd2;}
   const nd=el(h?'h4':(tag||'p'),{class:(h?'subh ':'')+(ar?'arp':L),lang:L,dir:ar?'rtl':DIR(L)},...rich(x,L));
   return lang==='ur'&&/[\u06f0-\u06f9\u0660-\u0669]/.test(x)?udig(nd):nd;
 }
