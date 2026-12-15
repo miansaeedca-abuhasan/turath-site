@@ -1614,7 +1614,8 @@ function rich0(text,lang){
     const parts=seg.split(/(\s+)/),pa=lang==='ur'?plainArRuns(parts):null;   /* 3+ consecutive Arabic words typed without harakat (isnad, quotation) also get the Arabic font; Urdu-only letters never join */
     parts.forEach((w,wi)=>{
       if(w===''||/^\s+$/.test(w)){(run.length?run:plain).push(w);return;}
-      if(isAr(w)||(pa&&pa[wi])||(run.length&&lang==='ur'&&tashN(w)>=2&&!/[\u06be\u0679\u0688\u0691\u06ba\u06d2\u06d3]/.test(w))){if(plain.length){out.push(plain.join(''));plain=[];}run.push(w);}
+      const jw=x=>lang==='ur'&&(x.match(/[\u064b-\u0652]/g)||[]).length>=1&&!/[\u0679\u0688\u0691\u06ba\u06d2\u06d3\u06be\u06a9\u06af\u0686\u067e\u0698\u06cc\u06c3]/.test(x),nx=()=>{for(let q=wi+1;q<parts.length;q++){if(parts[q]===''||/^\s+$/.test(parts[q]))continue;return parts[q];}return '';};
+      if(isAr(w)||(pa&&pa[wi])||(run.length&&lang==='ur'&&(jw(w)||(tashN(w)>=2&&!/[\u06be\u0679\u0688\u0691\u06ba\u06d2\u06d3]/.test(w))))||(!run.length&&jw(w)&&nx()&&(isAr(nx())||jw(nx())))){if(plain.length){out.push(plain.join(''));plain=[];}run.push(w);}
       else{if(run.length)closeRun();plain.push(w);}
     });
     if(run.length)closeRun();
@@ -1642,7 +1643,7 @@ const ttl=t=>ui==='ur'&&/[﴿«]/.test(t||'')?rich(t,'ur'):[t];
 function paraEl(t,lang,tag){
   const h=t[0]==='§',x=h?t.slice(1).trim():t,ar=lang!=='ar'&&isArPara(x),L=ar?'ar':lang;
   const tkp=!h&&lang==='ur'&&/^تخریج\s*:/.test(x);
-  if(tkp){const M=ui==='ar'?'٠١٢٣٤٥٦٧٨٩':'0123456789',nd2=el(tag||'p',{class:'ur trtk',lang:'ur',dir:'rtl'},...rich(x,'ur'));
+  if(tkp){const M=ui==='ar'?'٠١٢٣٤٥٦٧٨٩':(ui==='ur'?'۰۱۲۳۴۵۶۷۸۹':'0123456789'),nd2=el(tag||'p',{class:'ur trtk',lang:'ur',dir:'rtl'},...rich(x,'ur'));
     const tw=document.createTreeWalker(nd2,NodeFilter.SHOW_TEXT),Ls=[];while(tw.nextNode())Ls.push(tw.currentNode);
     Ls.forEach(t=>{t.nodeValue=t.nodeValue.replace(/[\u06F0-\u06F9\u0660-\u0669]/g,c=>M[c.charCodeAt(0)>=0x6F0?c.charCodeAt(0)-0x6F0:c.charCodeAt(0)-0x660]);});
     nd2.querySelectorAll('.ud').forEach(u=>u.classList.remove('ud'));return nd2;}
