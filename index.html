@@ -1602,6 +1602,8 @@ function rich0(text,lang){
   const strongAr=w=>{if(UL.test(w))return false;const t=tashN(w);return (t>=2&&t>=letN(w)*.4)||(t>=1&&/[يكةىأإٱ]/.test(w));};
   const out=[],other=lang!=='ur'&&lang!=='ar',isAr=w=>lang==='ur'?strongAr(w):ARL.test(w);   /* an Urdu word (فتویٰ، تعالیٰ، سیّدنا …) stays in the Urdu font even with a shadda or marks */
   if(other&&!ARL.test(text))return [text];
+  if(lang==='ur'&&text.indexOf('(')>=0)text=text.replace(/\(+\s*«?\s*([^()«»]+?)\s*»?\s*\)+/g,(m,i)=>{const tk=i.split(/\s+/).filter(Boolean);return tk.length&&tk.every(strongAr)?i:m;});   /* owner 15-12-2026: Arabic that stands alone in round brackets ( … ) or (( … )) loses them – the site's one « » is enough */
+  if(lang==='ur'&&text.indexOf('«')>=0)text=text.replace(/«(?!\u2060)([^»]*)»/g,(m,i)=>i.split(/\s+/).some(strongAr)?i:m);   /* owner 15-12-2026: Arabic in Urdu text sits in ONE « » – the data's own brackets are dropped so the site's run is not doubled («« »») or split */
   text.split(/(﴿[^﴾]*(?:﴾|$)|\{[^{}]{2,}\}|«[^»]*»)/).forEach(seg=>{
     if(!seg)return;
     if(seg[0]==='﴿'){out.push(el('span',{class:'qayah',lang:'ar'},...ayFix(seg,n=>el('span',{class:'ayn ud'},ayDig(n)))));return;}
@@ -1609,7 +1611,7 @@ function rich0(text,lang){
     if(seg[0]==='«'){const mk=seg[1]==='\u2060';if(mk)seg='«'+seg.slice(2);out.push((mk||(lang==='ur'?seg.split(/\s+/).some(strongAr):(other&&ARL.test(seg))))?el('span',{class:ARQC(seg),lang:'ar'},seg):seg);return;}
     if(lang==='ar'){out.push(seg);return;}
     let run=[],plain=[];
-    const flushRun=()=>{if(run.length){const rt=run.join('');out.push(el('span',{class:ARQC(rt),lang:'ar'},'«'+rt+'»'));run=[];}};   /* owner: Arabic inside Urdu always shows in « » (also where the book data has none) */
+    const flushRun=()=>{if(run.length){const rt=run.join(''),pm=rt.match(/^([\s(\[]*)([\s\S]*?)([\s)\].،؛:!؟]*)$/);if(pm&&pm[2]){if(pm[1])out.push(pm[1]);out.push(el('span',{class:ARQC(pm[2]),lang:'ar'},'«'+pm[2]+'»'));if(pm[3])out.push(pm[3]);}else out.push(el('span',{class:ARQC(rt),lang:'ar'},'«'+rt+'»'));run=[];}};   /* owner: Arabic inside Urdu always shows in « » (also where the book data has none) */
     const closeRun=()=>{const trail=[];while(run.length&&/^\s+$/.test(run[run.length-1]))trail.unshift(run.pop());flushRun();plain.push(...trail);};
     const parts=seg.split(/(\s+)/),pa=lang==='ur'?plainArRuns(parts):null;   /* 3+ consecutive Arabic words typed without harakat (isnad, quotation) also get the Arabic font; Urdu-only letters never join */
     parts.forEach((w,wi)=>{
