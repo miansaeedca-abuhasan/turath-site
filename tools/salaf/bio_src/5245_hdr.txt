@@ -13,3 +13,4 @@ json.dump(NS,open('tools/salaf/new_sections.json','w',encoding='utf8'),ensure_as
 b=4334
 def one(i,fn,R,spec): build_bg(5245+i,fn,R+1,NS[b+i]['ur'],NS[b+i]['ar'],spec,key='sh23764',book='تاریخ بغداد، خطیب بغدادی')
 T='تعارف';A='اہل علم کا بیان';W='وفات'
+def one2(i,fn,R,spec): build_bg(5245+i,fn,R,NS[b+i]['ur'],NS[b+i]['ar'],spec,key='sh146',book='الطبقات الکبریٰ، امام ابن سعد')
