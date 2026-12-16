@@ -3,7 +3,7 @@
 cannot know (مسند أحمد، مصنف ابن أبي شيبة، شعب الإيمان …) still read «name: number» -> «name (number)». Run: unify_takhrij.py [--dry]; then rehash."""
 import re,sys,os,json,glob
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..'))
-RX=re.compile(r'(^|،\s|\)\s*،\s)([^،\n(:\d]{3,60}?)\s*:\s*(?:حديث\s*[:،]?\s*)?(\d+(?:\s*[-–/]\s*\d+)?)(?=\s*(?:[،.\-–]|$))')
+RX=re.compile(r'(^|،\s|\)\s*،\s)([^،\n(:\d]{3,60}?)\s*:\s*(?:حديث\s*[:،]?\s*)?(\d+(?:\s*[-–/]\s*\d+)?)(?=\s*(?:[،.۔\-–]|$))')
 def fix(k):
     m=re.match(r'^(\(\d+\)\s*)',k);pre=m.group(1) if m else '';b=k[len(pre):]
     return pre+RX.sub(lambda m:m.group(1)+m.group(2).strip()+' ('+re.sub(r'\s+','',m.group(3))+')',b)
