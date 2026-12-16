@@ -5658,7 +5658,10 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     if (!Array.isArray(v)) v = ui !== 'ar' && b.langs.includes(ui) ? [ui] : [];
     v = v.filter(l => l !== 'ar' && b.langs.includes(l));
     if (ui !== 'ar' && b.langs.includes(ui) && !v.includes(ui)) v = [ui, ...v];   /* owner 01-12-2026: the translation in the reader's own language is NEVER switched off (a stored empty choice from another book used to hide every translation) */
+    if (sparseOn(b) && b.langs.includes('ur') && !v.includes('ur')) v = v.concat('ur');
     return v; };
+  const SPARSE = {tanveer: 'en bn', muwattaansar: 'bn', najm: 'en', umdatulahkam: 'en bn', mujamsaghir: 'en', silsila: 'en bn', ibnkhuzaymahur: 'en', sahihjamiur: 'en', anwarmasabihur: 'en'};   /* owner report 15-12-2026: books whose English/Bengali translation covers only part of the hadith show the book's Urdu translation where the reader's language has none */
+  const sparseOn = b => !!(SPARSE[b.key] && SPARSE[b.key].split(' ').includes(ui));
   const getLang = b => { const v = getSel(b); return v.includes(ui) ? ui : (v[0] || null); };
   const getExtras = b => { const p = getLang(b); return getSel(b).filter(l => l !== p); };
   const setSel = v => { try { localStorage['csel_' + ui] = JSON.stringify(v); } catch (e) {} };
@@ -5875,7 +5878,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     const d = hobj(b, n, lang), c = el('article', {class: 'card'});
     // the other translation languages the reader switched on (English next to Urdu ...), each under its own small label
     const addExtras = () => { if (!lang || b.eds) return;
-      for (const l2 of getExtras(b)) { const r2 = row(b, l2, n); if (!r2 || !r2[1]) continue;
+      for (const l2 of getExtras(b)) { const r2 = row(b, l2, n); if (!r2 || !r2[1]) continue; if (sparseOn(b) && l2 === 'ur' && row(b, lang, n)) continue;
         c.append(el('div', {class: 'xtr', lang: l2, dir: DIR(l2)}, el('div', {class: 'xlab cs'}, LNAME[l2] || l2), el('div', {class: 'tr'}, ...r2[1].split('\n').filter(t => t.trim()).map(t => paraEl(t, l2))))); } };
     // Arabic library books (turath.io) show the book's own printed number; the others show the app number and the printed one beside it
     const own = b.grp === 'ar' || !!b.jami, pn = b.an[n] || n;
@@ -5939,7 +5942,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       // «(1) مسند أحمد …» is the takhrij typed as a note: no number on it, and no matching number in the translation
       const kNum = x && x.k && !x.n ? (x.k.match(/^\s*\((\d+)\)/) || [])[1] : null, noMark = t => kNum ? t.replace(new RegExp('\\s*\\(' + kNum + '\\)', 'g'), '') : t;
       const P = t => FM(paraEl(noMark(t), L));
-      if (lang && !rr) c.append(el('p', {class: 'note'}, T('cLangMissing')));
+      if (lang && !rr && !(sparseOn(b) && row(b, 'ur', n))) c.append(el('p', {class: 'note'}, T('cLangMissing')));
       if (x && x.t) c.insertBefore(el('p', {class: 'ptitle ' + L, lang: L, dir: DIR(L)}, x.t), c.children[1]);
       // the same order in every book: the Arabic, then the verification and takhrij right below it, then the translation
       if (x && x.k) { const kl = x.k.split('\n').map(t => t.replace(/^\s*\(\d+\)\s*/, '')).filter(t => t.trim()); if (d.grade && kl.length) { kl[0] = String(d.grade).replace(/\s*\n\s*/g, ' ').replace(/[:：]\s*$/, '') + ': ' + kl[0]; if (gEl) gEl.remove(); }
@@ -6042,7 +6045,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       bx().append(trRow(b, lang), el('div', {class: 'tr'}, ...d.content.translation[lang][0].split('\n').filter(x => x.trim()).map(x => paraEl(noTk(x), lang)))); addExtras(); }
       if (xf && !Array.isArray(xf) && xf.e && !xf.ed && !xf.u2) c.append(...foldTabs(b, n, [{k: 'e', label: T('pExpl'), nodes: sharhNodes(xf.e, lang), lang}]));   // single-edition book: the sharh (تشریح) with its حواشی under its own tab
       if (xf && !Array.isArray(xf) && xf.f) c.append(...foldTabs(b, n, [{k: 'b', label: T('pBen'), nodes: xf.f.split('\n').filter(t => t.trim() && !/^§\s*فوائد\s*$/.test(t)).map(t => /(^|\n)\(\d+\)/.test(xf.f) ? FN2(paraEl(t, lang)) : paraEl(t, lang)), lang}])); }
-    else if (lang) c.append(el('p', {class: 'note'}, b.key === 'hifzhadith' ? (HFM[ui] || HFM.en) : T('cLangMissing')));
+    else if (lang && !(sparseOn(b) && row(b, 'ur', n))) c.append(el('p', {class: 'note'}, b.key === 'hifzhadith' ? (HFM[ui] || HFM.en) : T('cLangMissing')));
     // footer of the compiler under each item (شذرات الذهب: Sahaba / Salaf; Fazail as-Sahaba: Sahaba)
     const foot = footOf(b, n);
     if (sref) c.append(sref);
