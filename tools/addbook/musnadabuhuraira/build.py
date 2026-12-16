@@ -65,7 +65,7 @@ for n,h in enumerate(H,1):
     sh=[]
     if h['sharh'].strip(): sh=paras(h['sharh'])
     elif h['fawaid'].strip(): sh=paras(h['fawaid'])
-    fn=[final_clean(f['text'].replace('\n',' ')) for f in h['footnotes']]
+    fn=[final_clean(f['text'].replace('\n',' ')) for f in h.get('footnotes',[])]
     if fn: sh+=['حواشی:']+fn
     if sh: ex['e']='\n'.join(sh)
     ur.append([n,U(h['urdu']).strip()+(' (1)' if tk else ''),'',ex] if ex else [n,U(h['urdu']).strip()])
