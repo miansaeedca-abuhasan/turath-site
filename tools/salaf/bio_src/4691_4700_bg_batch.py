@@ -4,7 +4,6 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..')
 sys.path.insert(0,'tools/salaf')
 from ti_build import build_bg
 NS=json.load(open('tools/salaf/new_sections.json',encoding='utf8'))
-assert len(NS)==3775
 P=[
 ('ابو عبد اللہ محمد بن احمد اصبہانی رحمہ اللہ','محمد بن أحمد بن إبراهيم أبو عبد الله الأصبهاني'),
 ('ابو طالب محمد بن احمد بن اسحاق تنوخی رحمہ اللہ','محمد بن أحمد بن إسحاق بن البهلول أبو طالب التنوخي'),
@@ -17,7 +16,7 @@ P=[
 ('ابو منصور محمد بن احمد بن یوسف بزار رحمہ اللہ','محمد بن أحمد بن يوسف أبو منصور البزار'),
 ('ابو الحسن محمد بن ابراہیم المعروف مطرز رحمہ اللہ','محمد بن إبراهيم بن محمد أبو الحسن المطرز'),
 ]
-NS=NS+[{'ur':a,'ar':b,'grp':2} for a,b in P]
+pass
 json.dump(NS,open('tools/salaf/new_sections.json','w',encoding='utf8'),ensure_ascii=False,indent=1)
 b=3775
 def one(i,fn,R,spec): build_bg(4691+i,fn,R,NS[b+i]['ur'],NS[b+i]['ar'],spec,key='sh23764',book='تاریخ بغداد، خطیب بغدادی')
