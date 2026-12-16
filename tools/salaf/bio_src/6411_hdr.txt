@@ -13,6 +13,7 @@ json.dump(NS,open('tools/salaf/new_sections.json','w',encoding='utf8'),ensure_as
 b=5500
 def one(i,fn,R,spec): build_bg(6411+i,fn,R+1,NS[b+i]['ur'],NS[b+i]['ar'],spec,key='sh23764',book='تاریخ بغداد، خطیب بغدادی')
 def one2(i,fn,R,spec): build_bg(6411+i,fn,R,NS[b+i]['ur'],NS[b+i]['ar'],spec,key='sh146',book='الطبقات الکبریٰ، امام ابن سعد')
+def one4(i,fn,R,spec): build_bg(6411+i,fn,R,NS[b+i]['ur'],NS[b+i]['ar'],spec,key='sh10906',book='سیر اعلام النبلاء، امام ذہبی')
 def one3(i,fn,R,spec): build_bg(6411+i,fn,R,NS[b+i]['ur'],NS[b+i]['ar'],spec,key='sh1290',book='تہذیب التہذیب، ابن حجر عسقلانی')
 def ti(i,fn,R,num,spec): build_ti(6411+i,fn,R,num,NS[b+i]['ur'],NS[b+i]['ar'],spec)
 T='تعارف';A='اہل علم کا بیان';W='وفات'
