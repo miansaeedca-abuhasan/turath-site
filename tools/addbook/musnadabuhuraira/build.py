@@ -42,6 +42,15 @@ def AR(t):
     if t and not re.search(r'[\.:؟»\)\]]$',t): t+='.'
     return t
 def paras(t): return [p.strip() for p in U(t).replace('\r','').split('\n\n') if p.strip()]
+def prep(t):
+    t=t.translate(D2A)
+    t=t.replace('داؤد','داود').replace('ماجة','ماجه').replace('ماجہ','ماجه')
+    t=re.sub(r'\s-\s(?=(?:صحيح|سنن|مصنف|مسند|مستدرك|موطأ|الأدب|الدعاء))','، ',t)
+    t=re.sub(r'(صحيح مسلم(?:(?!صحيح|سنن|مسند|مصنف).){0,250}?(?:حديث:\s*|،\s*))(\d+)\s*-\s*\((\d+)\)',r'\1\3/\2',t)   # Muslim: Fuad number / other number
+    t=re.sub(r'(باب[^،]*?)،\s*(\d+/\d+)(?=،|$|\s-)',r'\1، حديث: \2',t)
+    t=re.sub(r'(\d+)\s*تا\s*(\d+)',r'\1-\2',t)
+    t=re.sub(r':\s*\d+/\d+،\s*حديث:\s*(\d+)',r': \1',t)   # volume/page + hadith number -> hadith number
+    return t
 ar=[];ur=[];AN={}
 for n,h in enumerate(H,1):
     pr=h['number'].translate(D2A).strip()
@@ -50,6 +59,7 @@ for n,h in enumerate(H,1):
     if pr!=str(n): AN[str(n)]=pr
     tk=final_clean(h['takhreej'].replace('\n',' ')).strip()
     if h['hukm'].strip(): tk=(h['hukm'].strip()+': '+tk) if tk else h['hukm'].strip()
+    tk=prep(tk)
     ex={}
     if tk: ex['k']='(1) '+tk
     sh=[]
