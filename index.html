@@ -1638,10 +1638,19 @@ function fnm(root,lim,notes){textNodes(root,'.fnm').forEach(n=>{const s=n.nodeVa
 window.fnm=fnm;window.udig=udig;
 // a footnote mark opens its twin: the mark in the text leads to the note, the number of the note leads back to the place in the text
 document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('sup.fnm');if(!s)return;const root=s.closest('.bkitem,article,details.intro,.card')||document,list=x=>!!x.closest('.pfnrun')||(x.parentElement&&x.parentElement.firstChild===x),me=list(s),k=s.textContent.trim();
-  const t=[...root.querySelectorAll('sup.fnm')].find(x=>x!==s&&x.textContent.trim()===k&&list(x)!==me);if(!t)return;e.preventDefault();
+  const fi=s.getAttribute('data-fi'),t=fi!=null?[...root.querySelectorAll('sup.fnm[data-fi="'+fi+'"]')].find(x=>x!==s):[...root.querySelectorAll('sup.fnm')].find(x=>x!==s&&x.textContent.trim()===k&&list(x)!==me);if(!t)return;e.preventDefault();
   try{t.scrollIntoView({block:'center',behavior:'smooth'});}catch(_){t.scrollIntoView();}t.classList.add('fnhi');setTimeout(()=>t.classList.remove('fnhi'),1600);});
 /* a chapter title that holds a verse ﴿…﴾ or Arabic words: they stand in the Arabic font (Urdu UI), not in the title's Urdu font */
 const ttl=t=>ui==='ur'&&/[﴿«]/.test(t||'')?rich(t,'ur'):[t];
+/* sharh of a single-edition book: «[[n]]» in the text = footnote mark n (n = the number the PRINTED PAGE gives it; it restarts on every page), the lines after «حواشی:» = the notes in the same order. Marks and notes are paired by their running index (data-fi), not by the printed number. */
+function sharhNodes(e,lang){
+  const i=e.indexOf('\nحواشی:'),body=i<0?e:e.slice(0,i),nl=i<0?[]:e.slice(i+1).split('\n').slice(1).filter(t=>t.trim());let fi=0;
+  const out=body.split('\n').filter(t=>t.trim()).map(t=>{
+    const p=paraEl(t.replace(/\[\[(\d+)\]\]/g,'\uE200$1\uE201'),lang),re=/\uE200([0-9\u06F0-\u06F9\u0660-\u0669]+)\uE201/;
+    textNodes(p,'.fnm').forEach(n=>{let v=n.nodeValue;if(v.indexOf('\uE200')<0)return;const f=document.createDocumentFragment();let m;while((m=re.exec(v))){if(m.index>0)f.append(v.slice(0,m.index));f.append(el('sup',{class:'fnm','data-fi':String(fi++)},UMAP(m[1].replace(/[0-9]/g,c=>String.fromCharCode(0x6f0+ +c)))));v=v.slice(m.index+m[0].length);}if(v)f.append(v);n.parentNode.replaceChild(f,n);});
+    return p;});
+  if(nl.length){const L=lang,pp=el('p',{class:'pfn',lang:L,dir:DIR(L)});nl.forEach((t,k)=>{const m=t.match(/^([\u06F0-\u06F9\d]+)\u06D4\s*(.*)$/);pp.append(el('sup',{class:'fnm','data-fi':String(k)},UMAP(m?m[1]:String(k+1))),' ',m?m[2]:t,k<nl.length-1?'  ':'');});out.push(el('div',{class:'pfnbox pfnrun',lang:L,dir:DIR(L)},pp));}
+  return out;}
 function paraEl(t,lang,tag){
   const h=t[0]==='§',x=h?t.slice(1).trim():t,ar=lang!=='ar'&&isArPara(x),L=ar?'ar':lang;
   const tkp=!h&&lang==='ur'&&/^تخریج\s*:/.test(x);
@@ -6031,7 +6040,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
         wrap.append(el('div', {class: 'trrow'}, el('span', {class: 'trlab'}, T('pTr') + (SP.length === 1 ? ': ' + SP[0].nm : ' :')), SP.length > 1 ? bar : ''), box); bx().append(wrap); show(cur0); addExtras();
       } else {
       bx().append(trRow(b, lang), el('div', {class: 'tr'}, ...d.content.translation[lang][0].split('\n').filter(x => x.trim()).map(x => paraEl(noTk(x), lang)))); addExtras(); }
-      if (xf && !Array.isArray(xf) && xf.e && !xf.ed && !xf.u2) c.append(...foldTabs(b, n, [{k: 'e', label: T('pExpl'), nodes: xf.e.split('\n').filter(t => t.trim()).map(t => paraEl(t, lang)), lang}]));   // single-edition book: the sharh (تشریح) with its حواشی under its own tab
+      if (xf && !Array.isArray(xf) && xf.e && !xf.ed && !xf.u2) c.append(...foldTabs(b, n, [{k: 'e', label: T('pExpl'), nodes: sharhNodes(xf.e, lang), lang}]));   // single-edition book: the sharh (تشریح) with its حواشی under its own tab
       if (xf && !Array.isArray(xf) && xf.f) c.append(...foldTabs(b, n, [{k: 'b', label: T('pBen'), nodes: xf.f.split('\n').filter(t => t.trim() && !/^§\s*فوائد\s*$/.test(t)).map(t => /(^|\n)\(\d+\)/.test(xf.f) ? FN2(paraEl(t, lang)) : paraEl(t, lang)), lang}])); }
     else if (lang) c.append(el('p', {class: 'note'}, b.key === 'hifzhadith' ? (HFM[ui] || HFM.en) : T('cLangMissing')));
     // footer of the compiler under each item (شذرات الذهب: Sahaba / Salaf; Fazail as-Sahaba: Sahaba)
