@@ -31,12 +31,13 @@ article li:before{content:"✦";position:absolute;inset-inline-start:0;top:.45re
 article li a{color:var(--ink);text-decoration:none}
 article li a:hover,article li a:active{color:var(--blue)}
 .ur{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;line-height:2.3}
+#q{display:block;width:100%;margin:0 0 6px;padding:.55rem 1rem;border:1.5px solid var(--gold);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:1rem}
 @media (max-width:640px){article{padding:14px 14px 10px;border-radius:14px}header h1{font-size:1.2rem}}
 </style>
 </head>
 <body><header class="hd"><div class="hdin"><img src="icon-192.png" alt=""><h1 id="h">تراث خیرالقرون نئی اپڈیٹس</h1><a class="back" href="./" id="back">→</a></div></header>
 <main id="m">
-<div id="list"></div>
+<input id="q" type="search" autocomplete="off" aria-label="search"><div id="list"></div>
 </main>
 <script>
 (function(){
@@ -49,7 +50,9 @@ if(ui==='ur'){document.getElementById('m').classList.add('ur');document.getEleme
 Promise.all([fetch('news.json').then(function(r){return r.json()}),fetch('api/owner?a=pub',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}})]).then(function(P){
   var N=P[0],del=(P[1]&&Array.isArray(P[1].misc_del)?P[1].misc_del:[]).map(String);
   N.forEach(function(n){if(!n.l)return;var keep=n.l.map(function(x){var m=/^#\/pdf\/(\d+)$/.exec(x||'');return !(m&&del.indexOf(m[1])>=0)});var l0=n.l;n.l=l0.filter(function(x,i){return keep[i]});for(var k in n.i)n.i[k]=n.i[k].filter(function(x,i){return keep[i]!==false})});
-  var L=document.getElementById('list');
+  var L=document.getElementById('list'),Q=document.getElementById('q');var PH={ur:'تلاش کریں…',ar:'بحث…',en:'Search…'};Q.placeholder=PH[ui]||PH.en;
+  function dk(s){var m=/^(\d+)-(\d+)-(\d+)/.exec(s||'');return m?+m[3]*10000+(+m[2])*100+(+m[1]):0}
+  N=N.map(function(n,i){return [n,i]}).sort(function(a,b){return dk(b[0].d)-dk(a[0].d)||a[1]-b[1]}).map(function(x){return x[0]});
   N.forEach(function(n){
     var a=document.createElement('article'),d=document.createElement('time');d.textContent=n.d;a.append(d);
     var h=document.createElement('h2');h.textContent=(n.t&&(n.t[ui]||n.t.en||n.t.ur))||'';a.append(h);
@@ -57,6 +60,8 @@ Promise.all([fetch('news.json').then(function(r){return r.json()}),fetch('api/ow
     is.forEach(function(x,ix){var li=document.createElement('li'),h=n.l&&n.l[ix];if(h){var A=document.createElement('a');A.href=/^https?:/.test(h)?h:'./'+h;if(/^https?:/.test(h)){A.target='_blank';A.rel='noopener'}A.textContent=x;li.append(A)}else li.textContent=x;u.append(li)});a.append(u);
     L.append(a);
   });
+  function nz(s){return (s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/\u064A/g,'\u06CC').replace(/\u0643/g,'\u06A9').toLowerCase()}
+  Q.addEventListener('input',function(){var v=nz(Q.value.trim());Array.prototype.forEach.call(L.children,function(a){a.hidden=!!v&&nz(a.textContent).indexOf(v)<0})});
 }).catch(function(){document.getElementById('list').textContent='…'});
 })();
 </script>
