@@ -22,6 +22,6 @@ await p.evaluate(()=>{document.querySelectorAll('.sy-box')[1].open=true});await 
 ck(await p.$$eval('.sy-box[open] a.srow2',a=>a.length)===n0-1&&!(await p.$$eval('.sy-box[open] a.srow2',a=>a.map(x=>x.getAttribute('href')))).includes(h0),'person gone from list');
 ck(await p.$$eval('.syrest',a=>a.length)===1,'restore button');
 await p.goto('http://localhost:8765/index.html#/s/siyar/'+id);await p.waitForTimeout(1500);ck(/\?idx/.test(await p.evaluate(()=>location.hash)),'old link goes back to list');
-await p.goto('http://localhost:8765/index.html#/s/siyar?idx');await p.waitForSelector('.syrest');await p.click('.syrest');await p.waitForSelector('.sytr button');await p.click('.sytr button');await p.waitForTimeout(1500);
+await p.goto('http://localhost:8765/index.html#/s/siyar?idx');await p.waitForSelector('.syrest');await p.$eval('.syrest',x=>x.click());await p.waitForSelector('.sytr button');await p.$eval('.sytr button',x=>x.click());await p.waitForTimeout(1500);
 ck(JSON.stringify(X.all.siyar_del)==='[]'&&!X.all.siyar_trash[id],'restore from trash puts him back');
 await b.close();console.log(bad?'FAILED':'OK');process.exit(bad)})();
