@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+import sys,os,json
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..'))
+sys.path.insert(0,'tools/salaf')
+from ti_build import build_bg,build_ti
+NS=json.load(open('tools/salaf/new_sections.json',encoding='utf8'))
+assert len(NS)==5750
+P=[
+@@P@@
+]
+NS=NS+[{'ur':a,'ar':b,'grp':2} for a,b in P]
+json.dump(NS,open('tools/salaf/new_sections.json','w',encoding='utf8'),ensure_ascii=False,indent=1)
+b=5750
+def one(i,fn,R,spec): build_bg(6661+i,fn,R+1,NS[b+i]['ur'],NS[b+i]['ar'],spec,key='sh23764',book='تاریخ بغداد، خطیب بغدادی')
+def one2(i,fn,R,spec): build_bg(6661+i,fn,R,NS[b+i]['ur'],NS[b+i]['ar'],spec,key='sh146',book='الطبقات الکبریٰ، امام ابن سعد')
+def one4(i,fn,R,spec): build_bg(6661+i,fn,R,NS[b+i]['ur'],NS[b+i]['ar'],spec,key='sh10906',book='سیر اعلام النبلاء، امام ذہبی')
+def one3(i,fn,R,spec): build_bg(6661+i,fn,R,NS[b+i]['ur'],NS[b+i]['ar'],spec,key='sh1290',book='تہذیب التہذیب، ابن حجر عسقلانی')
+def ti(i,fn,R,num,spec): build_ti(6661+i,fn,R,num,NS[b+i]['ur'],NS[b+i]['ar'],spec)
+T='تعارف';A='اہل علم کا بیان';W='وفات'
