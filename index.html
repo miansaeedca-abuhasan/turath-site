@@ -1602,7 +1602,7 @@ function rich0(text,lang){
   const strongAr=w=>{if(UL.test(w))return false;const t=tashN(w);return (t>=2&&t>=letN(w)*.4)||(t>=1&&/[يكةىأإٱ]/.test(w));};
   const out=[],other=lang!=='ur'&&lang!=='ar',isAr=w=>lang==='ur'?strongAr(w):ARL.test(w);   /* an Urdu word (فتویٰ، تعالیٰ، سیّدنا …) stays in the Urdu font even with a shadda or marks */
   if(other&&!ARL.test(text))return [text];
-  if(lang==='ur'&&text.indexOf('(')>=0)text=text.replace(/\(+\s*«?\s*([^()«»]+?)\s*»?\s*\)+/g,(m,i)=>{const tk=i.split(/\s+/).filter(Boolean);return tk.length&&tk.every(strongAr)?i:m;});   /* owner 15-12-2026: Arabic that stands alone in round brackets ( … ) or (( … )) loses them – the site's one « » is enough */
+  if(lang==='ur'&&text.indexOf('(')>=0)text=text.replace(/([^(]?)\(+\s*([^()]*?)\s*\)+/g,(m,pre,i)=>{const c=i.replace(/[«»]/g,'').trim(),tk=c.split(/\s+/).filter(Boolean);if(!tk.length||!tk.some(strongAr)||!tk.every(w=>strongAr(w)||tashN(w)>=1))return m;const sp=pre&&!/\s/.test(pre)?' ':'';return pre+sp+(tk.every(strongAr)&&i.indexOf('«')<0?c:'«\u2060'+c+'»');});   /* owner 15-12-2026: Arabic that stands alone in round brackets ( … ) or (( … )) loses them – the site's one « » is enough */
   if(lang==='ur'&&text.indexOf('«')>=0)text=text.replace(/«(?!\u2060)([^»]*)»/g,(m,i)=>i.split(/\s+/).some(strongAr)?i:m);   /* owner 15-12-2026: Arabic in Urdu text sits in ONE « » – the data's own brackets are dropped so the site's run is not doubled («« »») or split */
   text.split(/(﴿[^﴾]*(?:﴾|$)|\{[^{}]{2,}\}|«[^»]*»)/).forEach(seg=>{
     if(!seg)return;
