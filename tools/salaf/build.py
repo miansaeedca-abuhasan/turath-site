@@ -4,6 +4,8 @@ Base rows 1..2174 / sections 1..907 stay untouched (tools/salaf/base). Each addi
 Siyar A'lam an-Nubala (sh10906): Arabic = chosen sentences copied verbatim (rank marks and footnote marks removed),
 Urdu = hand-written translation, every row labelled with volume/page and linked to the source row."""
 import json,re,glob,hashlib,os,sys,subprocess
+# sahaba among the early sections (owner 16-12-2026): shown in the Companions box (grp 0); decided from Isaba / Siyar
+GRP_OVR={34:0,38:0,39:0,42:0,44:0,48:0,49:0,51:0}
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..'))
 from seg import row,segs
@@ -83,6 +85,7 @@ def main():
                 kind+='0'
             if rep:
                 o=[x for x in sec if x[0]==rep][0];o[2]=first;o[3]=n
+                if rep in GRP_OVR: o[5:]=[{'grp':GRP_OVR[rep]}]
             else: sec.append([sid,P['ur'],first,n,P['ar']])
     # persons that had no section in the base list (owner 07-12-2026): ids continue after the add/ sections (911, 912 …); `grp` 0/1/2 = Companions / Tabi'un / Followers of the Tabi'un (front-page box)
     NS=json.load(open('tools/salaf/new_sections.json',encoding='utf8'))
@@ -107,6 +110,7 @@ def main():
             if A.get('text'):
                 ar2.append([n,A['text'],A['label'],[A.get('book','sh12397'),A['row']]]);kind+='0'
                 o=[x for x in sec if x[0]==rep][0];o[2]=first;o[3]=n
+                if rep in GRP_OVR: o[5:]=[{'grp':GRP_OVR[rep]}]
                 continue
             S=segs(row(A['row']))
             try: PG=locate(S)
@@ -124,6 +128,7 @@ def main():
             ar2.append([n,'\n'.join(' '.join(x[1]) for x in ps),A['label'],['sh10906',A['row']]])
             kind+='0'
             o=[x for x in sec if x[0]==rep][0];o[2]=first;o[3]=n
+            if rep in GRP_OVR: o[5:]=[{'grp':GRP_OVR[rep]}]
     old=glob.glob('coll/siyar_ar_2_*.js')+glob.glob('coll/siyar_ur_2_*.js')
     for o in old: os.remove(o)
     files={}
