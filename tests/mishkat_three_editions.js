@@ -24,6 +24,11 @@ const vis=await p.evaluate(()=>[...document.querySelectorAll('#list')].map(x=>x.
 ck(!/درجہ\s*[:：]?\s*Sah/.test(vis)&&!/Zubair `Aliza/.test(await p.evaluate(()=>[...document.querySelectorAll('#list article > .mt, #list article > p.cs')].map(x=>x.innerText).join('|'))),'no English grade under the Arabic');
 ck(await p.$$eval('#list .shbox, #list .shr, #list [class*=shurooh]',e=>e.length)===0&&!/شروح\s*\(/.test(vis),'no Arabic sharh box in the Urdu Mishkat');
 ck(await p.$$eval('.trpanel.g .tkrow',e=>e.length)>10,'Gohar takhrij shown inside his tab');
+// owner 16-12-2026: every tab shows Gohar's short takhrij style (book + number), never Bastawi's long kitab/bab form
+ck(await p.$$eval('.trpanel.b .tkrow',e=>e.length)>10,'Bastawi tab shows the short takhrij');
+ck(!/كتاب|کتاب الایمان/.test(await p.$$eval('.trpanel.b .tkrow',e=>e.map(x=>x.innerText).join('|'))),'no kitab/bab takhrij on Bastawi tab');
+ck((await p.$$eval('.trpanel.g .tkrow',e=>e.map(x=>x.innerText))).some(s=>/متفق عليه: رواه البخاري/.test(s))&&!(await p.$$eval('.trpanel.g .tkrow',e=>e.map(x=>x.innerText))).some(s=>/متفق علي[هہ]،/.test(s)),'ruling word is followed by a colon, not a comma');
+ck(!(await p.$$eval('.trpanel .tkrow',e=>e.map(x=>x.innerText))).some(s=>/\(\d+\s*:\s*\d+\)/.test(s)),'two numbers inside one bracket are separated by a comma, never a colon');
 // choose Sadiq Khalil: the first card opens on his tab
 await p.evaluate(()=>[...document.querySelectorAll('.pubbar button')][2].click());await p.waitForTimeout(3500);
 const on=await p.$eval('.trwrap .trtabs button.on',e=>e.textContent);ck(/صادق/.test(on),'publisher choice opens that edition: '+on);
