@@ -3,11 +3,11 @@
 import json,os,sys,collections
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..'))
 res=json.load(open(sys.argv[1]))
-F={'bukhari':'Sahih-al-Bukhari','muslim':'Sahih-Muslim','abudawud':'Sunan-Abu-Dawud','tirmidhi':'Jami-At-Tirmidhi','nasai':'Sunan-an-Nasai','ibnmajah':'Sunan-Ibn-Majah','mishkat':'Mishkat-al-Masabih','riyad':'Riyad-as-Salihin','adab':'Al-Adab-Al-Mufrad','sh13170':'Musnad-Abd-ibn-Humayd','sh13071':'Al-Muntaqa','humaydi':'Musnad-al-Humaydi'}
+F=json.loads(os.environ['SECF'])
 s=open('coll/index.js',encoding='utf8').read();a=s.index('(')+1;b=s.rindex(')');head,tail=s[:a],s[b:]
 reg=json.loads(s[a:b]);R={x['key']:x for x in reg}
 for k,f in F.items():
-    d=json.load(open('/tmp/hi15/%s-Hindi.json'%f))['hadiths']
+    d=json.load(open(os.environ.get('HIDIR','/tmp/hi15/')+f+'-Hindi.json'))['hadiths']
     pairs=res[k];x=R[k]
     secs=[t for t in x['sections'] if t[0]>0]
     out=[]
