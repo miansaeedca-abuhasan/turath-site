@@ -5,7 +5,7 @@ Siyar A'lam an-Nubala (sh10906): Arabic = chosen sentences copied verbatim (rank
 Urdu = hand-written translation, every row labelled with volume/page and linked to the source row."""
 import json,re,glob,hashlib,os,sys,subprocess
 # sahaba among the early sections (owner 16-12-2026): shown in the Companions box (grp 0); decided from Isaba / Siyar
-GRP_OVR={19:0,13:0,12:0,11:0,10:0,7:0,8:0,5:0,6:0,9:0,34:0,43:0,38:0,39:0,42:0,44:0,48:0,49:0,51:0}
+GRP_OVR={2:0,1:0,28:0,29:0,24:0,25:0,26:0,27:0,20:0,21:0,22:0,23:0,17:0,18:0,14:0,15:0,16:0,19:0,13:0,12:0,11:0,10:0,7:0,8:0,5:0,6:0,9:0,34:0,43:0,38:0,39:0,42:0,44:0,48:0,49:0,51:0}
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..'))
 from seg import row,segs
