@@ -585,7 +585,7 @@ body.withplayer .resume.float{display:none}
 .rjtable{border:1px solid var(--line,#d9d2c3);border-radius:12px;overflow:hidden;margin:.2rem 0 .7rem}.rjrow{display:flex;gap:.8rem;padding:.5rem .9rem;border-top:1px solid var(--line,#e6e0d2);font:1.05rem/1.9 var(--arabic)}.rjrow:first-child{border-top:0}.rjk{flex:0 0 7.5rem;color:var(--muted,#7a7468);font-weight:600}.rjv{flex:1}
 .rjrank{display:inline-block;font:700 1rem/1.7 var(--arabic);padding:0 .8rem;border-radius:999px;border:1px solid}.rjrank.good{color:#0a6b3a;background:rgba(10,107,58,.1)}.rjrank.warn{color:#9a6200;background:rgba(200,130,0,.12)}.rjrank.bad{color:#a4161a;background:rgba(200,30,30,.1)}
 .rjline{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.2rem}.rjbooks{font:.78rem/1.4 system-ui;color:var(--muted,#7a7468)}.rjbk{display:inline-block;margin-inline-start:.6rem;font:.72rem/1.6 system-ui;color:var(--muted,#7a7468);border:1px solid var(--line,#d9d2c3);border-radius:999px;padding:0 .5rem}
-.rjbody{padding:.6rem .8rem}.rjinner{padding:.3rem .8rem .6rem}.bkno{display:inline-block;min-width:1.6rem;text-align:center;margin-inline-end:.5rem;font:700 .72rem/1.6 system-ui;background:var(--wash,#e6eef6);color:var(--accent,#2f7fc0);border-radius:999px;padding:0 .35rem}.newtag{display:inline-block;margin-inline-start:.5rem;font:700 .65rem/1.4 system-ui;background:#d90000;color:#fff;border-radius:999px;padding:.05rem .5rem;vertical-align:middle}.newsbody{padding:.5rem .9rem}.newsitem{margin-bottom:.8rem}.newsul{margin:.2rem 0 .4rem;padding-inline-start:1.3rem}.newsul li{margin:.4rem 0;line-height:1.9}
+.rjbody{padding:.6rem .8rem}.rjinner{padding:.3rem .8rem .6rem}.bkno{display:inline-block;min-width:1.6rem;text-align:center;margin-inline-end:.5rem;font:700 .72rem/1.6 system-ui;background:var(--wash,#e6eef6);color:var(--accent,#2f7fc0);border-radius:999px;padding:0 .35rem}.subhd{margin-top:.5rem}.newtag{display:inline-block;margin-inline-start:.5rem;font:700 .65rem/1.4 system-ui;background:#d90000;color:#fff;border-radius:999px;padding:.05rem .5rem;vertical-align:middle}.newsbody{padding:.5rem .9rem}.newsitem{margin-bottom:.8rem}.newsul{margin:.2rem 0 .4rem;padding-inline-start:1.3rem}.newsul li{margin:.4rem 0;line-height:1.9}
 .shbox{margin:.6rem 0;border:1px solid var(--line,#d9d2c3);border-radius:12px;padding:.2rem .8rem;background:var(--card2,rgba(127,127,127,.05))}.shbox>summary{cursor:pointer;font-weight:700;padding:.45rem 0;color:var(--accent);display:flex;align-items:center;gap:.5rem}.shbox>summary .shn{background:var(--accent);color:var(--onacc,#fff);border-radius:999px;min-width:1.5rem;height:1.5rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;padding:0 .4rem}.shitem{border-top:1px solid var(--line,rgba(127,127,127,.25));padding:.6rem 0 .5rem}.shitem:first-child{border-top:0}.shname{font:700 1.1rem/1.7 var(--arabic);color:var(--accent);text-decoration:none}.shtx{font-family:var(--arabic);font-size:1.12rem;line-height:2.1}.shtx p{margin:.3rem 0}.shblk{margin:.3rem 0 .6rem}.shkind{font:700 .85rem/1.6 var(--arabic);color:var(--muted,#7a7a7a);margin:.2rem 0}.shkind.h{color:var(--accent)}.shgrp{margin:.7rem 0 .2rem;color:var(--accent);font:700 1rem/1.6 var(--arabic)}.shtools{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
 .rjsanad{margin:.6rem 0;border:1px solid var(--line,#d9d2c3);border-radius:10px;padding:.2rem .7rem}.rjsanad>summary{cursor:pointer;font-weight:600;padding:.4rem 0;color:var(--accent)}.rjsanad .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0 .6rem}.rjsanad .btn{font:1.05rem/1.9 var(--arabic)}
 .rjchips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0 .8rem}.rjchips .chip{border:1px solid var(--line,#d9d2c3);background:transparent;color:inherit;border-radius:999px;padding:.25rem .8rem;font:inherit;cursor:pointer}.rjchips .chip.on{background:var(--accent,#0b5d4b);color:#fff;border-color:transparent}
@@ -1422,6 +1422,8 @@ function ENGINE(){
     if (path === 'search') {
       const book = q.book || 'jami', t = (q.q || '').trim(), ext = book !== 'jami' && book !== 'tuhfa';
       let res = [];
+      const tsub = t.replace(/[٠-٩]/g, c => String(c.charCodeAt(0) - 1632)).match(/^(\d+)\s*[-–\/]\s*1$/);   // 10345-1 etc.: the sub-numbered hadith of the printed Jami (owner 19-12-2026)
+      if (tsub && !ext && [10345, 10346, 10388, 10392, 10398, 10403].includes(+tsub[1])) { const h = byNum.get(+tsub[1]); return {results: h ? [Object.assign(rowOf(h, book, {fields: ['number']}), {sub: '1'})] : [], semantic: false}; }
       if (/^\d+$/.test(t)) {
         const n = +t;
         if (ext) { const e = extBy.get(book + '|' + n); if (e) res = [{book, num: n, demo: false, matn: e.matn.slice(0, 160), fields: ['number'], snippet: [], chapter: ''}]; }
@@ -2057,6 +2059,19 @@ function linkSanadDom(root,d){try{const T=root.textContent;let sn=(window.COLL&&
     const c=a+HONCUT(v.slice(a,b)),l=mk(z);l.textContent=v.slice(a,c);const f=document.createDocumentFragment(),left=document.createTextNode(v.slice(0,a));f.append(left,l,v.slice(c));x.n.replaceWith(f);x.n=left;x.e=x.s+a;});
   const ls=[...root.querySelectorAll('a.rawi')];(async()=>{try{if(!window.NAR||!NAR.linkChips||!ls.length)return;const r=((d&&d.refs)||[]).find(r=>COLL.has(r.key));const nn=r?(r.n||await COLL.toN(r.key,r.number)||+r.number):0;NAR.linkChips(r&&nn?r.key:null,nn,ls.map(a=>a.textContent),ls);}catch(e){}})();
  }catch(e){}}
+/* sub-numbered hadith of the printed Jami (10345-1, 10346-1, 10388-1, 10392-1, 10398-1, 10403-1): the data keeps them inside the parent's matn; shown as their own numbered hadith (owner 19-12-2026) */
+const SUBRE=/^([٠-٩0-9]+)\s*-\s*([١1])\s*[—–]\s*/;
+function subSplit(d){const m=d.matn||[];const i=m.findIndex((p,k)=>k>0&&SUBRE.test(p));return i<0?null:{main:m.slice(0,i),sub:m.slice(i)};}
+function subNode(d,sp){
+  const a2e=x=>String(x).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632));
+  const mm=sp.sub[0].match(SUBRE),en=a2e(mm[1])+'-1',lab=(ui==='ar'?en.replace(/[0-9]/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]):en)+'-';
+  const box=el('div',{class:'mt ar subhd',lang:'ar',id:'h'+en});
+  sp.sub.forEach((p,i)=>{
+    if(i===0){const pe=el('p');pe.append(el('span',{class:'hn'},lab),' ',...rich(p.replace(SUBRE,''),'ar'));box.append(pe);}
+    else if(/^\ue000/.test(p)){const t=el('p',{class:'tk ar',lang:'ar',dir:'rtl',style:'font-size:1rem;line-height:2'});t.append(...rich(p,'ar'));box.append(t);}
+    else box.append(el('p',{},...rich(p,'ar')));});
+  return box;
+}
 /* ---------- a hadith card (chapter view, bookmarks) ---------- */
 function hadithCard(d,scope){
   const c=el('article',{class:'card'});
@@ -2065,12 +2080,14 @@ function hadithCard(d,scope){
   // the number stands in front of the Arabic text, plain and red like the printed Jami: «12345- عن ...» (English digits; Arabic digits in the Arabic interface)
   const hn=el('span',{class:'hn',style:(d.refs&&d.refs.length)?'cursor:pointer':'',title:X('full'),on:{click:async()=>{if(!(d.refs&&d.refs.length))return;if(!fb.hidden){fb.hidden=true;return;}fb.hidden=false;await fullHadith(d,fb);}}},(ui==='ar'?NUM(d.num):String(d.num))+'-');
   const mt=el('div',{class:'mt ar',lang:'ar'});
-  d.matn.forEach((p,i)=>{const pe=el('p');if(i===0&&d.sanad)pe.append(sanadEl(d));pe.append(...rich(p,'ar'));if(i===0&&!d.sanad)linkSanadDom(pe,d);if(i===0)pe.prepend(hn,' ');mt.append(pe);});{const rn=repNode(d);if(rn)mt.append(rn);}
+  const SP=subSplit(d);(SP?SP.main:d.matn).forEach((p,i)=>{const pe=el('p');if(i===0&&d.sanad)pe.append(sanadEl(d));pe.append(...rich(p,'ar'));if(i===0&&!d.sanad)linkSanadDom(pe,d);if(i===0)pe.prepend(hn,' ');mt.append(pe);});{const rn=repNode(d);if(rn)mt.append(rn);}
   {const tb=fullTabs(d,mt,fb);if(tb)c.append(tb);}
   c.append(mt,fb);
   if(book==='jamik'){/* the full Jami reads like the book: hadith, then its takhrij paragraphs, then the detailed study */
     if(d.takhrij)String(d.takhrij).split('\n').filter(x=>x.trim()).forEach(x=>{const t=el('p',{class:'tk ar',lang:'ar',dir:'rtl',style:'color:inherit;font-size:1rem;line-height:2'});t.append(...refRich(x,d.num));c.append(t);});
+    if(SP)c.append(subNode(d,SP));
     if(d.dr){const dr=drBlock(d);dr.open=true;c.append(dr);}}
+  else if(SP)c.append(subNode(d,SP));
   const tr=book==='jamik'?null:trOf(d);
   if(tr){const TN={en:'Maulana Sudman Zarif Talha',bn:'মাওলানা সুদমান জারিফ তালহা'}[tr.lang];if(TN)c.append(el('div',{class:'trrow',lang:tr.lang,dir:DIR(tr.lang)},el('span',{class:'trlab'},T('pTr')+' :'),el('span',{class:'trbtn on static'},TN)));const box=el('div',{class:'tr'});tr.paras.forEach(t=>box.append(el('p',{class:tr.lang,lang:tr.lang,dir:DIR(tr.lang)},...rich(t,tr.lang))));c.append(box);}
   c.append(actions(d,scope,true));return c;
@@ -2084,7 +2101,7 @@ function snippetNode(r){
 }
 function row(r){
   const a=el('a',{class:'card',href:hrefOf(r)}),cn=r.chapter_no||0;
-  const num=r.demo?T('sample'):T('hadith')(r.num);
+  const num=r.demo?T('sample'):T('hadith')(r.num+(r.sub?'-'+r.sub:''));
   if(LTR()){
     const en=r.chapter_en?(cn?cn+'. ':'')+r.chapter_en:(r.chapter||''),ar=r.chapter_ar?(cn?ad(cn)+' — ':'')+r.chapter_ar:'';
     a.append(el('span',{class:'ct',dir:'auto'},en||num),en?el('span',{class:'cs'},num):null,ar?el('span',{class:'ca',lang:'ar'},ar):null);
@@ -2869,16 +2886,18 @@ async function showHadith(num){
   }
   const g=gradeNode(d.grade);if(g)v.append(el('div',{style:'margin:.4rem 0'},g));
   const box=el('div',{class:'card'}),mt=el('div',{class:'mt ar',lang:'ar'}),hasSanad=!!d.sanad;
-  d.matn.forEach((p,i)=>{const pe=el('p');if(i===0&&hasSanad)pe.append(sanadEl(d));pe.append(...rich(p,'ar'));if(i===0&&scope!=='tuhfa')pe.prepend(el('span',{class:'hn'},(ui==='ar'?NUM(d.num):String(d.num))+'-'),' ');mt.append(pe);});{const rn=repNode(d);if(rn)mt.append(rn);}
+  const SP=subSplit(d),sbN=SP?subNode(d,SP):null;let sbDone=false;
+  (SP?SP.main:d.matn).forEach((p,i)=>{const pe=el('p');if(i===0&&hasSanad)pe.append(sanadEl(d));pe.append(...rich(p,'ar'));if(i===0&&scope!=='tuhfa')pe.prepend(el('span',{class:'hn'},(ui==='ar'?NUM(d.num):String(d.num))+'-'),' ');mt.append(pe);});{const rn=repNode(d);if(rn)mt.append(rn);}
   {const fb2=el('div',{class:'refbox fullbox',hidden:true}),tb=fullTabs(d,mt,fb2);if(tb)box.append(tb);box.append(mt,fb2);}
   if(hasSanad){let hidden=false;try{hidden=localStorage.hideSanad==='1'}catch(e){}
     const b=el('button',{class:'btn',type:'button'});const sync=()=>{mt.querySelectorAll('.sanad').forEach(s=>s.style.display=hidden?'none':'');b.textContent=hidden?T('show'):T('hide');};
     b.addEventListener('click',()=>{hidden=!hidden;try{localStorage.hideSanad=hidden?'1':'0'}catch(e){}sync();});sync();box.append(b);}
   box.append(actions(d,scope,false));v.append(box);
   const TKX=book==='jamik'?d.takhrij:(d.tks||d.takhrij);
-  if((d.dr||d.full)&&TKX){const t=el('p',{class:'tk ar',lang:'ar'});t.append(...refRich(TKX,d.num));v.append(t);if(/\ue000\(/.test(TKX)||lafzRefs(TKX).size)v.append(el('p',{class:'note lafznote',lang:ui},LAFZ_NOTE()));if(/\ue004/.test(TKX))v.append(el('p',{class:'note lafznote nb',lang:ui},RIW_NOTE('blue')));if(/\ue006/.test(TKX))v.append(el('p',{class:'note lafznote no',lang:ui},RIW_NOTE('orange')));if(/\ue008/.test(TKX))v.append(el('p',{class:'note lafznote np',lang:ui},RIW4()));if(EN()&&d.takhrij_en)v.append(el('p',{class:'tk '+(TL()||'en'),lang:TL()||'en',style:'color:var(--muted);font-size:.9rem'},d.takhrij_en));if(d.dr&&book==='jamik')v.append(drBlock(d));}
+  if((d.dr||d.full)&&TKX){const t=el('p',{class:'tk ar',lang:'ar'});t.append(...refRich(TKX,d.num));v.append(t);if(sbN){v.append(sbN);sbDone=true;}if(/\ue000\(/.test(TKX)||lafzRefs(TKX).size)v.append(el('p',{class:'note lafznote',lang:ui},LAFZ_NOTE()));if(/\ue004/.test(TKX))v.append(el('p',{class:'note lafznote nb',lang:ui},RIW_NOTE('blue')));if(/\ue006/.test(TKX))v.append(el('p',{class:'note lafznote no',lang:ui},RIW_NOTE('orange')));if(/\ue008/.test(TKX))v.append(el('p',{class:'note lafznote np',lang:ui},RIW4()));if(EN()&&d.takhrij_en)v.append(el('p',{class:'tk '+(TL()||'en'),lang:TL()||'en',style:'color:var(--muted);font-size:.9rem'},d.takhrij_en));if(d.dr&&book==='jamik')v.append(drBlock(d));}
   else if(EN()&&d.takhrij_en){const t=el('p',{class:'tk '+(TL()||'en'),lang:TL()||'en'});d.takhrij_en.split('\n').forEach((x,i)=>{if(i)t.append(el('br'));t.append(x);});v.append(t);}
   else if(TKX){const t=el('p',{class:'tk ar',lang:'ar'});if(d.grade)t.append(el('span',{class:'grade'},d.grade+': '));t.append(...refRich(TKX.replace(d.grade?d.grade+':':'','').trim(),d.num));v.append(t);}
+  if(sbN&&!sbDone)v.append(sbN);
   v.append(...refBlock(d));
   if(window.COLL_SH){const shh=el('div',{class:'shhold'});v.append(shh);COLL_SH.forRefs(d.refs).then(bx=>{if(bx)shh.append(bx);});}
   if(ui==='ur'&&window.TODAY){const u=TODAY.urOf(d.num);if(u){d.content=d.content||{};d.content.translation=Object.assign({},d.content.translation,{ur:[u]});}}
