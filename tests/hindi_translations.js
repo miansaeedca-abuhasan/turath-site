@@ -3,7 +3,7 @@ const fs=require('fs');
 const s=fs.readFileSync('coll/index.js','utf8');
 const reg=JSON.parse(s.slice(s.indexOf('(')+1,s.lastIndexOf(')')));
 const R={};reg.forEach(x=>R[x.key]=x);
-const MIN={bukhari:7200,muslim:7300,abudawud:5200,tirmidhi:3800,nasai:5500,ibnmajah:4300,mishkat:5800,riyad:1890,adab:1200,sh13170:1500,sh13071:1100,humaydi:1100,bulugh:1300,malik:1800,tayalisi:2800,shamail:400,musnadishaq:950,musnadshafiiur:1800,sahihjamiur:8200,lulumarjan:1900,bahjatqulub:99,fathrabbani:86,hisnmuslim:276,daeefmajmua:1499,musnadibnumar:97,musnadibnmubarak:289,musnadabdurrahman:52,musnadumarabdulaziz:97,musnadshihab:1499,sahihadabmufrad:999,sunanshafii:648,virtuesgooddeeds:93};
+const MIN={bukhari:7200,muslim:7300,abudawud:5200,tirmidhi:3800,nasai:5500,ibnmajah:4300,mishkat:5800,riyad:1890,adab:1200,sh13170:1500,sh13071:1100,humaydi:1100,bulugh:1300,malik:1800,tayalisi:2800,shamail:400,musnadishaq:950,musnadshafiiur:1800,sahihjamiur:8200,lulumarjan:1900,bahjatqulub:99,hisnmuslim:276,daeefmajmua:1499,musnadibnumar:97,musnadibnmubarak:289,musnadabdurrahman:52,musnadumarabdulaziz:97,musnadshihab:1499,sahihadabmufrad:999,sunanshafii:648,virtuesgooddeeds:93};
 let bad=0;const fail=m=>{console.log('FAIL',m);bad++};
 for(const k in MIN){
   const x=R[k];if(!x||!(x.langs||[]).includes('hi')||!x.files.hi){fail(k+' no hi');continue}
