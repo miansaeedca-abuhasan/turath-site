@@ -1,5 +1,5 @@
 const fs=require('fs');const s=fs.readFileSync('coll/index.js','utf8');const R=JSON.parse(s.slice(s.indexOf('(')+1,s.lastIndexOf(')')));const M={};R.forEach(x=>M[x.key]=x);
-const MIN={bulugh:1300,marasilabudawud:540,sh12520:7400,sh22804:4900,sh9771:4700,sh13122:2800,tayalisi:2800,lulumarjan:1900,sh13170:1500,sh13071:1100,ibnhibban:6900,bazzar:10000,sh10480:4100,sh21108:6400,sahifahamamur:139,hakim:8700,sh22547:5400,kubranasai:9400,majma:18500,mujamkabir:19800,ahmad:26700};
+const MIN={bulugh:1300,marasilabudawud:540,sh12520:7400,sh22804:4900,sh9771:4700,sh13122:2800,tayalisi:2800,lulumarjan:1900,sh13170:1500,sh13071:1100,ibnhibban:6900,bazzar:10000,sh10480:4100,sh21108:6400,sahifahamamur:139,hakim:8700,sh22547:5400,kubranasai:9400,majma:18500,sh9944:20000,mujamkabir:19800,ahmad:26700};
 let bad=0;for(const k in MIN){const x=M[k];if(!x||!(x.langs||[]).includes('ur')||!x.files.ur){console.log('FAIL',k);bad++;continue}let n=0;for(const f of x.files.ur){const t=fs.readFileSync('coll/'+f[2],'utf8');n+=JSON.parse(t.slice(t.indexOf('[',t.indexOf(',',t.indexOf(',')+1)),t.lastIndexOf(')'))).length;}
 if(n<MIN[k]){console.log('FAIL rows',k,n);bad++}}
 if(M.sahifahhammam){console.log('FAIL dup sahifahhammam');bad++}
