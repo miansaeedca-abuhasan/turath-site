@@ -1,36 +1,40 @@
-# adds the six «N-1» sub-hadith (Arabic + takhrij + owner's Urdu) to their parent rows of `fazail`
+# six «N-1» ahadith become full, separate rows 744..749 of `fazail` (owner 23-12-2026); parents lose any glued sub text
 import json,re,glob,sys
 ROW={'10345':542,'10346':543,'10388':585,'10392':589,'10398':595,'10403':600}
 NP={542:3,543:1,585:1,589:1,595:1,600:1}
-UR={}
 lines=[l.strip() for l in open(sys.argv[1],encoding='utf8') if l.strip() and not set(l.strip())<=set('-')]
-txt=lines[-6:]
-for n,t in zip(ROW,txt): UR[n]=t
-sub={}
+UR=dict(zip(ROW,lines[-6:]))
+sub={};en={}
 for f in glob.glob('data/h/*.js'):
     t=open(f,encoding='utf8').read()
     for n in ROW:
         ad=''.join(chr(0x660+int(c)) for c in n)
         m=re.search(r'"%s-١ — ([^"]*)"((?:,"[^"]*")*?)\],"takhrij"'%ad,t)
-        if m:
-            el=[re.sub('[\ue000\ue001]','',x) for x in re.findall(r'"([^"]*)"',m.group(2))]
-            sub[n]=(m.group(1),el)
+        if m: sub[n]=(m.group(1),[re.sub('[\ue000\ue001]','',x) for x in re.findall(r'"([^"]*)"',m.group(2))])
+        m=re.search(r'"%s-1 — ([^"]*)"'%n,t)
+        if m: en[n]=m.group(1)
 def split(f):
     t=open(f,encoding='utf8').read();i=t.index('",[[')+2;j=t.rindex(']')+1
     return t[:i],json.loads(t[i:j]),t[j:]
 def save(f,h,rows,tl): open(f,'w',encoding='utf8').write(h+json.dumps(rows,ensure_ascii=False,separators=(',',':'))+tl)
-for lang,f in (('ar','coll/fazail_ar_1_2dc288.js'),('ur','coll/fazail_ur_1_0f0c3a.js')):
+F={'ar':'coll/fazail_ar_1_2dc288.js','ur':'coll/fazail_ur_1_0f0c3a.js','en':'coll/fazail_en_1_71afd3.js','bn':'coll/fazail_bn_1_c7d17a.js'}
+for lang,f in F.items():
     h,rows,tl=split(f);d={r[0]:r for r in rows}
-    for n,rid in ROW.items():
+    if lang=='ur':
+        for rid in (589,595,600): d[rid][1]='\n'.join(d[rid][1].split('\n')[:NP[rid]])
+    rows=[r for r in rows if r[0]<=743]
+    for k,n in enumerate(ROW):
         a,tk=sub[n]
-        r=d[rid];ps=r[1].split('\n')
-        if lang=='ur':
-            # drop an already merged sub block (Arabic « » line, takhrij line, Urdu line)
-            ps=ps[:NP[rid]]
-            ps+=['«%s»'%a,tk[-1],UR[n]]
-        else:
-            if any(a[:30] in p for p in ps): continue
-            ps+=[a]+tk
-        r[1]='\n'.join(ps)
+        txt={'ar':'\n'.join([a]+tk),'ur':UR[n]+'\n'+tk[-1],'en':en.get(n,''),'bn':''}[lang]
+        rows.append([744+k,txt])
     save(f,h,rows,tl)
+s=open('coll/index.js',encoding='utf8').read();i=s.index('(')+1;j=s.rindex(')')
+reg=json.loads(s[i:j]);b=[x for x in reg if x['key']=='fazail'][0]
+b['sections']=[x for x in b['sections'] if x[0]<=282]
+for k,n in enumerate(ROW):
+    sec=[x for x in b['sections'] if x[2]<=ROW[n]<=x[3]][0]
+    b['sections'].append([283+k,sec[1],744+k,744+k,sec[4]])
+b['count']=749
+for l in b['files']: b['files'][l]=[[1,749,b['files'][l][0][2]]]
+open('coll/index.js','w',encoding='utf8').write(s[:i]+json.dumps(reg,ensure_ascii=False,separators=(',',':'))+s[j:])
 print('ok')
