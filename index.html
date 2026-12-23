@@ -2062,15 +2062,29 @@ function linkSanadDom(root,d){try{const T=root.textContent;let sn=(window.COLL&&
 /* sub-numbered hadith of the printed Jami (10345-1, 10346-1, 10388-1, 10392-1, 10398-1, 10403-1): the data keeps them inside the parent's matn; shown as their own numbered hadith (owner 19-12-2026) */
 const SUBRE=/^([٠-٩0-9]+)\s*-\s*([١1])\s*[—–]\s*/;
 function subSplit(d){const m=d.matn||[];const i=m.findIndex((p,k)=>k>0&&SUBRE.test(p));return i<0?null:{main:m.slice(0,i),sub:m.slice(i)};}
+/* Talkhis shows a short takhrij: «حسن: رواه الترمذي (3888)، والطبراني في الكبير (23/40).» — grade, books, numbers only (owner 22-12-2026); the full Jami keeps the long text */
+function tkShortSub(p){
+  let q=p.replace(/(رواه (?:\ue001)?(?:البخاري|مسلم)) في [^\s(\ue000\ue001]+/g,'$1');
+  const m=q.match(/\s*،?\s*(?:من طريق|من طرق|كلاهما|كلهم|عن\s|فذكر)/);
+  if(m&&m.index>q.indexOf('('))q=q.slice(0,m.index);
+  q=q.replace(/(صحيح|حسن|ضعيف) :/g,'$1:');
+  return q.replace(/[\s،]+$/,'').replace(/\.?$/,'.');
+}
 function subNode(d,sp){
   const a2e=x=>String(x).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632));
   const mm=sp.sub[0].match(SUBRE),en=a2e(mm[1])+'-1',lab=(ui==='ar'?en.replace(/[0-9]/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]):en)+'-';
-  const box=el('div',{class:'mt ar subhd',lang:'ar',id:'h'+en});
+  /* its own card, like every other hadith: grade pill, red number + text, takhrij line */
+  const tkP=sp.sub.find((p,i)=>i>0&&/^\ue000/.test(p)),gm=tkP&&tkP.replace(/[\ue000\ue001]/g,'').match(/^\s*([^:()]{1,12}?)\s*:/);
+  const card=el('article',{class:'card subcard',id:'h'+en,style:'margin-top:1rem'});
+  if(gm)card.append(el('div',{class:'top'},gradeNode(gm[1].trim())));
+  const box=el('div',{class:'mt ar subhd',lang:'ar'});
   sp.sub.forEach((p,i)=>{
     if(i===0){const pe=el('p');pe.append(el('span',{class:'hn'},lab),' ',...rich(p.replace(SUBRE,''),'ar'));box.append(pe);}
-    else if(/^\ue000/.test(p)){const t=el('p',{class:'tk ar',lang:'ar',dir:'rtl',style:'font-size:1rem;line-height:2'});t.append(...rich(p,'ar'));box.append(t);}
+    else if(/^\ue000/.test(p)){/* takhrij line goes below */}
     else box.append(el('p',{},...rich(p,'ar')));});
-  return box;
+  card.append(box);
+  if(tkP){const t=el('p',{class:'tk ar',lang:'ar',dir:'rtl',style:'font-size:1rem;line-height:2'});t.append(...rich(book==='jamik'?tkP:tkShortSub(tkP),'ar'));card.append(t);}
+  return card;
 }
 /* ---------- a hadith card (chapter view, bookmarks) ---------- */
 function hadithCard(d,scope){
