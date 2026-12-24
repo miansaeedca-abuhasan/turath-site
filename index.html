@@ -288,7 +288,7 @@ html[data-theme=dark] .pgno{--pgc:#4fc3d6;--pgb:rgba(79,195,214,.12);--pgt:#0624
 .ptitle{font-weight:700;color:var(--accent);margin:.2rem 0 .4rem}.ptitle.ar{font-family:var(--arabic);font-size:1.1rem}.ptitle.ur{font-family:var(--urdu)}
 .pben{padding-inline-start:1.4rem;margin:.2rem 0}.pben li{margin:.25rem 0}
 /* owner 22-11-2026: verse-number circle in tafsirs smaller */
-.tfgo{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;padding:.6rem}.tfgo select{flex:1 1 9rem;min-width:0}.tfgo input{width:5.5rem}.tfsearch{margin:.3rem 0 .8rem}.tfsearch .filterbox{display:flex;gap:.4rem;align-items:center}.tfsearch .filterbox .btn{flex:none;padding:.35rem .9rem}.tfhit .qtr{display:block;font-size:calc(var(--qtr)*.9);line-height:1.9}.tfhit mark{background:#ffe9a8;color:inherit;border-radius:3px;padding:0 .1em}:root[data-theme=dark] .tfhit mark{background:#5b4a14}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tfhit mark{background:#5b4a14}}
+.tfmodes{display:flex;gap:.4rem;flex-wrap:wrap;margin:.35rem 0}.tfgo{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;padding:.6rem}.tfgo select{flex:1 1 9rem;min-width:0}.tfgo input{width:5.5rem}.tfsearch{margin:.3rem 0 .8rem}.tfsearch .filterbox{display:flex;gap:.4rem;align-items:center}.tfsearch .filterbox .btn{flex:none;padding:.35rem .9rem}.tfhit .qtr{display:block;font-size:calc(var(--qtr)*.9);line-height:1.9}.tfhit mark{background:#ffe9a8;color:inherit;border-radius:3px;padding:0 .1em}:root[data-theme=dark] .tfhit mark{background:#5b4a14}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tfhit mark{background:#5b4a14}}
 .qtr .ayn,.qayah .ayn{min-width:1.15em;height:1.15em;font-size:.48em;border-width:1px;margin:0 .25em;padding:0 .08em}
 .arq{font-family:var(--arabic);direction:rtl;font-size:1.12em}
 :root{--sbarq:#1e88d6}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sbarq:#6ec1ff}}:root[data-theme="dark"]{--sbarq:#6ec1ff}
@@ -4050,6 +4050,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     ur: ['اس تفسیر کے اندر الفاظ یا جملہ تلاش کریں', 'تلاش', n => 'تفسیر کا حصہ پڑھا جا رہا ہے: ' + n, 'اس تفسیر میں کوئی نتیجہ نہیں ملا۔', 'مزید نتائج', n => 'ملنے والے مقامات: ' + n],
     ar: ['ابحث في هذا التفسير عن كلمات أو جملة', 'بحث', n => 'جارٍ قراءة جزء التفسير: ' + n, 'لا توجد نتائج في هذا التفسير.', 'المزيد', n => 'عدد المواضع: ' + n],
     en: ['Search words or a sentence inside this tafsir', 'Search', n => 'Reading part of the tafsir: ' + n, 'No result found in this tafsir.', 'More results', n => 'Places found: ' + n]};
+  const TSM = {ur: ['مکمل جملہ', 'تمام الفاظ', 'ملتا جلتا'], ar: ['الجملة كاملة', 'جميع الكلمات', 'مشابه'], en: ['Exact phrase', 'All words', 'Similar']};   // owner 24-12-2026
   // ===== owner 23-12-2026: ayah search inside a tafsir: «2:255» / ayah words → the tafsir passage of that ayah =====
   const TAS = {
     ur: ['آیت تلاش کریں: عربی الفاظ یا حوالہ جیسے 2:255', 'اس آیت کا تفسیری حصہ نہیں ملا۔', 'کوئی آیت نہیں ملی۔'],
@@ -4076,6 +4077,8 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
   function tafWordSearch(t) {
     const X = TSR[ui] || TSR.en, inp = el('input', {type: 'search', class: 'filter', placeholder: X[0], 'aria-label': X[0], inputmode: 'search', enterkeyhint: 'search'}),
       go = el('button', {class: 'btn', type: 'button'}, X[1]), st = el('p', {class: 'note'}), res = el('div', {class: 'tfres'}); let run = 0;
+    const MN = TSM[ui] || TSM.en; let mode = 1; const mrow = el('div', {class: 'tfmodes', role: 'radiogroup'}, ...MN.map((nm, i) => el('button', {type: 'button', class: 'chip' + (i === 1 ? ' on' : ''), role: 'radio', on: {click: e => { mode = i; [...mrow.children].forEach((c, k) => c.classList.toggle('on', k === i)); }}}, nm)));
+    const mtest = (q, tx) => { if (mode === 2) return BQM(q, tx); const H = BQN(tx), Q2 = BQN(q); if (!Q2) return false; return mode === 0 ? H.includes(Q2) : Q2.split(' ').filter(Boolean).every(w => H.includes(w)); };
     const parts = [...new Set(Object.values(t.where))].sort((a, b) => a - b), clean = x => x.replace(/[-]|[^]*/g, '');
     const words = q => BQN(q).split(' ').filter(Boolean);
     const snip = (txt, q) => {
@@ -4093,7 +4096,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
         if (me !== run) return; st.textContent = X[2](pt + '/' + parts.length);
         const id = t.key + '_' + pt; try { await (Q.loading[id] || (Q.loading[id] = loadScript('quran/tafsir/' + id + '.js'))); } catch (e) { continue; }
         const S = Object.keys(t.where).filter(k => t.where[k] === pt).map(Number).sort((a, b) => a - b);
-        for (const sn of S) { for (const g of ((Q.taf[t.key] || {})[sn] || [])) { const tx = clean(g[2]); if (!BQM(q, tx)) continue; hits++;
+        for (const sn of S) { for (const g of ((Q.taf[t.key] || {})[sn] || [])) { const tx = clean(g[2]); if (!mtest(q, tx)) continue; hits++;
           all.push(el('a', {class: 'card srow2 tfhit', href: '#/q/tafsir/' + t.key + '/' + sn}, el('span', {class: 'sinfo'}, el('span', {class: 'ct'}, sName(sn) + ' · ' + (g[0] === g[1] ? NUM(g[0]) : NUM(g[0]) + '–' + NUM(g[1]))), el('span', {class: 'qtr ' + t.lang + ' tf-' + t.key, lang: t.lang, dir: DIR(t.lang)}, ...snip(tx, q))))); }
           if (me === run && all.length > shown && shown === 0) add(); }
         if (me === run) { add(); await new Promise(r => setTimeout(r, 0)); }
@@ -4101,7 +4104,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       if (me === run) st.textContent = hits ? X[5](hits) : X[3];
     };
     go.addEventListener('click', start); inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); start(); } });
-    return el('div', {class: 'tfsearch'}, el('div', {class: 'card pad0 filterbox'}, icon('search'), inp, go), st, res);
+    return el('div', {class: 'tfsearch'}, el('div', {class: 'card pad0 filterbox'}, icon('search'), inp, go), mrow, st, res);
   }
   async function showTafsir(s, a) {
     await need([]);
@@ -4403,7 +4406,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       Q.meta.surahs.forEach((m, i) => { if (t.where[i + 1]) gsel.append(el('option', {value: i + 1}, (i + 1) + '. ' + sName(i + 1))); });
       const gsync = () => { gnum.max = Q.meta.surahs[gsel.value - 1][4]; }; gsel.addEventListener('change', gsync); gsync();
       ggo.addEventListener('click', () => { const a2 = Math.max(1, Math.min(+gnum.max, +gnum.value || 1)); location.hash = '#/q/tafsir/' + t.key + '/' + gsel.value + '/' + a2; });
-      v.append(el('div', {class: 'card tfgo'}, gsel, gnum, ggo), el('div', {class: 'card pad0 filterbox'}, icon('search'), f), tafAyahSearch(t), tafWordSearch(t), box); return;
+      v.append(el('div', {class: 'card tfgo'}, gsel, gnum, ggo), tafWordSearch(t), box); return;
     }
     bar(nameOf(t) + ' — ' + sName(sn), '', true); v.replaceChildren(el('p', {class: 'note'}, T('loading')));
     try { await needTafsir(t.key, sn); } catch (e) { v.replaceChildren(el('p', {class: 'note'}, T('noTafsir'))); return; }
