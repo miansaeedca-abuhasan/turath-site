@@ -23,18 +23,24 @@ for lang,f in F.items():
     if lang=='ur':
         for rid in (589,595,600): d[rid][1]='\n'.join(d[rid][1].split('\n')[:NP[rid]])
     rows=[r for r in rows if r[0]<=743]
+    ins={}
     for k,n in enumerate(ROW):
         a,tk=sub[n]
         txt={'ar':'\n'.join([a]+tk),'ur':UR[n]+'\n'+tk[-1],'en':en.get(n,''),'bn':''}[lang]
-        rows.append([744+k,txt])
-    save(f,h,rows,tl)
+        ins[ROW[n]]=[round(ROW[n]+0.1,1),txt]
+    out=[]
+    for r in rows:
+        out.append(r)
+        if r[0] in ins: out.append(ins[r[0]])
+    save(f,h,out,tl)
 s=open('coll/index.js',encoding='utf8').read();i=s.index('(')+1;j=s.rindex(')')
 reg=json.loads(s[i:j]);b=[x for x in reg if x['key']=='fazail'][0]
 b['sections']=[x for x in b['sections'] if x[0]<=282]
-for k,n in enumerate(ROW):
-    sec=[x for x in b['sections'] if x[2]<=ROW[n]<=x[3]][0]
-    b['sections'].append([283+k,sec[1],744+k,744+k,sec[4]])
+for n,rid in ROW.items():
+    for x in b['sections']:
+        if x[3]==rid: x[3]=round(rid+0.1,1)
+    b['an'][str(round(rid+0.1,1))]=n+'-1'
 b['count']=749
-for l in b['files']: b['files'][l]=[[1,749,b['files'][l][0][2]]]
+
 open('coll/index.js','w',encoding='utf8').write(s[:i]+json.dumps(reg,ensure_ascii=False,separators=(',',':'))+s[j:])
 print('ok')
