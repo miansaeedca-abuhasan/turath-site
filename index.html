@@ -1082,7 +1082,7 @@ a.card .ct{color:var(--ink)}
 @media (min-aspect-ratio:3/4){#splv{object-fit:contain;width:auto;height:auto;max-width:min(100%,1000px);max-height:92vh;-webkit-mask-image:radial-gradient(ellipse 72% 74% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 72% 74% at 50% 50%,#000 58%,transparent 100%)}}
 #splskip{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:rgba(0,0,0,.35);color:#e9d7a1;border:1px solid rgba(233,215,161,.45);border-radius:20px;padding:6px 20px;font:15px system-ui,sans-serif;cursor:pointer}
 </style>
-<script src="data/meta.js?h=93c0162909"></script>
+<script src="data/meta.js?h=dccad44b4d"></script>
 <script>try{var q=new URLSearchParams(location.search).get('hl');if(q&&/^(ur|en|ar|bn|hi|gu|fr)$/.test(q))localStorage.ui=q}catch(e){}</script>
 <script>
 (function(){
@@ -1220,7 +1220,7 @@ function ENGINE(){
   // prebuilt word index (data/ix, built by tools/mkindex.js): a search loads only the buckets of the words typed, never the book text
   const IX = {B: {}, P: null}, BUCKETS = (t) => { let h = 0; for (const c of [...t].slice(0, 2).join('')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % IX.M.nb; };
   const needIXM = () => IX.P || (IX.P = new Promise((ok, no) => { if (window.TURATH_IXM) { IX.M = window.TURATH_IXM; return ok(); }
-    const s = document.createElement('script'); s.src = 'data/ix/m.js?h=934f83fe5f'; s.onload = () => { IX.M = window.TURATH_IXM; ok(); }; s.onerror = () => { IX.P = null; no(new Error('index')); }; document.head.append(s); }));
+    const s = document.createElement('script'); s.src = 'data/ix/m.js?h=50d9b46737'; s.onload = () => { IX.M = window.TURATH_IXM; ok(); }; s.onerror = () => { IX.P = null; no(new Error('index')); }; document.head.append(s); }));
   const getBucket = (fam, b) => { const k = fam + '/' + b; return IX.B[k] || (IX.B[k] = fetch('data/ix/' + k + '.bin?h=' + IX.M.h[fam][b]).then(r => { if (!r.ok) throw new Error('ix'); return r.arrayBuffer(); }).then(buf => {
     const hl = new DataView(buf).getUint32(0, true), hd = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl)));
     hd.pos = new Map(hd.t.map((t, i) => [t, i])); hd.u8 = new Uint8Array(buf, 4 + hl); return hd; }).catch(e => { delete IX.B[k]; throw e; })); };
@@ -2669,7 +2669,7 @@ function appSettings(){
     ...(ui==='ur'?[el('p',{class:'grp'},T('urduFont')),el('div',{class:'seg',role:'group'},...urduNames().map(([k,l])=>el('button',{type:'button',class:'segb',lang:ui==='ur'?'ur':ui==='ar'?'ar':'en',style:ui==='ur'?'font-family:'+URDU_FONTS[k]:null,'aria-pressed':String(k===LOOK.urdu),on:{click:()=>{LOOK.urdu=k;save();}}},l)))]:[])]);
 }
 // Talkhis al-Jami al-Kamil in the interface language: the Bangla interface reads the Bangla layer
-function uiBook(){const nb=ui==='bn'&&book==='jami'?'jami_bn':ui!=='bn'&&book==='jami_bn'?'jami':book;if(nb!==book){book=nb;try{localStorage.book=nb}catch(e){}}}
+function uiBook(){const LY=['bn','hi','gu'].includes(ui),nb=LY&&book==='jami'?'jami_'+ui:(!LY||book!=='jami_'+ui)&&/^jami_(bn|hi|gu)$/.test(book)?(LY?'jami_'+ui:'jami'):book;if(nb!==book){book=nb;try{localStorage.book=nb}catch(e){}}}
 uiBook();
 async function loadBooks(){try{BOOKS=(await api('books')).books}catch(e){}applyUi();}
 $('#book').addEventListener('change',()=>{book=$('#book').value;try{localStorage.book=book}catch(e){}$('#q').value='';if(location.hash!=='#/b')location.hash='#/b';else showHome();});
@@ -6621,7 +6621,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
   // the rows of a result group are made only when it is opened (a topic like «prayer» has thousands of chapters)
   const gsLazy = (d, hit, mk, openNow) => { let done = false; const fill = () => { if (done) return; done = true; hit.forEach(x => d.append(mk(x))); }; d.addEventListener('toggle', () => { if (d.open) fill(); }); if (openNow) { d.open = true; fill(); } };
   async function topicSearch(o) {
-    const {v, cur, site, sum, sel} = o, key = ui === 'bn' ? 'jami_bn' : 'jami', W0 = v.split(/[\s&+،,]+/).filter(Boolean);
+    const {v, cur, site, sum, sel} = o, key = ['bn','hi','gu'].includes(ui) ? 'jami_' + ui : 'jami', W0 = v.split(/[\s&+،,]+/).filter(Boolean);
     let ks = []; try { ks = (await api('toc?book=' + key)).kitabs || []; } catch (e) {}
     if (!cur()) return;
     const enFirst = ['en', 'bn', 'fr'].includes(ui), pri = x => (enFirst ? x.en || x.ar : x.ar || x.en) || '', sec = x => (enFirst ? x.ar : x.en) || '';
@@ -8166,7 +8166,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     let h = null;
     for (let t = 0; t < 8 && !h; t++) { const c = pool[(((dn + t * 7919) * 2246822519) >>> 0) % pool.length]; await window.needHadith(c.num); if (c.matn && c.matn.length && (ui === 'ar' || ui === 'bn' || ((c.content || {}).translation || {}).en)) h = c; }
     if (!h) return null;
-    if (ui === 'bn') { const d = await api('hadith/' + h.num + '?book=jami_bn'); if (d && !d.error) h = d; }   // the Bangla layer
+    if (['bn','hi','gu'].includes(ui)) { const d = await api('hadith/' + h.num + '?book=jami_' + ui); if (d && !d.error) h = d; }   // the Bangla layer
     const trs = (h.content || {}).translation || {}, tr = ui === 'ar' ? '' : (trs[ui] || (['hi', 'gu', 'fr'].includes(ui) ? trs.en : null) || []).join(' ');
     return {tr, ar: h.matn.join(' '), lang: ui !== 'ar' && !trs[ui] ? 'en' : ui, ref: T('srcJami') + ' ' + NUM(h.num), href: '#/h/' + h.num};
   }
@@ -12834,7 +12834,7 @@ try{history.pushState({bkl:1},'',location.href);pushed=true;}catch(e){}addEventL
   async function trans(d, id) {
     if (ui === 'ur') { const u = await juOf(id); return u ? {lang: 'ur', text: u[2], src: bn(u[0]) + ' (' + nw(u[1]) + ')'} : null; }
     if (ui === 'en') { const t = ((d.content || {}).translation || {}).en; return t && t.length ? {lang: 'en', text: t.join(' ')} : null; }
-    if (ui === 'bn') { try { const r = await api('hadith/' + id + '?book=jami_bn'), t = ((r.content || {}).translation || {}).bn; return t && t.length ? {lang: 'bn', text: t.join(' ')} : null; } catch (e) { return null; } }
+    if (['bn','hi','gu'].includes(ui)) { try { const r = await api('hadith/' + id + '?book=jami_' + ui), t = ((r.content || {}).translation || {})[ui]; return t && t.length ? {lang: ui, text: t.join(' ')} : null; } catch (e) { return null; } }
     return null;
   }
   async function pageOf(ids, from, no0, box, more) {
