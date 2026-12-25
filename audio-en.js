@@ -10,6 +10,9 @@
   var L = {
     ur: {hd: 'انگریزی آڈیو', ch: 'پورا باب سنیں (انگریزی)', stop: 'بند کریں', nx: 'اگلی', pv: 'پچھلی', title: 'باب کا عنوان', had: 'حدیث', min: 'منٹ'},
     en: {hd: 'English audio', ch: 'Play the whole chapter (English)', stop: 'Stop', nx: 'Next', pv: 'Previous', title: 'Chapter title', had: 'Hadith', min: 'min'},
+    hi: {hd: 'अंग्रेज़ी ऑडियो', ch: 'पूरा अध्याय सुनें (अंग्रेज़ी)', stop: 'बंद करें', nx: 'अगला', pv: 'पिछला', title: 'अध्याय का शीर्षक', had: 'हदीस', min: 'मिनट'},
+    gu: {hd: 'અંગ્રેજી ઑડિયો', ch: 'આખું પ્રકરણ સાંભળો (અંગ્રેજી)', stop: 'બંધ કરો', nx: 'આગળનું', pv: 'પાછળનું', title: 'પ્રકરણનું શીર્ષક', had: 'હદીસ', min: 'મિનિટ'},
+    fr: {hd: 'Audio anglais', ch: 'Écouter tout le chapitre (anglais)', stop: 'Arrêter', nx: 'Suivant', pv: 'Précédent', title: 'Titre du chapitre', had: 'Hadith', min: 'min'},
     bn: {hd: 'অডিও', ch: 'পুরো অধ্যায় শুনুন', stop: 'বন্ধ করুন', nx: 'পরবর্তী', pv: 'আগের', title: 'অধ্যায়ের শিরোনাম', had: 'হাদীস', min: 'মিনিট'}
   };
   /* chapter (bab) title audio of the English Talkhis: direct archive.org links, counts checked against the site's chapters (owner file 24-11-2026); kitabs 47 48 49 60 66 67 are held back until the owner decides */
