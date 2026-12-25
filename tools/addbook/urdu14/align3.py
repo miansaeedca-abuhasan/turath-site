@@ -164,9 +164,10 @@ mk=re.compile(r'(?<![\d۰-۹٠-٩])([۰-۹0-9٠-٩]{1,5})\s*[-–۔]\s+')
 mk2=re.compile(r'(?<![\d۰-۹٠-٩])[\d۰-۹٠-٩]{1,5}\s*[-–۔]\s+')
 def strip_head(x):
     u=x['urdu'].strip();u=re.sub(r'\s*\[[\d۰-۹٠-٩]+/[\d۰-۹٠-٩]+\]\s*',' ',u).strip()
-    BAD=('بیان کی','بیان کیا','خبر دی','نے کہا','روایت ہے','فرمایا','حدیث بیان','سے روایت کی','ہم سے','ہمیں ','مجھ سے','مجھے ')
+    BAD=('خبر دی','ہم سے','ہمیں ','مجھ سے','مجھے ','حدیث بیان','نے کہا','کہا:','بیان کیا','بیان کی،')
     for m in mk.finditer(u[:600]):
         h=u[:m.start()].strip()
+        if '۔' in m.group(0) and h and (len(h)>200 or any(b in h for b in BAD)):continue
         if h and (len(h)>420 or any(b in h for b in BAD)):return '',u
         return h,u[m.end():].strip()
     return '',u

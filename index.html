@@ -6133,7 +6133,10 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
           bar.append(btn[p.id]); });
         wrap.append(el('div', {class: 'trrow'}, el('span', {class: 'trlab'}, T('pTr') + (SP.length === 1 ? ': ' + SP[0].nm : ' :')), SP.length > 1 ? bar : ''), box); bx().append(wrap); show(cur0); addExtras();
       } else {
-      bx().append(trRow(b, lang), el('div', {class: 'tr'}, ...d.content.translation[lang][0].split('\n').filter(x => x.trim()).map(x => paraEl(noTk(x), lang)))); addExtras(); }
+      const trD = el('div', {class: 'tr'}, ...d.content.translation[lang][0].split('\n').filter(x => x.trim()).map(x => paraEl(noTk(x), lang)));
+      bx().append(trRow(b, lang), trD);
+      if (xf && !Array.isArray(xf) && xf.fn) { if (window.fnm) window.fnm(trD); c.append(...proseFnBox([0, '', 0, {fn: xf.fn}], lang)); }   // notes (حواشی) of a translated hadith: blue marks in the text, one box under it (Mustadrak: تلخیص الذہبی, owner 24-12-2026)
+      addExtras(); }
       if (xf && !Array.isArray(xf) && xf.e && !xf.ed && !xf.u2) c.append(...foldTabs(b, n, [{k: 'e', label: T('pExpl'), nodes: sharhNodes(xf.e, lang), lang}]));   // single-edition book: the sharh (تشریح) with its حواشی under its own tab
       if (xf && !Array.isArray(xf) && xf.f) c.append(...foldTabs(b, n, [{k: 'b', label: T('pBen'), nodes: xf.f.split('\n').filter(t => t.trim() && !/^§\s*فوائد\s*$/.test(t)).map(t => /(^|\n)\(\d+\)/.test(xf.f) ? FN2(paraEl(t, lang)) : paraEl(t, lang)), lang}])); }
     else if (lang && !(sparseOn(b) && row(b, 'ur', n))) c.append(el('p', {class: 'note'}, b.key === 'hifzhadith' ? (HFM[ui] || HFM.en) : T('cLangMissing')));
