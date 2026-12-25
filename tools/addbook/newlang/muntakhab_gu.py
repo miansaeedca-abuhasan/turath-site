@@ -27,10 +27,13 @@ runs=[];
 for i,n in an:
     if runs and runs[-1][0]+runs[-1][2]==i and runs[-1][1]+runs[-1][2]==n: runs[-1][2]+=1
     else: runs.append([i,n,1])
+import re as _re
+for _r in gu+ar:
+    _r[1]=_re.sub(r"\n?Computerised By:.*?faridbook\.com","",_r[1],flags=_re.S)
 fa=lib.write_files(KEY,'ar',ar);fg=lib.write_files(KEY,'gu',gu)
 entry={"ar":"منتخب أحاديث (الغوجاراتية)","ur":"منتخب احادیث (گجراتی رسم الخط)","en":"Muntakhab Ahadith (Gujarati script)","gu":"મુન્તખબ અહાદીસ",
 "sub":{"ur":"مولانا محمد یوسف کاندھلوی؛ ترتیب و ترجمہ: مولانا محمد سعد کاندھلوی","ar":"الشيخ محمد يوسف الكاندهلوي؛ ترتيب وترجمة: مولانا محمد سعد الكاندهلوي","en":"Maulana Muhammad Yusuf Kandhlawi; arranged and translated by Maulana Muhammad Saad Kandhlawi","gu":"મૌલાના મુહમ્મદ યૂસુફ કાંધલવી; તરતીબ વ તરજુમા: મૌલાના મુહમ્મદ સઅદ કાંધલવી"},
-"sections":secs,"langs":["ar","gu"],"count":len(ar),"nn":nn,"an":{"_r":runs},
+"sections":secs,"langs":["ar","gu"],"count":len(ar),"nn":nn,"an":{"_r":runs},"pnum":True,
 "author":["kandhlawi","محمد يوسف الكاندهلوي","مولانا محمد یوسف کاندھلوی","Maulana Muhammad Yusuf Kandhlawi",1384]}
 lib.register(KEY,entry,{'ar':fa,'gu':fg})
 print('rows',len(ar),'hadith',len(an),'sections',len(secs),'flags',len(flags))
