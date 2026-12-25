@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 (async()=>{const br=await chromium.launch(),bad=[];
 for(const role of ['public','founder']){
  const ctx=await br.newContext(),pg=await ctx.newPage();
- await pg.addInitScript(r=>{try{localStorage.setItem('lang','ur');if(r==='founder')localStorage.setItem('tk_founder',JSON.stringify({n:'t',r:'editor'}))}catch(e){}},role);
+ await pg.addInitScript(r=>{try{localStorage.setItem('lang','ur');localStorage.setItem('newsDay',new Date().toDateString());if(r==='founder')localStorage.setItem('tk_founder',JSON.stringify({n:'t',r:'editor'}))}catch(e){}},role);
  await pg.route('**/api/owner?a=me',x=>x.fulfill({json:{ok:true,user:'t',role:'editor'}}));
  await pg.route('**/api/owner',x=>x.fulfill({json:{ok:true,pending:true}}));
  await pg.goto('http://localhost:8765/index.html#/s/muwattaansar/1');await pg.waitForSelector('article.card',{timeout:25000});
