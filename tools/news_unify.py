@@ -60,7 +60,7 @@ def cnt(k,L):
     for a,b,f in REG[k]['files'].get(L,[]):
         t=open('coll/'+f,encoding='utf8').read()
         d=json.loads(t[t.index('[['):t.rindex(']')+1])
-        n+=sum(1 for x in d if len(x)>1 and x[1] and not x[1].startswith('§'))
+        n+=sum(1 for x in d if len(x)>1 and any(l.strip() and not l.startswith('§') for l in x[1].split('\n')))   # a row whose first line is a «§» heading still counts when it has text below it (was the 0/1/5 bug of 25-12-2026)
     return n
 nj=json.load(open('news.json',encoding='utf8'))
 TAIL=[r'\s*—\s*(نئی|جديد|جدید|New|নতুন|नया|नई|નવું|નવાં|Nouveau|nouveau)\s*$',r'\s*—\s*(اردو|ہندی|انگریزی|فرانسیسی|گجراتی|بنگلہ) ترجمہ شامل\s*$']
@@ -80,8 +80,8 @@ for c in nj:
                 if k!='jami' and not r: new.append(x);unknown.append((c['id'],j));continue
                 cm=re.search(r'\((\d[\d,]*)[^)]*\)',x.split('\n')[0].replace(' (اردو ترجمہ)',''))
                 n=cm.group(1) if cm else None
-                if not n and r and h:
-                    n=str(cnt(k,h))
+                if r and h and k!='jami' and h in r.get('files',{}):
+                    n=str(cnt(k,h))   # always recount from the layer (stale counts were wrong)
                 if n and ',' not in n: n='{:,}'.format(int(n))
                 nm='تلخیص الجامع الکامل' if k=='jami' and L=='ur' else 'تلخيص الجامع الكامل' if k=='jami' and L=='ar' else 'Talkhis al-Jami al-Kamil' if k=='jami' else name(r,L)
                 line=nm+(' (%s %s)'%(n,CNT[L]) if n else '')
