@@ -21,7 +21,7 @@ EXTRA={'marasilabudawud':('أبو داود السجستاني','امام ابو 
  'bahjatqulub':('عبد الرحمن السعدي','شیخ عبدالرحمن السعدی','Shaykh Abd al-Rahman as-Sa‘di'),
  'sahihadabmufrad':('محمد ناصر الدين الألباني','علامہ البانی','Al-Albani')}
 ALIVE=set()
-JAMI={'ur':'دکتور محمد عبداللہ اعظمی( المعروف بالضیاء) رحمہ اللہ','ar':'الدكتور محمد عبد الله الأعظمي (المعروف بالضياء) رحمه الله','en':'Dr. Muhammad Abdullah al-Azami (known as ad-Diya’)'}
+JAMI={'ur':'دکتور محمد عبداللہ اعظمی( المعروف بالضیاء) رحمہ اللہ','ar':'الدكتور محمد عبد الله الأعظمي (المعروف بالضياء) رحمه الله','en':'Dr. Muhammad Abdullah al-Azami (known as ad-Diya’)','hi':'दुक्तूर मुहम्मद अब्दुल्लाह आज़मी (अल-मारूफ़ बिज़्ज़ियाअ) रहिमहुल्लाह','gu':'દુક્તૂર મુહમ્મદ અબ્દુલ્લાહ આઝમી (અલ-મારૂફ બિઝ્ઝિયાઅ) રહિમહુલ્લાહ'}
 HEAD={ # translation language of the heading
  '20261225f':'rur','20261225g':'ta','20261225h':'id','20261225i':'tr','20261225j':'de','20261225k':'bs','20261225b':'en','20261225c':'fr','20261225d':'hi','20261225e':'gu','20261224c':'bn','20261223a':'ur','20261220a':'ur','20261219a':'hi'}
 HT={'ur':{'en':'انگریزی ترجمہ','fr':'فرانسیسی ترجمہ','hi':'ہندی ترجمہ','gu':'گجراتی ترجمہ','bn':'بنگلہ ترجمہ','ur':'اردو ترجمہ'},
@@ -40,7 +40,15 @@ def heading(h):
     for L in LG:
         t[L]=BASE[L]+(' : ' if L=='fr' else ': ')+HT[L][h]
     return t
+HGN=json.load(open('tools/hgn.json',encoding='utf8'))
+import re as _re
+def _gu(t):
+    t=t.replace('ज\u093c','\u0a9d').replace('\u093c','')
+    return ''.join(chr(ord(c)+0x180) if 0x0900<=ord(c)<=0x097f and c!='\u0964' else c for c in t)
+def _hg(t,L): return _gu(t) if L=='gu' else t
 def name(r,L):
+    if L in('hi','gu') and r.get('key')=='jami': return {'hi':'तल्ख़ीस अल-जामिउल कामिल','gu':'તલ્ખીસ અલ-જામિઉલ કામિલ'}[L]
+    if L in('hi','gu') and r.get('key') in HGN['bn']: return _hg(HGN['bn'][r['key']],L)
     if L=='ur': return re.sub(r'\s*\(اردو ترجمہ\)','',r['ur'])
     if L=='ar': return r['ar']
     return re.sub(r'\s*\(Urdu translation\)','',r['en'])
@@ -54,6 +62,7 @@ def author(k,r,L):
     else: return None
     if L=='ur': return ur+(' رحمہ اللہ' if dead and 'رحمہ' not in ur else '')
     if L=='ar': return ar+(' رحمه الله' if dead else '')
+    if L in('hi','gu') and a and a[0] in HGN['au']: return _hg(HGN['au'][a[0]],L)
     return en
 def cnt(k,L):
     n=0
@@ -83,7 +92,7 @@ for c in nj:
                 if r and h and k!='jami' and h in r.get('files',{}):
                     n=str(cnt(k,h))   # always recount from the layer (stale counts were wrong)
                 if n and ',' not in n: n='{:,}'.format(int(n))
-                nm='تلخیص الجامع الکامل' if k=='jami' and L=='ur' else 'تلخيص الجامع الكامل' if k=='jami' and L=='ar' else 'Talkhis al-Jami al-Kamil' if k=='jami' else name(r,L)
+                nm='تلخیص الجامع الکامل' if k=='jami' and L=='ur' else 'تلخيص الجامع الكامل' if k=='jami' and L=='ar' else {'hi':'तल्ख़ीस अल-जामिउल कामिल','gu':'તલ્ખીસ અલ-જામિઉલ કામિલ'}[L] if k=='jami' and L in('hi','gu') else 'Talkhis al-Jami al-Kamil' if k=='jami' else name(r,L)
                 line=nm+(' (%s %s)'%(n,CNT[L]) if n else '')
                 a=author(k,r or {},L)
                 if a: line+='\n{%s: %s}'%(AU[L],a)
