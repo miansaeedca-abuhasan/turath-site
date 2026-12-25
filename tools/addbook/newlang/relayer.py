@@ -8,11 +8,24 @@ def load(f):
 DEV=str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹','०१२३४५६७८९०१२३४५६७८९')
 def hidig(t):
     return t if not re.search('[\u0900-\u097f]',t) else re.sub('[٠-٩۰-۹]',lambda m:m.group().translate(DEV),t) if len(re.findall('[\u0900-\u097f]',t))>len(re.findall('[\u0600-\u06ff]',t)) else t
-FIX={'verse':('ur',balance),'hidig':('hi',hidig)}
+def lead3(t):
+    # 25-12-2026: Roman-Urdu / Tamil / Indonesian sources keep the printed number in front («777: …», «[2 - Musnad …] …», «[2 -] Wuzu … hai. 6 - …»): number out, kitab/bab title becomes a § heading
+    u=re.sub(r'^\s*\d{1,6}:\s+','',t,count=1)
+    k0=re.match(r'^([^\[\]]{1,160}?)\.\s*\[\s*\d{1,4}\s*-\s*\]\s*[^.]{1,200}\.\s+\d{1,6}\s*-\s+(.+)$',u,re.S)
+    if k0: return '§'+k0.group(1).strip()+'\n'+k0.group(2)
+    m=re.match(r'^\[\s*\d{1,4}\s*-\s*([^\]]*)\]\s*(.*)$',u,re.S)
+    if not m: return u
+    ti,rest=m.group(1).strip(),m.group(2)
+    if ti: return '§['+ti+']\n'+rest if rest.strip() else u
+    k=re.match(r'^(.{1,200}?)\.\s+\d{1,6}\s*-\s+(.+)$',rest,re.S)
+    if k: return '§'+k.group(1).strip()+'\n'+k.group(2)
+    return rest
+FIX={'verse':(('ur',),balance),'hidig':(('hi',),hidig),'lead3':(('rur','ta','id'),lead3)}
 def main(name):
-    L,f=FIX[name];s=open('coll/index.js',encoding='utf8').read();A=json.loads(s[s.index('COLLS(')+6:s.rindex(')')])
+    Ls,f=FIX[name];s=open('coll/index.js',encoding='utf8').read();A=json.loads(s[s.index('COLLS(')+6:s.rindex(')')])
     o=json.load(open('offline.json',encoding='utf8'));ch=0
     for B in A:
+      for L in Ls:
         if L not in B.get('files',{}):continue
         rows=[];n=0
         for x in B['files'][L]:

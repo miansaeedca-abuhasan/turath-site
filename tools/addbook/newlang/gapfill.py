@@ -57,4 +57,4 @@ def main(L,d,only=None):
             g=g[0];g['f']=[x for x in g['f'] if not re.search(r'coll/%s_%s_'%(key,L),x[0])]+[['coll/'+n,h,'coll/'+n,sz] for a,b,n,sz,h in fl];g['b']=sum(x[3] for x in g['f'])
         print(key,L,len(add),flush=True);tot+=len(add)
     open('coll/index.js','w',encoding='utf-8').write('COLLS('+lib.jd(A)+')');open('offline.json','w',encoding='utf-8').write(lib.jd(o));print('total',tot)
-main(sys.argv[1],sys.argv[2],sys.argv[3:] or None)
+if __name__=='__main__': main(sys.argv[1],sys.argv[2],sys.argv[3:] or None)

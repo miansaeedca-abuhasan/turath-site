@@ -690,7 +690,7 @@ article.atraf .atx{font-size:1.12rem;line-height:2.1;flex:1 1 auto}article.atraf
 @media (max-width:640px){.intaf{margin-inline:-.9rem;padding:.55rem .65rem;border-radius:6px}.intaf .qtr{margin:.25rem 0 .55rem}.tafbody{margin-inline:-.35rem}}
 .qtr.ur{font-family:var(--urdu);line-height:2.25}
 .qtr.en{font-family:var(--serif);line-height:1.7}
-.qtr.ar{font-family:var(--arabic);line-height:2;font-size:calc(var(--qtr)*1.1)}.qtr.bn{line-height:1.8}
+.qtr.ar{font-family:var(--arabic);line-height:2;font-size:calc(var(--qtr)*1.1)}.qtr.bn{line-height:1.8}.qtr.fa{font-family:var(--arabic);line-height:2;font-size:calc(var(--qtr)*1.05)}.qtr.tr{line-height:1.7}
 .tafsel{width:100%;font:inherit;padding:.5rem .6rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin:.3rem 0}
 .tbl{border-top:1px dashed var(--line);padding-top:.3rem;margin-top:.3rem}
 .trname{display:block;font:600 .8rem/1.4 var(--sans);color:var(--accent)}
@@ -4114,7 +4114,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     const list = Q.tafsirs.list;
     let key = list.some(t => t.key === QS.tafsir) ? QS.tafsir : (list.find(t => t.lang === ui) || list.find(t => t.lang === 'ur') || list[0]).key;
     // many tafsirs: a dropdown grouped by language instead of a row of chips
-    const LG = ['ur', 'ar', 'en', 'bn', 'hi', 'gu', 'fr', 'ne'].sort((x, y) => (y === ui) - (x === ui)).map(l => [l, T('langs')[l], T('langs')[l]]);
+    const LG = ['ur', 'ar', 'en', 'bn', 'hi', 'gu', 'fr', 'ne', 'fa', 'tr'].sort((x, y) => (y === ui) - (x === ui)).map(l => [l, lgn(l), lgn(l)]);
     const chips = el('select', {class: 'tafsel', 'aria-label': T('tafsir')}), body = el('div', {class: 'tafbody'});
     LG.forEach(([l, u, e]) => { const ts = list.filter(t => t.lang === l); if (!ts.length) return;
       const g = el('optgroup', {label: u}); ts.forEach(t => g.append(el('option', {value: t.key}, tafNm(t)))); chips.append(g); });
@@ -4129,7 +4129,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       const rng = g ? (g[0] === g[1] ? (NUM(g[0])) : (LTR() ? g[0] + '–' + g[1] : ad(g[0]) + '–' + ad(g[1]))) : '';
       tlang = t.lang; tparas = g ? tfSplit(t.key, g[2]).map(x => x.replace(/[\ue000\ue001\ue004-\ue009]|\ue010[^\ue011]*\ue011/g, '')) : [];
       body.replaceChildren(el('p', {class: 'cs'}, sName(s) + ' · ' + T('tafsirOf')(rng || (NUM(a)))),
-        ...(g ? tfSplit(t.key, g[2]).map(x => el('p', {class: 'qtr ' + t.lang + ' tf-' + t.key + tfHc(x), lang: t.lang, dir: t.lang === 'ur' || t.lang === 'ar' ? 'rtl' : 'ltr'}, ...rich(tfHs(x), t.lang))) : [el('p', {class: 'note'}, T('noTafsir'))]));
+        ...(g ? tfSplit(t.key, g[2]).map(x => el('p', {class: 'qtr ' + t.lang + ' tf-' + t.key + tfHc(x), lang: t.lang, dir: t.lang === 'ur' || t.lang === 'ar' || t.lang === 'fa' ? 'rtl' : 'ltr'}, ...rich(tfHs(x), t.lang))) : [el('p', {class: 'note'}, T('noTafsir'))]));
     };
     sheet(T('tafsir') + ' — ' + sName(s) + ' ' + (LTR() ? s + ':' + a : ad(s) + ':' + ad(a)),
       [el('p', {class: 'qar', lang: 'ar', style: 'font-size:calc(var(--qar)*.8)'}, ...arParts(s, a)), chips,
@@ -4141,7 +4141,9 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
   const sName = s => { const m = Q.meta.surahs[s - 1]; return LTR() ? m[0] : SU(m[1]); };
   const edLabel = e => LTR() ? e.en : e.ur;
   // a tafsir's name always says its language in brackets (Urdu / Arabic ...), like «تفسیر ابنِ کثیر (اردو)»
-  const TLN = {ur: {ur: 'اردو', ar: 'عربی', en: 'انگریزی', bn: 'بنگلہ', hi: 'ہندی', gu: 'گجراتی', fr: 'فرانسیسی'}, ar: {ur: 'أردو', ar: 'عربي', en: 'إنجليزي', bn: 'بنغالي', hi: 'هندي', gu: 'غوجاراتي', fr: 'فرنسي'}};
+  const TLN = {ur: {ur: 'اردو', ar: 'عربی', en: 'انگریزی', bn: 'بنگلہ', hi: 'ہندی', gu: 'گجراتی', fr: 'فرانسیسی', fa: 'فارسی', tr: 'ترکی'}, ar: {ur: 'أردو', ar: 'عربي', en: 'إنجليزي', bn: 'بنغالي', hi: 'هندي', gu: 'غوجاراتي', fr: 'فرنسي', fa: 'فارسي', tr: 'تركي'}};
+  const FXN = {fa: {ur: 'فارسی', ar: 'الفارسية', en: 'Persian', bn: 'ফার্সি', hi: 'फ़ारसी', gu: 'ફારસી', fr: 'Persan', ne: 'फारसी'}, tr: {ur: 'ترکی', ar: 'التركية', en: 'Turkish', bn: 'তুর্কি', hi: 'तुर्की', gu: 'તુર્કી', fr: 'Turc', ne: 'टर्की'}};
+  const lgn = l => T('langs')[l] || (FXN[l] || {})[ui] || (FXN[l] || {}).en || l;
   const TAFAR_EN = {en_ibnkathir: 'تفسير ابن كثير (إنجليزي)', en_jalalayn: 'تفسير الجلالين (إنجليزي)'};
   const TAFUR_EN = {en_ibnkathir: 'تفسیر ابنِ کثیر (انگریزی)', en_jalalayn: 'تفسیر الجلالین (انگریزی)'};
   const tafNm = t => { if (LTR()) return t.en; if (ui === 'ur' && TAFUR_EN[t.key]) return TAFUR_EN[t.key]; if (ui === 'ar' && TAFAR_EN[t.key]) return TAFAR_EN[t.key]; const n = String(t.ur || ''); return /[)）]\s*$/.test(n) || !(TLN[ui] || TLN.ur)[t.lang] ? n : n + ' (' + (TLN[ui] || TLN.ur)[t.lang] + ')'; };
@@ -4368,18 +4370,18 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     await need(['ar_uthmani']);
     if (!Q.tafsirs) await (Q.loading.tafsirs || (Q.loading.tafsirs = loadScript('quran/tafsir/index.js')));
     const list = Q.tafsirs.list, m = h.match(/^#\/q\/tafsir(?:\/([A-Za-z0-9_]+))?(?:\/(\d+))?(?:\/(\d+))?/), key = m && m[1], sn = m && m[2] ? +m[2] : 0, an0 = m && m[3] ? +m[3] : 0;
-    const nameOf = t => tafNm(t), dirOf = l => l === 'ur' || l === 'ar' ? 'rtl' : 'ltr';
+    const nameOf = t => tafNm(t), dirOf = l => l === 'ur' || l === 'ar' || l === 'fa' ? 'rtl' : 'ltr';
     const t = key && list.find(x => x.key === key);
     if (!t) {
       bar(TFS(), '', true); v.replaceChildren();
-      const LG = ['ur', 'ar', 'en', 'bn', 'hi', 'gu', 'fr', 'ne'].sort((x, y) => (y === ui) - (x === ui));
+      const LG = ['ur', 'ar', 'en', 'bn', 'hi', 'gu', 'fr', 'ne', 'fa', 'tr'].sort((x, y) => (y === ui) - (x === ui));
       let RC = null; try { RC = window.RB && RB.on ? await RB.catalog() : null; } catch (e) {}
       const rbRows = RC ? RC.b.filter(r => String(r[2]) === '5').sort((p, q) => (RC.a[p[3]] ? RC.a[p[3]][1] || 9999 : 9999) - (RC.a[q[3]] ? RC.a[q[3]][1] || 9999 : 9999) || p[1].localeCompare(q[1], 'ar')) : [];   // the Arabic tafsir books of the hadith-book category «Quran exegesis» also stand here (Arabic group)
       let cl = []; try { cl = await COLL.list(); } catch (e) {}
       const shT = cl.filter(c => HB_CAT[c.key] === 5 && !c.prose);   // full Arabic tafsir books of the library (Tabari, Ibn Abi Hatim, Baghawi, Ibn Kathir …)
       /* «نئی» badge for one month on the tafsirs added on 19/20-11-2026 */
-      const NWT = {ne_ahsanul: '2027-01-22', tadabburur: '2026-12-25', tadabburar: '2026-12-25', tadabburen: '2026-12-25', tafsirnoor: '2026-12-19', ur_makki: '2026-12-20', ur_sanai: '2026-12-20', ur_kilani: '2026-12-20', ur_luqman: '2026-12-20', ur_hanif: '2026-12-20', ur_hawashi: '2026-12-20', ur_azad: '2026-12-20', ur_fahm: '2026-12-20', ur_bhuttavi: '2026-12-20'};
-      const nwOn = k => NWT[k] && Date.now() < new Date(NWT[k] + 'T00:00:00').getTime(), nwTxt = {ur: 'نئی', ar: 'جديد'}[ui] || 'New';
+      const NWT = {ne_ahsanul: '2027-01-22', tadabburur: '2026-12-25', tadabburar: '2026-12-25', tadabburen: '2026-12-25', tafsirnoor: '2026-12-19', ur_makki: '2026-12-20', ur_sanai: '2026-12-20', ur_kilani: '2026-12-20', ur_luqman: '2026-12-20', ur_hanif: '2026-12-20', ur_hawashi: '2026-12-20', ur_azad: '2026-12-20', ur_fahm: '2026-12-20', ur_bhuttavi: '2026-12-20', bn_ibnkathir: '2027-01-25', tr_saadi: '2027-01-25'}, NWL = {bn_ibnkathir: 'bn', tr_saadi: 'tr'};   // a new translated tafsir carries the badge only in its own UI language
+      const nwOn = k => NWT[k] && (!NWL[k] || NWL[k] === ui) && Date.now() < new Date(NWT[k] + 'T00:00:00').getTime(), nwTxt = {ur: 'نئی', ar: 'جديد'}[ui] || 'New';
       const ROW = (href, name, au, cnt, nw, cls) => el('a', {class: 'card srow2 hbrow tfrow' + (cls ? ' ' + cls : ''), href}, el('span', {class: 'sinfo'}, el('span', {class: 'ct' + (ui === 'ar' ? ' arname' : ''), dir: 'auto'}, SU(name), nw ? el('span', {class: 'newtag'}, nwTxt) : null), au ? el('span', {class: 'sau'}, SU(au)) : '', cnt ? el('span', {class: 'cs'}, cnt) : ''));
       const RBN_EN = {2: ['Tafsir Mujahid', 'Mujahid ibn Jabr'], 16: ['Tafsir Sufyan ath-Thawri', 'Sufyan ath-Thawri'], 53: ['Ma\u2019ani al-Qur\u2019an of al-Farra\u2019', 'Abu Zakariyya al-Farra\u2019'], 59: ['Tafsir al-Qur\u2019an of Abd ar-Razzaq as-San\u2019ani', 'Abd ar-Razzaq as-San\u2019ani'], 69: ['At-Tafsir from the Sunan of Sa\u2019id ibn Mansur', 'Sa\u2019id ibn Mansur'], 338: ['Jami\u2019 al-Bayan (Tafsir at-Tabari)', 'Ibn Jarir at-Tabari'], 390: ['Tafsir Ibn Abi Hatim', 'Ibn Abi Hatim ar-Razi'], 585: ['Tafsir al-Qur\u2019an al-\u2019Aziz (Ibn Abi Zamanin)', 'Ibn Abi Zamanin al-Andalusi'], 765: ['Ma\u2019alim at-Tanzil (Tafsir al-Baghawi)', 'Al-Husayn ibn Mas\u2019ud al-Baghawi'], 1069: ['Tafsir al-Qur\u2019an of Ibn al-Mundhir', 'Muhammad ibn Ibrahim ibn al-Mundhir'], 1736: ['Tafsir Muqatil ibn Sulayman', 'Muqatil ibn Sulayman al-Balkhi'], 1829: ['Al-Jami\u2019 fi Tafsir al-Qur\u2019an (Ibn Wahb)', 'Abdullah ibn Wahb'], 1851: ['Al-Wasit fi Tafsir al-Qur\u2019an al-Majid', 'Al-Wahidi'], 4184: ['Tafsir \u2019Ata\u2019 al-Khurasani', 'Muhammad ibn Nasr ar-Ramli'], 4185: ['Tafsir Muslim ibn Khalid az-Zanji', 'Muhammad ibn Nasr ar-Ramli'], 4186: ['Tafsir Nafi\u2019 ibn Abi Nu\u2019aym', 'Muhammad ibn Nasr ar-Ramli'], 4187: ['Tafsir Yahya ibn Sallam', 'Yahya ibn Sallam']};
       const NOORN = {ur: 'تفسیر نور الہدیٰ (اردو)', ar: 'تفسير نور الهدى (الأردية)'}[ui] || 'Tafsir Noor al-Huda (' + T('langs').ur + ')';
@@ -4394,7 +4396,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
         if (l === 'ar') { shT.forEach(c => rowsL.push([c.author ? c.author[0] : c.key, ROW('#/s/' + c.key, (ui === 'ar' ? c.ar : ui === 'ur' ? (c.ur || c.ar) : (c.en || c.ur || c.ar)) + ARB, c.author ? (ui === 'ar' ? c.author[1] : ui === 'ur' ? (c.author[2] || c.author[1]) : (c.author[3] || c.author[1])) : '', '', false)])); if (RC) rbRows.forEach(r => { const en = ui !== 'ar' && ui !== 'ur' && RBN_EN[r[0]]; rowsL.push([RBG[r[3]] || 'rb' + r[3], en ? ROW('#/rb/b/' + r[0], en[0] + ARB, en[1], '', false) : ROW('#/rb/b/' + r[0], r[1] + ARB, RC.a[r[3]] ? RC.a[r[3]][0] : '', '', false)]); });
           const gs = []; rowsL.forEach(x => { if (!gs.includes(x[0])) gs.push(x[0]); }); rowsL.sort((p, q) => gs.indexOf(p[0]) - gs.indexOf(q[0])); }   // one author's tafsirs stay together (stable order inside the author)
         if (TDR[l]) rowsL.push(['tadabbur', ROW('#/s/' + TDR[l], TDB + ' (' + (((ui === 'ur' ? {en: 'انگریزی'} : {})[l]) || T('langs')[l]) + ')', '', '', nwOn(TDR[l]))]);
-        v.append(el('p', {class: 'grp tfgrp'}, (({ur: {en: 'انگریزی', bn: 'بنگلہ'}, en: {bn: 'Bangla'}, hi: {en: 'अंग्रेज़ी', bn: 'बंगाली'}, gu: {en: 'અંગ્રેજી', bn: 'બંગાળી'}, fr: {en: 'Anglais', bn: 'Bengali'}}[ui] || {})[l]) || T('langs')[l]), ...extra, ...rowsL.map(x => x[1])); });
+        v.append(el('p', {class: 'grp tfgrp'}, (({ur: {en: 'انگریزی', bn: 'بنگلہ'}, en: {bn: 'Bangla'}, hi: {en: 'अंग्रेज़ी', bn: 'बंगाली'}, gu: {en: 'અંગ્રેજી', bn: 'બંગાળી'}, fr: {en: 'Anglais', bn: 'Bengali'}}[ui] || {})[l]) || lgn(l)), ...extra, ...rowsL.map(x => x[1])); });
       return;
     }
     if (!sn) {
@@ -4903,7 +4905,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
         if (!(a === g[0] || !(pv && pv[0] === s && pv[1] >= g[0]))) { box.remove(); return; }
         const rng = g[0] === g[1] ? NUM(g[0]) : (LTR() ? g[0] + '–' + g[1] : ad(g[0]) + '–' + ad(g[1]));
         box.append(el('span', {class: 'trname'}, T('tafsir') + ' — ' + tafNm(t) + ' (' + rng + ')'),
-          ...tfSplit(t.key, g[2]).map(x => el('p', {class: 'qtr ' + t.lang + ' tf-' + t.key + tfHc(x), lang: t.lang, dir: t.lang === 'ur' || t.lang === 'ar' ? 'rtl' : 'ltr'}, ...rich(tfHs(x), t.lang))));
+          ...tfSplit(t.key, g[2]).map(x => el('p', {class: 'qtr ' + t.lang + ' tf-' + t.key + tfHc(x), lang: t.lang, dir: t.lang === 'ur' || t.lang === 'ar' || t.lang === 'fa' ? 'rtl' : 'ltr'}, ...rich(tfHs(x), t.lang))));
       } catch (e) { box.remove(); }
     })();
     return box;
@@ -5388,7 +5390,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     const trows = [], none = el('input', {type: 'radio', name: 'tafpick'}); none.checked = !QS.tafOn; let tafOff = !QS.tafOn;
     none.addEventListener('change', () => { tafOff = true; });
     trows.push(el('label', {class: 'srow chk'}, none, el('span', {dir: 'auto'}, T('noTafsirSel'))));
-    ['ur', 'ar', 'en', 'bn', 'hi', 'gu', 'fr', 'ne'].sort((x, y) => (y === ui) - (x === ui)).forEach(l => tl.filter(t => t.lang === l).forEach(t => {
+    ['ur', 'ar', 'en', 'bn', 'hi', 'gu', 'fr', 'ne', 'fa', 'tr'].sort((x, y) => (y === ui) - (x === ui)).forEach(l => tl.filter(t => t.lang === l).forEach(t => {
       const r = el('input', {type: 'radio', name: 'tafpick'}); r.checked = QS.tafOn && t.key === tcur; r.addEventListener('change', () => { tsel = t.key; tafOff = false; });
       trows.push(el('label', {class: 'srow chk'}, r, el('span', {dir: 'auto'}, tafNm(t))));
     }));
