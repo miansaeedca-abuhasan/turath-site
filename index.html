@@ -1460,6 +1460,7 @@ function ENGINE(){
   };
   // a translation language's layer (data/bn1.js …) is loaded the first time its book is opened
   const LOADED = {};
+  window.needLangLayer = l => needLang(l);
   window.TURATH_LANG = (l, obj) => { LAYERS[l] = Object.assign(LAYERS[l] || {}, obj); for (const n in obj) putLayer(l, n, obj[n]); };
   function needLang(l) {
     const files = (D.langfiles || {})[l]; if (!files || !files.length) return Promise.resolve();
@@ -2108,6 +2109,16 @@ function hadithCard(d,scope){
     if(d.dr){const dr=drBlock(d);dr.open=true;c.append(dr);}}
   else if(SP)c.append(subNode(d,SP));
   const tr=book==='jamik'?null:trOf(d);
+  if(scope==='jami'&&book!=='jamik'&&window.needLangLayer&&(!tr||['en','bn','hi','gu'].includes(tr.lang))){
+    /* four translation tabs (English, Bengali, Hindi, Gujarati) on every Talkhis hadith; the reader's own language opens first, the others load when tapped */
+    const JT=['en','bn','hi','gu'],row=el('div',{class:'trrow'}),box=el('div',{class:'tr'}),nm=el('span',{class:'trbtn on static',style:'display:none'});let cur=tr?tr.lang:'en';
+    const fill=async l=>{let cc=(d.content||{}).translation||{};if(!cc[l]){try{await window.needLangLayer(l);const n=await api('hadith/'+d.num+'?book=jami');cc=((n||{}).content||{}).translation||{};}catch(e){return;}}
+      if(!cc[l])return;cur=l;box.replaceChildren(...cc[l].map(t=>el('p',{class:l,lang:l,dir:DIR(l)},...rich(t,l))));
+      [...row.querySelectorAll('.trbtn')].forEach(b=>b.classList.toggle('on',b.dataset.l===l));const tn={en:'Maulana Sudman Zarif Talha',bn:'মাওলানা সুদমান জারিফ তালহা'}[l];nm.textContent=tn||'';nm.style.display=tn?'':'none';};
+    row.append(el('span',{class:'trlab'},T('pTr')+' :'),...JT.map(l=>el('button',{class:'trbtn'+(l===cur?' on':''),type:'button','data-l':l,on:{click:()=>fill(l)}},T('langs')[l])));
+    row.append(nm);c.append(row,box);
+    if(tr){box.replaceChildren(...tr.paras.map(t=>el('p',{class:tr.lang,lang:tr.lang,dir:DIR(tr.lang)},...rich(t,tr.lang))));const tn0={en:'Maulana Sudman Zarif Talha',bn:'মাওলানা সুদমান জারিফ তালহা'}[tr.lang];if(tn0){nm.textContent=tn0;nm.style.display='';}}else fill('en');
+  } else
   if(tr){const TN={en:'Maulana Sudman Zarif Talha',bn:'মাওলানা সুদমান জারিফ তালহা'}[tr.lang];if(TN)c.append(el('div',{class:'trrow',lang:tr.lang,dir:DIR(tr.lang)},el('span',{class:'trlab'},T('pTr')+' :'),el('span',{class:'trbtn on static'},TN)));const box=el('div',{class:'tr'});tr.paras.forEach(t=>box.append(el('p',{class:tr.lang,lang:tr.lang,dir:DIR(tr.lang)},...rich(t,tr.lang))));c.append(box);}
   c.append(actions(d,scope,true));return c;
 }
@@ -2625,7 +2636,7 @@ $('#q').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{
 /* ---------- interface language / books ---------- */
 function fillBooks(){
   const sel=$('#book');sel.replaceChildren(...BOOKS.map(b=>el('option',{value:b.key},bookName(b))));
-  if(!BOOKS.some(b=>b.key===book))book='jami';sel.value=book;
+  if(!BOOKS.some(b=>b.key===book))book='jami';uiBook();sel.value=BOOKS.some(b=>b.key===book)?book:'jami';
 }
 function applyUi(){
   const h=document.documentElement;h.lang=ui;h.dir=LTR()?'ltr':'rtl';
@@ -2936,7 +2947,7 @@ async function showHadith(num){
     const langs=el('div',{class:'langs'}),tabs=el('div',{class:'tabs',role:'tablist'}),panel=el('div',{class:'panel'});
     const draw=()=>{
       const avail=kinds.filter(k=>d.content[k][lang]);if(!avail.includes(kind))kind=avail[0];
-      langs.replaceChildren(...['ur','ar','en','bn','hi','gu','fr','ne'].concat(NLC).filter(l=>kinds.some(k=>d.content[k][l])).map(l=>el('button',{class:'btn',type:'button','aria-pressed':String(l===lang),on:{click:()=>{lang=l;draw();}}},T('langs')[l])));
+      langs.replaceChildren(...['ur','ar','en','bn','hi','gu','fr','ne'].concat(NLC).filter(l=>kinds.some(k=>d.content[k][l])||(scope==='jami'&&book!=='jamik'&&['bn','hi','gu'].includes(l)&&window.needLangLayer)).map(l=>el('button',{class:'btn',type:'button','aria-pressed':String(l===lang),on:{click:async()=>{if(!kinds.some(k=>d.content[k][l])){try{await window.needLangLayer(l);await needHadith(d.num);}catch(e){return;}if(!kinds.some(k=>d.content[k][l]))return;}lang=l;draw();}}},T('langs')[l])));
       tabs.replaceChildren(...avail.map(k=>el('button',{role:'tab',type:'button','aria-selected':String(k===kind),on:{click:()=>{kind=k;draw();}}},T('kind')[k])));
       panel.replaceChildren(...d.content[kind][lang].map(t=>el('p',{class:lang+(/^قول[ه:]/.test(t)?' q':''),lang:lang,dir:DIR(lang)},...rich(t,lang))));
       if(ui!=='en'&&kind==='translation'&&lang==='en'&&d.takhrij_en)panel.append(el('p',{class:'en',lang:'en',style:'color:var(--muted);font-size:.9rem'},d.takhrij_en));
