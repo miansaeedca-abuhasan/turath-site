@@ -9,7 +9,7 @@ for(const [L,M] of [['en',EN],['fr',FR]])for(const k in M){const b=by[k];if(!b||
  const lead=r.filter(x=>/^\s*§?\s*[\(\[]?\d+\s*[-–:\]\)\/]/.test(x[1])||/\[\d+\/\d+\]/.test(x[1])||/R[ée]f[ée]rence ?:/.test(x[1])).length;
  if(lead>r.length*0.003+1)bad.push(k+' '+L+' leading marker rows '+lead)}
 if(by.ibnrajab50.langs.includes('fr'))bad.push('ibnrajab50 fr must not exist');
-const n=JSON.parse(fs.readFileSync('news.json','utf8')).find(x=>x.id==='20261225b');
-if(!n||!n.kl||!n.kl.en.includes('sh9944')||!n.kl.fr.includes('bukhari')||n.i.ur.length!==48||n.i.fr.length!==48)bad.push('news card');
-if(!fs.readFileSync('index.html','utf8').includes('"id":"20261225b"'))bad.push('inline news');
+const N=JSON.parse(fs.readFileSync('news.json','utf8'));const ne=N.find(x=>x.id==='20261225b'),nf=N.find(x=>x.id==='20261225c');
+if(!ne||!nf||!ne.kl.en.includes('sh9944')||!nf.kl.fr.includes('bukhari')||ne.i.ur.length!==22||nf.i.ur.length!==26||ne.i.ur.some(x=>/فرانسیسی/.test(x))||nf.i.ur.some(x=>/انگریزی/.test(x))||!/انگریزی/.test(ne.t.ur)||!/فرانسیسی/.test(nf.t.ur))bad.push('news cards');
+const ix=fs.readFileSync('index.html','utf8');if(!ix.includes('"id":"20261225b"')||!ix.includes('"id":"20261225c"'))bad.push('inline news');
 if(bad.length){console.log('FAIL',bad.join('; '));process.exit(1)}console.log('ok');

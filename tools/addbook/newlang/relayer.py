@@ -1,0 +1,32 @@
+"""Apply a text fix to translation layers and write them back (registry + offline updated). usage: relayer.py <fix name>"""
+import sys,json,re
+sys.path.insert(0,'tools/addbook/newlang');sys.path.insert(0,'tools/verse_fix')
+import lib
+from balance import fix as balance
+def load(f):
+    t=open('coll/'+f,encoding='utf8').read();return json.loads(re.search(r'COLLDATA\("[^"]+","[^"]+",(.*)\)\s*;?\s*$',t,re.S).group(1))
+DEV=str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹','०१२३४५६७८९०१२३४५६७८९')
+def hidig(t):
+    return t if not re.search('[\u0900-\u097f]',t) else re.sub('[٠-٩۰-۹]',lambda m:m.group().translate(DEV),t) if len(re.findall('[\u0900-\u097f]',t))>len(re.findall('[\u0600-\u06ff]',t)) else t
+FIX={'verse':('ur',balance),'hidig':('hi',hidig)}
+def main(name):
+    L,f=FIX[name];s=open('coll/index.js',encoding='utf8').read();A=json.loads(s[s.index('COLLS(')+6:s.rindex(')')])
+    o=json.load(open('offline.json',encoding='utf8'));ch=0
+    for B in A:
+        if L not in B.get('files',{}):continue
+        rows=[];n=0
+        for x in B['files'][L]:
+            for r in load(x[2]):
+                t=r[1]
+                if isinstance(t,str) and t:
+                    u=f(t)
+                    if u!=t:r=[r[0],u]+list(r[2:]);n+=1
+                rows.append(r)
+        if not n:continue
+        fl=lib.write_files(B['key'],L,rows);B['files'][L]=[[a,b,nm] for a,b,nm,_,_ in fl]
+        g=[x for x in o['groups'] if x['id']=='c_'+B['key']]
+        if g:
+            g=g[0];g['f']=[x for x in g['f'] if not re.search(r'coll/%s_%s_'%(B['key'],L),x[0])]+[['coll/'+nm,h,'coll/'+nm,sz] for a,b,nm,sz,h in fl];g['b']=sum(x[3] for x in g['f'])
+        print(B['key'],L,n,flush=True);ch+=n
+    open('coll/index.js','w',encoding='utf-8').write('COLLS('+lib.jd(A)+')');open('offline.json','w',encoding='utf-8').write(lib.jd(o));print('total',ch)
+main(sys.argv[1])
