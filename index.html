@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head><style>html{background:#03170f}
 /* sharh / fawaid: two buttons that open and close their text; second language under the translation */
-.lchips{align-items:center}.lchl{margin-inline-end:.2rem}
+.lchips{align-items:center;position:relative}.lpanel{display:flex;flex-wrap:wrap;gap:.35rem;width:100%;margin-top:.35rem;padding:.5rem;border:1px solid var(--line,#d9d2c3);border-radius:.8rem}.lpanel[hidden]{display:none}.lchl{margin-inline-end:.2rem}
 .xtr{margin:.5rem 0;padding:.45rem .7rem;border-inline-start:3px solid color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 5%,transparent);border-radius:.4rem}
 .xtr .xlab{font-size:.78rem;color:var(--accent);margin-bottom:.15rem;font-weight:700}
 .ftabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 .3rem}
@@ -5782,7 +5782,9 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
   const HFD = {ur: 'یہی فرمان تلخیص الجامع الکامل کی ان احادیث میں بھی ہے', ar: 'وردت هذه الألفاظ نفسها في تلخيص الجامع الكامل برقم', en: 'The same words also occur in Talkhis al-Jami al-Kamil, hadith', bn: 'একই বাক্য তালখীস আল-জামি আল-কামিলের এই হাদীসগুলোতেও আছে', hi: 'यही शब्द तल्ख़ीस अल-जामिउल कामिल की इन हदीसों में भी हैं', gu: 'આ જ શબ્દો તલ્ખીસ અલ-જામિઅ અલ-કામિલની આ હદીસોમાં પણ છે', fr: 'Les mêmes paroles figurent aussi dans Talkhis al-Jami al-Kamil, hadiths'};
   // translation languages: each can be switched on or off (Urdu is on by default in the Urdu interface); none on = Arabic only
   const oneTr = b => !!(b.jami && (ui === 'en' || ui === 'bn') && b.langs.includes(ui) && b.langs.filter(l => l !== 'ar').length > 1);   // owner 27-11-2026: Jami sub-books in English + Bengali: no translator tabs on top, the reader's language only; the translator's name stands on the hadith
-  const getSel = b => { if (oneTr(b) || (b.eds && b.langs.includes(ui)) || (b.trnx && ['bn', 'fr', 'hi'].concat(NLC).includes(ui) && b.langs.includes(ui))) return [ui]; if (b.trtabs) return b.langs.filter(l => l !== 'ar' && (l === 'ur' || l === 'en' || l === ui));   // a book with translation tabs (Urdu | English): every translation is always there, the reader taps the tab
+  const chosenX = (b, own) => { let v = null; try { v = JSON.parse(localStorage['csel_' + ui] || 'null'); } catch (e) {} return Array.isArray(v) ? v.filter(l => l !== 'ar' && l !== own && b.langs.includes(l)) : []; };   // owner 25-12-2026: one «more translations» list; the chosen languages show after the main translation
+  const getSel = b => { if (oneTr(b) || (b.eds && b.langs.includes(ui))) return [ui];
+    if (b.trtabs || (b.trnx && ['bn', 'fr', 'hi'].concat(NLC).includes(ui) && b.langs.includes(ui))) { const own = ui !== 'ar' && b.langs.includes(ui) ? ui : ''; return own ? [own, ...chosenX(b, own)] : chosenX(b, ''); }
     let v = null; try { v = JSON.parse(localStorage['csel_' + ui] || 'null'); } catch (e) {}
     if (!Array.isArray(v)) v = ui !== 'ar' && b.langs.includes(ui) ? [ui] : [];
     v = v.filter(l => l !== 'ar' && b.langs.includes(l));
@@ -5802,13 +5804,17 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
   NLX(LNAMES);
   const LNAME = LNAMES[ui] || LNAMES.en;
 
+  const MTR = {ur: 'مزید ترجمے', ar: 'ترجمات أخرى', en: 'More translations', bn: 'আরও অনুবাদ', hi: 'मज़ीद तर्जुमे', gu: 'મઝીદ તર્જુમે', fr: 'Autres traductions', rur: 'Mazeed tarjume', ta: 'மேலும் மொழிபெயர்ப்புகள்', id: 'Terjemahan lain', tr: 'Diğer çeviriler', de: 'Weitere Übersetzungen', bs: 'Dodatni prijevodi'};
   function langChips(b, redraw) {
     const box = el('div', {class: 'chips lchips'}), cur = getSel(b);
-    if (b.langs.length < 2 || b.trtabs || oneTr(b) || b.eds) return box;
-    box.append(el('span', {class: 'cs lchl'}, (TRL[ui] || TRL.en) + ':'));
-    b.langs.filter(l => l !== 'ar').forEach(l => { const on = cur.includes(l), nm = (l === ui ? ((b.trn && (b.trn[l] || (l === 'ur' && b.trn.ur))) || LNAME[l] || l) : (LNAME[l] || l));   /* owner 09-12-2026: another language's chip carries the language name, never a translator name (it was the Urdu translator spelled in English) */
-      if (l === ui) { box.append(el('span', {class: 'chip on static', 'aria-pressed': 'true'}, '✓ ' + nm)); return; }   /* the reader's own language: always on, not a button */
-      box.append(el('button', {class: 'chip' + (on ? ' on' : ''), type: 'button', 'aria-pressed': String(on), on: {click: () => { setSel(on ? cur.filter(x => x !== l) : [...cur, l]); redraw(); }}}, (on ? '✓ ' : '') + nm)); });
+    if (b.langs.length < 2 || oneTr(b) || b.eds) return box;
+    const own = ui !== 'ar' && b.langs.includes(ui) ? ui : '', others = b.langs.filter(l => l !== 'ar' && l !== own);
+    if (!others.length) return box;
+    const nOn = others.filter(l => cur.includes(l)).length; let open = window.__lopen === b.key;
+    const panel = el('div', {class: 'lpanel', hidden: !open});
+    others.forEach(l => { const on = cur.includes(l);
+      panel.append(el('button', {class: 'chip' + (on ? ' on' : ''), type: 'button', lang: l, 'aria-pressed': String(on), on: {click: () => { window.__lopen = b.key; setSel(on ? cur.filter(x => x !== l) : [...cur, l]); redraw(); }}}, (on ? '✓ ' : '') + (LNAME[l] || l))); });
+    box.append(el('button', {class: 'chip moretr' + (open ? ' on' : ''), type: 'button', 'aria-expanded': String(open), on: {click: e => { open = !open; window.__lopen = open ? b.key : ''; panel.hidden = !open; e.currentTarget.classList.toggle('on', open); e.currentTarget.setAttribute('aria-expanded', String(open)); }}}, (MTR[ui] || MTR.en) + (nOn ? ' (' + nOn + ')' : '') + ' ▾'), panel);
     return box;
   }
   // small tab with the translator's name above a translation: «ترجمہ: name» (book.trn = {lang: name})
@@ -5831,8 +5837,9 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
   // owner 09-12-2026: takhrij numbers never in the Persian shape (۴۸۲۶): English digits in every UI, Arabic-Indic digits only in the Arabic UI
   const tkDig = (node, ar) => { const M = ar ? '٠١٢٣٤٥٦٧٨٩' : '0123456789'; try { const tw = document.createTreeWalker(node, NodeFilter.SHOW_TEXT), L = []; while (tw.nextNode()) L.push(tw.currentNode); L.forEach(t => { const v = t.nodeValue.replace(/[\u06F0-\u06F9\u0660-\u0669]/g, c => M[c.charCodeAt(0) >= 0x6F0 ? c.charCodeAt(0) - 0x6F0 : c.charCodeAt(0) - 0x660]); const v2 = v.replace(/(\d)\s*:\s*(\d)/g, '$1، $2'); if (v2 !== t.nodeValue) t.nodeValue = v2; }); } catch (e) {} return node; };   // owner 16-12-2026: two numbers of one book in a takhrij bracket «(2891، 23)», never «(2891: 23)»
   const tkRow = (kl, L, b) => el('div', {class: 'tkrow'}, el('span', {class: 'tklab', lang: L, dir: DIR(L)}, T('pTakh') + (b && b.tkby ? ' ' + (b.tkby[L] || b.tkby.ur || '') : ''), el('span', {class: 'vh'}, ': ')), tkDig(el('div', {class: 'tr ptakh', lang: L, dir: DIR(L)}, ...tkJoin(kl)), ui === 'ar'));
-  const trRow = (b, L) => { const nm = shortTr(b.trn && (b.trn[L] || b.trn.ur)); return nm && !(!window.__SECV && !oneTr(b) && b.langs && b.langs.length >= 2 && !b.trtabs && !b.parts) ? el('div', {class: 'trrow', lang: L, dir: DIR(L)}, el('span', {class: 'trlab'}, T('pTr') + ' :'), el('span', {class: 'trbtn on static'}, nm)) : ''; };
-  const trTab = (b, L) => { const nm = shortTr(b.trn && (b.trn[L] || b.trn.ur)); return nm ? el('div', {class: 'trtab', lang: L, dir: DIR(L)}, el('span', {}, (TRL[L] || TRL.en) + ': ' + nm)) : ''; };
+  const trNm = (b, L) => { if (!b.trn) return ''; if (L === 'en' && !b.jami && b.key !== 'muwattaansar') return ''; const r = b.trn[L] || ((L === 'ur' || ((L === 'hi' || L === 'gu') && !HI_NEW.has(b.key))) ? b.trn.ur : ''); return ((L === 'hi' || L === 'gu') && /[\u0600-\u06FF]/.test(r || '')) ? '' : (r || ''); };   // owner 25-12-2026: an Urdu translator's name never stands over a translation in another language
+  const trRow = (b, L) => { const nm = shortTr(trNm(b, L)); return nm && !(!window.__SECV && !oneTr(b) && b.langs && b.langs.length >= 2 && !b.trtabs && !b.parts) ? el('div', {class: 'trrow', lang: L, dir: DIR(L)}, el('span', {class: 'trlab'}, T('pTr') + ' :'), el('span', {class: 'trbtn on static'}, nm)) : ''; };
+  const trTab = (b, L) => { const nm = shortTr(trNm(b, L)); return nm ? el('div', {class: 'trtab', lang: L, dir: DIR(L)}, el('span', {}, (TRL[L] || TRL.en) + ': ' + nm)) : ''; };
   // ===== «AI ترجمہ»: the hadith books that have no Urdu translation get one on demand (owner 22-11-2026). The tap sends the Arabic text to /api/htrans; the answer is saved on the server, so the next reader gets it at once. =====
   const GEM_CATS = new Set([1, 3, 6, 7, 9, 14, 15, 16, 17, 18]);   // hadith collections (not tafsir, fiqh, rijal, hadith sciences)
   const GEM_LANGS = ['ur', 'en', 'bn', 'hi', 'gu', 'fr', 'ne'];       // Arabic UI needs no translation; Al-Jami al-Kamil is not a coll book, so it never gets the button
@@ -6099,7 +6106,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     }
     else if ((b.trtabs || (b.trnx && ['bn', 'fr', 'hi'].concat(NLC).includes(ui))) && lang) {
       // the translations of the book as tabs (each translator, English ...): a tap on a tab shows that translation; the choice is kept for the other hadith
-      const TL = b.langs.filter(l => l !== 'ar' && (row(b, l, n) || [])[1]);
+      const TL = [lang].filter(l => (row(b, l, n) || [])[1]);
       const xo = l => { const r = row(b, l, n); return r && r[3] && !Array.isArray(r[3]) ? r[3] : null; };
       const kx = TL.map(xo).find(x => x && x.k);
       const tb = el('div', {class: 'tbox'}); c.append(tb);
@@ -6107,7 +6114,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       const nmOf = o => o ? shortTr(o[ui] || o.ur || '') : '';
       const SP = [];   // one panel per translation: {id, l, text, nm, x}
       TL.forEach(l => { const r = row(b, l, n), x = xo(l);
-        SP.push({id: l, l, text: r[1], nm: nmOf((b.trnx && b.trnx[l]) || b.trn), x});
+        SP.push({id: l, l, text: r[1], nm: nmOf((b.trnx && b.trnx[l]) || (trNm(b, l) ? b.trn : null)), x});
         if (x && x.u2) SP.push({id: 'u2', l, text: x.u2, nm: nmOf((b.trn2x && b.trn2x[l]) || b.trn2), x: null}); });
       if (SP.length) {
         let pref = ''; try { pref = localStorage['trtab_' + b.key] || ''; } catch (e) {}
@@ -6124,6 +6131,8 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
           bar.append(btn[p.id]); });
         wrap.append(el('div', {class: 'trrow'}, el('span', {class: 'trlab'}, T('pTr') + ' :'), bar), box); tb.append(wrap); show(cur0);
       }
+      for (const l2 of getExtras(b)) { const r2 = row(b, l2, n); if (!r2 || !r2[1]) continue;
+        c.append(el('div', {class: 'xtr', lang: l2, dir: DIR(l2)}, el('div', {class: 'xlab cs'}, LNAME[l2] || l2), el('div', {class: 'tr'}, ...r2[1].split('\n').filter(t => t.trim()).map(t => paraEl(t, l2))))); }
     }
     else if (lang && d.content.translation) {
       const xf0 = (row(b, lang, n) || [])[3], arK = (!b.eds && b.grp !== 'ar' && ((row(b, 'ar', n) || [])[3] || {}).k) || '';   // the Arabic row of Bulugh al-Maram carries its takhrij apart from the text (owner 24-12-2026)
