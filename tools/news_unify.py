@@ -46,7 +46,9 @@ def _gu(t):
     t=t.replace('ज\u093c','\u0a9d').replace('\u093c','')
     return ''.join(chr(ord(c)+0x180) if 0x0900<=ord(c)<=0x097f and c!='\u0964' else c for c in t)
 def _hg(t,L): return _gu(t) if L=='gu' else t
+NMX=json.load(open('tools/bknames.json',encoding='utf8'))
 def name(r,L):
+    if L in NMX and r.get('key') in NMX[L]['n']: return NMX[L]['n'][r['key']]
     if L in('hi','gu') and r.get('key')=='jami': return {'hi':'तल्ख़ीस अल-जामिउल कामिल','gu':'તલ્ખીસ અલ-જામિઉલ કામિલ'}[L]
     if L in('hi','gu') and r.get('key') in HGN['bn']: return _hg(HGN['bn'][r['key']],L)
     if L=='ur': return re.sub(r'\s*\(اردو ترجمہ\)','',r['ur'])
@@ -62,6 +64,7 @@ def author(k,r,L):
     else: return None
     if L=='ur': return ur+(' رحمہ اللہ' if dead and 'رحمہ' not in ur else '')
     if L=='ar': return ar+(' رحمه الله' if dead else '')
+    if L in NMX and a and a[0] in NMX[L]['a']: return NMX[L]['a'][a[0]]
     if L in('hi','gu') and a and a[0] in HGN['au']: return _hg(HGN['au'][a[0]],L)
     return en
 def cnt(k,L):
