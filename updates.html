@@ -51,7 +51,7 @@ Promise.all([fetch('news.json').then(function(r){return r.json()}),fetch('api/ow
   var N=P[0],del=(P[1]&&Array.isArray(P[1].misc_del)?P[1].misc_del:[]).map(String);
   N.forEach(function(n){if(!n.l)return;var keep=n.l.map(function(x){var m=/^#\/pdf\/(\d+)$/.exec(x||'');return !(m&&del.indexOf(m[1])>=0)});var l0=n.l;n.l=l0.filter(function(x,i){return keep[i]});for(var k in n.i)n.i[k]=n.i[k].filter(function(x,i){return keep[i]!==false})});
   var L=document.getElementById('list'),Q=document.getElementById('q');var PH={ur:'تلاش کریں…',ar:'بحث…',en:'Search…'};Q.placeholder=PH[ui]||PH.en;
-  function dk(s){var m=/^(\d+)-(\d+)-(\d+)/.exec(s||'');return m?+m[3]*10000+(+m[2])*100+(+m[1]):0}
+  function dk(s){var m=/^(\d+)-(\d+)-(\d+)/.exec(s||'');if(!m)return 0;if(m[1].length===4)return +m[1]*10000+(+m[2])*100+(+m[3]);return +m[3]*10000+(+m[2])*100+(+m[1])}
   N=N.map(function(n,i){return [n,i]}).sort(function(a,b){return dk(b[0].d)-dk(a[0].d)||a[1]-b[1]}).map(function(x){return x[0]});
   N.forEach(function(n){
     var a=document.createElement('article'),d=document.createElement('time');d.textContent=n.d;a.append(d);
