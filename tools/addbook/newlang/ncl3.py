@@ -7,7 +7,7 @@ TAGS=[re.compile(r'\[\s*தொகுதி\s*\d+\s*,\s*பக்கம்\s*:?\s
       re.compile(r'\[\s*(?:jilid|jild|volume)\s*\d+\s*,\s*'+WORD+r'\s*:?\s*\d+\s*\]\s*',re.I),
       re.compile(r'\[\s*'+WORD+r'\s*:?\s*\d+(?:\s*/\s*\d+)?\s*\]\s*',re.I),
       re.compile(r'\[\s*\d+\s*/\s*\d+\s*\]\s*')]
-HEAD={'ta':'அத்தியாயம்','id':r'(?:Kitab|Bab)\b:?','rur':r'(?:Kitab|Bab)\b:?'}
+HEAD={'tr':r'(?!x)x','de':r'(?!x)x','bs':r'(?!x)x','ta':'அத்தியாயம்','id':r'(?:Kitab|Bab)\b:?','rur':r'(?:Kitab|Bab)\b:?'}
 def tags(t):
     for r in TAGS: t=r.sub(' ',t)
     return re.sub(r'[ \t]{2,}',' ',t).replace(' \n','\n').strip()

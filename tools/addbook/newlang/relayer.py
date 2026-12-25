@@ -20,7 +20,12 @@ def lead3(t):
     k=re.match(r'^(.{1,200}?)\.\s+\d{1,6}\s*-\s+(.+)$',rest,re.S)
     if k: return '§'+k.group(1).strip()+'\n'+k.group(2)
     return rest
-FIX={'verse':(('ur',),balance),'hidig':(('hi',),hidig),'lead3':(('rur','ta','id'),lead3)}
+def lead6(t):
+    # 25-12-2026 (second batch tr/de/bs): «[Title]. 170 - text» -> § heading + text; then the «[N -]» forms of lead3
+    m=re.match(r'^\[([^\]\[]{3,250})\][.\s]*\d{1,6}\s*-\s+(.+)$',t,re.S)
+    if m and not re.match(r'^\d',m.group(1)): return '§['+m.group(1).strip()+']\n'+m.group(2)
+    return lead3(t)
+FIX={'lead6':(('tr','de','bs'),lead6),'verse':(('ur',),balance),'hidig':(('hi',),hidig),'lead3':(('rur','ta','id'),lead3)}
 def main(name):
     Ls,f=FIX[name];s=open('coll/index.js',encoding='utf8').read();A=json.loads(s[s.index('COLLS(')+6:s.rindex(')')])
     o=json.load(open('offline.json',encoding='utf8'));ch=0
