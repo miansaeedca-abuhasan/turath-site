@@ -23,7 +23,7 @@ EXTRA={'marasilabudawud':('أبو داود السجستاني','امام ابو 
 ALIVE=set()
 JAMI={'ur':'دکتور محمد عبداللہ اعظمی( المعروف بالضیاء) رحمہ اللہ','ar':'الدكتور محمد عبد الله الأعظمي (المعروف بالضياء) رحمه الله','en':'Dr. Muhammad Abdullah al-Azami (known as ad-Diya’)'}
 HEAD={ # translation language of the heading
- '20261225b':'en','20261225c':'fr','20261225d':'hi','20261225e':'gu','20261224c':'bn','20261223a':'ur','20261220a':'ur','20261219a':'hi'}
+ '20261225f':'rur','20261225g':'ta','20261225h':'id','20261225i':'tr','20261225j':'de','20261225k':'bs','20261225b':'en','20261225c':'fr','20261225d':'hi','20261225e':'gu','20261224c':'bn','20261223a':'ur','20261220a':'ur','20261219a':'hi'}
 HT={'ur':{'en':'انگریزی ترجمہ','fr':'فرانسیسی ترجمہ','hi':'ہندی ترجمہ','gu':'گجراتی ترجمہ','bn':'بنگلہ ترجمہ','ur':'اردو ترجمہ'},
  'ar':{'en':'ترجمة إنجليزية','fr':'ترجمة فرنسية','hi':'ترجمة هندية','gu':'ترجمة غوجاراتية','bn':'ترجمة بنغالية','ur':'ترجمة أردية'},
  'en':{'en':'English translation','fr':'French translation','hi':'Hindi translation','gu':'Gujarati translation','bn':'Bengali translation','ur':'Urdu translation'},
@@ -31,6 +31,9 @@ HT={'ur':{'en':'انگریزی ترجمہ','fr':'فرانسیسی ترجمہ','h
  'hi':{'en':'अंग्रेज़ी अनुवाद','fr':'फ़्रांसीसी अनुवाद','hi':'हिन्दी अनुवाद','gu':'गुजराती अनुवाद','bn':'बंगाली अनुवाद','ur':'उर्दू अनुवाद'},
  'gu':{'en':'અંગ્રેજી અનુવાદ','fr':'ફ્રેન્ચ અનુવાદ','hi':'હિન્દી અનુવાદ','gu':'ગુજરાતી અનુવાદ','bn':'બંગાળી અનુવાદ','ur':'ઉર્દૂ અનુવાદ'},
  'fr':{'en':'traduction anglaise','fr':'traduction française','hi':'traduction hindi','gu':'traduction gujarati','bn':'traduction bengali','ur':'traduction ourdoue'}}
+
+for _l,_v in {'rur': ['رومن اردو ترجمہ', 'ترجمة بالأردية اللاتينية', 'Roman Urdu translation', 'রোমান উর্দু অনুবাদ', 'रोमन उर्दू अनुवाद', 'રોમન ઉર્દૂ અનુવાદ', 'traduction en ourdou romanisé'], 'ta': ['تامل ترجمہ', 'ترجمة تاميلية', 'Tamil translation', 'তামিল অনুবাদ', 'तमिल अनुवाद', 'તમિલ અનુવાદ', 'traduction tamoule'], 'id': ['انڈونیشی ترجمہ', 'ترجمة إندونيسية', 'Indonesian translation', 'ইন্দোনেশীয় অনুবাদ', 'इंडोनेशियाई अनुवाद', 'ઇન્ડોનેશિયન અનુવાદ', 'traduction indonésienne'], 'tr': ['ترکی ترجمہ', 'ترجمة تركية', 'Turkish translation', 'তুর্কি অনুবাদ', 'तुर्की अनुवाद', 'તુર્કી અનુવાદ', 'traduction turque'], 'de': ['جرمن ترجمہ', 'ترجمة ألمانية', 'German translation', 'জার্মান অনুবাদ', 'जर्मन अनुवाद', 'જર્મન અનુવાદ', 'traduction allemande'], 'bs': ['بوسنیائی ترجمہ', 'ترجمة بوسنية', 'Bosnian translation', 'বসনীয় অনুবাদ', 'बोस्नियाई अनुवाद', 'બોસ્નિયન અનુવાદ', 'traduction bosniaque']}.items():
+    for _L,_x in zip(LG,_v): HT[_L][_l]=_x
 BASE={'ur':'نئی کتب','ar':'كتب جديدة','en':'New books','bn':'নতুন বই','hi':'नई किताबें','gu':'નવાં પુસ્તકો','fr':'Nouveaux livres'}
 def heading(h):
     t={}
