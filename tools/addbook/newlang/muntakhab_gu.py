@@ -20,7 +20,7 @@ for e in E:
     if e['type']=='hadith':
         ar.append([i,a]);gu.append([i,g,tk] if tk else [i,g]);an.append((i,e['number']))
     else:
-        nn[str(i)]=1;ar.append([i,a]);gu.append([i,g])
+        nn[str(i)]=1;ar.append([i,a]);gu.append([i,g or a])
 secs[-1][3]=len(ar)
 # printed-number runs
 runs=[];
