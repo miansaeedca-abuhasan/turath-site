@@ -9962,7 +9962,7 @@ Object.assign(I.fr, {
   }));
   async function bank(w, c) {
     const ur = await loadLang('ur'); if (!ur) throw new Error('quiz');
-    const ql = ui === 'ne' ? 'hi' : NLC.includes(ui) ? (['tr'].includes(ui) ? ui : 'en') : ui, t = ui !== 'ur' ? await loadLang(ql) : null;   // no Nepali questions yet: the Hindi ones (same script) are shown
+    const ql = ui === 'ne' ? 'hi' : NLC.includes(ui) ? (['tr','de'].includes(ui) ? ui : 'en') : ui, t = ui !== 'ur' ? await loadLang(ql) : null;   // no Nepali questions yet: the Hindi ones (same script) are shown
     const q = t && t[w] && t[w][c] && t[w][c].length ? t[w][c] : ur[w][c] || [];
     return {qs: q, lang: q === (ur[w][c] || []) ? 'ur' : ql};
   }
