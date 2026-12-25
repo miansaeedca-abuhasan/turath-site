@@ -15,8 +15,9 @@ if cur:
     for l,v in e['i'].items(): c['i'][l]=c['i'].get(l,[])+[x for x in v if x not in c['i'].get(l,[])]
     for l in e['l']:
         if l not in c['l']: c['l'].append(l)
+    for l,v in e.get('kl',{}).items(): c.setdefault('kl',{}).setdefault(l,[]).extend(k for k in v if k not in c['kl'][l])
 else:
-    c={"id":e['id'],"d":e['d'],"keys":e['keys'],"t":T,"i":e['i'],"l":e['l']};nj.insert(0,c)
+    c={"id":e['id'],"d":e['d'],"keys":e['keys'],**({"kl":e["kl"]} if e.get("kl") else {}),"t":T,"i":e['i'],"l":e['l']};nj.insert(0,c)
 open('news.json','w',encoding='utf8').write(J(nj))
 s=open('index.html',encoding='utf8').read()
 m=re.search(r'\n    \{"id":"'+e['id']+r'".*?\},?\n(?=    \{"id")',s)

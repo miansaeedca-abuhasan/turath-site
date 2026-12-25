@@ -5,5 +5,5 @@ let bad=0;
 for(const f of fs.readdirSync('coll').filter(x=>/_ur_\d+_/.test(x))){
   const s=fs.readFileSync('coll/'+f,'utf8');
   for(const m of s.matchAll(/﴿([^﴿﴾\n"]{3,}?)﴾/g)){const c=m[1];if(c.trim().startsWith('’’'))continue;if((c.match(/[\u064b-\u0652\u0670]/g)||[]).length>=2)continue;
-    if((c.match(/[\u0600-\u06ff]+/g)||[]).filter(w=>FW.has(w)).length>=2){bad++;if(bad<4)console.log(f,c.slice(0,60));}}}
+    if((c.match(/[ےںٹڈڑگپچھژ]/g)||[]).length>=2||(c.match(/[\u0600-\u06ff]+/g)||[]).filter(w=>FW.has(w)).length>=2){bad++;if(bad<4)console.log(f,c.slice(0,60));}}}
 assert.strictEqual(bad,0);console.log('ok');
