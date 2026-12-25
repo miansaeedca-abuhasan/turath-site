@@ -1,7 +1,7 @@
 const fs=require('fs');
 function load(l){let d;global.QUIZDATA=(a,b)=>{d=b};eval(fs.readFileSync('quiz/data_'+l+'.js','utf8'));return d}
 const en=load('en');
-const LANGS=['tr','de'];
+const LANGS=['tr','de','bs'];
 for(const L of LANGS){
  const tr=load(L);
  for(const w of ['a','k'])for(const c of ['seerah','sahaba','adhkar']){
