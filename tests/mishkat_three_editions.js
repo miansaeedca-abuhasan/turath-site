@@ -19,7 +19,7 @@ const t=await p.evaluate(()=>[...document.querySelectorAll('.trwrap')][0].innerT
 ck(/گوہر/.test(t)&&/صادق خلیل/.test(t)&&/بستوی/.test(t),'three translator names');
 // owner 03-12-2026 (second pass): 3 translator tabs + English as the 4th, no language chips on top, no English grade under the Arabic, no Arabic sharh box, no separate Anwar row
 ck(await p.$$eval('.trwrap .trtabs button',e=>e.length)>=4,'English is the 4th translation tab');
-ck(await p.$$eval('.lchips .chip',e=>e.length)===0,'no translator/language chips on top of the Mishkat page');
+ck(await p.$$eval('.lchips .chip',e=>e.length)>=2,'owner 25-12-2026: Mishkat has a languages chip row besides the publisher tabs');
 const vis=await p.evaluate(()=>[...document.querySelectorAll('#list')].map(x=>x.innerText).join('\n'));
 ck(!/درجہ\s*[:：]?\s*Sah/.test(vis)&&!/Zubair `Aliza/.test(await p.evaluate(()=>[...document.querySelectorAll('#list article > .mt, #list article > p.cs')].map(x=>x.innerText).join('|'))),'no English grade under the Arabic');
 ck(await p.$$eval('#list .shbox, #list .shr, #list [class*=shurooh]',e=>e.length)===0&&!/شروح\s*\(/.test(vis),'no Arabic sharh box in the Urdu Mishkat');
