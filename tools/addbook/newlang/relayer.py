@@ -26,7 +26,7 @@ def lead6(t):
     if m and not re.match(r'^\d',m.group(1)): return '§['+m.group(1).strip()+']\n'+m.group(2)
     return lead3(t)
 import honor
-FIX={'honor':(('ne','hi','gu'),None),'lead6':(('tr','de','bs'),lead6),'verse':(('ur',),balance),'hidig':(('hi',),hidig),'lead3':(('rur','ta','id'),lead3)}
+FIX={'honor':(tuple(sorted(set(honor.RULES)|set(honor.LAT)|{'bn','ckb','fa','ps','so','ta','ru','nl','zh'})),None),'lead6':(('tr','de','bs'),lead6),'verse':(('ur',),balance),'hidig':(('hi',),hidig),'lead3':(('rur','ta','id'),lead3)}
 def main(name):
     Ls,f=FIX[name];s=open('coll/index.js',encoding='utf8').read();A=json.loads(s[s.index('COLLS(')+6:s.rindex(')')])
     o=json.load(open('offline.json',encoding='utf8'));ch=0

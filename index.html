@@ -1085,7 +1085,7 @@ a.card .ct{color:var(--ink)}
 @media (min-aspect-ratio:3/4){#splv{object-fit:contain;width:auto;height:auto;max-width:min(100%,1000px);max-height:92vh;-webkit-mask-image:radial-gradient(ellipse 72% 74% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 72% 74% at 50% 50%,#000 58%,transparent 100%)}}
 #splskip{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:rgba(0,0,0,.35);color:#e9d7a1;border:1px solid rgba(233,215,161,.45);border-radius:20px;padding:6px 20px;font:15px system-ui,sans-serif;cursor:pointer}
 </style>
-<script src="data/meta.js?h=c0569f3ae1"></script>
+<script src="data/meta.js?h=3e187621bc"></script>
 <script>try{var q=new URLSearchParams(location.search).get('hl');if(q&&/^(ur|en|ar|bn|hi|gu|fr)$/.test(q))localStorage.ui=q}catch(e){}</script>
 <script>
 (function(){
@@ -1223,7 +1223,7 @@ function ENGINE(){
   // prebuilt word index (data/ix, built by tools/mkindex.js): a search loads only the buckets of the words typed, never the book text
   const IX = {B: {}, P: null}, BUCKETS = (t) => { let h = 0; for (const c of [...t].slice(0, 2).join('')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % IX.M.nb; };
   const needIXM = () => IX.P || (IX.P = new Promise((ok, no) => { if (window.TURATH_IXM) { IX.M = window.TURATH_IXM; return ok(); }
-    const s = document.createElement('script'); s.src = 'data/ix/m.js?h=e699c14d62'; s.onload = () => { IX.M = window.TURATH_IXM; ok(); }; s.onerror = () => { IX.P = null; no(new Error('index')); }; document.head.append(s); }));
+    const s = document.createElement('script'); s.src = 'data/ix/m.js?h=eea74fc584'; s.onload = () => { IX.M = window.TURATH_IXM; ok(); }; s.onerror = () => { IX.P = null; no(new Error('index')); }; document.head.append(s); }));
   const getBucket = (fam, b) => { const k = fam + '/' + b; return IX.B[k] || (IX.B[k] = fetch('data/ix/' + k + '.bin?h=' + IX.M.h[fam][b]).then(r => { if (!r.ok) throw new Error('ix'); return r.arrayBuffer(); }).then(buf => {
     const hl = new DataView(buf).getUint32(0, true), hd = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl)));
     hd.pos = new Map(hd.t.map((t, i) => [t, i])); hd.u8 = new Uint8Array(buf, 4 + hl); return hd; }).catch(e => { delete IX.B[k]; throw e; })); };
