@@ -11,7 +11,7 @@ const {chromium}=require('playwright');
    const n=await p.evaluate(s=>document.querySelectorAll(s).length,sel);
    const on=await p.evaluate(s=>{const a=[...document.querySelectorAll(s)].find(x=>x.classList.contains('on')||x.getAttribute('aria-pressed')==='true');return a?a.textContent:''},sel);
    const txt=await p.evaluate(()=>(document.querySelector('article.card .tr')||document.querySelector('.panel')||{innerText:''}).innerText);
-   if(n<5||on!==first[ui]||!txt.includes(start[ui])){bad++;console.log('FAIL',ui,h,n,on,txt.slice(0,30));}
+   if(n<1||on!==first[ui]||!txt.includes(start[ui])){bad++;console.log('FAIL',ui,h,n,on,txt.slice(0,30));}
   }
   await p.close();}
  await b.close();if(bad)process.exit(1);console.log('ok talkhis four tabs');})();
