@@ -442,7 +442,7 @@ html[lang="ur"] :is(#t1,.grp,.gt,.srow2 .ct,.intro>summary,h1,h2,h3,.tcard .th){
 .chip{border:1px dashed var(--line);border-radius:999px;background:none;padding:0 .8rem;cursor:pointer;color:var(--muted);text-decoration:none}
 .chip.on{border:1px solid var(--accent);color:var(--accent)}
 #refbox,.refbox{margin:.5rem 0;padding:.6rem 1rem;border-inline-start:3px solid var(--accent);background:var(--wash);border-radius:8px}
-.langs{display:flex;gap:.4rem;margin:1.2rem 0 .2rem}
+.langs{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.2rem 0 .2rem}
 .langs .btn[aria-pressed=true]{background:var(--accent);color:var(--onacc,#fff);border-color:var(--accent)}
 .tabs{display:flex;gap:1.2rem;border-bottom:1px solid var(--line);overflow-x:auto}
 .tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:.4rem 0;cursor:pointer;color:var(--muted);white-space:nowrap}
@@ -1084,7 +1084,7 @@ a.card .ct{color:var(--ink)}
 @media (min-aspect-ratio:3/4){#splv{object-fit:contain;width:auto;height:auto;max-width:min(100%,1000px);max-height:92vh;-webkit-mask-image:radial-gradient(ellipse 72% 74% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 72% 74% at 50% 50%,#000 58%,transparent 100%)}}
 #splskip{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:rgba(0,0,0,.35);color:#e9d7a1;border:1px solid rgba(233,215,161,.45);border-radius:20px;padding:6px 20px;font:15px system-ui,sans-serif;cursor:pointer}
 </style>
-<script src="data/meta.js?h=dccad44b4d"></script>
+<script src="data/meta.js?h=f0392ee1e1"></script>
 <script>try{var q=new URLSearchParams(location.search).get('hl');if(q&&/^(ur|en|ar|bn|hi|gu|fr)$/.test(q))localStorage.ui=q}catch(e){}</script>
 <script>
 (function(){
@@ -1542,7 +1542,16 @@ try{ui=localStorage.ui||'en';book=localStorage.book||'jami'}catch(e){}
 const NLX=t=>{Object.keys(t).forEach(u=>{if(NLN[u])NLC.forEach(l=>{if(t[u][l]===undefined)t[u][l]=NLN[u][l];});});NLC.forEach(u=>{if(!t[u])t[u]=Object.assign({},OLN[u],NLN[u]);});return t;};   // owner 25-12-2026: Roman Urdu, Tamil, Indonesian, Turkish, German, Bosnian
 if(!['ur','en','ar','bn','hi','gu','fr','ne'].concat(NLC).includes(ui))ui='en';
 const NEN={ur:'نیپالی',ar:'النيبالية',en:'Nepali',bn:'নেপালি',hi:'नेपाली',gu:'નેપાળી',fr:'Népalais',ne:'नेपाली'};
-const T=k=>{const d=I[ui]||I.ur;const v=d[k]!==undefined?d[k]:I.en[k];return k==='langs'&&v?Object.assign({},NLN[ui]||NLN.en,v.ne?{}:{ne:NEN[ui]||'Nepali'},v):v;};
+const TKL=['bn','hi','gu','sq','bs','zh','nl','fr','de','ha','id','kk','kmr','ckb','ms','ml','ne','ps','fa','pt','rur','ru','so','es','sw','ta','tr','uz','az'];   /* owner 27-12-2026: Talkhis / Al-Jami al-Kamil translation layers (data/<code>N.js) besides English */
+
+/* owner 27-12-2026: translation languages of the visitor's country. Only the country code is read (Cloudflare header, /api/country), kept in this phone's storage; never a city or a location. */
+const TKGEO={AF:['ps','fa','uz'],IR:['fa','az','ckb','kmr'],IQ:['ckb','kmr'],TR:['tr','kmr'],AZ:['az'],UZ:['uz'],KZ:['kk','ru'],RU:['ru'],TJ:['fa','ru'],KG:['ru','uz'],ID:['id'],MY:['ms'],SG:['ms','zh','ta'],BN:['ms'],CN:['zh'],TW:['zh'],HK:['zh'],NL:['nl'],BE:['nl','fr'],DE:['de'],AT:['de'],CH:['de','fr'],FR:['fr'],MA:['fr'],DZ:['fr'],TN:['fr'],SN:['fr'],ML:['fr'],CI:['fr'],ES:['es'],MX:['es'],AR:['es'],CO:['es'],CL:['es'],PE:['es'],VE:['es'],BR:['pt'],PT:['pt'],AO:['pt'],MZ:['pt'],AL:['sq'],XK:['sq'],MK:['sq'],BA:['bs'],ME:['bs'],RS:['bs'],NG:['ha'],NE:['ha'],GH:['ha'],KE:['sw'],TZ:['sw'],UG:['sw'],SO:['so'],DJ:['so'],ET:['so'],NP:['ne'],IN:['hi','gu','ta','ml','bn'],BD:['bn'],LK:['ta'],PK:['ps','rur'],US:['es'],CA:['fr'],GB:[],MV:[],ZA:[]};
+const TKGEON={ur:'ترجمہ آپ کے ملک کی زبان میں بھی موجود ہے۔ کھولنے کے لیے زبان چنیں:',ar:'الترجمة متوفرة أيضاً بلغة بلدك. اختر اللغة:',en:'The translation is also available in the language of your country. Choose a language:',bn:'অনুবাদ আপনার দেশের ভাষাতেও আছে। ভাষা বেছে নিন:',hi:'अनुवाद आपके देश की भाषा में भी उपलब्ध है। भाषा चुनें:',gu:'અનુવાદ તમારા દેશની ભાષામાં પણ ઉપલબ્ધ છે. ભાષા પસંદ કરો:',fr:'La traduction existe aussi dans la langue de votre pays. Choisissez :',ne:'अनुवाद तपाईंको देशको भाषामा पनि उपलब्ध छ। भाषा छान्नुहोस्:',rur:'Tarjuma aap ke mulk ki zabaan mein bhi mojood hai. Zabaan chunein:',ta:'மொழிபெயர்ப்பு உங்கள் நாட்டின் மொழியிலும் உள்ளது. மொழியைத் தேர்ந்தெடுக்கவும்:',id:'Terjemahan juga tersedia dalam bahasa negara Anda. Pilih bahasa:',tr:'Çeviri ülkenizin dilinde de mevcut. Dil seçin:',de:'Die Übersetzung gibt es auch in der Sprache Ihres Landes. Sprache wählen:',bs:'Prijevod postoji i na jeziku vaše zemlje. Odaberite jezik:'};
+const tkPref=()=>{try{const l=localStorage.tkpref;return TKL.includes(l)?l:''}catch(e){return ''}};
+const tkGeo=()=>{try{return (JSON.parse(localStorage.tkgeo||'{}').l||[]).filter(l=>TKL.includes(l))}catch(e){return []}};
+const MTRX={ur:'مزید زبانیں',ar:'المزيد',en:'More languages',bn:'আরও ভাষা',hi:'और भाषाएँ',gu:'વધુ ભાષાઓ',fr:'Plus de langues',ne:'थप भाषा',rur:'Mazeed zabanein',ta:'மேலும் மொழிகள்',id:'Bahasa lain',tr:'Diğer diller',de:'Weitere Sprachen',bs:'Više jezika'};
+const XLN0={pt:'Português',ru:'Русский',so:'Soomaali',es:'Español',sw:'Kiswahili',uz:'Oʻzbekcha',az:'Azərbaycanca',fa:'فارسی',ps:'پښتو',sq:'Shqip',zh:'中文',nl:'Nederlands',ha:'Hausa',kk:'Қазақша',kmr:'Kurdî (Kurmancî)',ckb:'کوردی (سۆرانی)',ms:'Bahasa Melayu',ml:'മലയാളം'},XLN={ur:{pt:'پرتگالی',ru:'روسی',so:'صومالی',es:'ہسپانوی',fa:'فارسی',ps:'پشتو',az:'آذری',sw:'سواحلی',uz:'ازبک',sq:'البانوی',zh:'چینی',nl:'ڈچ',ha:'ہوسا',kk:'قازاق',kmr:'کردی (کرمانجی)',ckb:'کردی (سورانی)',ms:'ملائی',ml:'ملیالم'},ar:{pt:'البرتغالية',ru:'الروسية',so:'الصومالية',es:'الإسبانية',fa:'الفارسية',ps:'البشتوية',az:'الأذرية',sw:'السواحلية',uz:'الأوزبكية',sq:'الألبانية',zh:'الصينية',nl:'الهولندية',ha:'الهوسا',kk:'الكازاخية',kmr:'الكردية (الكرمانجية)',ckb:'الكردية (السورانية)',ms:'الملايوية',ml:'المالايالامية'},en:{pt:'Portuguese',ru:'Russian',so:'Somali',es:'Spanish',fa:'Persian',ps:'Pashto',az:'Azerbaijani',sw:'Swahili',uz:'Uzbek',sq:'Albanian',zh:'Chinese',nl:'Dutch',ha:'Hausa',kk:'Kazakh',kmr:'Kurdish (Kurmanji)',ckb:'Kurdish (Sorani)',ms:'Malay',ml:'Malayalam'}};
+const T=k=>{const d=I[ui]||I.ur;const v=d[k]!==undefined?d[k]:I.en[k];return k==='langs'&&v?Object.assign({},XLN[ui]||XLN0,NLN[ui]||NLN.en,v.ne?{}:{ne:NEN[ui]||'Nepali'},v):v;};
 const $=s=>document.querySelector(s);
 const XS={back:{ur:'واپس',ar:'رجوع',en:'Back',bn:'পেছনে',hi:'वापस',gu:'પાછા',fr:'Retour'},book:{ur:'کتاب',ar:'الكتاب',en:'Book',bn:'গ্রন্থ',hi:'किताब',gu:'પુસ્તક',fr:'Livre'},search:{ur:'تلاش',ar:'بحث',en:'Search',bn:'অনুসন্ধান',hi:'खोजें',gu:'શોધો',fr:'Rechercher'},top:{ur:'اوپر جائیں',ar:'إلى الأعلى',en:'Top',bn:'উপরে যান',hi:'ऊपर जाएँ',gu:'ઉપર જાઓ',fr:'Haut de page'},full:{ur:'مکمل حدیث',ar:'الحديث كاملًا',en:'Full hadith',bn:'পূর্ণ হাদীস',hi:'पूरी हदीस',gu:'સંપૂર્ણ હદીસ',fr:'Hadith complet'}};
 const X=k=>XS[k][ui]||XS[k].en;
@@ -1560,7 +1569,7 @@ const EN=()=>LTR()||!!TL();
 const HI_NEW=new Set(['bukhari', 'muslim', 'abudawud', 'tirmidhi', 'nasai', 'ibnmajah', 'mishkat', 'riyad', 'adab', 'sh13170', 'sh13071', 'humaydi', 'ibnrajab50', 'marasilabudawud', 'qudsi40','bulugh','malik','tayalisi','shamail','musnadishaq','musnadshafiiur','sahihjamiur','lulumarjan','bahjatqulub','hisnmuslim','daeefmajmua','musnadibnumar','musnadibnmubarak','musnadabdurrahman','musnadumarabdulaziz','musnadshihab','sahihadabmufrad','sunanshafii','virtuesgooddeeds']);const HI_NEW_UNTIL=new Date(2027,0,19).getTime();
 const nwOn=k=>!!(window.NEWS_NEW&&window.NEWS_NEW.has(k))||(ui==='hi'&&HI_NEW.has(k)&&Date.now()<HI_NEW_UNTIL);
 const nwTxt=()=>ui==='ur'?'نئی':ui==='ar'?'جديد':ui==='hi'?'नया':ui==='gu'?'નવું':ui==='bn'?'নতুন':'New';
-const DIR=l=>(l==='ur'||l==='ar'||l==='ps')?'rtl':'ltr';
+const DIR=l=>(l==='ur'||l==='ar'||l==='ps'||l==='ckb')?'rtl':'ltr';
 const scopeOf=()=>book==='tuhfa'?'tuhfa':'jami';
 const label=n=>n<0?T('sample'):n;
 const hrefOf=r=>isExt(r.book||'jami')?'#/x/'+encodeURIComponent(r.book)+'/'+r.num:'#/h/'+r.num;
@@ -2126,15 +2135,17 @@ function hadithCard(d,scope){
     if(d.dr){const dr=drBlock(d);dr.open=true;c.append(dr);}}
   else if(SP)c.append(subNode(d,SP));
   const tr=book==='jamik'?null:trOf(d);
-  if(scope==='jami'&&book!=='jamik'&&window.needLangLayer&&(!tr||['en','bn','hi','gu'].includes(tr.lang))){
-    /* four translation tabs (English, Bengali, Hindi, Gujarati) on every Talkhis hadith; the reader's own language opens first, the others load when tapped */
-    const JT=['en','bn','hi','gu'],row=el('div',{class:'trrow'}),box=el('div',{class:'tr'}),nm=el('span',{class:'trbtn on static',style:'display:none'});let cur=tr?tr.lang:'en';
+  if((scope==='jami'||scope==='jamik')&&window.needLangLayer&&(!tr||['en'].concat(TKL).includes(tr.lang))){
+    /* translation tabs on every Talkhis / Al-Jami al-Kamil hadith (owner 27-12-2026): English, Bengali, Hindi, Gujarati as buttons, the other layer languages in the scrollable «languages» list; the reader's own language opens first, the others load when tapped */
+    const JT=['en','bn','hi','gu'],MORE=TKL.filter(l=>!JT.includes(l)),row=el('div',{class:'trrow'}),box=el('div',{class:'tr'}),nm=el('span',{class:'trbtn on static',style:'display:none'}),full=book==='jamik';let cur=tr?tr.lang:(full?'':(TKL.includes(ui)?ui:(tkPref()||'en')));
+    const panel=el('div',{class:'lpanel tkmore',hidden:''}),more=el('button',{class:'trbtn tkmorebtn',type:'button','aria-expanded':'false',on:{click:()=>{panel.hidden=!panel.hidden;more.setAttribute('aria-expanded',String(!panel.hidden));}}});
+    const mark=l=>{[...row.querySelectorAll('.trbtn[data-l]'),...panel.querySelectorAll('button')].forEach(b=>b.classList.toggle('on',b.dataset.l===l));const im=MORE.includes(l);more.classList.toggle('on',im);more.textContent=(im?T('langs')[l]:(T('langs').more||MTRX[ui]||MTRX.en))+' ▾';};
     const fill=async l=>{let cc=(d.content||{}).translation||{};if(!cc[l]){try{await window.needLangLayer(l);const n=await api('hadith/'+d.num+'?book=jami');cc=((n||{}).content||{}).translation||{};}catch(e){return;}}
-      if(!cc[l])return;cur=l;box.replaceChildren(...cc[l].map(t=>el('p',{class:l,lang:l,dir:DIR(l)},...rich(t,l))));
-      [...row.querySelectorAll('.trbtn')].forEach(b=>b.classList.toggle('on',b.dataset.l===l));const tn={en:'Maulana Sudman Zarif Talha',bn:'মাওলানা সুদমান জারিফ তালহা'}[l];nm.textContent=tn||'';nm.style.display=tn?'':'none';};
-    row.append(el('span',{class:'trlab'},T('pTr')+' :'),...JT.map(l=>el('button',{class:'trbtn'+(l===cur?' on':''),type:'button','data-l':l,on:{click:()=>fill(l)}},T('langs')[l])));
-    row.append(nm);c.append(row,box);
-    if(tr){box.replaceChildren(...tr.paras.map(t=>el('p',{class:tr.lang,lang:tr.lang,dir:DIR(tr.lang)},...rich(t,tr.lang))));const tn0={en:'Maulana Sudman Zarif Talha',bn:'মাওলানা সুদমান জারিফ তালহা'}[tr.lang];if(tn0){nm.textContent=tn0;nm.style.display='';}}else fill('en');
+      if(!cc[l]){if(l===cur||!cur)return;}if(!cc[l])return;cur=l;box.replaceChildren(...cc[l].map(t=>el('p',{class:l,lang:l,dir:DIR(l)},...rich(t,l))));mark(l);panel.hidden=true;more.setAttribute('aria-expanded','false');const tn={en:'Maulana Sudman Zarif Talha',bn:'মাওলানা সুদমান জারিফ তালহা'}[l];nm.textContent=tn||'';nm.style.display=tn?'':'none';};
+    row.append(el('span',{class:'trlab'},T('pTr')+' :'),...JT.map(l=>el('button',{class:'trbtn',type:'button','data-l':l,on:{click:()=>fill(l)}},T('langs')[l])),more);
+    MORE.slice().sort((x,y)=>(y===ui)-(x===ui)||(tkGeo().includes(y)?1:0)-(tkGeo().includes(x)?1:0)).forEach(l=>panel.append(el('button',{class:'trbtn',type:'button','data-l':l,lang:l,dir:DIR(l),on:{click:()=>fill(l)}},T('langs')[l])));
+    row.append(nm);mark(cur);c.append(row,panel,box);
+    if(tr){box.replaceChildren(...tr.paras.map(t=>el('p',{class:tr.lang,lang:tr.lang,dir:DIR(tr.lang)},...rich(t,tr.lang))));const tn0={en:'Maulana Sudman Zarif Talha',bn:'মাওলানা সুদমান জারিফ তালহা'}[tr.lang];if(tn0){nm.textContent=tn0;nm.style.display='';}}else if(cur)fill(cur).then(()=>{if(!box.firstChild&&cur===ui&&ui!=='en')fill('en');});
   } else
   if(tr){const TN={en:'Maulana Sudman Zarif Talha',bn:'মাওলানা সুদমান জারিফ তালহা'}[tr.lang];if(TN)c.append(el('div',{class:'trrow',lang:tr.lang,dir:DIR(tr.lang)},el('span',{class:'trlab'},T('pTr')+' :'),el('span',{class:'trbtn on static'},TN)));const box=el('div',{class:'tr'});tr.paras.forEach(t=>box.append(el('p',{class:tr.lang,lang:tr.lang,dir:DIR(tr.lang)},...rich(t,tr.lang))));c.append(box);}
   c.append(actions(d,scope,true));return c;
@@ -2966,7 +2977,7 @@ async function showHadith(num){
     const langs=el('div',{class:'langs'}),tabs=el('div',{class:'tabs',role:'tablist'}),panel=el('div',{class:'panel'});
     const draw=()=>{
       const avail=kinds.filter(k=>d.content[k][lang]);if(!avail.includes(kind))kind=avail[0];
-      langs.replaceChildren(...['ur','ar','en','bn','hi','gu','fr','ne'].concat(NLC).filter(l=>kinds.some(k=>d.content[k][l])||(scope==='jami'&&book!=='jamik'&&['bn','hi','gu'].includes(l)&&window.needLangLayer)).map(l=>el('button',{class:'btn',type:'button','aria-pressed':String(l===lang),on:{click:async()=>{if(!kinds.some(k=>d.content[k][l])){try{await window.needLangLayer(l);await needHadith(d.num);}catch(e){return;}if(!kinds.some(k=>d.content[k][l]))return;}lang=l;draw();}}},T('langs')[l])));
+      langs.replaceChildren(...['ur','ar','en','bn','hi','gu','fr','ne'].concat(NLC,TKL.filter(l=>!['bn','hi','gu','fr','ne'].includes(l)&&!NLC.includes(l))).filter(l=>kinds.some(k=>d.content[k][l])||((scope==='jami'||scope==='jamik')&&TKL.includes(l)&&window.needLangLayer)).map(l=>el('button',{class:'btn',type:'button','aria-pressed':String(l===lang),on:{click:async()=>{if(!kinds.some(k=>d.content[k][l])){try{await window.needLangLayer(l);await needHadith(d.num);}catch(e){return;}if(!kinds.some(k=>d.content[k][l]))return;}lang=l;draw();}}},T('langs')[l])));
       tabs.replaceChildren(...avail.map(k=>el('button',{role:'tab',type:'button','aria-selected':String(k===kind),on:{click:()=>{kind=k;draw();}}},T('kind')[k])));
       panel.replaceChildren(...d.content[kind][lang].map(t=>el('p',{class:lang+(/^قول[ه:]/.test(t)?' q':''),lang:lang,dir:DIR(lang)},...rich(t,lang))));
       if(ui!=='en'&&kind==='translation'&&lang==='en'&&d.takhrij_en)panel.append(el('p',{class:'en',lang:'en',style:'color:var(--muted);font-size:.9rem'},d.takhrij_en));
@@ -3766,6 +3777,17 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     const f = box.querySelector('input,select,button'); if (f) f.focus();
     return close;
   };
+
+  /* owner 27-12-2026: once per country, a window says that the translation exists in the language(s) of the visitor's country; the chosen language opens first in the translation tabs */
+  (async () => { try {
+    let g = {}; try { g = JSON.parse(localStorage.tkgeo || '{}'); } catch (e) {}
+    if (!g.c) { const r = await fetch('/api/country', {cache: 'no-store'}); const j = r.ok ? await r.json() : {}; g = {c: j.c || '', l: (TKGEO[j.c] || []).filter(l => TKL.includes(l)), shown: 0}; localStorage.tkgeo = JSON.stringify(g); }
+    const cand = (g.l || []).filter(l => l !== ui && l !== 'ur' && l !== 'ar' && l !== 'en');
+    if (g.shown || !cand.length) return;
+    await new Promise(ok => setTimeout(ok, 9000)); if (document.querySelector('.sheetbg')) return;
+    g.shown = 1; localStorage.tkgeo = JSON.stringify(g);
+    window.sheet(MTRX[ui] || MTRX.en, el('p', {dir: ui === 'ur' || ui === 'ar' ? 'rtl' : 'ltr'}, TKGEON[ui] || TKGEON.en), cand.map(l => [T('langs')[l] || l, () => { try { localStorage.tkpref = l; } catch (e) {} }]).concat([[T('close'), null]]));
+  } catch (e) {} })();
 
   /* ---------- windows (sheets): the page behind neither scrolls nor changes; the phone's Back button closes the window first ---------- */
   (() => {
