@@ -444,6 +444,7 @@ html[lang="ur"] :is(#t1,.grp,.gt,.srow2 .ct,.intro>summary,h1,h2,h3,.tcard .th){
 #refbox,.refbox{margin:.5rem 0;padding:.6rem 1rem;border-inline-start:3px solid var(--accent);background:var(--wash);border-radius:8px}
 .langs{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.2rem 0 .2rem}
 .langs .btn[aria-pressed=true]{background:var(--accent);color:var(--onacc,#fff);border-color:var(--accent)}
+.langs .lpanel{flex-basis:100%;margin-top:0}.langs .lpanel .btn.on{background:var(--accent);color:var(--onacc,#fff);border-color:var(--accent)}
 .tabs{display:flex;gap:1.2rem;border-bottom:1px solid var(--line);overflow-x:auto}
 .tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:.4rem 0;cursor:pointer;color:var(--muted);white-space:nowrap}
 .tabs button[aria-selected=true]{border-color:var(--accent);color:var(--ink);font-weight:600}
@@ -3012,10 +3013,16 @@ async function showHadith(num){
   if(kinds.length){
     const pref=(TL()?[TL()]:[]).concat((ui==='bn'||ui==='hi'||ui==='gu'||ui==='fr'||ui==='ne')?[ui,'en','ar','ur']:ui==='ar'?['ar','ur','en']:LTR()?['en','ar','ur']:['ur','en','ar']);
     let lang=pref.find(l=>kinds.some(k=>d.content[k][l])),kind=null;
-    const langs=el('div',{class:'langs'}),tabs=el('div',{class:'tabs',role:'tablist'}),panel=el('div',{class:'panel'});
+    const langs=el('div',{class:'langs'}),tabs=el('div',{class:'tabs',role:'tablist'}),panel=el('div',{class:'panel'});let mpanel=false;
     const draw=()=>{
       const avail=kinds.filter(k=>d.content[k][lang]);if(!avail.includes(kind))kind=avail[0];
-      langs.replaceChildren(...['ur','ar','en','bn','hi','gu','fr','ne'].concat(NLC,TKL.filter(l=>!['bn','hi','gu','fr','ne'].includes(l)&&!NLC.includes(l))).filter(l=>kinds.some(k=>d.content[k][l])||((scope==='jami'||scope==='jamik')&&TKL.includes(l)&&window.needLangLayer)).map(l=>el('button',{class:'btn',type:'button','aria-pressed':String(l===lang),on:{click:async()=>{if(!kinds.some(k=>d.content[k][l])){try{await window.needLangLayer(l);await needHadith(d.num);}catch(e){return;}if(!kinds.some(k=>d.content[k][l]))return;}lang=l;draw();}}},T('langs')[l])));
+      {const LL=['ur','ar','en','bn','hi','gu','fr','ne'].concat(NLC,TKL.filter(l=>!['bn','hi','gu','fr','ne'].includes(l)&&!NLC.includes(l))).filter(l=>kinds.some(k=>d.content[k][l])||((scope==='jami'||scope==='jamik')&&TKL.includes(l)&&window.needLangLayer));
+      /* two buttons only (owner 27-12-2026): the reader's own language, and «More languages» opening a scrollable list of the rest */
+      const own=LL.includes(ui)?ui:(LL.includes('en')?'en':LL[0]),rest=LL.filter(l=>l!==own),pick=async l=>{if(!kinds.some(k=>d.content[k][l])){try{await window.needLangLayer(l);await needHadith(d.num);}catch(e){return;}if(!kinds.some(k=>d.content[k][l]))return;}lang=l;mpanel=false;draw();};
+      const im=rest.includes(lang),more=el('button',{class:'btn tkmorebtn','aria-pressed':String(im),'aria-expanded':String(mpanel),type:'button',on:{click:()=>{mpanel=!mpanel;draw();}}},(im?T('langs')[lang]:(T('langs').more||MTRX[ui]||MTRX.en))+' ▾');
+      const kids=[el('button',{class:'btn',type:'button','aria-pressed':String(lang===own),on:{click:()=>pick(own)}},T('langs')[own])];
+      if(rest.length){kids.push(more);if(mpanel)kids.push(el('div',{class:'lpanel tkmore'},...rest.map(l=>el('button',{class:'btn'+(l===lang?' on':''),type:'button',lang:l,dir:DIR(l),'aria-pressed':String(l===lang),on:{click:()=>pick(l)}},T('langs')[l]))));}
+      langs.replaceChildren(...kids);}
       tabs.replaceChildren(...avail.map(k=>el('button',{role:'tab',type:'button','aria-selected':String(k===kind),on:{click:()=>{kind=k;draw();}}},T('kind')[k])));
       panel.replaceChildren(...d.content[kind][lang].map(t=>el('p',{class:lang+(/^قول[ه:]/.test(t)?' q':''),lang:lang,dir:DIR(lang)},...rich(t,lang))));
       if(ui!=='en'&&kind==='translation'&&lang==='en'&&d.takhrij_en)panel.append(el('p',{class:'en',lang:'en',style:'color:var(--muted);font-size:.9rem'},d.takhrij_en));
