@@ -1,0 +1,23 @@
+// owner 26-12-2026: Al-Haq as-Sarih (Urdu sharh of Mishkat, Maktaba Muhammadiyya Peshawar) = 4th edition «h» of Mishkat: publisher tab, translator tab, takhrij, lazy sharh, front sections
+const {chromium}=require('playwright');const fs=require('fs'),vm=require('vm');let bad=0;const ck=(c,m)=>{if(!c){bad=1;console.log('FAIL',m)}};
+let reg=[];vm.runInNewContext(fs.readFileSync(__dirname+'/../coll/index.js','utf8'),{COLLS:a=>{reg=a}});
+const m=reg.find(b=>b.key==='mishkat');
+ck(m.eds.map(e=>e.id).join('')==='gsbh','four editions');
+ck(m.files.hs&&m.files.hs.length>30,'lazy sharh layer registered');
+ck(m.sections.filter(s=>s[2]>s[3]).length===10&&m.sections[0][0]===33,'front sections first');
+ck(!m.langs.includes('hs'),'hs is not a reading language');
+(async()=>{const b=await chromium.launch(),p=await(await b.newContext({viewport:{width:412,height:900}})).newPage();
+await p.addInitScript(()=>{localStorage.ui='ur';localStorage.lang='ur';localStorage.newsDay=String(new Date().toDateString());localStorage.removeItem('mkpub_mishkat');localStorage.removeItem('trtab_mishkat')});
+await p.goto('http://localhost:8765/index.html#/s/mishkat/n/105');await p.waitForTimeout(4500);await p.reload();await p.waitForTimeout(4500);
+const names=await p.$$eval('.trbtn',e=>e.map(x=>x.textContent));
+ck(names.some(x=>/سلمان حضرت محمد/.test(x)),'translator tab h: '+names.join('|'));
+ck(names.some(x=>/محمدیہ، پشاور/.test(x)),'publisher tab h');
+await p.evaluate(()=>{document.querySelector('.trbtn.h').click()});await p.waitForTimeout(400);
+ck((await p.$$eval('.trpanel.h .tkrow',e=>e.length))>=1,'takhrij of h shown');
+ck(/اللہ بہتر جانتا/.test(await p.$eval('.trpanel.h',e=>e.innerText)),'h translation text');
+await p.evaluate(()=>{document.querySelector('.trpanel.h .ftab').click()});await p.waitForTimeout(2500);
+const sh=await p.$eval('.trpanel.h .fpanel',e=>e.innerText);
+ck(sh.length>500&&/شارح/.test(sh)&&/ذَرَارِيَّ/.test(sh),'sharh loaded lazily: '+sh.length);
+await p.goto('http://localhost:8765/index.html#/s/mishkat/33');await p.waitForTimeout(3000);
+ck(/تقریظ/.test(await p.$eval('#list',e=>e.innerText)),'front matter section opens');
+await b.close();if(bad)process.exit(1);console.log('ok')})();

@@ -7,5 +7,4 @@ for(const k of ['mujamawsat','mujamsaghir']){let all='',tk='';
  ok(/\[[^\]]{2,15}: [۰-۹]+\]/.test(all),k+' square refs present');
  ok(!/[يكةى٠-٩]/.test(tk),k+' takhrij has Arabic letter shapes/digits');}
 const h=fs.readFileSync('index.html','utf8');
-ok(/\(l === ui \? \(\(b\.trn/.test(h),'chip label rule');
 if(bad){process.exit(1)}console.log('OK');

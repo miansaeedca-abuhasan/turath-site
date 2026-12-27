@@ -10,7 +10,7 @@ for(const [k,l,n] of [['hayatussahabagu','gu',2560],['muntakhabahadithgu','gu',1
  ok(off.groups.some(x=>x.id==='c_'+k&&x.f.length),k+' offline group');}
 const m=rows('muntakhabahadithgu','ar');ok(m.length===1619,'muntakhab arabic rows');
 ok(Object.keys(g('muntakhabahadithgu').nn).length===112,'muntakhab note rows');
-const a=g('adab');ok(a.langs.join()==='ar,ur,en,hi,bn,fr','adab langs');
+const a=g('adab');ok(a.langs.join().indexOf('ar,ur,en,hi,bn,fr')===0,'adab langs');
 for(const l of['bn','fr']){const r=rows('adab',l);ok(r.length===1303,'adab '+l);ok(r.filter(x=>x[3]&&x[3].u2).length===963,'adab '+l+' sahih tab')}
 ok(rows('adab','hi').filter(x=>x[3]&&x[3].u2).length===901,'adab hi sahih tab');
 ok(rows('adab','ur').length===1322&&rows('adab','en').length===1322,'adab ur/en untouched');

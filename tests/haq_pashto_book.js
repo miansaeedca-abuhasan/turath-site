@@ -1,0 +1,22 @@
+// owner 26-12-2026: Al-Haq as-Sarih Pashto = separate book «haqsarihps» (own order, front matter first, takhrij + sharh); names/news announced
+const {chromium}=require('playwright');const fs=require('fs'),vm=require('vm');let bad=0;const ck=(c,m)=>{if(!c){bad=1;console.log('FAIL',m)}};
+let reg=[];vm.runInNewContext(fs.readFileSync(__dirname+'/../coll/index.js','utf8'),{COLLS:a=>{reg=a}});
+const b=reg.find(x=>x.key==='haqsarihps');
+ck(b&&b.count===3261&&b.langs.join()==='ar,ps'&&b.deflang==='ps','registered');
+ck(b.sections.slice(0,10).every(s=>s[2]>s[3])&&b.sections[10][2]===1,'10 front sections first (empty ranges), hadith after');
+ck(b.eds===undefined&&b.pub.ur.includes('پشاور'),'publisher Peshawar');
+const news=JSON.parse(fs.readFileSync(__dirname+'/../news.json','utf8'));
+ck(news.some(c=>c.id==='20261226a'&&/اردو ترجمہ/.test(c.t.ur))&&news.some(c=>c.id==='20261226b'&&/پشتو ترجمہ/.test(c.t.ur)&&c.keys.includes('haqsarihps')),'both announced in news.json');
+const html=fs.readFileSync(__dirname+'/../index.html','utf8');ck(html.includes('"id":"20261226a"')&&html.includes('"id":"20261226b"'),'inline news copy');
+(async()=>{const br=await chromium.launch(),p=await(await br.newContext({viewport:{width:412,height:900}})).newPage();
+await p.addInitScript(()=>{localStorage.ui='ur';localStorage.lang='ur';localStorage.newsDay=String(new Date().toDateString())});
+await p.goto('http://localhost:8765/index.html#/s/haqsarihps/n/5');await p.waitForTimeout(4500);await p.reload();await p.waitForTimeout(4500);
+const tr=await p.$$eval('#list .tr',e=>e.map(x=>x.innerText).join('|'));
+ck(/اوفرمائیل/.test(tr),'Pashto translation shown by default');
+ck(!/«د سیدنا/.test(tr),'no wrong Arabic-run quotes inside Pashto text');
+ck(await p.$$eval('#list [lang=ps]',e=>e.length&&getComputedStyle(e[0]).direction==='rtl'),'ps is rtl');
+await p.evaluate(()=>document.querySelector('#list .ftab').click());await p.waitForTimeout(500);
+ck((await p.$eval('#list .fpanel',e=>e.innerText)).length>200,'sharh opens');
+await p.goto('http://localhost:8765/index.html#/s/haqsarihps/1');await p.waitForTimeout(3000);
+ck(/تقريظ/.test(await p.$eval('#list',e=>e.innerText)),'front matter section 1 opens');
+await br.close();if(bad)process.exit(1);console.log('ok')})();

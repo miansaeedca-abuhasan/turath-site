@@ -1,0 +1,12 @@
+Al-Haq as-Sarih Urdu: 3251 of 3261 hadith placed on site rows (1 new Urdu rows, 3190 added to existing rows); sharh for 3180; front sections 10
+NOT placed (no site Arabic row found, or empty translation in the source file): 10
+vol 3 no ۱۵۷ mishkat ۷۲۱
+vol 3 no ۱۵۸ mishkat ۷۲۲
+vol 4 no ۱۸۷ mishkat ۹۷۶
+vol 6 no ۲۶۷ mishkat ۱۶۴۰
+vol 6 no ۳۲۸ mishkat ۱۷۰۱
+vol 7 no ۳۲۲ mishkat ۲۱۰۲
+vol 7 no ۳۲۳ mishkat ۲۱۰۳
+vol 9 no ۱۳۱ mishkat ۲۶۷۴
+vol 9 no ۱۷۲ mishkat ۲۷۱۵
+vol 10 no ۵۲ mishkat ۲۸۸۸
