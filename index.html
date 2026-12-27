@@ -293,7 +293,8 @@ html[data-theme=dark] .pgno{--pgc:#4fc3d6;--pgb:rgba(79,195,214,.12);--pgt:#0624
 .qtr .ayn,.qayah .ayn{min-width:1.15em;height:1.15em;font-size:.48em;border-width:1px;margin:0 .25em;padding:0 .08em}
 .arq{font-family:var(--arabic);direction:rtl;font-size:1.12em}
 :root{--sbarq:#1e88d6}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sbarq:#6ec1ff}}:root[data-theme="dark"]{--sbarq:#6ec1ff}
-.sbio-body .arq{color:var(--sbarq)}   /* owner 09-12-2026: Arabic sayings/poems/advice inside « » in Salaf biographies – own colour, brackets included */
+.sbio-body .arq{color:var(--sbarq)}
+body[data-bk="mishkat"] .mkp .tr .arq,body[data-bk="mishkat"] .mkp .fold .arq,body[data-bk="haqsarihps"] .arq{color:#1b8a8f}   /* owner 26-12-2026: Arabic text inside the Urdu/Pashto translation and sharh has its own colour */   /* owner 09-12-2026: Arabic sayings/poems/advice inside « » in Salaf biographies – own colour, brackets included */
 #t1 .qayah,#t1 .arq{color:inherit;font-family:var(--arabic)}.ct .qayah,.grp .qayah{font-family:var(--arabic);font-size:1.1em;font-weight:400}
 .qtr.tfhead{font-weight:800;color:var(--accent);margin:1.2em 0 .4em;padding-bottom:.25rem;border-bottom:3px double color-mix(in srgb,var(--gold,#c9a227) 70%,transparent);width:fit-content;padding-inline-end:1.6em}
 .qtr.tfhead::before{content:'\2726 ';color:var(--gold,#c9a227)}
@@ -6165,8 +6166,8 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
         wrap._show = show;
         SP.forEach(p => { const L = p.l, pn = el('section', {class: 'trpanel mkp ' + p.id, lang: L, dir: DIR(L), hidden: ''});
           if (p.pb) pn.append(el('p', {class: 'cs pubnote', lang: ui, dir: DIR(ui)}, (({ur: 'ناشر', ar: 'الناشر', en: 'Publisher'})[ui] || 'Publisher') + ': ' + p.pb));
-          const kls = p.k ? p.k.split('\n').map(t => t.replace(/^\s*\(\d+\)\s*/, '').replace(/^([^،:()]{2,25})،\s*(?=رواه|رواہ)/, '$1: ').replace(/\((\d+)\s*:\s*(\d+)\)/g, '($1، $2)')).filter(t => t.trim()) : [];   // owner 16-12-2026: «متفق علیہ: رواہ البخاری (8) ومسلم (21/16)»
-          if (kls.length) pn.append(tkRow(kls.map(t => paraEl(tkM(t), p.kl)), p.kl, b));
+          const kAr = !!p.k && p.k.charAt(0) === '\u2060', kcl = kAr ? 'ar' : p.kl, kls = p.k ? p.k.replace(/^\u2060/, '').split('\n').map(t => t.replace(/^\s*\(\d+\)\s*/, '').replace(/^([^،:()]{2,25})،\s*(?=رواه|رواہ)/, '$1: ').replace(/\((\d+)\s*:\s*(\d+)\)/g, '($1، $2)')).filter(t => t.trim()) : [];   // owner 16-12-2026: «متفق علیہ: رواہ البخاری (8) ومسلم (21/16)»
+          if (kls.length) pn.append(tkRow(kls.map(t => paraEl(tkM(t), kcl)), kcl, b));
           if (p.g) pn.append(el('p', {class: 'cs mkgrade', lang: 'en', dir: 'ltr'}, p.g));
           pn.append(el('div', {class: 'tr'}, ...p.text.split('\n').filter(t => t.trim()).map(t => paraEl(t, L))));
           if (p.w) pn.append(...foldTabs(b, n, [{k: 'e', label: T('pExpl'), by: p.nm ? (({ur: 'مترجم', ar: 'المترجم', en: 'Translator'})[ui] || 'Translator') + ': ' + p.nm : '', nodes: p.w.replace(/^(وضاحت|توضیح)\s*[:：]?\s*/, '').split('\n').filter(t => t.trim()).map(t => paraEl(t, L)), lang: L}]));
