@@ -24,7 +24,11 @@
     bs: {hd: "Engleski audio", ch: "Slušaj cijelo poglavlje (engleski)", stop: "Zaustavi", nx: "Sljedeći", pv: "Prethodni", title: "Naslov poglavlja", had: "Hadis", min: "min"},
     ta: {hd: "ஆங்கில ஒலி", ch: "முழு அத்தியாயத்தையும் கேளுங்கள் (ஆங்கிலம்)", stop: "நிறுத்து", nx: "அடுத்து", pv: "முந்தைய", title: "அத்தியாயத் தலைப்பு", had: "ஹதீஸ்", min: "நிமி"},
     rur: {hd: "Angrezi audio", ch: "Poora baab suniye (Angrezi)", stop: "Band karen", nx: "Agli", pv: "Pichli", title: "Baab ka unwan", had: "Hadees", min: "min"},
-    ne: {hd: "अंग्रेजी अडियो", ch: "पूरा बाब सुन्नुहोस् (अंग्रेजी)", stop: "रोक्नुहोस्", nx: "अर्को", pv: "अघिल्लो", title: "बाबको शीर्षक", had: "हदीस", min: "मिनेट"}
+    ne: {hd: "अंग्रेजी अडियो", ch: "पूरा बाब सुन्नुहोस् (अंग्रेजी)", stop: "रोक्नुहोस्", nx: "अर्को", pv: "अघिल्लो", title: "बाबको शीर्षक", had: "हदीस", min: "मिनेट"},
+    sw: {hd: "Sauti ya Kiingereza", ch: "Sikiliza sura nzima (Kiingereza)", stop: "Simamisha", nx: "Inayofuata", pv: "Iliyotangulia", title: "Kichwa cha sura", had: "Hadithi", min: "dk"},
+    ms: {hd: "Audio Inggeris", ch: "Dengar seluruh bab (Inggeris)", stop: "Henti", nx: "Seterusnya", pv: "Sebelumnya", title: "Tajuk bab", had: "Hadis", min: "min"},
+    uz: {hd: "Inglizcha audio", ch: "Butun bobni tinglash (inglizcha)", stop: "Toʻxtatish", nx: "Keyingi", pv: "Oldingi", title: "Bob sarlavhasi", had: "Hadis", min: "daq"},
+    ps: {hd: "انګلیسي آډیو", ch: "ټول باب واورئ (انګلیسي)", stop: "ودرول", nx: "راتلونکی", pv: "تېر", title: "د باب سرلیک", had: "حدیث", min: "دقیقه"}
   };
   /* chapter (bab) title audio of the English Talkhis: direct archive.org links, counts checked against the site's chapters (owner file 24-11-2026); kitabs 47 48 49 60 66 67 are held back until the owner decides */
   var BAB_BASE = 'https://archive.org/download/book1-67_chapter1-end/', BAB = {"1":13,"2":359,"3":77,"4":52,"5":19,"6":19,"7":45,"8":9,"9":421,"10":48,"11":22,"12":46,"13":216,"14":131,"15":145,"16":248,"17":186,"18":14,"19":10,"20":21,"21":27,"22":17,"23":23,"24":139,"25":29,"26":4,"27":15,"28":4,"29":11,"30":8,"31":44,"32":49,"33":41,"34":6,"35":49,"36":30,"37":13,"38":17,"39":3,"40":50,"41":20,"42":46,"43":149,"44":22,"45":41,"46":32,"50":19,"51":5,"52":52,"53":30,"54":199,"55":23,"56":15,"57":46,"58":15,"59":46,"61":467,"62":55,"63":91,"64":16,"65":113};

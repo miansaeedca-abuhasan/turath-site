@@ -1,0 +1,314 @@
+Dalam buku ini: nombor hadis atau nama bab
+Hadis ini ada dalam buku lain — ketik untuk membuka
+Semua perkataan
+Frasa tepat
+Serupa
+Keputusan
+Mod bacaan (seperti mushaf)
+Mod kad
+Tunjukkan sanad
+Tunjukkan terjemahan
+Turath Khair Al-Quroon
+Sahabat
+Arab sahaja
+Talkhis Al-Jami al-Kamil dan buku-buku yang diambil daripadanya (Bengali, Tuhfah, Kelebihan Sahabat, Sirah Sahih) dikira sekali sahaja. Hanya buku hadis dan riwayat dikira — bukan buku perawi, tafsir, fiqh, syarah atau ilmu hadis. Satu hadis boleh terdapat dalam beberapa buku, maka setiap buku dikira sendiri.
+Taip perkataan, cth. rahmat & azab & kebaikan — atau nombor hadis
+Tiada keputusan. Cuba perkataan yang lebih sedikit atau berbeza.
+Hadis tidak dijumpai.
+Sembunyikan sanad
+Tunjukkan sanad
+Lagi ↓
+Buka hadis penuh
+Buku ini belum ditambah ke dalam aplikasi.
+Lihat dalam Sharh Tuhfat al-Muttaqin
+Lihat dalam Talkhis Al-Jami al-Kamil
+Hadis seterusnya ›
+‹ Hadis sebelumnya
+Hadis yang merujuk sumber ini:
+Contoh
+Penanda buku
+Belum ada penanda buku. Ketik ikon penanda di bawah hadis.
+Disalin
+Tidak dapat disalin
+Ditandakan
+Penanda dibuang
+Disalin, sedia dikongsi
+Baca
+Salin
+Kongsi
+Poster
+Penanda
+Buku terbitan yang diterjemahkan
+Cari hadis
+Cari
+Buku dan terjemahan
+Buku
+Mod bacaan
+Dengar
+Sharh Tuhfat al-Muttaqin
+Nama atau nombor buku, atau nombor hadis
+Sambung membaca hadis
+Nombor hadis
+Buka
+Tutup
+Mod bacaan dihidupkan
+Mod kad dihidupkan
+Pilih buku atau terjemahan
+Baca dalam mod bacaan
+Buku terjemahan
+Buku terjemahan Al-Jami al-Kamil
+Buku
+Topik
+1,328 buku lagi
+Pengarang
+Tapis senarai buku mengikut nombor atau nama
+Buku hadis
+Sambung buku ini
+Buku hadis Arab (teks Arab sahaja)
+dibuka pada pautannya sendiri ↗
+Dengar
+Dengar seluruh bab
+Dengar bahagian ini
+Tetapan pendengaran
+Kelajuan
+Automatik (paling semula jadi)
+semula jadi
+Baca sanad juga
+Baca teks Arab juga
+Baca terjemahan juga
+Untuk suara lebih semula jadi di Android: Tetapan → Teks ke pertuturan → Perkhidmatan Pertuturan Google → Pasang data suara, kemudian muat turun suara Urdu dan Arab. Suara Google dalam Chrome paling baik.
+Pelayar ini tidak boleh bertutur. Buka aplikasi dalam Chrome.
+Uji
+Tutup
+Selesai
+Sedang dimainkan
+Suara khas Urdu (dalam talian)
+Suara khas tidak tersedia; suara telefon digunakan.
+Al-Quran Al-Karim
+Utama
+Hadis
+Surah
+Juz
+Rukuk
+Cari ayat
+Cari
+Penanda buku
+Audio
+Terjemahan
+Tetapan
+Sambung membaca Al-Quran
+Tapis senarai surah mengikut nombor atau nama
+Makkiyah
+Madaniyah
+Pilih terjemahan
+Set semula
+belum tersedia (tiada salinan sumber terbuka dijumpai)
+Mushaf (teks berterusan)
+Mod terjemahan
+Tatal automatik
+Kelajuan tatal
+Saiz teks Arab
+Saiz terjemahan
+Fon Al-Quran
+Qari
+Selepas setiap ayat, baca juga terjemahan Urdu (buku audio)
+Bacaan dengan terjemahan (selepas setiap ayat)
+Imam Masjidil Haram
+Imam Masjid Nabawi
+Qari lain
+seluruh surah (tanpa sorotan ayat)
+Buka
+Nombor ayat
+Memuatkan…
+Tiada apa dijumpai.
+Belum ada ayat yang ditandakan. Ketik ikon penanda di sebelah ayat.
+Ayat ketika ini
+Hadis ketika ini
+Buka
+Taip perkataan sesuatu ayat, cth. نحن نقص
+dalam terjemahan terpilih dan teks Arab
+Bacaan memerlukan internet.
+Audio ini tidak dapat dimainkan. Semak internet atau cuba qari lain.
+Dengar bacaan
+Talkhis Al-Jami al-Kamil
+Sharh Tuhfat al-Muttaqin
+Bab ini
+Hadis tersimpan
+Ayat tersimpan
+Cari hadis
+Mula
+Tafsir
+Tafsir-tafsir
+Tiada tafsir
+Tafsir ini tiada ulasan berasingan untuk ayat ini.
+Belum dijumpai dalam sumber terbuka:
+Surah
+Juz
+Bab
+Ayat sahaja
+Ayat dengan terjemahan
+Salin semua
+Dalam surah ini: nombor ayat atau perkataan
+Cari dalam surah ini
+Buka ayat
+Ayat, terjemahan dan tafsir
+Salin / kongsi ayat
+Pilih surah dan ayat (cth. al-Baqarah 25 hingga 35), kemudian Arab sahaja atau dengan terjemahan.
+Cara memaparkan Al-Quran
+Mushaf Madinah (halaman)
+Tulisan
+Uthmani — Mushaf Madinah
+Indo-Pak
+Warna tajwid (tulisan Uthmani)
+Panduan warna tajwid
+Hafazan — ulang bacaan
+Pilih surah dan ayat, ketik berapa kali setiap ayat diulang, kemudian tekan Mula.
+Tetapan lain (ulang keseluruhan, jeda, qari)
+Dari ayat
+Hingga ayat
+Setiap ayat, kali
+Untuk satu ayat, letakkan nombor sama pada Dari dan Hingga
+Keseluruhan bahagian, kali
+Selepas ayat terpilih, mula semula dari yang pertama
+Jeda selepas setiap kali (saat)
+Pautan Claude ini mungkin tidak memainkan bunyi dari laman lain. Bacaan dimainkan di laman web anda sendiri dan dalam aplikasi.
+Untuk ulangan hafazan pilih qari dengan audio ayat demi ayat.
+Ulangan selesai
+Mushaf
+Buku hadis lain
+Dalam buku ini: nombor hadis atau perkataan (hadis dengan semua perkataan)
+Arab sahaja
+Darjat
+Buka dalam buku
+Nombor ini tidak dijumpai dalam buku ini.
+Terjemahan ini tidak tersedia untuk buku ini.
+Sumber: hadith-api (fawazahmed0) / Open Hadith Data — sumber terbuka
+Cari — pilih buku
+Taip perkataan (hadis dengan semua perkataan)
+Cari
+Cari dalam buku yang mana?
+Semua buku
+Tiada
+Talkhis Al-Jami al-Kamil dan enam buku
+Untuk mencari dalam satu buku, buka buku itu dan guna kotak di atasnya. Memilih banyak buku atau buku besar melambatkan carian.
+bab
+Diambil daripada Talkhis al-Jami al-Kamil fi al-Hadith as-Sahih ash-Shamil, dengan terjemahan Urdu.
+Kerana saiznya, buku Arab ini disimpan pada pautan kedua aplikasi. Pada laman yang dihoskan ia dibuka di sini.
+Buka buku ↗
+Sumber: fail EPUB turath.io (al-Maktabah ash-Shamilah)
+Buku
+Carian hadis (darjat)
+Carian hadis — dengan darjat
+Taip perkataan Arab hadis, cth. لا تغضب
+Mula-mula semua buku laman ini dicari, kemudian Ensiklopedia Hadis (Dorar as-Saniyyah) dengan darjat para muhaddith. Cari dengan perkataan Arab.
+Dalam buku Turath Khair Al-Quroon
+Ensiklopedia Hadis (Dorar as-Saniyyah) — dengan darjat
+Darjat
+Perawi
+Muhaddith
+Sumber
+Halaman atau nombor
+Buka di dorar.net
+Keputusan dorar.net tidak dapat dimuatkan (internet atau laman mereka). Buka terus di bawah.
+Keputusan ini daripada perkhidmatan Ensiklopedia Hadis Dorar as-Saniyyah (dorar.net).
+Taip soalan anda, cth. lupa dalam solat
+Fatwa dan jawapan dicari di laman «Islam Soal Jawab» (islamqa.info) dan dibuka di sana.
+Cari
+Buka laman
+Cari perkataan yang sama di laman lain
+Cari di Turath
+Cari di Shamela
+Cari fatwa dan jawapan
+Islam Soal Jawab
+Islam Soal Jawab
+Syarahan
+Baca syarahan penuh
+Tunjuk kurang
+Buka dalam buku
+Syarahan bab
+Syarahan hadis ini
+Syarahan tidak dapat dimuatkan.
+Bandingkan
+Bandingkan hadis
+Bandingkan dengan sumbernya
+Tambah untuk dibandingkan
+Ditambah ke senarai perbandingan
+Dibuang daripada senarai perbandingan
+Hadis utama
+Jadikan utama
+Buang
+Kosongkan senarai
+Senarai perbandingan kosong. Ketik ⇄ pada mana-mana hadis untuk menambahnya di sini, atau «Bandingkan dengan sumbernya» pada hadis Talkhis Al-Jami al-Kamil.
+Hijau: perkataan ditambah pada hadis utama — merah bergaris: perkataan tiada di sini — pudar: sanad atau ulasan pengarang
+Tiada satu pun buku takhrij hadis ini dalam aplikasi.
+Buku ini ada pada pautan lain aplikasi
+Senarai perbandingan saya
+Buka
+Taip nama buku
+Nombor hadis
+Tambah
+Buku
+Nombor hadis
+Bandingkan
+Pilih sekurang-kurangnya dua hadis untuk dibandingkan.
+Mula-mula pilih buku daripada senarai.
+Nombor ini tiada dalam buku itu.
+Utama
+Pilih buku, taip nombor hadis dan ketik Tambah. Kumpulkan seberapa banyak; satu ialah utama dan yang lain dibandingkan dengannya.
+Buang
+Jadikan hadis utama
+Al-Quran
+Fon Urdu
+Tetapan aplikasi
+Bahasa aplikasi
+Warna aplikasi
+Siang dan malam
+Siang (cerah)
+Malam (gelap)
+Automatik (seperti telefon)
+Dasar privasi
+Percuma — fi sabilillah
+j
+min
+Talkhis Al-Jami al-Kamil
+Sharh Tuhfat al-Muttaqin
+Ayat hari ini
+Hadis hari ini
+Zikir pagi
+Zikir petang
+Nasihat hari ini
+Teks Arab dan terjemahan
+Nasihat Rasulullah ﷺ
+Nasihat para Sahabat
+Nasihat Salaf yang soleh
+Semua nasihat
+Rasulullah ﷺ
+Siyar A'lam an-Nubala (adh-Dhahabi)
+Talkhis Al-Jami al-Kamil
+Lihat dalam buku
+Buka dalam Shadharat adh-Dhahab
+Shadharat
+Salaf
+Shadharat adh-Dhahab
+orang
+Sumber: Siyar A'lam an-Nubala (adh-Dhahabi) — terjemahan Urdu: Turath Khair al-Quroon
+Baca mengikut tertib
+Seterusnya →
+Sebelumnya
+Sumber: Siyar A'lam an-Nubala (adh-Dhahabi) — terjemahan: Turath Khair al-Quroon
+Talkhis Al-Jami al-Kamil: bab doa pagi dan petang
+Pemberitahuan harian
+Ayat hari ini, hadis hari ini, zikir pagi dan petang, dan nasihat hari ini
+Pemberitahuan dihidupkan
+Pemberitahuan dimatikan
+Tunjukkan pemberitahuan sekarang
+Telefon tidak membenarkan pemberitahuan. Hidupkannya untuk aplikasi ini dalam tetapan telefon.
+Pelayar ini tidak dapat menunjukkan pemberitahuan.
+Nota: telefon menunjukkannya sekali atau dua kali sehari pada masa yang dipilihnya; pemberitahuan pada masa tetap memerlukan aplikasi dipasang dari laman web.
+Baca zikir
+Terjemahan
+Penjelasan
+Faedah
+Semakan dan sumber
+Sirah Sahih
+Kuiz
