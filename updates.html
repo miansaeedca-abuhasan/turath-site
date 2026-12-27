@@ -42,15 +42,15 @@ article li a:hover,article li a:active{color:var(--blue)}
 <script>
 (function(){
 var ui='ur';try{ui=localStorage.ui||'ur'}catch(e){}
-var T={ur:'تراث خیرالقرون نئی اپڈیٹس',ar:'تراث خير القرون: آخر التحديثات',en:'Turath Khair al-Quroon: What’s new'};
-var H=T[ui]||T.en, rtl=(ui==='ur'||ui==='ar');
+var T={ur:'تراث خیرالقرون نئی اپڈیٹس',ar:'تراث خير القرون: آخر التحديثات',en:'Turath Khair al-Quroon: What’s new'};var T2={"bn": "তুরাস খাইরুল কুরূন: নতুন কী", "hi": "तुरास ख़ैरुल क़ुरून: नया क्या है", "gu": "તુરાસ ખૈરુલ કુરૂન: નવું શું છે", "fr": "Turath Khair al-Quroon : nouveautés", "ne": "तुरास ख़ैरुल क़ुरून: नयाँ के छ", "rur": "Turath Khair al-Quroon: naya kya hai", "ta": "துராஸ் கைருல் குரூன்: புதியவை", "id": "Turath Khair al-Quroon: Yang baru", "tr": "Turath Khair al-Quroon: Yenilikler", "de": "Turath Khair al-Quroon: Neuigkeiten", "bs": "Turath Khair al-Quroon: Novosti", "es": "Turath Khair al-Quroon: Novedades", "pt": "Turath Khair al-Quroon: Novidades", "ru": "Turath Khair al-Quroon: Что нового", "fa": "تراث خیر القرون: تازه‌ها", "sw": "Turath Khair al-Quroon: Mapya", "ms": "Turath Khair al-Quroon: Apa yang baharu", "uz": "Turath Khair al-Quroon: Yangiliklar", "ps": "تراث خیر القرون: نوي خبرې"};for(var k in T2)T[k]=T2[k];
+var H=T[ui]||T.en, rtl=(ui==='ur'||ui==='ar'||ui==='fa'||ui==='ps');
 document.documentElement.lang=ui;document.documentElement.dir=rtl?'rtl':'ltr';
 document.title=H;document.getElementById('h').textContent=H;
 if(ui==='ur'){document.getElementById('m').classList.add('ur');document.getElementById('h').classList.add('ur');}
 Promise.all([fetch('news.json').then(function(r){return r.json()}),fetch('api/owner?a=pub',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}})]).then(function(P){
   var N=P[0],del=(P[1]&&Array.isArray(P[1].misc_del)?P[1].misc_del:[]).map(String);
   N.forEach(function(n){if(!n.l)return;var keep=n.l.map(function(x){var m=/^#\/pdf\/(\d+)$/.exec(x||'');return !(m&&del.indexOf(m[1])>=0)});var l0=n.l;n.l=l0.filter(function(x,i){return keep[i]});for(var k in n.i)n.i[k]=n.i[k].filter(function(x,i){return keep[i]!==false})});
-  var L=document.getElementById('list'),Q=document.getElementById('q');var PH={ur:'تلاش کریں…',ar:'بحث…',en:'Search…'};Q.placeholder=PH[ui]||PH.en;
+  var L=document.getElementById('list'),Q=document.getElementById('q');var PH={ur:'تلاش کریں…',ar:'بحث…',en:'Search…'};var P2={"bn": "খুঁজুন…", "hi": "खोजें…", "gu": "શોધો…", "fr": "Rechercher…", "ne": "खोज्नुहोस्…", "rur": "Talash karen…", "ta": "தேடுங்கள்…", "id": "Cari…", "tr": "Ara…", "de": "Suchen…", "bs": "Traži…", "es": "Buscar…", "pt": "Pesquisar…", "ru": "Поиск…", "fa": "جستجو…", "sw": "Tafuta…", "ms": "Cari…", "uz": "Qidirish…", "ps": "لټون…"};for(var k in P2)PH[k]=P2[k];Q.placeholder=PH[ui]||PH.en;
   function dk(s){var m=/^(\d+)-(\d+)-(\d+)/.exec(s||'');if(!m)return 0;if(m[1].length===4)return +m[1]*10000+(+m[2])*100+(+m[3]);return +m[3]*10000+(+m[2])*100+(+m[1])}
   N=N.map(function(n,i){return [n,i]}).sort(function(a,b){return dk(b[0].d)-dk(a[0].d)||a[1]-b[1]}).map(function(x){return x[0]});
   N.forEach(function(n){
