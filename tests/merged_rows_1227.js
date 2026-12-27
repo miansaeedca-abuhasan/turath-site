@@ -1,0 +1,18 @@
+// owner 27-12-2026: one work = one row. Muwatta (Ansar + Malik), Hadith Encyclopedia (+ HadeethEnc Nepali), Mishkat (+ Anwar al-Masabih) each ONE row; Nepali translation lives inside the Hadith Encyclopedia
+const {chromium}=require('playwright');let bad=0;const ck=(c,m)=>{if(!c){bad++;console.log('FAIL',m)}};
+(async()=>{const b=await chromium.launch();
+for(const ui of['ur','en']){const c=await b.newContext({viewport:{width:1280,height:900},serviceWorkers:'block'});const p=await c.newPage();
+ await p.addInitScript(u=>{try{localStorage.setItem('ui',u);localStorage.setItem('newsSeen','20261227z')}catch(e){}},ui);
+ await p.goto('http://localhost:8765/#/hb');await p.waitForTimeout(6000);
+ const keys=await p.evaluate(()=>[...document.querySelectorAll('a.hbrow[data-k]')].map(a=>a.dataset.k));
+ ck(keys.includes('muwattaansar')&&!keys.includes('malik'),ui+': Muwatta one row');
+ ck(keys.includes('mishkat')&&!keys.includes('anwarmasabihur'),ui+': Mishkat one row');
+ ck(keys.includes('mutafarriq'),ui+': Hadith Encyclopedia listed');ck(!keys.includes('hadeethenc'),ui+': HadeethEnc row hidden');
+ await c.close()}
+const c=await b.newContext({serviceWorkers:'block'});const p=await c.newPage();
+await p.goto('http://localhost:8765/');
+const r=await p.evaluate(async()=>{const s=await (await fetch('coll/index.js')).text();return s});
+const reg=JSON.parse(r.slice(r.indexOf('(')+1,r.lastIndexOf(')')));const m=reg.find(x=>x.key==='mutafarriq');
+ck(m.ur==='حدیث انسائیکلوپیڈیا','Urdu name');ck(m.langs.includes('ne')&&m.files.ne.length>0,'Nepali layer in the merged book');
+ck(reg.find(x=>x.key==='bulughsaada').ur==='سعادتوں کا سفر','Saadat name');
+await b.close();console.log(bad?'FAILED':'OK');process.exit(bad?1:0)})();
