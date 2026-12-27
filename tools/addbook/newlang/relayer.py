@@ -25,7 +25,8 @@ def lead6(t):
     m=re.match(r'^\[([^\]\[]{3,250})\][.\s]*\d{1,6}\s*-\s+(.+)$',t,re.S)
     if m and not re.match(r'^\d',m.group(1)): return '§['+m.group(1).strip()+']\n'+m.group(2)
     return lead3(t)
-FIX={'lead6':(('tr','de','bs'),lead6),'verse':(('ur',),balance),'hidig':(('hi',),hidig),'lead3':(('rur','ta','id'),lead3)}
+import honor
+FIX={'honor':(('ne','hi','gu'),None),'lead6':(('tr','de','bs'),lead6),'verse':(('ur',),balance),'hidig':(('hi',),hidig),'lead3':(('rur','ta','id'),lead3)}
 def main(name):
     Ls,f=FIX[name];s=open('coll/index.js',encoding='utf8').read();A=json.loads(s[s.index('COLLS(')+6:s.rindex(')')])
     o=json.load(open('offline.json',encoding='utf8'));ch=0
@@ -35,9 +36,15 @@ def main(name):
         rows=[];n=0
         for x in B['files'][L]:
             for r in load(x[2]):
+                if name=='honor':
+                    def rec(o):
+                        return honor.fix(L,o) if isinstance(o,str) else [rec(x) for x in o] if isinstance(o,list) else {k:rec(v) for k,v in o.items()} if isinstance(o,dict) else o
+                    u=rec(r)
+                    if u!=r:n+=1
+                    rows.append(u);continue
                 t=r[1]
                 if isinstance(t,str) and t:
-                    u=f(t)
+                    u=honor.fix(L,t) if name=='honor' else f(t)
                     if u!=t:r=[r[0],u]+list(r[2:]);n+=1
                 rows.append(r)
         if not n:continue
