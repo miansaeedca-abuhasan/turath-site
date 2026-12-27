@@ -18,4 +18,6 @@ ck(reg.find(x=>x.key==='bulughsaada').ur==='سعادتوں کا سفر','Saadat 
 const L=reg.find(x=>x.key==='lulumarjan');ck(L.langs.includes('en')&&L.langs.includes('ur'),'Lulu has English and Urdu');
 const f=L.files.en;const t=await p.evaluate(async n=>{const x=await (await fetch('coll/'+n)).text();return x},f[0][2]);const t2=await p.evaluate(async n=>(await (await fetch('coll/'+n)).text()),f.find(z=>z[0]<=950&&z[1]>=950)[2]);
 ck(/The Prophet/.test(t)&&/Zainab bint Jahsh/.test(t2),'Lulu English rows (1 and 950)');
+const spots=[[1082,'common slave'],[1083,'jointly possessed'],[1469,'best of the Ansar'],[1469,'Tabuk'],[1519,'Harra'],[1587,'drew lots']];
+for(const[id,w] of spots){const fi=f.find(z=>z[0]<=id&&z[1]>=id);const txt=await p.evaluate(async n=>(await (await fetch('coll/'+n)).text()),fi[2]);const m=txt.match(new RegExp('\\['+id+',"((?:[^"\\\\]|\\\\.)*)"'));ck(m&&m[1].includes(w),'Lulu en row '+id+' has '+w);}
 await b.close();console.log(bad?'FAILED':'OK');process.exit(bad?1:0)})();
