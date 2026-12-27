@@ -444,7 +444,7 @@ html[lang="ur"] :is(#t1,.grp,.gt,.srow2 .ct,.intro>summary,h1,h2,h3,.tcard .th){
 #refbox,.refbox{margin:.5rem 0;padding:.6rem 1rem;border-inline-start:3px solid var(--accent);background:var(--wash);border-radius:8px}
 .langs{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.2rem 0 .2rem}
 .langs .btn[aria-pressed=true]{background:var(--accent);color:var(--onacc,#fff);border-color:var(--accent)}
-.langs .lpanel{flex-basis:100%;margin-top:0}.langs .lpanel .btn.on{background:var(--accent);color:var(--onacc,#fff);border-color:var(--accent)}
+.langs{margin:.2rem 0 .8rem}.langs .btn{border-radius:1rem;padding:.1rem .9rem;font-size:.9rem}.langs .tkmorebtn{border-style:dashed}.langs .lpanel{flex-basis:100%;margin-top:0}.langs .lpanel .btn.on{background:var(--accent);color:var(--onacc,#fff);border-color:var(--accent)}
 .tabs{display:flex;gap:1.2rem;border-bottom:1px solid var(--line);overflow-x:auto}
 .tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:.4rem 0;cursor:pointer;color:var(--muted);white-space:nowrap}
 .tabs button[aria-selected=true]{border-color:var(--accent);color:var(--ink);font-weight:600}
@@ -3028,7 +3028,7 @@ async function showHadith(num){
       if(ui!=='en'&&kind==='translation'&&lang==='en'&&d.takhrij_en)panel.append(el('p',{class:'en',lang:'en',style:'color:var(--muted);font-size:.9rem'},d.takhrij_en));
     };draw();
     const lp=el('button',{class:'btn lbtn',type:'button',style:'margin:.4rem 0',on:{click:()=>LISTEN.playTexts(T('kind')[kind],d.content[kind][lang],lang,panel)}},icon('listen'),T('listenPart'));
-    v.append(langs,tabs,lp,panel);}
+    v.prepend(langs);v.append(tabs,lp,panel);}   /* the language tab stands at the very top of the page (owner 27-12-2026) */
   if(scope==='jami'&&book!=='jamik')v.append(el('p',{},el('button',{class:'btn',type:'button',on:{click:()=>{book='jamik';try{localStorage.book='jamik'}catch(e){}const sel=$('#book');if(sel)sel.value='jamik';const h='#/h/'+d.num;if(location.hash===h)route();else location.hash=h;}}},({ur:'الجامع الکامل میں دیکھیں',ar:'اعرض في الجامع الكامل',bn:'আল-জামি আল-কামিলে দেখুন',hi:'अल-जामिउल कामिल में देखें',gu:'અલ-જામિઉલ કામિલમાં જુઓ',fr:'Voir dans Al-Jami al-Kamil'})[ui]||'View in Al-Jame Al-Kamil')));
   if(d.has_tuhfa&&scope==='jami')v.append(el('p',{},el('button',{class:'btn',type:'button',on:{click:()=>switchBook('tuhfa')}},T('toTuhfa'))));
   if(scope==='tuhfa'&&d.has_jami)v.append(el('p',{},el('button',{class:'btn',type:'button',on:{click:()=>switchBook('jami')}},T('toJami'))));
