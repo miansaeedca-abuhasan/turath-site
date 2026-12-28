@@ -1,6 +1,6 @@
 // owner 28-12-2026: more interface languages (texts in tools/ui_new/txt/<code>.txt). Each: strings shown, in the picker in order, dir right.
 const {chromium}=require('playwright');const fs=require('fs');
-const CODES=['it','nl','ja','zh','ko','vi','th','az','kk','sq','fil','tg','so','jv','ha','tt','tk','kmr','ckb','ug','sd','ml','mr','te','kn'];const RTL=['ckb','ug','sd'];
+const CODES=['it','nl','ja','zh','ko','vi','th','az','kk','sq','fil','tg','so','jv','ha','tt','tk','kmr','ckb','ug','sd','ml','mr','te','kn','as','my','si','wo','ce'];const RTL=['ckb','ug','sd'];
 (async()=>{const b=await chromium.launch();let bad=0;
 for(const c of CODES){
  const lines=fs.readFileSync('tools/ui_new/txt/'+c+'.txt','utf8').split('\n');if(lines[lines.length-1]==='')lines.pop();
