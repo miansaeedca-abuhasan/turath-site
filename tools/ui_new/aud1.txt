@@ -1,0 +1,30 @@
+it|Audio inglese|Ascolta tutto il capitolo (inglese)|Ferma|Avanti|Indietro|Titolo del capitolo|Hadith|min
+nl|Engelse audio|Hele hoofdstuk beluisteren (Engels)|Stop|Volgende|Vorige|Hoofdstuktitel|Hadith|min
+ja|英語音声|章全体を聞く（英語）|停止|次へ|前へ|章のタイトル|ハディース|分
+zh|英语音频|收听整章（英语）|停止|下一个|上一个|章节标题|圣训|分钟
+ko|영어 오디오|장 전체 듣기(영어)|중지|다음|이전|장 제목|하디스|분
+vi|Âm thanh tiếng Anh|Nghe cả chương (tiếng Anh)|Dừng|Tiếp|Trước|Tiêu đề chương|Hadith|phút
+th|เสียงภาษาอังกฤษ|ฟังทั้งบท (ภาษาอังกฤษ)|หยุด|ถัดไป|ก่อนหน้า|ชื่อบท|หะดีษ|นาที
+az|İngilis dilində audio|Bütün fəsli dinlə (ingiliscə)|Dayandır|Növbəti|Əvvəlki|Fəslin başlığı|Hədis|dəq
+kk|Ағылшынша аудио|Тарауды түгел тыңдау (ағылшынша)|Тоқтату|Келесі|Алдыңғы|Тараудың атауы|Хадис|мин
+sq|Audio në anglisht|Dëgjo gjithë kapitullin (anglisht)|Ndalo|Tjetri|I mëparshmi|Titulli i kapitullit|Hadith|min
+fil|Audio sa Ingles|Pakinggan ang buong kabanata (Ingles)|Ihinto|Susunod|Nakaraan|Pamagat ng kabanata|Hadith|min
+tg|Аудиои англисӣ|Тамоми бобро гӯш кунед (англисӣ)|Қатъ|Баъдӣ|Қаблӣ|Номи боб|Ҳадис|дақ
+so|Codka Ingiriisiga|Dhegayso cutubka oo dhan (Ingiriis)|Jooji|Xiga|Hore|Cinwaanka cutubka|Axaadiis|daq
+jv|Audio Inggris|Rungokna kabeh bab (Inggris)|Mandheg|Sabanjure|Sadurunge|Judhul bab|Hadits|men
+ha|Sautin Turanci|Saurari duka babin (Turanci)|Tsaya|Na gaba|Na baya|Taken babi|Hadisi|min
+tt|Инглизчә аудио|Бөтен бүлекне тыңлау (инглизчә)|Туктату|Киләсе|Алдагы|Бүлек исеме|Хәдис|мин
+tk|Iňlis dilinde audio|Bütin baby diňle (iňlisçe)|Duruz|Indiki|Öňki|Babyň ady|Hadys|min
+kmr|Dengê Îngilîzî|Tevahiya beşê bibihîse (Îngilîzî)|Bisekine|Pêşî|Berê|Sernavê beşê|Hedîs|xul
+ckb|دەنگی ئینگلیزی|گوێگرتن لە هەموو بەشەکە (ئینگلیزی)|ڕاگرتن|دواتر|پێشوو|ناونیشانی بەش|فەرموودە|خولەک
+ug|ئىنگلىزچە ئاۋاز|پۈتۈن بابنى ئاڭلاش (ئىنگلىزچە)|توختات|كېيىنكى|ئالدىنقى|باب ئىسمى|ھەدىس|مىنۇت
+sd|انگريزي آڊيو|پورو باب ٻڌو (انگريزي)|بند ڪريو|اڳيون|پويون|باب جو عنوان|حديث|منٽ
+ml|ഇംഗ്ലീഷ് ഓഡിയോ|അധ്യായം മുഴുവൻ കേൾക്കുക (ഇംഗ്ലീഷ്)|നിർത്തുക|അടുത്തത്|മുമ്പത്തേത്|അധ്യായ ശീർഷകം|ഹദീസ്|മിനിറ്റ്
+mr|इंग्रजी ऑडिओ|संपूर्ण प्रकरण ऐका (इंग्रजी)|थांबवा|पुढील|मागील|प्रकरणाचे शीर्षक|हदीस|मि.
+te|ఇంగ్లీష్ ఆడియో|మొత్తం అధ్యాయం వినండి (ఇంగ్లీష్)|ఆపండి|తదుపరి|మునుపటి|అధ్యాయ శీర్షిక|హదీస్|ని.
+kn|ಇಂಗ್ಲಿಷ್ ಆಡಿಯೋ|ಇಡೀ ಅಧ್ಯಾಯ ಕೇಳಿ (ಇಂಗ್ಲಿಷ್)|ನಿಲ್ಲಿಸಿ|ಮುಂದಿನ|ಹಿಂದಿನ|ಅಧ್ಯಾಯ ಶೀರ್ಷಿಕೆ|ಹದೀಸ್|ನಿ.
+as|ইংৰাজী অডিঅ'|সম্পূৰ্ণ অধ্যায় শুনক (ইংৰাজী)|বন্ধ কৰক|পৰৱৰ্তী|আগৰ|অধ্যায়ৰ শিৰোনাম|হাদীছ|মিনিট
+my|အင်္ဂလိပ်အသံ|အခန်းတစ်ခုလုံးနားထောင်ပါ (အင်္ဂလိပ်)|ရပ်ပါ|နောက်|ယခင်|အခန်းခေါင်းစဉ်|ဟဒီးဆ်|မိနစ်
+si|ඉංග්‍රීසි ශ්‍රව්‍ය|මුළු පරිච්ඡේදයම අසන්න (ඉංග්‍රීසි)|නවත්වන්න|ඊළඟ|පෙර|පරිච්ඡේද මාතෘකාව|හදීස්|මිනි.
+wo|Baatu angale|Dégg wàll bépp (angale)|Taxaw|Ci topp|Bi jiitu|Turu wàll bi|Hadiis|simili
+ce|Инглис аудио|Бабан массо ладогlа (инглис)|Саца|Тlаьхьа|Хьалха|Бабан цlе|Хьадис|мин

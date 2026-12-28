@@ -29,8 +29,38 @@
     ms: {hd: "Audio Inggeris", ch: "Dengar seluruh bab (Inggeris)", stop: "Henti", nx: "Seterusnya", pv: "Sebelumnya", title: "Tajuk bab", had: "Hadis", min: "min"},
     uz: {hd: "Inglizcha audio", ch: "Butun bobni tinglash (inglizcha)", stop: "Toʻxtatish", nx: "Keyingi", pv: "Oldingi", title: "Bob sarlavhasi", had: "Hadis", min: "daq"},
     ps: {hd: "انګلیسي آډیو", ch: "ټول باب واورئ (انګلیسي)", stop: "ودرول", nx: "راتلونکی", pv: "تېر", title: "د باب سرلیک", had: "حدیث", min: "دقیقه"},
-    pa: {hd: "ਅੰਗਰੇਜ਼ੀ ਆਡੀਓ", ch: "ਪੂਰਾ ਬਾਬ ਸੁਣੋ (ਅੰਗਰੇਜ਼ੀ)", stop: "ਰੋਕੋ", nx: "ਅਗਲਾ", pv: "ਪਿਛਲਾ", title: "ਬਾਬ ਦਾ ਸਿਰਲੇਖ", had: "ਹਦੀਸ", min: "ਮਿੰ"}
-  };
+    pa: {hd: "ਅੰਗਰੇਜ਼ੀ ਆਡੀਓ", ch: "ਪੂਰਾ ਬਾਬ ਸੁਣੋ (ਅੰਗਰੇਜ਼ੀ)", stop: "ਰੋਕੋ", nx: "ਅਗਲਾ", pv: "ਪਿਛਲਾ", title: "ਬਾਬ ਦਾ ਸਿਰਲੇਖ", had: "ਹਦੀਸ", min: "ਮਿੰ"},
+    it: {"hd": "Audio inglese", "ch": "Ascolta tutto il capitolo (inglese)", "stop": "Ferma", "nx": "Avanti", "pv": "Indietro", "title": "Titolo del capitolo", "had": "Hadith", "min": "min"},
+    nl: {"hd": "Engelse audio", "ch": "Hele hoofdstuk beluisteren (Engels)", "stop": "Stop", "nx": "Volgende", "pv": "Vorige", "title": "Hoofdstuktitel", "had": "Hadith", "min": "min"},
+    ja: {"hd": "英語音声", "ch": "章全体を聞く（英語）", "stop": "停止", "nx": "次へ", "pv": "前へ", "title": "章のタイトル", "had": "ハディース", "min": "分"},
+    zh: {"hd": "英语音频", "ch": "收听整章（英语）", "stop": "停止", "nx": "下一个", "pv": "上一个", "title": "章节标题", "had": "圣训", "min": "分钟"},
+    ko: {"hd": "영어 오디오", "ch": "장 전체 듣기(영어)", "stop": "중지", "nx": "다음", "pv": "이전", "title": "장 제목", "had": "하디스", "min": "분"},
+    vi: {"hd": "Âm thanh tiếng Anh", "ch": "Nghe cả chương (tiếng Anh)", "stop": "Dừng", "nx": "Tiếp", "pv": "Trước", "title": "Tiêu đề chương", "had": "Hadith", "min": "phút"},
+    th: {"hd": "เสียงภาษาอังกฤษ", "ch": "ฟังทั้งบท (ภาษาอังกฤษ)", "stop": "หยุด", "nx": "ถัดไป", "pv": "ก่อนหน้า", "title": "ชื่อบท", "had": "หะดีษ", "min": "นาที"},
+    az: {"hd": "İngilis dilində audio", "ch": "Bütün fəsli dinlə (ingiliscə)", "stop": "Dayandır", "nx": "Növbəti", "pv": "Əvvəlki", "title": "Fəslin başlığı", "had": "Hədis", "min": "dəq"},
+    kk: {"hd": "Ағылшынша аудио", "ch": "Тарауды түгел тыңдау (ағылшынша)", "stop": "Тоқтату", "nx": "Келесі", "pv": "Алдыңғы", "title": "Тараудың атауы", "had": "Хадис", "min": "мин"},
+    sq: {"hd": "Audio në anglisht", "ch": "Dëgjo gjithë kapitullin (anglisht)", "stop": "Ndalo", "nx": "Tjetri", "pv": "I mëparshmi", "title": "Titulli i kapitullit", "had": "Hadith", "min": "min"},
+    fil: {"hd": "Audio sa Ingles", "ch": "Pakinggan ang buong kabanata (Ingles)", "stop": "Ihinto", "nx": "Susunod", "pv": "Nakaraan", "title": "Pamagat ng kabanata", "had": "Hadith", "min": "min"},
+    tg: {"hd": "Аудиои англисӣ", "ch": "Тамоми бобро гӯш кунед (англисӣ)", "stop": "Қатъ", "nx": "Баъдӣ", "pv": "Қаблӣ", "title": "Номи боб", "had": "Ҳадис", "min": "дақ"},
+    so: {"hd": "Codka Ingiriisiga", "ch": "Dhegayso cutubka oo dhan (Ingiriis)", "stop": "Jooji", "nx": "Xiga", "pv": "Hore", "title": "Cinwaanka cutubka", "had": "Axaadiis", "min": "daq"},
+    jv: {"hd": "Audio Inggris", "ch": "Rungokna kabeh bab (Inggris)", "stop": "Mandheg", "nx": "Sabanjure", "pv": "Sadurunge", "title": "Judhul bab", "had": "Hadits", "min": "men"},
+    ha: {"hd": "Sautin Turanci", "ch": "Saurari duka babin (Turanci)", "stop": "Tsaya", "nx": "Na gaba", "pv": "Na baya", "title": "Taken babi", "had": "Hadisi", "min": "min"},
+    tt: {"hd": "Инглизчә аудио", "ch": "Бөтен бүлекне тыңлау (инглизчә)", "stop": "Туктату", "nx": "Киләсе", "pv": "Алдагы", "title": "Бүлек исеме", "had": "Хәдис", "min": "мин"},
+    tk: {"hd": "Iňlis dilinde audio", "ch": "Bütin baby diňle (iňlisçe)", "stop": "Duruz", "nx": "Indiki", "pv": "Öňki", "title": "Babyň ady", "had": "Hadys", "min": "min"},
+    kmr: {"hd": "Dengê Îngilîzî", "ch": "Tevahiya beşê bibihîse (Îngilîzî)", "stop": "Bisekine", "nx": "Pêşî", "pv": "Berê", "title": "Sernavê beşê", "had": "Hedîs", "min": "xul"},
+    ckb: {"hd": "دەنگی ئینگلیزی", "ch": "گوێگرتن لە هەموو بەشەکە (ئینگلیزی)", "stop": "ڕاگرتن", "nx": "دواتر", "pv": "پێشوو", "title": "ناونیشانی بەش", "had": "فەرموودە", "min": "خولەک"},
+    ug: {"hd": "ئىنگلىزچە ئاۋاز", "ch": "پۈتۈن بابنى ئاڭلاش (ئىنگلىزچە)", "stop": "توختات", "nx": "كېيىنكى", "pv": "ئالدىنقى", "title": "باب ئىسمى", "had": "ھەدىس", "min": "مىنۇت"},
+    sd: {"hd": "انگريزي آڊيو", "ch": "پورو باب ٻڌو (انگريزي)", "stop": "بند ڪريو", "nx": "اڳيون", "pv": "پويون", "title": "باب جو عنوان", "had": "حديث", "min": "منٽ"},
+    ml: {"hd": "ഇംഗ്ലീഷ് ഓഡിയോ", "ch": "അധ്യായം മുഴുവൻ കേൾക്കുക (ഇംഗ്ലീഷ്)", "stop": "നിർത്തുക", "nx": "അടുത്തത്", "pv": "മുമ്പത്തേത്", "title": "അധ്യായ ശീർഷകം", "had": "ഹദീസ്", "min": "മിനിറ്റ്"},
+    mr: {"hd": "इंग्रजी ऑडिओ", "ch": "संपूर्ण प्रकरण ऐका (इंग्रजी)", "stop": "थांबवा", "nx": "पुढील", "pv": "मागील", "title": "प्रकरणाचे शीर्षक", "had": "हदीस", "min": "मि."},
+    te: {"hd": "ఇంగ్లీష్ ఆడియో", "ch": "మొత్తం అధ్యాయం వినండి (ఇంగ్లీష్)", "stop": "ఆపండి", "nx": "తదుపరి", "pv": "మునుపటి", "title": "అధ్యాయ శీర్షిక", "had": "హదీస్", "min": "ని."},
+    kn: {"hd": "ಇಂಗ್ಲಿಷ್ ಆಡಿಯೋ", "ch": "ಇಡೀ ಅಧ್ಯಾಯ ಕೇಳಿ (ಇಂಗ್ಲಿಷ್)", "stop": "ನಿಲ್ಲಿಸಿ", "nx": "ಮುಂದಿನ", "pv": "ಹಿಂದಿನ", "title": "ಅಧ್ಯಾಯ ಶೀರ್ಷಿಕೆ", "had": "ಹದೀಸ್", "min": "ನಿ."},
+    as: {"hd": "ইংৰাজী অডিঅ'", "ch": "সম্পূৰ্ণ অধ্যায় শুনক (ইংৰাজী)", "stop": "বন্ধ কৰক", "nx": "পৰৱৰ্তী", "pv": "আগৰ", "title": "অধ্যায়ৰ শিৰোনাম", "had": "হাদীছ", "min": "মিনিট"},
+    my: {"hd": "အင်္ဂလိပ်အသံ", "ch": "အခန်းတစ်ခုလုံးနားထောင်ပါ (အင်္ဂလိပ်)", "stop": "ရပ်ပါ", "nx": "နောက်", "pv": "ယခင်", "title": "အခန်းခေါင်းစဉ်", "had": "ဟဒီးဆ်", "min": "မိနစ်"},
+    si: {"hd": "ඉංග්‍රීසි ශ්‍රව්‍ය", "ch": "මුළු පරිච්ඡේදයම අසන්න (ඉංග්‍රීසි)", "stop": "නවත්වන්න", "nx": "ඊළඟ", "pv": "පෙර", "title": "පරිච්ඡේද මාතෘකාව", "had": "හදීස්", "min": "මිනි."},
+    wo: {"hd": "Baatu angale", "ch": "Dégg wàll bépp (angale)", "stop": "Taxaw", "nx": "Ci topp", "pv": "Bi jiitu", "title": "Turu wàll bi", "had": "Hadiis", "min": "simili"},
+    ce: {"hd": "Инглис аудио", "ch": "Бабан массо ладогlа (инглис)", "stop": "Саца", "nx": "Тlаьхьа", "pv": "Хьалха", "title": "Бабан цlе", "had": "Хьадис", "min": "мин"}
+  };/*NEWAUD*/
   /* chapter (bab) title audio of the English Talkhis: direct archive.org links, counts checked against the site's chapters (owner file 24-11-2026); kitabs 47 48 49 60 66 67 are held back until the owner decides */
   var BAB_BASE = 'https://archive.org/download/book1-67_chapter1-end/', BAB = {"1":13,"2":359,"3":77,"4":52,"5":19,"6":19,"7":45,"8":9,"9":421,"10":48,"11":22,"12":46,"13":216,"14":131,"15":145,"16":248,"17":186,"18":14,"19":10,"20":21,"21":27,"22":17,"23":23,"24":139,"25":29,"26":4,"27":15,"28":4,"29":11,"30":8,"31":44,"32":49,"33":41,"34":6,"35":49,"36":30,"37":13,"38":17,"39":3,"40":50,"41":20,"42":46,"43":149,"44":22,"45":41,"46":32,"50":19,"51":5,"52":52,"53":30,"54":199,"55":23,"56":15,"57":46,"58":15,"59":46,"61":467,"62":55,"63":91,"64":16,"65":113};
   /* kitabs 60, 66, 67 (owner report 25-11-2026): the archive files are not 1:1 with the site's chapters. 60: the 19 Arabic-only verse headings (pe56/pe57) have no audio and 3 files («Hadiths of the Surah» 100/103/104) have no site chapter; 66/67: three Paradise/Fire chapters sit in book 66's files and Resurrection ch.49 in book 67's last file. 47 48 49 67 (interleaved order) stay held back until the owner's full-book chapter list is checked. */
