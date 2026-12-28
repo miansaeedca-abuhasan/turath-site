@@ -7,7 +7,7 @@ for(const L of ['gu','ps']){ck(B.langs.includes(L),L+' in langs');let n=0,emp=0;
  ck(n>=7610&&!emp,L+' rows '+n+' empty '+emp)}
 (async()=>{const b=await chromium.launch();
 for(const [L,re] of [['gu',/શુઅબા ને ઉબૈદ બિન હસન/],['ps',/موږ ته محمد بن مثنى او ابن بشار/]]){const p=await b.newPage({viewport:{width:420,height:900}});
- await p.addInitScript(l=>{localStorage.ui=l;localStorage.newsDay=String(new Date().toDateString());localStorage.newsSeen='20261227zs'},L);
+ await p.addInitScript(l=>{localStorage.ui=l;localStorage.newsDay=String(new Date().toDateString());localStorage.newsSeen='20261227zt'},L);
  await p.goto('http://localhost:8765/#/s/muslim/n/1000');await p.waitForTimeout(3500);
  const t=await p.evaluate(()=>document.body.innerText);ck(re.test(t),L+' translation shown')}
 await b.close();console.log(bad?'FAILED':'OK');process.exit(bad?1:0)})()

@@ -3,7 +3,7 @@ const {chromium}=require('playwright');let bad=0;const ck=(c,m)=>{if(!c){bad=1;c
 (async()=>{const b=await chromium.launch();
 for(const [l,start] of [['ce',''],['ko',''],['mr',''],['te',''],['th',''],['vi','']]){
  const p=await b.newPage({viewport:{width:390,height:844}});
- await p.addInitScript(()=>{localStorage.rptnote_force=1;localStorage.ui='en';localStorage.book='jami';localStorage.newsDay=String(new Date().toDateString());localStorage.newsSeen='20261227zs';localStorage.tkgeo=JSON.stringify({c:'XX',l:[],shown:1})});
+ await p.addInitScript(()=>{localStorage.rptnote_force=1;localStorage.ui='en';localStorage.book='jami';localStorage.newsDay=String(new Date().toDateString());localStorage.newsSeen='20261227zt';localStorage.tkgeo=JSON.stringify({c:'XX',l:[],shown:1})});
  await p.goto('http://localhost:8765/#/c/1/0');await p.reload();await p.waitForTimeout(4500);
  await p.click('article.card .tkmorebtn');await p.click('article.card .lpanel button[data-l='+l+']');await p.waitForTimeout(3500);
  const t=await p.$eval('article.card .tr',e=>e.innerText);ck(t.trim().length>30,l+' translation text');
@@ -13,7 +13,7 @@ for(const [l,start] of [['ce',''],['ko',''],['mr',''],['te',''],['th',''],['vi',
  await p.close();}
  // list order: ar, ur, rur, en, then a,b,c,d by English name
  {const p=await b.newPage({viewport:{width:390,height:844}});
- await p.addInitScript(()=>{localStorage.rptnote_ur=1;localStorage.ui='ur';localStorage.book='jami';localStorage.newsDay=String(new Date().toDateString());localStorage.newsSeen='20261227zs';localStorage.tkgeo=JSON.stringify({c:'XX',l:[],shown:1})});
+ await p.addInitScript(()=>{localStorage.rptnote_ur=1;localStorage.ui='ur';localStorage.book='jami';localStorage.newsDay=String(new Date().toDateString());localStorage.newsSeen='20261227zt';localStorage.tkgeo=JSON.stringify({c:'XX',l:[],shown:1})});
  await p.goto('http://localhost:8765/#/c/1/0');await p.reload();await p.waitForTimeout(4500);
  await p.click('article.card .tkmorebtn');
  const ls=await p.$$eval('article.card .lpanel button[data-l]',e=>e.map(x=>x.dataset.l));
