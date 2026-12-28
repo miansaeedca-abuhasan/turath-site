@@ -29,6 +29,9 @@ function rowsOf(b) {
 (async () => {
   if (process.env.DRY) { console.log('books', books.length, 'rows', books.reduce((a, b) => a + (b.count || 0), 0)); return; }
   const c0 = await post({op: 'cursor', lang: LANG}); if (c0.s !== 200) { console.error('cursor refused (' + c0.s + '): HTRANS_CRON is not set in Cloudflare or does not match'); process.exit(3); }
+  // owner 27-12-2026: first the hadith whose Urdu is still empty inside books that already have a translation (list tools/htrans_gaps.json)
+  let gfresh = 0;
+  try { const G = JSON.parse(fs.readFileSync(path.join(root, 'tools/htrans_gaps.json'), 'utf8')); for (const g of G) { if (gfresh >= N) break; const r = await post({ar: g.ar, lang: LANG}); if (r.j.ur && r.j.saved === false) gfresh++; } console.log('gap rows newly translated', gfresh, 'of', G.length); } catch (e) { console.log('gap list not read', e.message); }
   let cur = c0.j.pos || 0, bi = Math.floor(cur / 1e6), ri = cur % 1e6, fresh = 0, fails = 0, stop = false;
   console.log('start at book', bi, '/', books.length, 'row', ri);
   for (; bi < books.length && !stop; bi++, ri = 0) {
@@ -47,7 +50,7 @@ function rowsOf(b) {
       fresh += res.reduce((a, x) => a + x.nw, 0);
       if (res.some(x => !x.ok)) { fails++; if (fails >= 3) { stop = true; console.log('stopping: translation failed 3 times in a row'); break; } continue; }   // same group again next time through the loop
       fails = 0; ri += grp.length;
-      if (fresh >= N) { stop = true; break; }
+      if (fresh + gfresh >= N) { stop = true; break; }
     }
     if (stop) break;
   }
