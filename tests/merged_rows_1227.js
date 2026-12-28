@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');let bad=0;const ck=(c,m)=>{if(!c){bad++;console.log('FAIL',m)}};
 (async()=>{const b=await chromium.launch();
 for(const ui of['ur','en']){const c=await b.newContext({viewport:{width:1280,height:900},serviceWorkers:'block'});const p=await c.newPage();
- await p.addInitScript(u=>{try{localStorage.setItem('ui',u);localStorage.setItem('newsSeen','20261227zi')}catch(e){}},ui);
+ await p.addInitScript(u=>{try{localStorage.setItem('ui',u);localStorage.setItem('newsSeen','20261227zk')}catch(e){}},ui);
  await p.goto('http://localhost:8765/#/hb');await p.waitForTimeout(6000);
  const keys=await p.evaluate(()=>[...document.querySelectorAll('a.hbrow[data-k]')].map(a=>a.dataset.k));
  ck(keys.includes('muwattaansar')&&!keys.includes('malik'),ui+': Muwatta one row');
