@@ -13,7 +13,7 @@ for(const c of d){ if(c.id<'20261219'||c.note) continue;
   if(/—/.test(c.t.ur)) f(c.id+' heading has dash');
 }
 const m=d.find(c=>c.id==='20261225d').i.ur[0];
-if(m!=='تلخیص الجامع الکامل (16,552 احادیث)\n{تالیف: دکتور محمد عبداللہ اعظمی( المعروف بالضیاء) رحمہ اللہ}') f('jami line format: '+m);
+if(m!=='تلخیص الجامع الکامل (16,552 احادیث) ترجمہ از تراث خیر القرون\n{تالیف: دکتور محمد عبداللہ اعظمی( المعروف بالضیاء) رحمہ اللہ}') f('jami line format: '+m);
 const h=fs.readFileSync('index.html','utf8');
 if(!h.includes('"id":"20261225d"')||h.includes('ہندی ترجمہ (16552')) f('inline copy not updated');
 console.log(bad?'FAILED':'OK');process.exit(bad?1:0);
