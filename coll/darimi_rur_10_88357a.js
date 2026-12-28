@@ -1,0 +1,1 @@
+COLLDATA("darimi","rur",[[3406,"Hum se Abbaas bin Sufyan ne bayan kiya, unhon ne Ibn-e Ulayya se, unhon ne Ibn-e Aun se, unhon ne Muhammad se riwayat ki, unhon ne kaha: ‘Log Quran ko in lahajon men parhne ko bid'at samajhte the.’ (1)"]])
