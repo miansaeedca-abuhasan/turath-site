@@ -2,7 +2,7 @@
 const fs=require('fs');const {chromium}=require('playwright');
 const s=fs.readFileSync('coll/index.js','utf8');const A=JSON.parse(s.slice(s.indexOf('COLLS(')+6,s.lastIndexOf(')')));
 let bad=0;const ck=(c,m)=>{if(!c){bad++;console.log('FAIL',m)}};
-for(const [K,N] of [['shamail',402],['abudawud',5272],['tirmidhi',3999]]){const B=A.find(e=>e.key===K);
+for(const [K,N] of [['shamail',402],['abudawud',5272],['tirmidhi',3999],['nasai',5679]]){const B=A.find(e=>e.key===K);
  for(const L of ['gu','ps']){ck(B.langs.includes(L),K+' '+L+' in langs');let n=0;
   for(const f of B.files[L]){const t=fs.readFileSync('coll/'+f[2],'utf8');for(const x of JSON.parse(t.slice(t.indexOf(',[[')+1,t.lastIndexOf(')')))){if(x[1]&&x[1].trim())n++}}
   ck(n>=N-5,K+' '+L+' rows '+n)}}
