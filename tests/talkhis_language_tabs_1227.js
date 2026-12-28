@@ -3,7 +3,7 @@ const {chromium}=require('playwright');let bad=0;const ck=(c,m)=>{if(!c){bad=1;c
 (async()=>{const b=await chromium.launch();
 for(const [ui,book,lang,start] of [['ur','jami','ckb','لە سەیدینا'],['en','jami','ml','സയ്യിദിനാ'],['ur','jamik','ru','Сейидина'],['fr','jami','fr','Sayyidina']]){
  const p=await b.newPage({viewport:{width:390,height:844}});
- await p.addInitScript(([u,k])=>{localStorage.ui=u;localStorage.book=k;localStorage.newsDay=String(new Date().toDateString());localStorage.tkgeo=JSON.stringify({c:'XX',l:[],shown:1})},[ui,book]);
+ await p.addInitScript(([u,k])=>{localStorage.ui=u;localStorage.book=k;localStorage.newsDay=String(new Date().toDateString());localStorage.tkgeo=JSON.stringify({c:'XX',l:[],shown:1});['ur','en','fr','ckb','ml','ru','ar'].forEach(c=>localStorage.setItem('rptnote_'+c,'1'))},[ui,book]);
  await p.goto('http://localhost:8765/#/c/1/0');await p.reload();await p.waitForTimeout(5000);
  ck(await p.$('article.card .tkmorebtn'),ui+book+' more button');
  const n=await p.$$eval('article.card .lpanel button',e=>e.length);ck(n>=26,'panel size '+n);ck((await p.$$eval('article.card .trrow > button',e=>e.length))===(['en','fr'].includes(ui)?2:1),'buttons: own language + more');

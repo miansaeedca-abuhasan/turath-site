@@ -6,6 +6,6 @@ for(const [k,n] of Object.entries(want)){const e=A.find(x=>x.key===k);assert(e,k
  assert(c>=n,k+' '+c+'<'+n);}
 const nw=JSON.parse(fs.readFileSync('news.json','utf8'));const nc=nw.find(x=>x.id==='20261224c');assert(nc&&nc.kl&&nc.kl.bn.length===28&&nc.kl.bn.includes('bukhari'),'news card');
 console.log('ok');
-const mk=fs.readFileSync('coll/muntakhabahadithgu_gu_1_09aa56.js','utf8');assert(!/Computerised|FARID BOOK|faridbook/.test(mk),'publisher lines');
+const mk=fs.readFileSync('coll/'+fs.readdirSync('coll').find(f=>/^muntakhabahadithgu_gu_1_/.test(f)),'utf8');assert(!/Computerised|FARID BOOK|faridbook/.test(mk),'publisher lines');
 const c=nw.find(x=>x.id==='20261224c');assert(c.kl.bn.length===28&&!c.keys.length,'new badge keys');
 console.log('ok2');
