@@ -27,7 +27,7 @@ try:
     jg['f']=[x for x in jg['f'] if not re.match(r'data/(d\d+|hl)\.js$|data/h/|data/ix/',x[0])]
     for f in ['data/hl.js']+sorted(glob.glob('data/h/*.js'),key=lambda x:int(re.findall(r'(\d+)\.js',x)[0])):
         hh=md(f);jg['f'].append([f,hh,f+'?h='+hh,os.path.getsize(f)])
-    for f in ['data/ix/m.js']+sorted(glob.glob('data/ix/*/*.bin')):
+    for f in ['data/ix/m.js']+sorted(glob.glob('data/ix/*.bin')):
         hh=md(f)
         if f.endswith('.bin'): hh=hh[:8]
         jg['f'].append([f,hh,f+'?h='+hh,os.path.getsize(f)])

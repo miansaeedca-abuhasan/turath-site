@@ -24,16 +24,19 @@ fam.tuhfa=D.hadith.filter(hasLayer).map(h=>[h.num,base(h).concat(contentTexts(h.
 for(const l of D.langs){const L={};global.TURATH_LANG=(x,o)=>{if(x===l)Object.assign(L,o)};for(const f of D.langfiles[l])eval(fs.readFileSync(f.replace(/\?.*/,''),'utf8'));
  fam[l]=Object.keys(L).map(n=>[+n,Object.entries(L[n].c||{}).flatMap(([k,a])=>a.map(t=>[k,t]))]).filter(x=>x[1].length)}
 const vw=(a,n)=>{while(n>=128){a.push(n&127|128);n=Math.floor(n/128)}a.push(n)};
-const man={fields:FIELDS,nb:NB,N:{},h:{}};
-fs.rmSync('data/ix',{recursive:true,force:true});
-for(const f in fam){fs.mkdirSync('data/ix/'+f,{recursive:true});man.N[f]=fam[f].length;
+const man={fields:FIELDS,nb:NB,N:{}};
+fs.rmSync('data/ix',{recursive:true,force:true});fs.mkdirSync('data/ix',{recursive:true});
+// one file per bucket and group (t = tuhfa, a = all other families) so the site stays under Cloudflare's 20,000-file limit
+const PB={t:Array.from({length:NB},()=>[]),a:Array.from({length:NB},()=>[])};man.g={};
+for(const f in fam){man.N[f]=fam[f].length;const G=f==='tuhfa'?'t':'a';man.g[f]=G;
  const idx=new Map();for(const [id,texts] of fam[f])for(const [fl,t] of texts){const fi=FIELDS.indexOf(fl);if(fi<0)throw new Error('field '+fl);for(const k of toks(t)){let m=idx.get(k);if(!m)idx.set(k,m=new Map());let o=m.get(id);if(!o)m.set(id,o={});o[fi]=(o[fi]||0)+1}}
- const bk=Array.from({length:NB},()=>[]);for(const k of idx.keys())bk[bucket(k)].push(k);man.h[f]=[];
+ const bk=Array.from({length:NB},()=>[]);for(const k of idx.keys())bk[bucket(k)].push(k);
  bk.forEach((keys,b)=>{keys.sort();const bytes=[],hd={t:keys,c:[],o:[]};
   for(const k of keys){const m=idx.get(k);hd.o.push(bytes.length);hd.c.push(m.size);let prev=0;for(const id of [...m.keys()].sort((a,b)=>a-b)){const o=m.get(id),e=Object.keys(o);vw(bytes,id+2-prev);prev=id+2;vw(bytes,e.length);for(const x of e){vw(bytes,+x);vw(bytes,o[x])}}}
   const hj=Buffer.from(JSON.stringify(hd)),len=Buffer.alloc(4);len.writeUInt32LE(hj.length);const buf=Buffer.concat([len,hj,Buffer.from(bytes)]);
-  fs.writeFileSync('data/ix/'+f+'/'+b+'.bin',buf);man.h[f].push(crypto.createHash('md5').update(buf).digest('hex').slice(0,8))});
+  PB[G][b].push([f,buf])});
  console.log(f,'items',fam[f].length,'tokens',idx.size)}
+man.h={};for(const G in PB){man.h[G]=[];PB[G].forEach((arr,b)=>{const hj=Buffer.from(JSON.stringify({f:arr.map(x=>x[0]),s:arr.map(x=>x[1].length)})),len=Buffer.alloc(4);len.writeUInt32LE(hj.length);const buf=Buffer.concat([len,hj].concat(arr.map(x=>x[1])));fs.writeFileSync('data/ix/'+G+b+'.bin',buf);man.h[G].push(crypto.createHash('md5').update(buf).digest('hex').slice(0,8))})}
 fs.writeFileSync('data/ix/m.js','window.TURATH_IXM='+JSON.stringify(man)+';');
-let tot=0;for(const f of fs.readdirSync('data/ix'))if(f!=='m.js')for(const x of fs.readdirSync('data/ix/'+f))tot+=fs.statSync('data/ix/'+f+'/'+x).size;
+let tot=0;for(const f of fs.readdirSync('data/ix'))if(f!=='m.js')tot+=fs.statSync('data/ix/'+f).size;
 console.log('index',Math.round(tot/1e6*10)/10,'MB');
