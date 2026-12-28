@@ -12,6 +12,13 @@ for(const [k,[l,n,s]] of Object.entries(exp)){const e=K(k);if(!e){bad.push('miss
  if(rows!==n)bad.push(k+' rows '+rows);
  if(/[➀-➉①-⑳]/.test(txt))bad.push(k+' stray mark glyphs');
  if(l==='ur'&&/[”“]/.test(txt))bad.push('ur quotes');}
+// owner's corrected notes file 28-12-2026
+{const e=K('hayatussahabaur');let all='';for(const f of e.files.ur)all+=fs.readFileSync(__dirname+'/../coll/'+f[2],'utf8');
+ const i=all.indexOf('خالد بن سعید بن العاص رضی اللہ عنہ کو دعوت دینا');const seg=all.slice(i,all.indexOf('"fn":',i)+900);
+ if((seg.slice(0,seg.indexOf('"fn":')).match(/ \(\d\)/g)||[]).length!==4)bad.push('khalid marks');
+ if(!/\(4\) اخرجہ الحاکم \(ج ۳ ص ۳۴۹\)/.test(seg))bad.push('khalid note 4');
+ const en=K('hayatussahabaen');let ea='';for(const f of en.files.en)ea+=fs.readFileSync(__dirname+'/../coll/'+f[2],'utf8');
+ if(!ea.includes('No one can then set matters right.\\"(1)"'))bad.push('english dissension mark')}
 const ar=K('sh8528');if(!ar||ar.count<7000)bad.push('sh8528 missing');
 const sk=fs.readFileSync(__dirname+'/../index.html','utf8');
 if(!/sahaba:\[[^\]]*'hayatussahabaur','hayatussahabaen','sh8528'/.test(sk))bad.push('not in Sahaba folder');

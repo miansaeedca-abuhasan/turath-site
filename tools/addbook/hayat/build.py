@@ -41,6 +41,14 @@ def urq(t):
 def urclean(t): return sayyidna(urq(t))
 DIG=str.maketrans('0123456789','۰۱۲۳۴۵۶۷۸۹')
 rep=[]
+OVR=json.load(open(os.path.join('tools','addbook','hayat','notes_fix.json'),encoding='utf-8'))
+def pair(markers,notes):
+    # greedy: note n pairs with the next printed marker value; notes without a mark stay unnumbered
+    res=[];i=0
+    for f in notes:
+        if i<len(markers) and f['n']==markers[i]: res.append(True);i+=1
+        else: res.append(False)
+    return res if i==len(markers) else None
 def build(lang):
     fs=[sorted(glob.glob(D+'/*Hayat_Us_Sahaba_%s_Vol%d_*.json'%(lang,v)))[-1] for v in (1,2,3)]
     rows=[];secs=[];vols=[]
@@ -53,6 +61,25 @@ def build(lang):
         return '\n'.join(out)
     def addrow(head,text,nn,where):
         text=re.sub(r'\n\s*\n+','\n',text.strip())
+        if lang=='English' and where=='v2 c1 s2' and not re.search(r'\(1\)',text): text+='(1)'
+        ov=OVR.get(where) if lang=='Urdu' else None
+        if ov:
+            found=list(MK.finditer(text))
+            if ov['drop_first']: found=found[1:]; text=text[:0]+MK.sub('',text,count=1)
+            pr=([i not in ov['unmarked'] for i in range(len(ov['notes']))] if 'unmarked' in ov else pair(ov['markers'],ov['notes']))
+            if pr is not None and sum(pr)!=len(ov['markers']): pr=None
+            if pr is not None and len(MK.findall(text))==len(ov['markers']):
+                k=0;nn=[]
+                for f,ok in zip(ov['notes'],pr):
+                    if ok: k+=1; nn.append({'number':k,'text':f['text']})
+                    else: nn.append({'number':None,'text':f['text']})
+                it=iter(range(1,k+1)); text=MK.sub(lambda m:' (%d)'%next(it),text)
+                text=urclean(text); head=urclean(head)
+                t=('§'+head.strip()+'\n' if head.strip() else '')+text
+                r=[len(rows)+1,t]; b=fnbox(nn)
+                if b: r.append(b)
+                rows.append(r); rep.append('%s: corrected notes applied (%d marks, %d notes)'%(where,k,len(nn))); return
+            rep.append('%s: override NOT applied'%where)
         if lang=='Urdu':
             ms=[val(m.group(1)) for m in MK.finditer(text)]
             nums=[f['number'] for f in nn]
