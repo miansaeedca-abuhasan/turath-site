@@ -56,7 +56,7 @@ if __name__=='__main__':
             if not sa: skip.append(h['id']);continue
             best=max(db,key=lambda r:len(sa&r[1])/max(1,len(sa|r[1])));j=len(sa&best[1])/len(sa|best[1])
             u2=re.sub(r'\s+','',best[2])[:60] in used
-            if j>=(0.95 if u2 else 0.8): add[h['id']]=(clean(best[2]),round(j,2))
+            if j>=(0.9 if u2 else 0.7): add[h['id']]=(clean(best[2]),round(j,2))
             else: skip.append(h['id'])
         report[key]=(len(add),skip)
         print(key,'fill',len(add),'left',len(skip),skip[:30])
@@ -66,8 +66,8 @@ if __name__=='__main__':
             have={r[0] for r in rows_}
             style=(sum(1 for r in rows_ if ' ،' in r[1])>len(rows_)/2)
             sample=next((r for r in rows_ if len(r)==4),None)
-            for i,(t,j) in add.items():
-                assert i not in have
+            for i,(t,j) in list(add.items()):
+                if i in have: del add[i];continue
                 if sample is None: rows_.append([i,tidy(t)])
                 else: rows_.append([i,spaced(t) if style else tidy(t),'',{'u2':tidy(t)}])
             rows_.sort(key=lambda r:r[0])
