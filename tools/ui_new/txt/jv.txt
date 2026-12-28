@@ -1,0 +1,314 @@
+Ing buku iki: nomer hadits utawa jeneng bab
+Hadits iki ana ing buku liya — pencet kanggo mbukak
+Kabeh tembung
+Frasa pas
+Padha
+Asil
+Mode maca (kaya mushaf)
+Mode kartu
+Tampilake isnad
+Tampilake terjemahan
+Turath Khair Al-Quroon
+Para Sahabat
+Arab wae
+Talkhis Al-Jami al-Kamil lan buku-buku sing dijupuk saka kono (Bengali, Tuhfa, Fazail-e-Sahaba, Sahih Seerah) diitung mung sapisan. Mung buku hadits lan riwayat sing diitung — dudu buku perawi, tafsir, fikih, syarah utawa ilmu hadits. Sawijining hadits bisa katon ing pirang-pirang buku, mula saben buku diitung dhewe-dhewe.
+Ketik tembung, contone rahmat & siksa & kabecikan — utawa nomer hadits
+Ora ana asil. Cobanen tembung sing luwih sithik utawa liyane.
+Hadits ora ketemu.
+Delikake isnad
+Tampilake isnad
+Luwih akeh ↓
+Bukak hadits lengkap
+Buku iki durung ditambahake ing aplikasi.
+Deleng ing Sharh Tuhfat al-Muttaqin
+Deleng ing Talkhis Al-Jame Al-Kamil
+Hadits sabanjure ›
+‹ Hadits sadurunge
+Hadits-hadits sing ngutip sumber iki:
+Conto
+Penanda
+Durung ana penanda. Pencet ikon penanda ing ngisor hadits.
+Wis disalin
+Ora bisa disalin
+Penanda ditambahake
+Penanda dibuwang
+Wis disalin, siap dibagekake
+Waca
+Salin
+Bagekake
+Poster
+Penanda
+Sub-buku sing diterjemahake
+Golek hadits
+Golek
+Buku lan terjemahan
+Buku
+Mode maca
+Rungokake
+Sharh Tuhfat al-Muttaqin
+Jeneng utawa nomer buku, utawa nomer hadits
+Terusake maca hadits
+Nomer hadits
+Bukak
+Tutup
+Mode maca urip
+Mode kartu urip
+Pilih buku utawa terjemahan
+Waca ing mode maca
+Buku terjemahan
+Buku terjemahan Al-Jami al-Kamil
+Buku
+Topik
+1.328 buku liyane
+Penulis
+Saring dhaftar buku miturut nomer utawa jeneng
+Buku hadits
+Terusake buku iki
+Buku hadits basa Arab (teks Arab wae)
+mbukak ing tautane dhewe ↗
+Rungokake
+Rungokake bab kabeh
+Rungokake bagean iki
+Pengaturan ngrungokake
+Kacepetan
+Otomatis (sing paling alami)
+alami
+Waca uga isnade
+Waca uga teks Arabe
+Waca uga terjemahane
+Kanggo swara sing luwih alami ing Android: Setelan → Teks-ke-ucapan → Layanan Ucapan Google → Instal data swara, banjur undhuh swara Urdu lan Arab. Swara Google ing Chrome luwih apik.
+Panjelajah iki ora bisa ngomong. Bukaen aplikasi ing Chrome.
+Coba
+Tutup
+Rampung
+Lagi muter
+Swara Urdu khusus (online)
+Swara khusus ora kasedhiya; swara telpon digunakake.
+Al-Qur'an al-Karim
+Ngarep
+Hadits
+Surat
+Juz
+Ruku'
+Golek ayat
+Golek
+Penanda
+Audio
+Terjemahan
+Setelan
+Terusake maca Al-Qur'an
+Saring dhaftar surat miturut nomer utawa jeneng
+Makkiyah
+Madaniyah
+Pilih terjemahan
+Reset
+durung kasedhiya (salinan open-source ora ketemu)
+Mushaf (teks bersambung)
+Mode terjemahan
+Gulung otomatis
+Kacepetan gulung
+Ukuran huruf Arab
+Ukuran terjemahan
+Huruf Al-Qur'an
+Qari
+Sawise saben ayat, waca uga terjemahan Urdu (buku audio)
+Tilawah karo terjemahan (sawise saben ayat)
+Imam Masjidil Haram
+Imam Masjid Nabawi
+Qari liyane
+surat kabeh (tanpa sorotan ayat)
+Bukak
+Nomer ayat
+Lagi dimuat…
+Ora ana sing ketemu.
+Durung ana ayat sing dipenandhani. Pencet ikon penanda ing jejere ayat.
+Ayat wektu iki
+Hadits wektu iki
+Bukak
+Ketik tembung ayat, contone نحن نقص
+ing terjemahan sing dipilih lan teks Arab
+Tilawah mbutuhake internet.
+Audio iki ora bisa diputer. Priksa internet utawa coba qari liyane.
+Rungokake tilawah
+Talkhis Al-Jame Al-Kamil
+Sharh Tuhfat al-Muttaqin
+Bab iki
+Hadits sing disimpen
+Ayat sing disimpen
+Golek hadits
+Mulai
+Tafsir
+Tafsir-tafsir
+Tanpa tafsir
+Tafsir iki ora duwe katrangan khusus kanggo ayat iki.
+Durung ditemokake ing sumber terbuka:
+Surat
+Juz
+Bab
+Ayat wae
+Ayat karo terjemahan
+Salin kabeh
+Ing surat iki: nomer ayat utawa tembung
+Golek ing surat iki
+Bukak ayat
+Ayat, terjemahan lan tafsir
+Salin / bagekake ayat
+Pilih surat lan ayat (contone al-Baqarah 25 nganti 35), banjur Arab wae utawa karo terjemahan.
+Cara nampilake Al-Qur'an
+Mushaf Madinah (kaca-kaca)
+Tulisan
+Utsmani — Mushaf Madinah
+Indo-Pak
+Warna tajwid (tulisan Utsmani)
+Pandhuan warna tajwid
+Hifz — baleni tilawah
+Pilih surat lan ayat, pencet kaping pira saben ayat dibaleni, banjur pencet Mulai.
+Setelan liyane (baleni kabeh bagean, jeda, qari)
+Saka ayat
+Nganti ayat
+Saben ayat, kaping
+Kanggo siji ayat, isi nomer sing padha ing Saka lan Nganti
+Kabeh bagean, kaping
+Sawise ayat sing dipilih, miwiti maneh saka sing sepisanan
+Jeda sawise saben baleni (detik)
+Tautan Claude iki bisa uga ora muter swara saka situs liya. Tilawah dimainake ing situsmu lan ing aplikasi.
+Kanggo ngulang hifz pilih qari sing duwe audio saben ayat.
+Baleni rampung
+Mushaf
+Buku hadits liyane
+Ing buku iki: nomer hadits utawa tembung (hadits karo kabeh tembung)
+Arab wae
+Derajat
+Bukak ing buku
+Nomer iki ora ketemu ing buku iki.
+Terjemahan iki ora kasedhiya kanggo buku iki.
+Sumber: hadith-api (fawazahmed0) / Open Hadith Data — open source
+Golek — pilih buku
+Ketik tembung (hadits karo kabeh tembung)
+Golek
+Golek ing buku apa?
+Kabeh buku
+Ora ana
+Talkhis Al-Jami al-Kamil lan buku enem
+Kanggo golek ing sajroning siji buku, bukak bukune lan gunakake kothak ing ndhuwur. Milih akeh buku utawa buku gedhe bakal nglambatake panjalukan.
+bab
+Dijupuk saka Talkhis al-Jami al-Kamil fi al-Hadith as-Sahih ash-Shamil, karo terjemahan Urdu.
+Amarga gedhene, buku Arab iki disimpen ing tautan kapindho aplikasi. Ing situs sing di-host, bukune mbukak ing kene.
+Bukak buku ↗
+Sumber: file EPUB saka turath.io (al-Maktaba ash-Shamila)
+Buku
+Panelusuran hadits (derajat)
+Panelusuran hadits — karo derajat
+Ketik tembung Arab hadits, contone لا تغضب
+Kabeh buku ing situs iki digoleki dhisik, banjur Ensiklopedi Hadits (Dorar as-Saniyyah) karo derajat para muhadits. Golek nganggo tembung Arab.
+Ing buku-buku Turath Khair Al-Quroon
+Ensiklopedi Hadits (Dorar as-Saniyyah) — karo derajat
+Derajat
+Perawi
+Muhadits
+Sumber
+Kaca utawa nomer
+Bukak ing dorar.net
+Asil saka dorar.net ora bisa dimuat (internet utawa situse). Bukak langsung ing ngisor.
+Asil iki saka layanan Ensiklopedi Hadits Dorar as-Saniyyah (dorar.net).
+Ketik pitakonanmu, contone lali ing shalat
+Fatwa lan wangsulan digoleki ing situs «Islam Question & Answer» (islamqa.info) lan dibukak ing kono.
+Golek
+Bukak situs
+Golek tembung sing padha ing situs liya
+Golek ing Turath
+Golek ing Shamela
+Golek fatwa lan wangsulan
+Islam Pitakon lan Wangsulan
+Islam Pitakon lan Wangsulan
+Syarah
+Waca syarah lengkap
+Tampilake luwih sithik
+Bukak ing buku
+Syarah bab
+Syarah hadits iki
+Syarah ora bisa dimuat.
+Mbandhingake
+Mbandhingake hadits
+Mbandhingake karo sumbere
+Tambahake menyang perbandhingan
+Ditambahake menyang dhaftar perbandhingan
+Dibuwang saka dhaftar perbandhingan
+Hadits utama
+Dadekake utama
+Buwang
+Resiki dhaftar
+Dhaftar perbandhingan kosong. Pencet ⇄ ing hadits apa wae kanggo nambahake ing kene, utawa “Mbandhingake karo sumbere” ing hadits Talkhis al-Jami al-Kamil.
+Ijo: tembung sing ditambahake ing hadits utama — abang, dicoret: tembung sing ora ana ing kene — pudhar: isnad utawa cathetan penulis
+Ora ana buku ing takhrij hadits iki sing ana ing aplikasi.
+Buku iki ana ing tautan liyane aplikasi
+Dhaftar perbandhinganku
+Bukak
+Ketik jeneng buku
+Nomer hadits
+Tambah
+Buku
+Nomer hadits
+Mbandhingake
+Pilih paling ora rong hadits kanggo dibandhingake.
+Pilih buku saka dhaftar dhisik.
+Nomer iki ora ana ing buku kuwi.
+Utama
+Pilih buku, ketik nomer hadits lan pencet Tambah. Kumpulna sakmaumu; siji dadi hadits utama lan liyane dibandhingake karo kuwi.
+Buwang
+Dadekake hadits utama
+Al-Qur'an
+Huruf Urdu
+Setelan aplikasi
+Basa aplikasi
+Warna aplikasi
+Awan lan wengi
+Awan (padhang)
+Wengi (peteng)
+Otomatis (miturut telpon)
+Kebijakan privasi
+Gratis — fi sabilillah
+jam
+men
+Talkhis Al-Jame Al-Kamil
+Sharh Tuhfat al-Muttaqin
+Ayat dina iki
+Hadits dina iki
+Dzikir esuk
+Dzikir sore
+Nasihat dina iki
+Teks Arab lan terjemahan
+Nasihat Rasul ﷺ
+Nasihat para Sahabat
+Nasihat para salaf shalih
+Kabeh nasihat
+Rasulullah ﷺ
+Siyar A'lam an-Nubala (adz-Dzahabi)
+Talkhis Al-Jami al-Kamil
+Deleng ing buku
+Bukak ing Shadharat adh-Dhahab
+Shadharat
+Para Salaf
+Shadharat adh-Dhahab
+wong
+Sumber: Siyar A'lam an-Nubala (adz-Dzahabi) — terjemahan Urdu: Turath Khair al-Quroon
+Waca urut
+Sabanjure →
+Sadurunge
+Sumber: Siyar A'lam an-Nubala (adz-Dzahabi) — terjemahan: Turath Khair al-Quroon
+Talkhis Al-Jami al-Kamil: bab donga esuk lan sore
+Kabar saben dina
+Ayat dina iki, hadits dina iki, dzikir esuk lan sore, lan nasihat dina iki
+Kabar urip
+Kabar mati
+Tampilake kabar saiki
+Telpon ora ngidini kabar. Urupna kanggo aplikasi iki ing setelan telpon.
+Panjelajah iki ora bisa nampilake kabar.
+Cathetan: telpon nampilake siji utawa kaping pindho saben dina ing wektu sing dipilih dhewe; kabar ing wektu tartamtu mbutuhake aplikasi sing diinstal saka situs.
+Waca dzikir
+Terjemahan
+Katrangan
+Faedah
+Verifikasi lan sumber
+Sahih Seerah
+Kuis
