@@ -4,7 +4,7 @@ import json,re
 src=open('tools/news_unify.py',encoding='utf8').read();src=src[:src.index("nj=json.load(open('news.json'")]
 g={'__file__':'tools/news_unify.py'};exec(src,g)
 name,author,cnt,CNT,AU,LG=g['name'],g['author'],g['cnt'],g['CNT'],g['AU'],g['LG']
-BOOKS=['bukhari','muslim','shamail','abudawud','tirmidhi','nasai']
+BOOKS=['bukhari','muslim','shamail','abudawud','tirmidhi','nasai','ibnmajah']
 NM={'gu':('گجراتی','غوجاراتية','Gujarati','গুজরাটি','गुजराती','ગુજરાતી','gujarati','ગુજરાતી'),'ps':('پشتو','بشتوية','Pashto','পশতু','पश्तो','પશ્તો','pachto','پښتو')}
 OLD={'ur':'آذربائیجانی','ar':'أذربيجانية','en':'Azerbaijani','bn':'আজারবাইজানি','hi':'अज़रबैजानी','gu':'અઝરબૈજાની','fr':'azerbaïdjanaise','*':'Azərbaycanca'}
 n=json.loads(open('news.json',encoding='utf8').read());base=[c for c in n if c['id']=='20261227z'][0]
