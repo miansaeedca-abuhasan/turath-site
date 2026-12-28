@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');let bad=0;const ck=(c,m)=>{if(!c){bad++;console.log('FAIL',m)}};
 (async()=>{const b=await chromium.launch();
 const p=await b.newPage({viewport:{width:412,height:900}});const errs=[];p.on('pageerror',e=>errs.push(String(e)));
-await p.addInitScript(()=>{localStorage.ui='pa';localStorage.newsDay=String(new Date().toDateString());localStorage.newsSeen='20261228e'});
+await p.addInitScript(()=>{localStorage.ui='pa';localStorage.newsDay=String(new Date().toDateString());localStorage.newsSeen='20261228f'});
 await p.goto('http://localhost:8765/#/');await p.waitForSelector('.tile,.card',{timeout:60000});await p.waitForTimeout(2000);
 const d=await p.evaluate(()=>({lang:document.documentElement.lang,dir:document.documentElement.dir,n:Object.keys(I.pa||{}).length,txt:document.body.innerText,langs:T('langs'),pick:UI_LANGS.map(x=>x[0]),gr:!!(I.pa&&I.pa.grade&&I.pa.grade.s),nav:[...document.querySelectorAll('.bnav a')].map(a=>a.textContent).join(' ')}));
 ck(d.lang==='pa','html lang '+d.lang);ck(d.dir==='ltr','dir '+d.dir);ck(d.n>300,'strings '+d.n);ck(d.pick.includes('pa'),'in picker');ck(d.gr,'grade names');

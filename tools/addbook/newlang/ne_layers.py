@@ -8,7 +8,7 @@ s=open('coll/index.js',encoding='utf-8').read();A=json.loads(s[s.index('COLLS(')
 ar=set()
 for x in B['files']['ar']: ar|={r[0] for r in m.load('coll/'+x[2])}
 print(KEY,'file',len(H),'site',len(ar),'file not on site',len(set(H)-ar),'site not in file',len(ar-set(H)))
-rows=[[i,H[i]['nepali'].strip()] for i in sorted(H) if i in ar and H[i]['nepali'].strip()]
+rows=[[i,H[i]['nepali'].strip()] for i in sorted(H) if i in ar and re.search(r'[\u0900-\u097F]',H[i]['nepali'])]   # a row with no Devanagari at all (Bukhari 2303: the file holds Arabic) is left without a Nepali text
 fl=lib.write_files(KEY,'ne',rows)
 B['files']['ne']=[[a,b,nm] for a,b,nm,_,_ in fl]
 if 'ne' not in B['langs']: B['langs'].append('ne')

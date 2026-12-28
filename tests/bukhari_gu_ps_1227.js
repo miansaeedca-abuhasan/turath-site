@@ -8,7 +8,7 @@ for(const L of ['gu','ps']){ck(B.langs.includes(L),L+' in langs');let n=0,emp=0;
 ck(B.secL.gu&&B.secL.gu.length===97&&B.secL.ps&&B.secL.ps.length===97,'section titles gu/ps');
 (async()=>{const b=await chromium.launch();
 for(const [L,re] of [['gu',/ઉન્હોં ને કહા/],['ps',/موږ ته حمیدي/]]){const p=await b.newPage({viewport:{width:420,height:900}});
- await p.addInitScript(l=>{localStorage.ui=l;localStorage.newsDay=String(new Date().toDateString());localStorage.newsSeen='20261228e'},L);
+ await p.addInitScript(l=>{localStorage.ui=l;localStorage.newsDay=String(new Date().toDateString());localStorage.newsSeen='20261228f'},L);
  await p.goto('http://localhost:8765/#/s/bukhari/1');await p.waitForTimeout(3500);
  const t=await p.evaluate(()=>document.body.innerText);ck(re.test(t),L+' translation shown');
  ck(!/Revelation/.test(t.split('\n').slice(0,3).join(' ')),L+' section title translated')}

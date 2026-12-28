@@ -3,7 +3,7 @@ const {chromium}=require('playwright');let bad=0;const ck=(c,m)=>{if(!c){bad=1;c
 (async()=>{const b=await chromium.launch();
 for(const [w,h,n] of [[390,844,'phone'],[1280,800,'desktop']]) for(const ui of ['ur','en']){
  const p=await b.newPage({viewport:{width:w,height:h}});
- await p.addInitScript(u=>{localStorage.ui=u;localStorage.book='jami';localStorage.rptnote_en=1;localStorage.rptnote_ur=1;localStorage.newsDay=String(new Date().toDateString());localStorage.newsSeen='20261228e';localStorage.tkgeo=JSON.stringify({c:'XX',l:[],shown:1})},ui);
+ await p.addInitScript(u=>{localStorage.ui=u;localStorage.book='jami';localStorage.rptnote_en=1;localStorage.rptnote_ur=1;localStorage.newsDay=String(new Date().toDateString());localStorage.newsSeen='20261228f';localStorage.tkgeo=JSON.stringify({c:'XX',l:[],shown:1})},ui);
  await p.goto('http://localhost:8765/#/c/1/0');await p.reload();await p.waitForTimeout(4500);
  // list card
  const nb=await p.$$eval('article.card .trrow .trbtn[data-l]',e=>e.length);ck(nb<=1,n+' '+ui+' card: language buttons outside the list = '+nb);
