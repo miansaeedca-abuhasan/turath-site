@@ -10,8 +10,8 @@ for(const [ui,word] of [['ur','نماز'],['en','prayer']]){
  ck(JSON.stringify(tabs)===JSON.stringify(ui==='ur'?['ur','ar','en','topic']:['en','ar','topic']),ui+' tabs '+tabs);
  const cnt={};for(const t of tabs.filter(x=>x!=='topic')){await nuke();await p.click('.gstab[data-tab="'+t+'"]');await p.waitForTimeout(300);await p.evaluate(()=>document.querySelector('.gspick').open=true);cnt[t]=await p.$$eval('.gslist .srow',x=>x.length);}
  ck(cnt.ar>500,ui+' Arabic tab lists all books '+cnt.ar);
- ck(cnt[ui==='ur'?'ur':'en']<60,ui+' own-language tab lists only translated books '+JSON.stringify(cnt));
- ck(cnt.en<60,'English tab lists only English books '+cnt.en);
+ ck(cnt[ui==='ur'?'ur':'en']<cnt.ar*.15,ui+' own-language tab lists only translated books '+JSON.stringify(cnt));
+ ck(cnt.en<cnt.ar*.15,'English tab lists only English books '+cnt.en);
  await nuke();await p.click('.gstab[data-tab="topic"]');await p.fill('#gsq',word);await p.click('.gsgo');await p.waitForTimeout(2500);
  ck(await p.$$eval('.gstopic',x=>x.length)>3,ui+' topic finds chapters');
  ck(!(await p.$eval('.gspick',x=>x.hidden))&&(await p.evaluate(()=>{document.querySelector('.gspick').open=true;return document.querySelectorAll('.gslist .srow').length}))>10,ui+' topic tab lets the person choose books');

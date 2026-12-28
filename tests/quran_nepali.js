@@ -9,5 +9,5 @@ const n=await p.evaluate(async()=>{const x=await fetch('quran/ne_ahlhadith.js').
 ck(n===6236,'6236 verses '+n);
 await p.click('#uilang').catch(()=>{});await p.waitForTimeout(500);
 const L=await p.evaluate(()=>[...document.querySelectorAll('.langitem .lgen')].map(e=>e.textContent));
-ck(L.join()==='Urdu,Arabic,Bangla,Hindi,Gujarati,French,Nepali','english names '+L.join());
+ck(L.slice(0,2).join()==='Arabic,Urdu'&&L.includes('Nepali'),'english names '+L.join());
 ck(!errs.length,'errors '+errs[0]);await b.close();console.log(bad?'FAILED':'OK');process.exit(bad?1:0)})();

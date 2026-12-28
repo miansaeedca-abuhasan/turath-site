@@ -12,7 +12,7 @@ const ibn=fs.readdirSync('coll').filter(f=>f.startsWith('ibnmajah_ur_27_')).map(
 ck(/عطاء رحمہ اللہ/.test(ibn)&&!/عطاء رضی اللہ عنہ/.test(ibn),'Ata is tabi\'i');
 (async()=>{const b=await chromium.launch();
 for(const [L,K] of [['gu','shamail'],['ps','abudawud'],['gu','tirmidhi']]){const p=await b.newPage({viewport:{width:420,height:800}});
- await p.addInitScript(l=>{localStorage.ui=l;localStorage.rptnote_force='';localStorage.setItem('rptnote_'+l,'1');localStorage.newsDay=String(new Date().toDateString());localStorage.newsSeen='20261227zt'},L);
+ await p.addInitScript(l=>{localStorage.ui=l;localStorage.rptnote_force='';localStorage.setItem('rptnote_'+l,'1');localStorage.newsDay=String(new Date().toDateString());localStorage.newsSeen='20261228e'},L);
  await p.goto('http://localhost:8765/#/s/'+K+'/n/5');await p.waitForTimeout(3500);
  const t=await p.evaluate(()=>document.body.innerText);ck(L==='gu'?(t.match(/[\u0A80-\u0AFF]/g)||[]).length>300:/[\u0600-\u06FF]{3}/.test(t)&&/رضي الله/.test(t),K+' '+L+' shown')}
 await b.close();console.log(bad?'FAILED':'OK');process.exit(bad?1:0)})()
