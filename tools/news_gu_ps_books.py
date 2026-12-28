@@ -3,7 +3,10 @@
 import json,re
 src=open('tools/news_unify.py',encoding='utf8').read();src=src[:src.index("nj=json.load(open('news.json'")]
 g={'__file__':'tools/news_unify.py'};exec(src,g)
-name,author,cnt,CNT,AU,LG=g['name'],g['author'],g['cnt'],g['CNT'],g['AU'],g['LG']
+name,author,CNT,AU,LG=g['name'],g['author'],g['CNT'],g['AU'],g['LG']
+import sys;sys.path.insert(0,'tools/addbook/newlang');import bn_merge as _m
+def cnt(k,lg):   # 28-12-2026: a hadith row counts when it has any text (rows that are only a '§' line are real hadith too)
+    return sum(1 for a,b,f in g['REG'][k]['files'].get(lg,[]) for r in _m.load('coll/'+f) if (r[1] or '').strip())
 BOOKS=['bukhari','muslim','shamail','abudawud','tirmidhi','nasai','ibnmajah','muwattaansar','darimi','sh9771','hakim']
 BL={'hi':['darimi','sh9771','hakim'],'rur':['darimi','sh9771','hakim']}
 NM={'hi':('ہندی','هندية','Hindi','হিন্দি','हिन्दी','હિન્દી','hindi','हिन्दी'),'rur':('رومن اردو','أردو بالحروف اللاتينية','Roman Urdu','রোমান উর্দু','रोमन उर्दू','રોમન ઉર્દૂ','ourdou romanisé','Roman Urdu'),'gu':('گجراتی','غوجاراتية','Gujarati','গুজরাটি','गुजराती','ગુજરાતી','gujarati','ગુજરાતી'),'ps':('پشتو','بشتوية','Pashto','পশতু','पश्तो','પશ્તો','pachto','پښتو')}
