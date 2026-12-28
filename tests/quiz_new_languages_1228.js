@@ -1,6 +1,6 @@
 // quiz banks of the new interface languages: same structure and refs as English, no empty strings, code in loader list
 const fs=require('fs');
-const LANGS=['it','nl','ja','zh','ko','vi','th','az','kk','sq','fil','tg','so','jv'];
+const LANGS=['it','nl','ja','zh','ko','vi','th','az','kk','sq','fil','tg','so','jv','ha'];
 const rd=c=>{let d;global.QUIZDATA=(l,x)=>{d=x};delete require.cache[require.resolve('../quiz/data_'+c+'.js')];require('../quiz/data_'+c+'.js');return d};
 const en=rd('en');
 const html=fs.readFileSync(__dirname+'/../index.html','utf8');
