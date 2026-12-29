@@ -764,6 +764,16 @@ html[lang=ur] .tbtn{font:600 1.05rem/2 var(--urdu)}
 :root[data-theme="dark"] .hsg.ggood b{color:#5fd38a}:root[data-theme="dark"] .hsg.gbad b{color:#ff6b6b}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hsg.ggood b{color:#5fd38a}:root:not([data-theme="light"]) .hsg.gbad b{color:#ff6b6b}}
 .langlist{display:flex;flex-direction:column;gap:.35rem}
+.lnum{display:grid!important;grid-template-columns:2.2rem minmax(0,1fr) minmax(0,auto) 1.2rem;align-items:center;column-gap:.5rem;text-align:start}
+.lnum .lno{color:var(--muted,#777);font:600 .85rem system-ui,sans-serif;text-align:end}
+.lnum .lnm{font-size:1.15rem;line-height:1.5;font-weight:600;text-align:start;overflow-wrap:anywhere}
+.lnum .lgen{font:500 .82rem system-ui,sans-serif;color:var(--muted,#777);text-align:end;white-space:nowrap}
+.lnum .lchk{text-align:center}
+.langlist .langitem.lnum{padding:.45rem .8rem;min-height:3rem;border-radius:12px}
+.langs .lpanel.tkmore{width:min(100%,24rem);max-height:18rem;gap:.3rem;padding:.4rem}
+.langs .lpanel .btn.lnum{border-radius:.8rem;padding:.3rem .7rem;font-size:1rem;min-height:2.6rem;width:100%}
+.langs .lpanel .btn.lnum.on .lno,.langs .lpanel .btn.lnum.on .lgen{color:inherit}
+
 .langitem{display:flex;justify-content:space-between;align-items:center;width:100%;padding:.7rem 1rem;border:1px solid var(--line,#ddd);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:1.05rem;cursor:pointer;text-align:start}
 .langitem .lgt{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;line-height:1.25}.langitem .lgen{font-size:.78rem;letter-spacing:.04em;color:var(--muted,#777);font-weight:500;font-family:system-ui,sans-serif}
 .langitem[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:600}
@@ -2837,7 +2847,7 @@ const UI_LANGS=[['ar','العربية'],['ur','اردو'],['rur','Roman Urdu'],[
 function setUi(k){ui=k;try{localStorage.ui=k}catch(e){}uiBook();applyUi();route();}
 function langMenu(){
   const close=()=>document.querySelectorAll('.sheetbg').forEach(x=>x.remove());
-  sheet(T('uiLang'),[el('div',{class:'langlist'},...UI_LANGS.map(([k,l])=>el('button',{type:'button',class:'langitem',lang:k,'aria-pressed':String(k===ui),on:{click:()=>{close();if(k!==ui)setUi(k);}}},el('span',{class:'lgt'},el('span',{},l),LANG_EN[k]&&LANG_EN[k]!==l?el('span',{class:'lgen',lang:'en',dir:'ltr'},LANG_EN[k]):''),k===ui?el('span',{class:'lchk'},'✓'):'')))]);
+  sheet(T('uiLang'),[el('div',{class:'langlist'},...UI_LANGS.map(([k,l],i)=>el('button',{type:'button',class:'langitem lnum',lang:k,'aria-pressed':String(k===ui),on:{click:()=>{close();if(k!==ui)setUi(k);}}},el('span',{class:'lno',dir:'ltr'},(i+1)+'-'),el('span',{class:'lnm',lang:k,dir:'auto'},l),LANG_EN[k]&&LANG_EN[k]!==l?el('span',{class:'lgen',lang:'en',dir:'ltr'},LANG_EN[k]):el('span',{class:'lgen'}),k===ui?el('span',{class:'lchk'},'✓'):el('span',{class:'lchk'}))))]);
 }
 $('#uilang').addEventListener('click',langMenu);
 /* ---------- back: every screen except Home has it; it returns to where you came from, or one level up ---------- */
@@ -3090,7 +3100,7 @@ async function showHadith(num){
       const own=LL.includes(ui)?ui:(LL.includes('en')?'en':LL[0]),rest=LL.filter(l=>l!==own),pick=async l=>{if(!kinds.some(k=>d.content[k][l])){try{await window.needLangLayer(l);await needHadith(d.num);}catch(e){return;}if(!kinds.some(k=>d.content[k][l]))return;}lang=l;mpanel=false;draw();};
       const im=rest.includes(lang),more=el('button',{class:'btn tkmorebtn','aria-pressed':String(im),'aria-expanded':String(mpanel),type:'button',on:{click:()=>{mpanel=!mpanel;draw();}}},(im?T('langs')[lang]:(T('langs').more||MTRX[ui]||MTRX.en))+' ▾');
       const kids=[el('button',{class:'btn',type:'button','aria-pressed':String(lang===own),on:{click:()=>pick(own)}},T('langs')[own])];
-      if(rest.length){kids.push(more);if(mpanel)kids.push(el('div',{class:'lpanel tkmore'},...rest.map(l=>el('button',{class:'btn'+(l===lang?' on':''),type:'button',lang:l,dir:DIR(l),'aria-pressed':String(l===lang),on:{click:()=>pick(l)}},T('langs')[l]))));}
+      if(rest.length){kids.push(more);if(mpanel)kids.push(el('div',{class:'lpanel tkmore'},...rest.map(l=>el('button',{class:'btn lnum'+(l===lang?' on':''),type:'button','aria-pressed':String(l===lang),on:{click:()=>pick(l)}},el('span',{class:'lno',dir:'ltr'},(LL.indexOf(l)+1)+'-'),el('span',{class:'lnm',lang:l,dir:'auto'},T('langs')[l]),LANG_EN[l]&&LANG_EN[l]!==T('langs')[l]?el('span',{class:'lgen',lang:'en',dir:'ltr'},LANG_EN[l]):el('span',{class:'lgen'})))));}
       langs.replaceChildren(...kids);}
       tabs.replaceChildren(...avail.map(k=>el('button',{role:'tab',type:'button','aria-selected':String(k===kind),on:{click:()=>{kind=k;draw();}}},T('kind')[k])));
       panel.replaceChildren(...d.content[kind][lang].map(t=>el('p',{class:lang+(/^قول[ه:]/.test(t)?' q':''),lang:lang,dir:DIR(lang)},...rich(t,lang))));
