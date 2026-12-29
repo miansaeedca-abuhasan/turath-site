@@ -1559,7 +1559,7 @@ if(!['ur','en','ar','bn','hi','gu','fr','ne'].concat(NLC).includes(ui))ui='en';
 const NEN={ur:'نیپالی',ar:'النيبالية',en:'Nepali',bn:'নেপালি',hi:'नेपाली',gu:'નેપાળી',fr:'Népalais',ne:'नेपाली'};
 const TLY=['bn','hi','gu','fr','ne','rur','ta','id','tr','de','bs','es','pt','ru','fa','sw','ms','uz','ps','pa','it','nl','ja','zh','ko','vi','th','az','kk','sq','fil','tg','so','jv','ha','tt','tk','kmr','ckb','ug','sd','ml','mr','te','kn','as','my','si','wo','ce'];   /* interface languages in which the whole Talkhis (titles, takhrij, intros, translation) is the language's own layer: book jami_<ui> */
 /* translator shown on the Talkhis / Al-Jami translation tab (owner 27-12-2026): the name where a translator is known (en, bn), otherwise the project «Turath Khair Al-Quroon» in the script of the language */
-const TKTN=l=>({en:'Maulana Sudman Zarif Talha',bn:'মাওলানা সুদমান জারিফ তালহা'})[l]||(['ur','ar','fa','ps','ckb','ug','sd','ml','mr'].includes(l)?'تراث خیر القرون':'Turath Khair Al-Quroon');
+const TKTN=l=>({en:'Maulana Sudman Zarif Talha',bn:'মাওলানা সুদমান জারিফ তালহা'})[l]||(['ur','ar','fa','ps','ckb','ug','sd','ml','mr','te'].includes(l)?'تراث خیر القرون':'Turath Khair Al-Quroon');
 const TKL=['bn','hi','gu','sq','bs','zh','nl','fr','de','ha','id','kk','kmr','ckb','ms','ml','ne','ps','fa','pt','rur','ru','so','es','sw','ta','tr','uz','az','fil','it','ja','jv','tg','tt','tk','ug','wo','ce','ko','mr','te','th','vi','pa','as','my','kn','sd','si'];   /* owner 27-12-2026: Talkhis / Al-Jami al-Kamil translation layers (data/<code>N.js) besides English */
 
 /* owner 27-12-2026: translation languages of the visitor's country. Only the country code is read (Cloudflare header, /api/country), kept in this phone's storage; never a city or a location. */
@@ -3387,7 +3387,7 @@ wo:['Su ngeen gisee ñaawu ci tekki bii, jërëjëf, wone ko te yégal nu ko, ng
   window.rptNote=(lang,k,n,place)=>{try{
     if(!lang||lang==='ar'||!RN[lang])return;const key='rptnote_'+lang;if(localStorage.getItem(key))return;if(navigator.webdriver&&!localStorage.getItem('rptnote_force'))return;
     setTimeout(()=>{try{if(localStorage.getItem(key)||document.querySelector('.sheetbg,.rpbg'))return;localStorage.setItem(key,'1');
-      const t=RN[lang],p=document.createElement('p');p.textContent=t[0];p.lang=lang;p.dir=['ur','ar','fa','ps','ckb','ug','sd','ml','mr'].includes(lang)?'rtl':'ltr';
+      const t=RN[lang],p=document.createElement('p');p.textContent=t[0];p.lang=lang;p.dir=['ur','ar','fa','ps','ckb','ug','sd','ml','mr','te'].includes(lang)?'rtl':'ltr';
       window.sheet(t[1],p,[[t[1],()=>{if(window.REPORT)window.REPORT.open({k:k,n:String(n),place:place||''})}],[t[2],null]]);}catch(e){}},2500);}catch(e){}};
 })();
 
@@ -10309,7 +10309,7 @@ Object.assign(I.fr, {
   }));
   async function bank(w, c) {
     const ur = await loadLang('ur'); if (!ur) throw new Error('quiz');
-    const ql = ui === 'ne' ? 'hi' : NLC.includes(ui) ? (['tr','de','bs','id','rur','it','nl','ja','zh','ko','vi','th','az','kk','sq','fil','tg','so','jv','ha','tt','tk','kmr','ckb','ug','sd','ml','mr'].includes(ui) ? ui : 'en') : ui, t = ui !== 'ur' ? await loadLang(ql) : null;   // no Nepali questions yet: the Hindi ones (same script) are shown
+    const ql = ui === 'ne' ? 'hi' : NLC.includes(ui) ? (['tr','de','bs','id','rur','it','nl','ja','zh','ko','vi','th','az','kk','sq','fil','tg','so','jv','ha','tt','tk','kmr','ckb','ug','sd','ml','mr','te'].includes(ui) ? ui : 'en') : ui, t = ui !== 'ur' ? await loadLang(ql) : null;   // no Nepali questions yet: the Hindi ones (same script) are shown
     const q = t && t[w] && t[w][c] && t[w][c].length ? t[w][c] : ur[w][c] || [];
     return {qs: q, lang: q === (ur[w][c] || []) ? 'ur' : ql};
   }
