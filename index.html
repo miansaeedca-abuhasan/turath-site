@@ -4652,9 +4652,9 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
         box.replaceChildren(...Q.meta.surahs.map((x, i) => [x, i + 1]).filter(([x, n]) => t.where[n] && (!q || String(n) === q || x[0].toLowerCase().replace(/[-']/g, '').includes(q.replace(/[-' ]/g, '')) || x[1].includes(q) || SU(x[1]).includes(q) || x[2].toLowerCase().includes(q)))
           .map(([x, n]) => el('a', {class: 'card srow2', href: '#/q/tafsir/' + t.key + '/' + n}, el('span', {class: 'snum'}, NUM(n)), el('span', {class: 'sn'}, sName(n))))); };
       f.addEventListener('input', draw); draw();
-      const gsel = el('select', {class: 'tfgsel', 'aria-label': T('surahs')}), gnum = el('input', {type: 'number', class: 'tfgnum', min: '1', value: '1', 'aria-label': T('ayahNo'), inputmode: 'numeric'}), ggo = el('button', {class: 'btn tfggo', type: 'button'}, T('go'));   // owner 23-12-2026: choose surah, then ayah number (like the Quran page)
+      const gsel = el('select', {class: 'tfgsel', 'aria-label': T('surahs')}), gnum = el('input', {type: 'number', class: 'tfgnum', min: '1', 'aria-label': T('ayahNo'), inputmode: 'numeric'}), ggo = el('button', {class: 'btn tfggo', type: 'button'}, T('go'));   // owner 23-12-2026: choose surah, then ayah number (like the Quran page)
       Q.meta.surahs.forEach((m, i) => { if (t.where[i + 1]) gsel.append(el('option', {value: i + 1}, (i + 1) + '. ' + sName(i + 1))); });
-      const gsync = () => { gnum.max = Q.meta.surahs[gsel.value - 1][4]; }; gsel.addEventListener('change', gsync); gsync();
+      const gsync = () => { const mx = Q.meta.surahs[gsel.value - 1][4]; gnum.max = mx; gnum.placeholder = String(mx); if (+gnum.value > mx) gnum.value = String(mx); }; gsel.addEventListener('change', gsync); gsync();
       ggo.addEventListener('click', () => { const a2 = Math.max(1, Math.min(+gnum.max, +gnum.value || 1)); location.hash = '#/q/tafsir/' + t.key + '/' + gsel.value + '/' + a2; });
       v.append(el('div', {class: 'card tfgo'}, gsel, gnum, ggo), tafWordSearch(t), box); return;
     }
@@ -6693,11 +6693,12 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     const resumeBtn = (() => { const h = hbLast(b.key); return h && /^#\/s\//.test(h) ? el('a', {class: 'btn lbtn bkresume', href: h}, icon('history'), ' ', T('hbResume')) : ''; })();
     /* one search bar for the whole book: a number opens that hadith, words list the hadith; «# number» switches the bar to the number keypad */
     const NB = {ur: ['نمبر سے', 'حدیث نمبر لکھیں'], ar: ['بالرقم', 'اكتب رقم الحديث'], en: ['By number', 'Type the hadith number'], bn: ['নম্বর দিয়ে', 'হাদীস নম্বর লিখুন'], hi: ['नंबर से', 'हदीस नंबर लिखें'], gu: ['નંબરથી', 'હદીસ નંબર લખો'], fr: ['Par numéro', 'Saisir le numéro du hadith']}[ui] || ['By number', 'Type the hadith number'];
-    const numBtn = el('button', {class: 'btn lbtn bknum', type: 'button', 'aria-pressed': 'false', on: {click: () => { const on = numBtn.getAttribute('aria-pressed') !== 'true'; numBtn.setAttribute('aria-pressed', String(on)); f.inputMode = on ? 'numeric' : 'search'; f.placeholder = on ? ((b.key === 'siyar' || b.key === 'shadharat') && ui === 'ur' ? 'پیراگراف نمبر لکھیں' : NB[1]) : sPh; f.value = ''; run(); f.focus(); }}}, '# ' + NB[0]);
+    const numBtn = el('button', {class: 'btn lbtn bknum', type: 'button', 'aria-pressed': 'false', on: {click: () => { const on = numBtn.getAttribute('aria-pressed') !== 'true'; numBtn.setAttribute('aria-pressed', String(on)); f.inputMode = on ? 'numeric' : 'search'; f.placeholder = on ? (((b.key === 'siyar' || b.key === 'shadharat') && ui === 'ur' ? 'پیراگراف نمبر لکھیں' : NB[1]) + (hintTot ? ' (' + hintTot() + ')' : '')) : sPh; f.value = ''; run(); f.focus(); }}}, '# ' + NB[0]);
     // total of the hadith, written in advance in light colour (Muslim: two numberings, e.g. 3033/7610); the numbering of this site is named where the book has no printed numbers
     const NT = {ur: ['کل احادیث', 'ترقیم تراث خیرالقرون'], ar: ['مجموع الأحاديث', 'ترقيم تراث خير القرون'], en: ['Total hadith', 'Turath Khair al-Quroon numbering']}[ui] || ['Total hadith', 'ترقیم تراث خیرالقرون'];
     const noteN = b.nn ? Object.keys(b.nn).length : 0, tot = (b.count || 0) - noteN;
     let totTxt = String(tot); if (b.abno || b.key === 'muslim') { const mx = Math.max(0, ...Object.values(b.an || {}).map(x => parseInt(x, 10) || 0)); if (mx) totTxt = mx + '/' + tot; }
+    const hintTot = () => totTxt;
     const ours = OURS;
     const hintEl = (b.prose || b.key === 'siyar' || b.key === 'shadharat') ? '' : el('div', {class: 'fbhint'}, NT[0] + ': ' + (ui === 'ur' ? totTxt : totTxt), ours ? ' · ' + NT[1] : '');
     box.append(langChips(b, () => showBook(b)), el('div', {class: 'bkrow'}, startBtn, resumeBtn), el('div', {class: 'card pad0 filterbox'}, icon('search'), f), ...nayJump(b), hintEl, out);
