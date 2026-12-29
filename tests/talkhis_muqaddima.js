@@ -1,8 +1,9 @@
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto('http://localhost:8765/index.html#/mqd');await p.waitForSelector('article.mdk-tk .mdk-body',{timeout:20000});
-const r=await p.evaluate(()=>({h:document.querySelectorAll('.mdk-tk h3.mdk-h').length,toc:document.querySelectorAll('.mdk-tk .mdk-toc a').length,fn:document.querySelectorAll('.mdk-tk .pfnbox').length,marks:document.querySelectorAll('.mdk-tk p:not(.pfn) sup.fnm').length,notes:document.querySelectorAll('.mdk-tk .pfn sup.fnm').length,t:document.querySelector('.mdk-tk').innerText}));
+const r=await p.evaluate(()=>({h:document.querySelectorAll('.mdk-tk h3.mdk-h').length,toc:document.querySelectorAll('.mdk-tk .mdk-toc a').length,fn:document.querySelectorAll('.mdk-tk .pfnbox').length,marks:document.querySelectorAll('.mdk-tk .mdk-body sup.fnm').length-document.querySelectorAll('.mdk-tk .pfn sup.fnm').length,notes:document.querySelectorAll('.mdk-tk .pfn sup.fnm').length,nl:document.querySelectorAll('.mdk-tk .mdk-nl .mdk-nb').length,nb:[...document.querySelectorAll('.mdk-tk .mdk-nb')].slice(0,3).map(x=>x.textContent).join(','),ti:getComputedStyle(document.querySelector('.mdk-tk p:not(.pfn) sup.fnm')).textIndent,t:document.querySelector('.mdk-tk').innerText}));
 const bad=[];if(r.h<20)bad.push('headings '+r.h);if(r.toc<20)bad.push('toc');if(r.marks!==38||r.notes!==38)bad.push('marks '+r.marks+'/'+r.notes);
+if(r.nl<100)bad.push('numbered items '+r.nl);if(r.nb!=='1,2,3'&&!/^1,/.test(r.nb))bad.push('numbers '+r.nb);if(r.ti!=='0px')bad.push('mark indent');
 if(/[ﷺﷻؓؒ]/.test(r.t))bad.push('symbols');if(!/صلى الله عليه وسلم/.test(r.t))bad.push('durood');if(/\{\{|\uE000/.test(r.t))bad.push('raw marks');
 await p.goto('http://localhost:8765/index.html#/');
 if(errs.length)bad.push('errors '+errs[0]);
