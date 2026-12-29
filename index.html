@@ -6449,7 +6449,6 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     return c;
   }
 
-  const norm = s => (s || '').normalize('NFKD').replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/[ىی]/g, 'ي').replace(/[ةۃ]/g, 'ه').replace(/ک/g, 'ك')
   // search words found in a result card are shown highlighted (red on yellow) and can be brought into view (owner 28-12-2026)
   function hlHits(c, q, scroll) {
     try {
@@ -6474,6 +6473,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       if (first && scroll) setTimeout(() => { try { c.querySelector('mark.qhit').scrollIntoView({block: 'center', behavior: 'smooth'}); } catch (e) {} }, 80);
     } catch (e) {}
   }
+  const norm = s => (s || '').normalize('NFKD').replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/[ىی]/g, 'ي').replace(/[ةۃ]/g, 'ه').replace(/ک/g, 'ك')
     .replace(/[^\p{L}\p{M}\p{N}\s]/gu, ' ').toLowerCase().replace(/\s+/g, ' ').trim();
   // header share button of a book (name + link of its page, opens in the reader's language)
   const bookShare = b => { const sh = async () => { const t = withLink(bname(b) + (subOf(b) ? '\n' + subOf(b) : ''), '#/s/' + b.key); if (navigator.share) { try { await navigator.share({text: t}); return; } catch (e) { if (e && e.name === 'AbortError') return; } } toast(T(await copyText(t) ? 'shared' : 'copyfail')); };
