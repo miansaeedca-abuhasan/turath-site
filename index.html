@@ -1036,6 +1036,7 @@ body.vfpage .appbar{position:static}
 .vsharebar{display:flex;flex-wrap:wrap;gap:.4rem;padding:.6rem .8rem;align-items:center}.vsharebar .tbtn{margin-inline-start:auto}
 .vcard{max-width:100%;border-radius:10px;border:1px solid var(--line);margin:.4rem 0}
 
+mark.qhit{background:#ffe27a;color:#b3121c;font-weight:700;border-radius:3px;padding:0 .08em}
 .nbox{display:flex;gap:.5rem;align-items:center}.nsearch{flex:1;min-width:0;width:100%;border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;font:inherit;background:var(--card);color:var(--ink)}
 .ntab{border:1px solid var(--line);border-radius:12px;padding:.55rem .4rem;background:var(--card);color:var(--ink);font:inherit;max-width:7.5rem}
 .nchips{margin:.6rem 0 .2rem}.ncnt{margin:.2rem 0 0}.nlist{display:flex;flex-direction:column;gap:.45rem;margin:.5rem 0}
@@ -6449,6 +6450,30 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
   }
 
   const norm = s => (s || '').normalize('NFKD').replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/[ىی]/g, 'ي').replace(/[ةۃ]/g, 'ه').replace(/ک/g, 'ك')
+  // search words found in a result card are shown highlighted (red on yellow) and can be brought into view (owner 28-12-2026)
+  function hlHits(c, q, scroll) {
+    try {
+      const nc = ch => /[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640\u200c-\u200f\u2060]/.test(ch) ? '' : /[أإآٱ]/.test(ch) ? 'ا' : /[ىی]/.test(ch) ? 'ي' : /[ةۃ]/.test(ch) ? 'ه' : ch === 'ک' ? 'ك' : ch;
+      const toks = (q || []).map(t => Array.from(t).map(nc).join('')).filter(t => t.length > 1 || (q || []).length === 1); if (!toks.length) return;
+      const SEP = /[\s\u060c\u061b\u061f.,:;!?()«»\[\]]/, nodes = [];
+      const w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentNode && /^(SCRIPT|STYLE|BUTTON|MARK)$/.test(n.parentNode.nodeName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+      let t; while ((t = w.nextNode())) nodes.push(t);
+      let first = false;
+      nodes.forEach(node => {
+        const txt = node.nodeValue; let ns = ''; const map = [];
+        for (let i = 0; i < txt.length; i++) { const r = nc(txt[i]); for (let k = 0; k < r.length; k++) { ns += r[k]; map.push(i); } }
+        const spans = [];
+        toks.forEach(tk => { let from = 0, at; while ((at = ns.indexOf(tk, from)) >= 0) { let a = map[at], e = map[at + tk.length - 1] + 1;
+          while (a > 0 && !SEP.test(txt[a - 1])) a--; while (e < txt.length && !SEP.test(txt[e])) e++;
+          spans.push([a, e]); from = at + tk.length; } });
+        if (!spans.length) return;
+        spans.sort((x, y) => x[0] - y[0]); const mg = []; spans.forEach(sp => { const l = mg[mg.length - 1]; if (l && sp[0] <= l[1]) l[1] = Math.max(l[1], sp[1]); else mg.push(sp.slice()); });
+        for (let i = mg.length - 1; i >= 0; i--) { const rg = document.createRange(); rg.setStart(node, mg[i][0]); rg.setEnd(node, mg[i][1]); const m = document.createElement('mark'); m.className = 'qhit'; rg.surroundContents(m); first = true; }
+      });
+      if (first) setTimeout(() => { try { const m = c.querySelector('mark.qhit'), box = m && (m.closest('.mt') || m.parentNode); if (box && box.scrollHeight > 460) { box.style.maxHeight = '460px'; box.style.overflowY = 'auto'; box.scrollTop = Math.max(0, m.offsetTop - box.offsetTop - 120); } } catch (e) {} }, 0);
+      if (first && scroll) setTimeout(() => { try { c.querySelector('mark.qhit').scrollIntoView({block: 'center', behavior: 'smooth'}); } catch (e) {} }, 80);
+    } catch (e) {}
+  }
     .replace(/[^\p{L}\p{M}\p{N}\s]/gu, ' ').toLowerCase().replace(/\s+/g, ' ').trim();
   // header share button of a book (name + link of its page, opens in the reader's language)
   const bookShare = b => { const sh = async () => { const t = withLink(bname(b) + (subOf(b) ? '\n' + subOf(b) : ''), '#/s/' + b.key); if (navigator.share) { try { await navigator.share({text: t}); return; } catch (e) { if (e && e.name === 'AbortError') return; } } toast(T(await copyText(t) ? 'shared' : 'copyfail')); };
@@ -6650,7 +6675,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       if (b.key === 'siyar' && b.sections) { const gs = siyarGroups(b, hits); out.firstChild.firstChild.textContent = T('results') + ': ' + fmtN(gs.length);
         const add = () => { gs.slice(shown, shown + 20).forEach(g => out.insertBefore(siyarHitEl(b, g), more)); shown += 20; if (shown >= gs.length) more.remove(); };
         out.append(more); more.addEventListener('click', add); add(); return; }
-      const add = () => { hits.slice(shown, shown + 30).forEach((n, i) => { const c = card(b, n, lang, q); c.prepend(el('span', {class: 'rno'}, fmtN(shown + i + 1) + '.')); out.insertBefore(c, more); }); shown += 30; if (shown >= hits.length) more.remove(); };
+      const add = () => { hits.slice(shown, shown + 30).forEach((n, i) => { const c = card(b, n, lang, q); hlHits(c, q, false); c.prepend(el('span', {class: 'rno'}, fmtN(shown + i + 1) + '.')); out.insertBefore(c, more); }); shown += 30; if (shown >= hits.length) more.remove(); };
       out.append(more); more.addEventListener('click', add); add();
     };
     f.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(run, 350); });
@@ -7873,7 +7898,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       if (b.key === 'siyar' && b.sections) { const gs = siyarGroups(b, hits); res.firstChild.firstChild.textContent = T('results') + ': ' + fmtN(gs.length);
         const add = () => { gs.slice(shown, shown + 20).forEach(g => res.insertBefore(siyarHitEl(b, g, shut), more)); shown += 20; if (shown >= gs.length) more.remove(); };
         res.append(more); more.addEventListener('click', add); add(); return; }
-      const add = () => { hits.slice(shown, shown + 20).forEach((n, i) => { const c = card(b, n, lang, q); c.prepend(el('span', {class: 'rno'}, fmtN(shown + i + 1) + '.'));
+      const add = () => { hits.slice(shown, shown + 20).forEach((n, i) => { const c = card(b, n, lang, q); hlHits(c, q, false); c.prepend(el('span', {class: 'rno'}, fmtN(shown + i + 1) + '.'));
         const sc = secOf(n); if (sc) c.append(el('a', {class: 'btn lbtn', href: '#/s/' + b.key + '/' + sc[0], on: {click: shut}}, T('cOpen')));
         res.insertBefore(c, more); }); shown += 20; if (shown >= hits.length) more.remove(); };
       res.append(more); more.addEventListener('click', add); add();
