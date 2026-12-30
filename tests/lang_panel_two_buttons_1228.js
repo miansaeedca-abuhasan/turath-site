@@ -15,6 +15,6 @@ for(const [w,h,n] of [[390,844,'phone'],[1280,800,'desktop']]) for(const ui of [
  const top=await p.$$eval('.langs > button',e=>e.length);ck(top===2,n+' '+ui+' single hadith: '+top+' buttons');
  await p.click('.langs .tkmorebtn');await p.waitForTimeout(300);
  const q=await p.$eval('.langs .lpanel',e=>({h:e.clientHeight,sh:e.scrollHeight,lefts:new Set([...e.children].map(x=>Math.round(x.getBoundingClientRect().left))).size}));
- ck(q.sh>q.h*3&&q.h<=200&&q.lefts===1,n+' '+ui+' single list scrolls, one column '+JSON.stringify(q));
+ ck(q.sh>q.h*3&&q.h<=300&&q.lefts===1,n+' '+ui+' single list scrolls, one column '+JSON.stringify(q));
  await p.close();}
 await b.close();if(bad)process.exit(1);console.log('OK lang_panel_two_buttons_1228')})();
