@@ -1,0 +1,21 @@
+// «بستان المحدثین» bustanmuhaddithinur (owner 30-12-2026)
+const fs=require('fs'),{chromium}=require('playwright');
+let bad=0;const ok=(c,m)=>{if(!c){bad++;console.log('FAIL',m)}};
+const reg=fs.readFileSync(__dirname+'/../coll/index.js','utf8'),A=JSON.parse(reg.slice(reg.indexOf('COLLS(')+6,reg.lastIndexOf(')')));
+const html=fs.readFileSync(__dirname+'/../index.html','utf8'),key='bustanmuhaddithinur';
+const E=A.find(e=>e.key===key);ok(E&&E.count===213&&E.sections.length===145,'registry');
+let rows=[];E.files.ur.forEach(x=>{const t=fs.readFileSync(__dirname+'/../coll/'+x[2],'utf8');rows=rows.concat(JSON.parse(t.slice(t.indexOf('"ur",')+5,t.lastIndexOf(')'))))});
+ok(rows.length===213&&rows.every((r,i)=>r[0]===i+1),'ids');
+const all=rows.map(r=>r[1]+'\n'+(r[3]?r[3].fn:'')).join('\n');
+ok(!/[\x01-\x05]/.test(all)&&!/[ؓؒﷺؑﷲ]/.test(all),'no tokens/symbols');
+ok(rows.some(r=>r[3]&&/\(1\)/.test(r[3].fn)),'notes present');
+ok(new RegExp("tazkira:\\[[^\\]]*'"+key+"'").test(html),'SEC_KEYS');
+ok(new RegExp("\\[[^\\]]*'"+key+"'[^\\]]*\\]\\.includes").test(html),'excluded from hadith list');
+ok(html.includes('"id":"20261230a"'),'news card');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});
+await p.addInitScript(()=>{localStorage.ui='ur';localStorage.nosplash='1'});
+await p.goto('http://localhost:8765/index.html#/sec/tazkira');await p.waitForTimeout(3000);
+ok(await p.locator('a[href="#/s/'+key+'"]').count()>=1,'in folder');
+await p.goto('http://localhost:8765/index.html#/s/'+key+'/'+E.sections[10][2]);await p.waitForSelector('.bkitem',{timeout:25000});
+ok(await p.evaluate(()=>document.querySelectorAll('.bkitem').length>0),'opens');
+await b.close();console.log(bad?'FAILED':'OK bustan');process.exit(bad?1:0)})();
