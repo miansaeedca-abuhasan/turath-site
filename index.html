@@ -3053,7 +3053,7 @@ function goBack(){
 $('#back').addEventListener('click',goBack);
 // on hadith search results (#/b with a query) the back arrow clears the search
 $('#q').addEventListener('input',()=>{if(location.hash==='#/b')$('#back').hidden=false;});
-const UL={ur:'رواة الحدیث',en:'Narrators',ar:'رواة الحديث',bn:'হাদীসের রাবী',hi:'हदीस के रावी',gu:'હદીસના રાવીઓ',fr:'Narrateurs'};window.UL=UL;
+const UL={ur:'رواۃ الحدیث',en:'Narrators',ar:'رواة الحديث',bn:'হাদীসের রাবী',hi:'हदीस के रावी',gu:'હદીસના રાવીઓ',fr:'Narrateurs'};window.UL=UL;
 function navBar(){const h=location.hash,sec=(h.startsWith('#/quiz')||h.startsWith('#/hifz')||h==='#/verify'||h==='#/owner'||h==='#/nar'||h.startsWith('#/n/')||h==='#/ab'||h.startsWith('#/ab/')||h==='#/tp'||h.startsWith('#/tp/'))?'home':/^#\/q(\/|$)/.test(h)?'q':(h===''||h==='#/'||h==='#/home'||h.startsWith('#/t/'))?'home':h.startsWith('#/s/fazail')||h.startsWith('#/sec/sahaba')?'fz':h.startsWith('#/s/shadharat')?'sh':h.startsWith('#/s/seerah')||h.startsWith('#/sec/seerah')?'se':h.startsWith('#/s/rijal')?'ul':h==='#/k/54'?'dua':'b';
   // right to left: Quran, Hadith, Seerah, Home (middle), Fazail-e-Sahaba, Du'as and adhkar (Kitab al-Adhkar of Talkhis al-Jami al-Kamil), Shadharat adh-Dhahab
   const NX={ur:['سیرت','دعا و اذکار'],en:['Seerah','Duas'],ar:['السيرة','الأذكار'],bn:['সীরাত','দু‘আ'],hi:['सीरत','दुआएँ'],gu:['સીરત','દુઆઓ'],fr:['Sîra','Invocations'],ne:['सीरा','दुआ'],rur:["Seerat","Dua o Azkaar"],ta:["ஸீரா","துஆக்கள்"],id:["Sirah","Doa"],tr:["Siyer","Dualar"],de:["Sira","Bittgebete"],bs:["Sira","Dove"],es:["Sirah","Súplicas"],pt:["Sirah","Súplicas"],ru:["Сира","Дуа"],fa:["سیره","دعاها"],sw:["Sira","Dua"],ms:["Sirah","Doa"],uz:["Siyrat","Duolar"],ps:["سیره","دعاګانې"],pa:["ਸੀਰਤ","ਦੁਆਵਾਂ"]}[ui]||['Seerah','Duas'];
@@ -3162,12 +3162,13 @@ function lafzRefs(t){const out=new Set();if(!t)return out;RRE.lastIndex=0;let m;
   const go=()=>{walk(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true});};
   if(document.body)go();else addEventListener('DOMContentLoaded',go);})();
 /* owner 31-12-2026 (second version): in the Urdu UI a whole text that is Arabic (no Urdu-only letter in it, at least one Arabic-only letter) gets the Arabic font as ONE piece; mixed Urdu/Arabic texts are never split word by word */
-(()=>{const AO=/[يكةىأإٱ\u064B-\u0652]/,UO=/[ٹڈڑںھہےگچپژٴ]/,SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|SELECT|TITLE|CODE|PRE)$/,INL=/^(SPAN|B|I|A|EM|STRONG|SMALL|BDI|BR)$/,AF=/Amiri|Scheherazade|Naskh|Hafs|Quran|KFGQ|IndoPak|Arabic/i;
+(()=>{const AO=/[يكةىأإٱ\u064B-\u0652]/,UO=/[ٹڈڑںھہےگچپژٴۃ]/,SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|SELECT|TITLE|CODE|PRE)$/,INL=/^(SPAN|B|I|A|EM|STRONG|SMALL|BDI|BR)$/,AF=/Amiri|Scheherazade|Naskh|Hafs|Quran|KFGQ|IndoPak|Arabic/i;
+  const AR=/[يكةىأإٱ]/;
   const okEl=e=>{for(const c of e.children){if(!INL.test(c.tagName))return false;}return true;};
   function txtNS(e){let o='';const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode;if(n.parentElement&&n.parentElement.closest('.saw'))continue;o+=n.nodeValue;}return o;}
   function fixEl(e){if(ui!=='ur'||!e||e.nodeType!==1||SKIP.test(e.tagName)||e.classList.contains('arfx'))return;if(!e.firstChild||!okEl(e))return;
-    const t=txtNS(e);if(!t||t.length>400||UO.test(t)||!(AO.test(t)||/(^|\s)ال\S+\s+\S/.test(t))||/[0-9٠-٩۰-۹]/.test(t.replace(/[\s\-—:،.()]/g,''))&&/[A-Za-z]/.test(t))return;
-    if(e.closest('.arq,.saw,.nofx,[contenteditable],.qar,.hn,.rbno,.pgno'))return;if(!AO.test(t)&&e.closest('.sinfo>.ct,.tile,.sf-tx'))return;if(AF.test((getComputedStyle(e).fontFamily||'').split(',')[0]))return;
+    const t=txtNS(e);if(!t||t.length>400||UO.test(t)||!(AR.test(t)||(t.match(/[\u064B-\u0652]/g)||[]).length>=3||/(^|\s)ال\S+\s+\S/.test(t))||/[0-9٠-٩۰-۹]/.test(t.replace(/[\s\-—:،.()]/g,''))&&/[A-Za-z]/.test(t))return;
+    if(e.closest('.arq,.saw,.nofx,[contenteditable],.qar,.hn,.rbno,.pgno'))return;if(!AR.test(t)&&e.closest('.sinfo>.ct,.tile,.sf-tx'))return;if(AF.test((getComputedStyle(e).fontFamily||'').split(',')[0]))return;
     e.classList.add('arfx');e.setAttribute('lang','ar');}
   function walk(root){if(ui!=='ur'||!root)return;if(root.nodeType===3)root=root.parentElement;if(!root||root.nodeType!==1||SKIP.test(root.tagName))return;fixEl(root);const a=root.querySelectorAll('*');for(let i=0;i<a.length&&i<30000;i++)fixEl(a[i]);}
   let q=new Set(),tm=0;const flush=()=>{tm=0;const l=[...q];q=new Set();l.forEach(n=>{if(n.isConnected)walk(n);});};
