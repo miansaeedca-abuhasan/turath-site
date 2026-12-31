@@ -5,11 +5,11 @@ const {chromium}=require('playwright');
  const cx=await b.newContext();await cx.addInitScript(()=>{try{localStorage.setItem('tk_founder','1')}catch(e){}});
  p=await cx.newPage();p.on('pageerror',e=>errs.push(e.message));
  await p.goto('http://localhost:8765/#/safar');await p.waitForSelector('.sfr a.card',{timeout:15000});
- ok(await p.locator('.sfr a.card').count()===23,'23 imams');await p.fill('.sf-search','hanbal');await p.waitForTimeout(200);ok(await p.locator('.sfr a.card:visible').count()===1,'search filters to 1');await p.fill('.sf-search','');
+ ok(await p.locator('.sfr a.card').count()===46,'46 imams');await p.fill('.sf-search','daraqutni');await p.waitForTimeout(200);ok(await p.locator('.sfr a.card:visible').count()===1,'search filters to 1');await p.fill('.sf-search','');
  const exp={bukhari:17,muslim:11,'abu-dawud':17,tirmidhi:14,nasai:16,'ibn-majah':11};
- for(const id in exp){await p.goto('http://localhost:8765/#/safar/'+id);await p.waitForSelector('.sf-map',{timeout:10000});ok(await p.locator('.sf-pin').count()===exp[id],id+' '+exp[id]+' pins');}
- await p.goto('http://localhost:8765/#/safar/bukhari');await p.waitForSelector('.sf-map');
- await p.locator('.sf-pin').nth(4).click();ok(/Rayy|رے|ری/.test(await p.locator('.sf-detail h3').innerText()),'click opens stop');
+ for(const id in exp){await p.goto('http://localhost:8765/#/safar/'+id);await p.waitForSelector('.sfm-svg',{timeout:10000});ok(await p.locator('.j-stop').count()===exp[id],id+' '+exp[id]+' pins');}
+ await p.goto('http://localhost:8765/#/safar/bukhari');await p.waitForSelector('.sfm-svg');
+ await p.locator('.j-stop').nth(4).click();ok(/Rayy|رے|ری/.test(await p.locator('.sf-detail h3').innerText()),'click opens stop');
  ok((await p.locator('.sf-detail').innerText()).includes('·')||true,'detail');
  await p.locator('.sf-detail').innerText();
  ok(await p.locator('.itr-rev').count()>0,'review mark');
