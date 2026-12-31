@@ -157,6 +157,20 @@ body[data-bk="saheefaaliur"] .bkitem.bkitem.bkitem .subh,body[data-bk="saheefaal
 .itr-meta{display:inline-flex;flex-wrap:wrap;gap:.3rem .5rem;opacity:1}.itr-pill{font-size:.82rem;padding:0 .65rem;border-radius:99px;background:#eef2f0;color:#3d4b44;border:1px solid #dbe4df;line-height:1.9}
 .itr-tag{margin-inline-start:0;padding:0 .7rem;line-height:1.9}.itr-leafli{margin:.8rem 0 .4rem}.itr-leaf{font-size:1rem;padding:.2rem 1.1rem;line-height:2}
 .isntree .note{margin:.7rem 0;line-height:2.2}.itr-safar{display:block;margin:1rem 0 0;font-size:.95rem}.isntree .itr-body>.btn{margin-top:.6rem}
+/*ITRV2*/.isntree .itr-ul{border-inline-start:2px solid #d8e6dd;margin-inline-start:.9rem;padding-inline-start:1.2rem}.isntree .itr-top{margin:0;padding:0;border:0}
+.isntree .itr-n{margin:.7rem 0;position:relative}.isntree .itr-ul>.itr-n::before,.isntree .itr-ul>.itr-leafli::before{content:"";position:absolute;inset-inline-start:-1.2rem;top:1.15rem;width:1.2rem;border-top:2px solid #d8e6dd}.isntree .itr-top>.itr-n::before{display:none}
+.itr-cap{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem;padding:.45rem .9rem;border-radius:999px;border:1px solid var(--tb,#cfe3d6);background:var(--tc,#f2f8f4);width:fit-content;max-width:100%}
+.itr-cap .itr-name{font-size:1.15rem;line-height:1.9;color:#14532d;font-weight:700}.itr-br>.itr-cap .itr-name{color:#14532d}
+.itr-meta{display:inline-flex;flex-wrap:wrap;gap:.35rem;opacity:1!important;font-size:.78rem}.itr-pill{padding:.05rem .65rem;border-radius:999px;border:1px solid #d4dcd7;background:#fff;color:#44504a;font-size:.78rem;line-height:1.7}.itr-comp{border-color:#e3c46a;background:#fff8e1;color:#7a5a00}.itr-dt{color:#6b5d4a}
+.itr-tag{font-size:.75rem;padding:.05rem .6rem;border-radius:999px;margin:0}
+.tq0{--tc:#f4f6f5;--tb:#dde3df}.tq1{--tc:#fff6dc;--tb:#ecd48a}.tq2{--tc:#e8f5e9;--tb:#a9d4af}.tq3{--tc:#e3f4f1;--tb:#9bd2c8}.tq4{--tc:#e4f0fa;--tb:#a2c8e6}.tq5{--tc:#e8ecfa;--tb:#adb9e6}.tq6{--tc:#efe8fa;--tb:#c2b0e6}.tq7{--tc:#f9e8f3;--tb:#e3b0d2}.tq8{--tc:#fde9e4;--tb:#eebba9}.tq9{--tc:#fdf0df;--tb:#ecc99a}.tq10{--tc:#f4efdc;--tb:#d9cc94}.tq11{--tc:#eceeea;--tb:#c4cabf}.tq12{--tc:#eceff1;--tb:#c1c9ce}
+.itr-leaf{border-radius:999px;padding:.2rem 1rem;font-size:.95rem}.itr-modes{margin:.8rem 0}
+.itr-simple .itr-meta{display:none}
+.isntree{word-spacing:.22em;line-height:2.1}.isntree .itr-pill,.isntree .itr-tag,.isntree button,.isntree .itr-note,.isntree p{word-spacing:.28em}
+.isntree .itr-pill{font-size:.92rem;padding:.12rem .8rem;line-height:2;letter-spacing:0}.isntree .itr-meta{gap:.45rem}.isntree .itr-tag{font-size:.9rem;padding:.1rem .8rem}
+.isntree .itr-cap{gap:.55rem .8rem;padding:.55rem 1.1rem}.isntree .itr-cap .itr-name{font-size:1.2rem;word-spacing:.3em}
+.isntree .itr-n{margin:.95rem 0}.isntree p{margin:.7rem 0;line-height:2.3}
+@media(max-width:640px){.isntree{overflow-x:hidden}.isntree .itr-ul{margin-inline-start:.25rem;padding-inline-start:.7rem}.isntree .itr-ul>.itr-n::before,.isntree .itr-ul>.itr-leafli::before{inset-inline-start:-.7rem;width:.7rem}.isntree .itr-cap{padding:.4rem .7rem;gap:.35rem .5rem;border-radius:1.4rem}.isntree .itr-cap .itr-name{font-size:1.05rem}.isntree .itr-pill{font-size:.82rem;padding:.05rem .55rem}.isntree .itr-n{margin:.7rem 0}}
 </style>
 <meta charset="utf-8">
 <meta name="theme-color" content="#2f7fc0">
@@ -12826,10 +12840,12 @@ i.hzw{font-style:normal;letter-spacing:.1em}
     const out = [], full = {on: false}, nm = id => { const r = MAP.get(id); return r ? (r[2] || r[1]) : String(id); };
     const nodeEl = (nd, depth, par) => {
       const r = MAP.get(nd.id), branch = nd.kids.size + nd.leaves.length >= 2, li = el('li', {class: 'itr-n' + (branch ? ' itr-br' : '') + (depth === 0 ? ' itr-root' : '')});
-      const a = el('a', {class: 'itr-name', href: '#/n/' + nd.id, lang: 'ar', on: {click: e => { e.preventDefault(); if (window.NAR && NAR.openSheet) NAR.openSheet(nd.id); }}}, nm(nd.id));
-      const meta = el('span', {class: 'itr-meta'}, ...[depth === 0 ? T.comp : '', IDX.rk[r[4]] || '', r[5] ? T.tb + ' ' + r[5] : '', r[6] ? T.d + ' ' + r[6] : ''].filter(Boolean).map(x => el('span', {class: 'itr-pill'}, x)));
-      li.append(a, meta); if (branch && depth > 0) li.append(el('span', {class: 'itr-tag'}, T.branch));
-      { const sib = par ? par.kids.size : R.root.kids.size; if (R.chains.length > 1) li.append(el('span', {class: 'itr-tag itr-det ' + (sib > 1 ? 'itr-mut' : 'itr-taf')}, sib > 1 ? T.mut : T.taf)); }
+      const tq = Math.max(0, Math.min(12, parseInt(r[5], 10) || 0)), nameA = el('a', {class: 'itr-name', href: '#/n/' + nd.id, lang: 'ar', on: {click: e => { e.preventDefault(); if (window.NAR && NAR.openSheet) NAR.openSheet(nd.id); }}}, nm(nd.id));
+      const pill = (t, c) => t ? el('span', {class: 'itr-pill ' + (c || '')}, t) : '';
+      const meta = el('span', {class: 'itr-meta'}, pill(depth === 0 ? T.comp : '', 'itr-comp'), pill(IDX.rk[r[4]] || '', 'itr-rk'), pill(r[5] ? T.tb + ' ' + r[5] : '', 'itr-tb'), pill(r[6] ? T.d + ' ' + r[6] : '', 'itr-dt'));
+      const head = el('div', {class: 'itr-cap tq' + tq}, nameA, meta); if (branch && depth > 0) head.append(el('span', {class: 'itr-tag'}, T.branch));
+      li.append(head);
+      { const sib = par ? par.kids.size : R.root.kids.size; if (R.chains.length > 1) head.append(el('span', {class: 'itr-tag itr-det ' + (sib > 1 ? 'itr-mut' : 'itr-taf')}, sib > 1 ? T.mut : T.taf)); }
       const ul = el('ul', {class: 'itr-ul'});
       nd.kids.forEach(k => ul.append(nodeEl(k, depth + 1, nd)));
       nd.leaves.forEach(c => ul.append(leafEl(c)));
