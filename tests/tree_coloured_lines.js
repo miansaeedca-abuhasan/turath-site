@@ -1,0 +1,8 @@
+const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c?'ok ':'FAIL ')+m);if(!c)bad++};
+(async()=>{const b=await chromium.launch();const cx=await b.newContext({viewport:{width:420,height:900}});await cx.addInitScript(()=>{localStorage.setItem('tk_founder','1');localStorage.ui='ur';localStorage.newsDay=new Date().toDateString()});
+const p=await cx.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));
+await p.goto('http://localhost:8765/#/h/1732?one');await p.waitForTimeout(3500);await p.evaluate(()=>document.querySelectorAll('.sheetbg').forEach(x=>x.remove()));
+await p.locator('.isntree button.btn').first().click();await p.waitForSelector('.itr-n',{timeout:20000});await p.waitForTimeout(2500);
+const r=await p.evaluate(()=>{const cs=[...document.querySelectorAll('.isntree ul.itr-ul:not(.itr-top)')].map(u=>getComputedStyle(u).borderInlineStartColor);const uc=[...new Set(cs)];const root=document.querySelector('.itr-top>.itr-n>ul.itr-ul');return {uc,rootC:root&&getComputedStyle(root).borderInlineStartColor,lg:document.querySelectorAll('.itr-lgi').length,w:document.documentElement.scrollWidth,cw:innerWidth,over:[...document.querySelectorAll('.itr-cap')].filter(c=>c.getBoundingClientRect().right>innerWidth+1).length}});
+ok(r.lg===4,'legend with 4 colours');ok(r.rootC==='rgb(176, 122, 0)','Companion→Tabi\u2019i line is gold: '+r.rootC);ok(r.uc.length>=2,'different generations have different line colours: '+r.uc.join(' | '));
+ok(r.w<=r.cw+1,'no sideways scroll');ok(r.over===0,'no card sticks out of the screen ('+r.over+')');ok(!er.length,'no page errors '+er.join(';'));await b.close();process.exit(bad?1:0)})();

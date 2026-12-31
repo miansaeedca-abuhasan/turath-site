@@ -188,6 +188,15 @@ body[data-bk="saheefaaliur"] .bkitem.bkitem.bkitem .subh,body[data-bk="saheefaal
 .isntree .itr-cap .itr-rk{color:#0d3b28}
 .isntree .itr-cap .itr-tag{background:#fff;border:1px solid var(--ta,#c9a227);color:#5a4300;font-size:.85rem}
 .isntree .itr-ul{border-inline-start:2px solid #a9c4b4}
+.tq0{--tc:#ebece8;--tb:#b4b9b1;--ta:#5f6b66}.tq1{--tc:#fff3cf;--tb:#e2bd5c;--ta:#b07a00}.tq2,.tq3,.tq4,.tq5,.tq6{--tc:#e0f2e7;--tb:#8fc7a6;--ta:#177a4f}
+/*ITRV5*/.lgc{--lg:#b07a00}.lgt{--lg:#177a4f}.lga{--lg:#2160b0}.lgl{--lg:#55625c}
+.isntree .itr-ul{border-inline-start:3px solid var(--lg,#55625c)}.isntree .itr-top{border:0}
+.isntree .itr-ul>.itr-n::before,.isntree .itr-ul>.itr-leafli::before{border-top:3px solid var(--lg,#55625c);top:1.3rem}
+.isntree .itr-cap{box-sizing:border-box}.isntree .itr-n,.isntree .itr-ul{min-width:0}
+.itr-legend{margin:.6rem 0 .9rem;padding:.6rem .8rem;border:1px solid #cfd8d2;border-radius:.8rem;background:#fbfcfb}.itr-lgrow{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem}
+.itr-lgi{display:inline-flex;align-items:center;gap:.4rem;font-size:.95rem;font-weight:600;color:#1f2d26}.itr-lgi i{display:inline-block;width:1.7rem;height:0;border-top:4px solid var(--lg);border-radius:2px}
+.itr-lgtx{margin:.5rem 0 0!important;font-size:.88rem;line-height:1.9!important;color:#4a5750}
+@media(max-width:640px){.isntree .itr-ul{margin-inline-start:.2rem;padding-inline-start:.6rem}.isntree .itr-ul>.itr-n::before,.isntree .itr-ul>.itr-leafli::before{inset-inline-start:-.6rem;width:.6rem}.isntree .itr-name{font-size:1.1rem!important}.isntree .itr-cap{max-width:100%}}
 .isntree .itr-n{margin:.55rem 0}
 /*SFCTL*/.sfr .itr-modes{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:.4rem;align-items:center}.sfr .itr-modes>*{min-width:0;text-align:center;white-space:nowrap;overflow:hidden;padding-inline:.25rem;font-size:.92em}.sfr .itr-modes>:last-child{grid-column:1/-1;font-variant-numeric:tabular-nums;min-height:1.6em}.sfr .sf-zoom{position:absolute;inset-block-start:.5rem;inset-inline-start:.5rem;display:flex;flex-direction:column;gap:.3rem;z-index:3}.sfr .sf-zoom button{width:2.1rem;height:2.1rem;border-radius:50%;border:1.5px solid #c9a227;background:rgba(253,246,223,.94);color:#14663f;font:700 1.15rem/1 system-ui;cursor:pointer;padding:0}/*SFLIST*/.sfr .sf-tools{display:flex;gap:.7rem;align-items:center;margin:.8rem 0}.sfr .sf-search{flex:1;min-width:0;padding:.5rem 1rem;border-radius:999px;border:1.5px solid #cfe3d6;background:#fff;font:inherit;line-height:2;word-spacing:.2em}.sfr .sf-count{font-weight:700;font-size:.85rem;color:#5b6b62;white-space:nowrap}
 .sfr .sf-imams{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.6rem}.sfr .sf-im{display:flex;gap:.7rem;align-items:flex-start;margin:0;padding:.6rem .8rem}.sfr .sf-im[hidden]{display:none}
@@ -12979,7 +12988,7 @@ i.hzw{font-style:normal;letter-spacing:.1em}
       const head = el('div', {class: 'itr-cap tq' + tq}, nameA, meta); if (branch && depth > 0) head.append(el('span', {class: 'itr-tag'}, T.branch));
       li.append(head);
       { const sib = par ? par.kids.size : R.root.kids.size; if (R.chains.length > 1) head.append(el('span', {class: 'itr-tag itr-det ' + (sib > 1 ? 'itr-mut' : 'itr-taf')}, sib > 1 ? T.mut : T.taf)); }
-      const ul = el('ul', {class: 'itr-ul'});
+      const ul = el('ul', {class: 'itr-ul lg' + (tq === 1 ? 'c' : tq >= 2 && tq <= 6 ? 't' : tq >= 7 && tq <= 9 ? 'a' : 'l')});
       nd.kids.forEach(k => ul.append(nodeEl(k, depth + 1, nd)));
       nd.leaves.forEach(c => ul.append(leafEl(c)));
       if (ul.childNodes.length) li.append(ul); return li;
@@ -12995,7 +13004,10 @@ i.hzw{font-style:normal;letter-spacing:.1em}
       const tree = el('ul', {class: 'itr-ul itr-top itr-simple'}); R.root.kids.forEach(k => tree.append(nodeEl(k, 0, null)));
       const set = f => { b1.classList.toggle('on', !f); b2.classList.toggle('on', f); tree.classList.toggle('itr-simple', !f); }; b1.onclick = () => set(false); b2.onclick = () => set(true);
       bar.append(b1, b2, el('span', {class: 'itr-cnt'}, T.chains(R.chains.length)));
-      out.push(bar, tree, rb, el('p', {class: 'note itr-det'}, T.tmnote));
+      const LG = {ur: ['صحابی', 'تابعی', 'تبع تابعین', 'بعد کے رواۃ', 'ترتیب اوپر سے نیچے ہے: سب سے اوپر صحابی، پھر ان سے روایت کرنے والے۔ ہر لکیر استاد سے شاگرد تک جاتی ہے، اور اس کا رنگ استاد کے طبقے کا ہے۔'], ar: ['صحابي', 'تابعي', 'تابع التابعين', 'من بعدهم', 'الترتيب من الأعلى إلى الأسفل: الصحابي في الأعلى ثم من روى عنه. كل خط يصل الشيخ بتلميذه، ولونه لون طبقة الشيخ.'], en: ['Companion', 'Tabi\u2019i', 'Follower of the Tabi\u2019in', 'Later narrators', 'Read from top to bottom: the Companion first, then those who narrated from him. Each line joins a teacher to his student, and its colour is the teacher\u2019s generation.']}[ui] || null;
+      const lg = LG || ['Companion', 'Tabi\u2019i', 'Follower of the Tabi\u2019in', 'Later narrators', 'Read from top to bottom: the Companion first, then those who narrated from him. Each line joins a teacher to his student, and its colour is the teacher\u2019s generation.'];
+      const legend = el('div', {class: 'itr-legend'}, el('div', {class: 'itr-lgrow'}, ...['c', 't', 'a', 'l'].map((k, i) => el('span', {class: 'itr-lgi lg' + k}, el('i', {}), lg[i]))), el('p', {class: 'itr-lgtx'}, lg[4]));
+      out.push(bar, legend, tree, rb, el('p', {class: 'note itr-det'}, T.tmnote));
     }
     const nmOf = r => ((window.COLL && COLL.name(r.key)) || r.label || r.key) + ' ' + r.number;
     const nb = R.noChain.filter(r => r.why === 'nobook'), nd = R.noChain.filter(r => r.why === 'nodata');
