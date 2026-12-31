@@ -35,5 +35,9 @@ for f in sys.argv[1:]:
         if e.get('corrections'): ex['corrections']=e['corrections']
         if e.get('add_sources'): ex['sources']=e['add_sources']
         if ex: im['extra']=ex
+# owner rule 31-12-2026: the whole region is Palestine, the name Israel is never used for a country
+for im in cur['imams']:
+    for st in im['stops']:
+        if st.get('modern_country',{}).get('en')=='Israel': st['modern_country']={'ar':'فلسطين','ur':'فلسطین','en':'Palestine'}
 json.dump(cur,open(D,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 print(len(cur['imams']))
