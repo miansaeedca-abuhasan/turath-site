@@ -3,7 +3,7 @@
 # Nothing else is touched (no guess): the rest is written to <report.json>.   usage: tks_red_lafz.py [--write] <report.json>
 import re,json,sys,glob
 write='--write' in sys.argv;rep=[a for a in sys.argv[1:] if a!='--write'][0]
-s=open('data/meta.js',encoding='utf8').read();i=s.index('window.TURATH_REFS=')+19;d=0;k=i
+s=open('data/refs.js',encoding='utf8').read();i=s.index('window.TURATH_REFS=')+19;d=0;k=i
 while True:
     c=s[k]
     if c=='{':d+=1

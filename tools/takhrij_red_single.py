@@ -2,7 +2,7 @@
 # Only when the takhrij holds exactly one number-only bracket. 1-2242 and coloured ones untouched. usage: takhrij_red_single.py [--write] <report.json>
 import re,json,sys,glob
 write='--write' in sys.argv;rep=[a for a in sys.argv[1:] if a!='--write'][0]
-S=open('data/meta.js',encoding='utf8').read();i=S.index('window.TURATH_REFS=')+19;d=0;k=i
+S=open('data/refs.js',encoding='utf8').read();i=S.index('window.TURATH_REFS=')+19;d=0;k=i
 while True:
     c=S[k]
     if c=='{':d+=1

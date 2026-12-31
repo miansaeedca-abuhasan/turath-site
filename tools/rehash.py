@@ -15,6 +15,7 @@ subprocess.check_call(['node','tools/mkchunks.js'])   # data/hl.js + data/h/*.js
 ix=open('index.html',encoding='utf8').read()
 ix=re.sub(r'(data/ix/m\.js)\?h=[0-9a-f]{10}',lambda m:m.group(1)+'?h='+md('data/ix/m.js'),ix)
 ix=re.sub(r'(data/hl\.js)\?h=[0-9a-f]{10}',lambda m:m.group(1)+'?h='+md('data/hl.js'),ix)
+ix=re.sub(r'(data/refs\.js)\?h=[0-9a-f]{10}',lambda m:m.group(1)+'?h='+md('data/refs.js'),ix)
 ix=re.sub(r'(data/meta\.js)\?h=[0-9a-f]{10}',lambda m:m.group(1)+'?h='+md('data/meta.js'),ix)
 ix=re.sub(r'(data/d\d+\.js)\?h=[0-9a-f]{10}',lambda m:m.group(1)+'?h='+md(m.group(1)),ix)
 open('index.html','w',encoding='utf8').write(ix)
@@ -25,6 +26,8 @@ try:
     import glob
     jg=[g for g in o['groups'] if g['id']=='jami'][0]
     jg['f']=[x for x in jg['f'] if not re.match(r'data/(d\d+|hl)\.js$|data/h/|data/ix/',x[0])]
+    jg['f']=[x for x in jg['f'] if x[0]!='data/refs.js']
+    hh=md('data/refs.js');jg['f'].append(['data/refs.js',hh,'data/refs.js?h='+hh,os.path.getsize('data/refs.js')])
     for f in ['data/hl.js']+sorted(glob.glob('data/h/*.js'),key=lambda x:int(re.findall(r'(\d+)\.js',x)[0])):
         hh=md(f);jg['f'].append([f,hh,f+'?h='+hh,os.path.getsize(f)])
     for f in ['data/ix/m.js']+sorted(glob.glob('data/ix/*.bin')):

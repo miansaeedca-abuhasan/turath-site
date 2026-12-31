@@ -8,5 +8,6 @@ const LANGN={bn:['تلخیص الجامع الکامل — বাংলা','Tal
 const FULLB={key:'jamik',name:'الجامع الكامل في الحديث الصحيح الشامل',name_en:'Al-Jame Al-Kamil (full, Arabic)',kind:'full'};
 const VIRT=(D.langs||[]).map(l=>{if(!LANGN[l])throw new Error('add the name of language '+l+' to tools/mkmeta.js');return{key:'jami_'+l,name:LANGN[l][0],name_en:LANGN[l][1],kind:'lang',lang:l}});
 M.booksList=D.books.slice(0,1).concat([FULLB],VIRT,D.books.slice(1));
-fs.writeFileSync('data/meta.js','window.TURATH_META='+JSON.stringify(M)+';window.TURATH_REFS='+JSON.stringify(refs)+';');
+fs.writeFileSync('data/meta.js','window.TURATH_META='+JSON.stringify(M)+';');
+fs.writeFileSync('data/refs.js','window.TURATH_REFS='+JSON.stringify(refs)+';');   // 2.4 MB, loaded only when a Jami reference is opened or the Jami text loads
 console.log('meta.js',Math.round(fs.statSync('data/meta.js').size/1e3)+' KB');

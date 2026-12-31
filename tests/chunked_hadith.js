@@ -2,7 +2,7 @@
 const fs=require('fs'),crypto=require('crypto');process.chdir(__dirname+'/..');let bad=0;const ck=(c,m)=>{if(!c){bad++;if(bad<15)console.log('FAIL',m)}};
 const w={};for(let i=1;i<=10;i++)new Function('window',fs.readFileSync('data/d'+i+'.js','utf8'))(w);
 const O=new Map(w.TURATH_DATA.hadith.map(h=>[h.num,h]));
-const g={};new Function('window',fs.readFileSync('data/hl.js','utf8'))(g);new Function('window',fs.readFileSync('data/meta.js','utf8'))(g);
+const g={};new Function('window',fs.readFileSync('data/hl.js','utf8'))(g);new Function('window',fs.readFileSync('data/meta.js','utf8'))(g);new Function('window',fs.readFileSync('data/refs.js','utf8'))(g);
 const HL=g.TURATH_HL,R=g.TURATH_REFS;ck(HL.r.length===O.size,'same number of hadith '+HL.r.length+'/'+O.size);
 HL.r.forEach((r,i)=>{const o=O.get(r[0]);if(!o)return ck(false,'unknown '+r[0]);const t=HL.t[r[2]];
  for(const k in t)if(JSON.stringify(t[k])!==JSON.stringify(o[k]))ck(false,r[0]+' light field '+k);
