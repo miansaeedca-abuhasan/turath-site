@@ -193,7 +193,16 @@ function build(S,L,nameOf){
   var stops=S.map(function(s){return {lat:s.lat,lng:s.lng,name:nameOf(s.city),icon:iconFor(s.city&&s.city.en)};});
   var pts=stops.map(function(s){return proj(s.lat,s.lng);});
   var seen={},offs=stops.map(function(s){var k=s.lat+','+s.lng,n=seen[k]||0;seen[k]=n+1;return [[0,0],[-46,30],[46,30],[0,58]][Math.min(n,3)];});
-  var svg='<svg viewBox="0 0 '+VW+' '+VH+'" role="img" class="sfm-svg" aria-label="'+esc(nameOf({ar:'خريطة',ur:'نقشہ',en:'Map'}))+'"><defs>'+mapDefs()+'</defs>';
+  var narrow=window.innerWidth<700,asp=narrow?0.95:VW/VH;
+  var bx0=1e9,bx1=-1e9,by0=1e9,by1=-1e9;
+  pts.forEach(function(p,i){var o=offs[i];bx0=Math.min(bx0,p[0]+o[0]-60);bx1=Math.max(bx1,p[0]+o[0]+60);by0=Math.min(by0,p[1]+o[1]-70);by1=Math.max(by1,p[1]+o[1]+55);});
+  var vw=Math.max(bx1-bx0,narrow?300:520),vh=Math.max(by1-by0,narrow?280:320);
+  if(vw/vh>asp)vh=vw/asp;else vw=vh*asp;
+  if(vw>VW){vw=VW;vh=vw/asp;} if(vh>VH){vh=VH;vw=vh*asp;}
+  var vx=Math.min(Math.max((bx0+bx1)/2-vw/2,0),VW-vw),vy=Math.min(Math.max((by0+by1)/2-vh/2,0),VH-vh);
+  vx=Math.round(vx);vy=Math.round(vy);vw=Math.round(vw);vh=Math.round(vh);
+  var cs=Math.max(.8,Math.min(1.6,vw/900*1.6));
+  var svg='<svg viewBox="'+vx+' '+vy+' '+vw+' '+vh+'" role="img" class="sfm-svg" aria-label="'+esc(nameOf({ar:'خريطة',ur:'نقشہ',en:'Map'}))+'"><defs>'+mapDefs()+'</defs>';
   svg+='<rect x="0" y="0" width="900" height="560" fill="url(#seaGrad)"/>';
   for(var w=0;w<9;w++){var wy=44+w*60,wd='M-10 '+wy;for(var wx=0;wx<10;wx++)wd+=' q45 -13 90 0';svg+='<path d="'+wd+'" fill="none" stroke="#fff" stroke-width="1.6" opacity=".10"/>';}
   var land=landPath(ext);
@@ -207,7 +216,7 @@ function build(S,L,nameOf){
   svg+=palm(44.5,15.2,1)+palm(47.5,29.6,.9)+palm(58.5,23.6,.9)+palm(31.6,29,.85);
   TXT.seas.forEach(function(r){var p=proj(r.lat,r.lon);svg+='<text class="map-sea-label" x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" transform="rotate('+r.rot+' '+p[0]+' '+p[1]+')">'+esc(r.n[L])+'</text>';});
   TXT.regions.concat(ext?TXT.extra:[]).forEach(function(r){var p=proj(r.lat,r.lon);svg+='<text class="map-region" x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle">'+esc(r.n[L])+'</text>';});
-  svg+='<g transform="translate(838 72)"><circle r="27" fill="rgba(253,246,223,.88)" stroke="#c9a227" stroke-width="2"/><circle r="21" fill="none" stroke="#c9a227" stroke-width="1"/><path d="M0 -19 L4.5 0 L0 19 L-4.5 0Z" fill="#7a1f2b"/><path d="M-19 0 L0 4.5 L19 0 L0 -4.5Z" fill="#0f5a46"/><circle r="3" fill="url(#goldGrad)" stroke="#7c5a14"/><text y="-31" text-anchor="middle" font-size="13" font-weight="700" fill="#fdf6df" stroke="rgba(10,70,80,.5)" stroke-width="2.5" paint-order="stroke">'+esc(TXT.north[L])+'</text></g>';
+  svg+='<g transform="translate('+(vx+vw-48*cs)+' '+(vy+54*cs)+') scale('+cs+')"><circle r="27" fill="rgba(253,246,223,.88)" stroke="#c9a227" stroke-width="2"/><circle r="21" fill="none" stroke="#c9a227" stroke-width="1"/><path d="M0 -19 L4.5 0 L0 19 L-4.5 0Z" fill="#7a1f2b"/><path d="M-19 0 L0 4.5 L19 0 L0 -4.5Z" fill="#0f5a46"/><circle r="3" fill="url(#goldGrad)" stroke="#7c5a14"/><text y="-31" text-anchor="middle" font-size="13" font-weight="700" fill="#fdf6df" stroke="rgba(10,70,80,.5)" stroke-width="2.5" paint-order="stroke">'+esc(TXT.north[L])+'</text></g>';
   for(var i=0;i<stops.length-1;i++){var d0=segPath(S[i],S[i+1]);svg+='<path class="j-route-base" d="'+d0+'"/><path class="j-route-dash" d="'+d0+'"/>';}
   for(var j=0;j<stops.length-1;j++){var d=segPath(S[j],S[j+1]);svg+='<path class="j-seg-shadow" data-seg="'+j+'" d="'+d+'" transform="translate(0 3.5)"/><path class="j-seg" data-seg="'+j+'" d="'+d+'"/><path class="j-seg-flow" data-seg="'+j+'" d="'+d+'"/>';}
   stops.forEach(function(s,i){
@@ -219,7 +228,7 @@ function build(S,L,nameOf){
       +'<text class="city" x="'+ix+'" y="'+(iy+38)+'" text-anchor="middle">'+esc(s.name)+'</text></g>';
   });
   svg+='<g class="j-traveler" id="sfTraveler"><circle class="halo" r="15"/><circle r="9.5" fill="url(#orbGrad)" stroke="#7c5a14" stroke-width="1.4"/><path d="M3.6 -4.6 a5 5 0 1 0 0 9.2 a4 4 0 1 1 0 -9.2Z" fill="#7a1f2b"/></g>';
-  svg+='<rect x="7" y="7" width="886" height="546" rx="14" fill="none" stroke="#e9c766" stroke-width="2.4" opacity=".9"/><rect x="13" y="13" width="874" height="534" rx="10" fill="none" stroke="#fdf6df" stroke-width="1" opacity=".55"/></svg>';
+  svg+='<rect x="'+(vx+7)+'" y="'+(vy+7)+'" width="'+(vw-14)+'" height="'+(vh-14)+'" rx="14" fill="none" stroke="#e9c766" stroke-width="2.4" opacity=".9"/><rect x="'+(vx+13)+'" y="'+(vy+13)+'" width="'+(vw-26)+'" height="'+(vh-26)+'" rx="10" fill="none" stroke="#fdf6df" stroke-width="1" opacity=".55"/></svg>';
   var host=document.createElement('div');host.className='sfmap';host.innerHTML=svg;
   var tr=null,anim=null,pos=null;
   function move(x,y){
