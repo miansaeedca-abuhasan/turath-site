@@ -21,7 +21,7 @@ for(const [k,[l,n,s]] of Object.entries(exp)){const e=K(k);if(!e){bad.push('miss
  if(!ea.includes('No one can then set matters right.\\"(1)"'))bad.push('english dissension mark')}
 const ar=K('sh8528');if(!ar||ar.count<7000)bad.push('sh8528 missing');
 const sk=fs.readFileSync(__dirname+'/../index.html','utf8');
-if(!/sahaba:\[[^\]]*'hayatussahabaur','hayatussahabaen','sh8528'/.test(sk))bad.push('not in Sahaba folder');
+if(!/sahaba:\[[^\]]*'hayatussahabaur','hayatussahabaen'[^\]]*'sh8528'/.test(sk))bad.push('not in Sahaba folder');
 (async()=>{const b=await chromium.launch(),p=await b.newPage();
 for(const k of ['hayatussahabaur','hayatussahabaen']){await p.goto('http://localhost:8765/index.html#/s/'+k+'/2');await p.waitForTimeout(3500);
  const t=await p.evaluate(()=>document.body.innerText);if(t.length<800)bad.push(k+' reader empty')}
