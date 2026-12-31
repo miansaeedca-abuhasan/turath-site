@@ -78,7 +78,19 @@ var VW=900,VH=560;
     }
     return '<g>'+minaret(-20,38,"#176b54")+base(18,"#f6ead0")+dome("url(#domeGreen)",false)+'</g>';
   }
-  function mosqueSvg(type){
+  function flagIcon(num,d){
+    d=d||1;
+    return '<g>'
+      + '<ellipse cx="0" cy="1.5" rx="6" ry="2" fill="rgba(70,45,10,.32)"/>'
+      + '<line x1="0" y1="0" x2="0" y2="-30" stroke="#6e4f16" stroke-width="2.2" stroke-linecap="round"/>'
+      + '<circle cx="0" cy="-31.4" r="2.3" fill="url(#goldGrad)" stroke="#7c5a14" stroke-width=".7"/>'
+      + '<path class="flag-cloth" d="M0 -29.5 C'+(8*d)+' -31.8 '+(16*d)+' -27.8 '+(24*d)+' -30 L'+(20*d)+' -23.5 L'+(24*d)+' -17 C'+(16*d)+' -14.8 '+(8*d)+' -18.8 0 -16.5 Z"/>'
+      + (num?'<text class="flag-num" x="'+(11*d)+'" y="-23">'+num+'</text>':'')
+      + '<circle cx="0" cy="0" r="3" fill="#7a1f2b" stroke="#fdf6df" stroke-width="1.3"/>'
+      + '</g>';
+  }
+  function mosqueSvg(type,num){
+    if(type==='flag')return '<svg viewBox="-12 -36 44 44" aria-hidden="true"><defs>'+mapDefs()+'</defs><g class="sf-fw">'+flagIcon(num,1)+'</g></svg>';
     return '<svg viewBox="-30 -46 60 62" aria-hidden="true"><defs>'+mapDefs()+'</defs>'
       + '<ellipse cx="0" cy="14" rx="22" ry="4" fill="rgba(70,45,10,.28)"/>'
       + mosqueIcon(type)+'</svg>';
@@ -103,6 +115,7 @@ var VW=900,VH=560;
       + '<radialGradient id="orbGrad" cx=".38" cy=".32" r=".85">'
       + '<stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="#e9c766"/><stop offset="1" stop-color="#a97e1c"/></radialGradient>';
   }
+var GEO=null;
 var V={lon0:27,lon1:72,lat0:12,lat1:45};
 function proj(lat,lon){
   var x=30+(lon-V.lon0)/(V.lon1-V.lon0)*840, y=20+(V.lat1-lat)/(V.lat1-V.lat0)*520;
@@ -168,13 +181,10 @@ function segPath(a,b){
 }
 function iconFor(en){
   en=String(en||'').toLowerCase();
-  if(/mecca|makkah|makka/.test(en))return 'kaaba';
-  if(/medina|madinah|madina/.test(en))return 'prophet';
-  if(/baghdad/.test(en))return 'central';
-  if(/jerusalem|quds|aqsa/.test(en))return 'golden';
-  if(/damascus|aleppo|sham|homs|hama|tripoli|beirut|acre|ascalon|gaza|tiberias|ramla|antioch|raqqa|harran|palestine|syria|levant|hebron|nablus|sidon|tyre|baalbek/.test(en))return 'levant';
-  if(/cairo|fustat|alexandria|egypt|misr|damietta|giza|asyut|minya|qus|aswan|luxor/.test(en))return 'egypt';
-  return 'default';
+  if(/^(mecca|makkah|makka)/.test(en)||/\b(mecca|makkah)\b/.test(en))return 'kaaba';
+  if(/^(medina|madinah|madina)\b/.test(en)||/\b(medina|madinah)\b/.test(en)&&!/sidonia/.test(en))return 'prophet';
+  if(/^(jerusalem|quds|bayt al-maqdis|al-quds)/.test(en))return 'golden';
+  return 'flag';
 }
 var TXT={
  seas:[{lat:35.9,lon:29.8,rot:0,n:{ar:'البحر المتوسط',ur:'بحیرۂ روم',en:'MEDITERRANEAN'}},{lat:24.5,lon:36.2,rot:-52,n:{ar:'البحر الأحمر',ur:'بحیرۂ احمر',en:'RED SEA'}},{lat:19.5,lon:58.5,rot:0,n:{ar:'بحر العرب',ur:'بحیرۂ عرب',en:'ARABIAN SEA'}},{lat:26.8,lon:52.2,rot:-24,n:{ar:'الخليج',ur:'خلیج',en:'GULF'}}],
@@ -192,13 +202,13 @@ function build(S,L,nameOf){
   }else V={lon0:27,lon1:72,lat0:12,lat1:45};
   var stops=S.map(function(s){return {lat:s.lat,lng:s.lng,name:nameOf(s.city),icon:iconFor(s.city&&s.city.en)};});
   var pts=stops.map(function(s){return proj(s.lat,s.lng);});
-  var seen={},offs=stops.map(function(s){var k=s.lat+','+s.lng,n=seen[k]||0;seen[k]=n+1;return [[0,0],[-46,30],[46,30],[0,58]][Math.min(n,3)];});
+  var seen={},offs=stops.map(function(s){var k=s.lat+','+s.lng,n=seen[k]||0;seen[k]=n+1;return (s.icon==='flag'?[[0,0],[-34,22],[34,22],[0,44]]:[[0,0],[-46,30],[46,30],[0,58]])[Math.min(n,3)];});
   var ip=pts.map(function(p,i){return [p[0]+offs[i][0],p[1]+offs[i][1]];});
   for(var it=0;it<80;it++){var mv=false;
     for(var a1=0;a1<ip.length;a1++)for(var b1=a1+1;b1<ip.length;b1++){
       var ddx=ip[b1][0]-ip[a1][0],ddy=ip[b1][1]-ip[a1][1];
-      var nx=ddx/96,ny=ddy/92,dd=Math.sqrt(nx*nx+ny*ny);
-      if(dd<1){mv=true;if(dd<.01){ddx=(b1%2?1:-1)*6;ddy=(a1%2?1:-1)*6;nx=ddx/96;ny=ddy/92;dd=Math.sqrt(nx*nx+ny*ny);}
+      var fa=stops[a1].icon==='flag',fb=stops[b1].icon==='flag',rxp=fa&&fb?86:(!fa&&!fb?130:104),ryp=fa&&fb?54:(!fa&&!fb?100:84);var nx=ddx/rxp,ny=ddy/ryp,dd=Math.sqrt(nx*nx+ny*ny);
+      if(dd<1){mv=true;if(dd<.01){ddx=(b1%2?1:-1)*6;ddy=(a1%2?1:-1)*6;nx=ddx/rxp;ny=ddy/ryp;dd=Math.sqrt(nx*nx+ny*ny);}
         var f=(1-dd)/dd*.5;ip[b1][0]+=ddx*f*.5;ip[b1][1]+=ddy*f*.5;ip[a1][0]-=ddx*f*.5;ip[a1][1]-=ddy*f*.5;}
     }
     ip.forEach(function(q){q[0]=Math.min(Math.max(q[0],58),VW-58);q[1]=Math.min(Math.max(q[1],72),VH-52);});
@@ -206,7 +216,7 @@ function build(S,L,nameOf){
   offs=ip.map(function(q,i){return [q[0]-pts[i][0],q[1]-pts[i][1]];});
   var narrow=window.innerWidth<700,asp=narrow?0.95:VW/VH;
   var bx0=1e9,bx1=-1e9,by0=1e9,by1=-1e9;
-  pts.forEach(function(p,i){var o=offs[i];bx0=Math.min(bx0,p[0]+o[0]-60);bx1=Math.max(bx1,p[0]+o[0]+60);by0=Math.min(by0,p[1]+o[1]-70);by1=Math.max(by1,p[1]+o[1]+55);});
+  pts.forEach(function(p,i){var o=offs[i];var fl=stops[i].icon==='flag',pw=fl?48:60,pt=fl?44:70,pb=fl?36:55;bx0=Math.min(bx0,p[0]+o[0]-pw);bx1=Math.max(bx1,p[0]+o[0]+pw);by0=Math.min(by0,p[1]+o[1]-pt);by1=Math.max(by1,p[1]+o[1]+pb);});
   var vw=Math.max(bx1-bx0,narrow?300:520),vh=Math.max(by1-by0,narrow?280:320);
   if(vw/vh>asp)vh=vw/asp;else if(!narrow)vw=vh*asp;
   vw=Math.min(vw,VW);vh=Math.min(vh,VH);
@@ -227,18 +237,34 @@ function build(S,L,nameOf){
   svg+=palm(44.5,15.2,1)+palm(47.5,29.6,.9)+palm(58.5,23.6,.9)+palm(31.6,29,.85);
   TXT.seas.forEach(function(r){var p=proj(r.lat,r.lon);svg+='<text class="map-sea-label" x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" transform="rotate('+r.rot+' '+p[0]+' '+p[1]+')">'+esc(r.n[L])+'</text>';});
   TXT.regions.concat(ext?TXT.extra:[]).forEach(function(r){var p=proj(r.lat,r.lon);svg+='<text class="map-region" x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle">'+esc(r.n[L])+'</text>';});
+  if(GEO){
+    svg+='<clipPath id="landClip"><path d="'+land+'"/></clipPath><g clip-path="url(#landClip)">';
+    GEO.lines.forEach(function(ln){var q=ln.map(function(c,k){var pp=proj(c[1],c[0]);return (k?'L':'M')+pp[0]+' '+pp[1];}).join(' ');svg+='<path class="map-border" d="'+q+'"/>';});
+    svg+='</g>';
+    GEO.labels.forEach(function(r){var pp=proj(r.lat,r.lng);if(pp[0]<vx+30||pp[0]>vx+vw-30||pp[1]<vy+30||pp[1]>vy+vh-30)return;svg+='<text class="map-country" x="'+pp[0]+'" y="'+pp[1]+'" text-anchor="middle">'+esc(r[L]||r.en)+'</text>';});
+  }
   svg+='<g transform="translate('+(vx+vw-48*cs)+' '+(vy+54*cs)+') scale('+cs+')"><circle r="27" fill="rgba(253,246,223,.88)" stroke="#c9a227" stroke-width="2"/><circle r="21" fill="none" stroke="#c9a227" stroke-width="1"/><path d="M0 -19 L4.5 0 L0 19 L-4.5 0Z" fill="#7a1f2b"/><path d="M-19 0 L0 4.5 L19 0 L0 -4.5Z" fill="#0f5a46"/><circle r="3" fill="url(#goldGrad)" stroke="#7c5a14"/><text y="-31" text-anchor="middle" font-size="13" font-weight="700" fill="#fdf6df" stroke="rgba(10,70,80,.5)" stroke-width="2.5" paint-order="stroke">'+esc(TXT.north[L])+'</text></g>';
   for(var i=0;i<stops.length-1;i++){var d0=segPath(S[i],S[i+1]);svg+='<path class="j-route-base" d="'+d0+'"/><path class="j-route-dash" d="'+d0+'"/>';}
   for(var j=0;j<stops.length-1;j++){var d=segPath(S[j],S[j+1]);svg+='<path class="j-seg-shadow" data-seg="'+j+'" d="'+d+'" transform="translate(0 3.5)"/><path class="j-seg" data-seg="'+j+'" d="'+d+'"/><path class="j-seg-flow" data-seg="'+j+'" d="'+d+'"/>';}
   stops.forEach(function(s,i){
-    var p=pts[i],o=offs[i],ix=p[0]+o[0],iy=p[1]+o[1],px=ix+19,py=iy+9;
-    if(Math.abs(o[0])+Math.abs(o[1])>8)svg+='<path d="M'+p[0]+' '+p[1]+' L'+ix+' '+(iy+13)+'" stroke="#7a1f2b" stroke-width="1.6" stroke-dasharray="3 3" fill="none" opacity=".85"/>';
-    svg+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#7a1f2b" stroke="#fdf6df" stroke-width="1.5"/>';
-    svg+='<g class="j-stop" data-i="'+i+'" tabindex="0" role="button" aria-label="'+(i+1)+'. '+esc(s.name)+'">'
-      +'<circle class="hit" cx="'+ix+'" cy="'+(iy-14)+'" r="34"/><ellipse cx="'+ix+'" cy="'+(iy+13)+'" rx="24" ry="4.6" fill="rgba(70,45,10,.30)"/>'
-      +'<g transform="translate('+ix+' '+iy+')"><g class="mosque">'+mosqueIcon(s.icon)+'</g></g>'
-      +'<circle class="j-pulse" cx="'+px+'" cy="'+py+'" r="15"/><circle class="pin" cx="'+px+'" cy="'+py+'" r="14.5"/><text class="num" x="'+px+'" y="'+(py+1)+'">'+(i+1)+'</text>'
-      +'<text class="city" x="'+ix+'" y="'+(iy+38)+'" text-anchor="middle">'+esc(s.name)+'</text></g>';
+    var p=pts[i],o=offs[i],ix=p[0]+o[0],iy=p[1]+o[1],fl=s.icon==='flag';
+    if(Math.abs(o[0])+Math.abs(o[1])>8)svg+='<path d="M'+p[0]+' '+p[1]+' L'+ix+' '+(iy+(fl?0:13))+'" stroke="#7a1f2b" stroke-width="1.6" stroke-dasharray="3 3" fill="none" opacity=".85"/>';
+    if(!fl)svg+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#7a1f2b" stroke="#fdf6df" stroke-width="1.5"/>';
+    if(fl){
+      var dir=ix>VW-120?-1:1;
+      svg+='<g class="j-stop flagstop" data-i="'+i+'" tabindex="0" role="button" aria-label="'+(i+1)+'. '+esc(s.name)+'">'
+        +'<circle class="hit" cx="'+ix+'" cy="'+(iy-14)+'" r="30"/>'
+        +'<g transform="translate('+ix+' '+iy+')"><g class="mark flag">'+flagIcon(i+1,dir)+'</g></g>'
+        +'<circle class="j-pulse" cx="'+ix+'" cy="'+(iy-22)+'" r="15"/>'
+        +'<text class="city" x="'+ix+'" y="'+(iy+17)+'" text-anchor="middle">'+esc(s.name)+'</text></g>';
+    }else{
+      var px=ix+16,py=iy+8;
+      svg+='<g class="j-stop" data-i="'+i+'" tabindex="0" role="button" aria-label="'+(i+1)+'. '+esc(s.name)+'">'
+        +'<circle class="hit" cx="'+ix+'" cy="'+(iy-12)+'" r="28"/><ellipse cx="'+ix+'" cy="'+(iy+11)+'" rx="19" ry="3.8" fill="rgba(70,45,10,.30)"/>'
+        +'<g transform="translate('+ix+' '+iy+') scale(.8)"><g class="mark mosque">'+mosqueIcon(s.icon)+'</g></g>'
+        +'<circle class="j-pulse" cx="'+px+'" cy="'+py+'" r="15"/><circle class="pin" cx="'+px+'" cy="'+py+'" r="14.5"/><text class="num" x="'+px+'" y="'+(py+1)+'">'+(i+1)+'</text>'
+        +'<text class="city" x="'+ix+'" y="'+(iy+32)+'" text-anchor="middle">'+esc(s.name)+'</text></g>';
+    }
   });
   svg+='<g class="j-traveler" id="sfTraveler"><circle class="halo" r="15"/><circle r="9.5" fill="url(#orbGrad)" stroke="#7c5a14" stroke-width="1.4"/><path d="M3.6 -4.6 a5 5 0 1 0 0 9.2 a4 4 0 1 1 0 -9.2Z" fill="#7a1f2b"/></g>';
   svg+='<rect x="'+(vx+7)+'" y="'+(vy+7)+'" width="'+(vw-14)+'" height="'+(vh-14)+'" rx="14" fill="none" stroke="#e9c766" stroke-width="2.4" opacity=".9"/><rect x="'+(vx+13)+'" y="'+(vy+13)+'" width="'+(vw-26)+'" height="'+(vh-26)+'" rx="10" fill="none" stroke="#fdf6df" stroke-width="1" opacity=".55"/></svg>';
@@ -262,12 +288,12 @@ function build(S,L,nameOf){
   }
   tr=host.querySelector('#sfTraveler');
   var els=host.querySelectorAll('.j-stop');
-  return {el:wrap,icon:function(i){return mosqueSvg(stops[i].icon);},
+  return {el:wrap,icon:function(i){return mosqueSvg(stops[i].icon,i+1);},
     onPick:function(f){for(var a=0;a<els.length;a++)(function(a){els[a].addEventListener('click',function(){f(a)});els[a].addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f(a)}});})(a);},
     set:function(i){for(var a=0;a<els.length;a++){els[a].classList.toggle('active',a===i);els[a].classList.toggle('visited',a<i);}
       var sg=host.querySelectorAll('[data-seg]');for(var b=0;b<sg.length;b++)sg[b].classList.toggle('done',parseInt(sg[b].getAttribute('data-seg'),10)<i);
-      var tx=pts[i][0]+offs[i][0];move(tx,pts[i][1]+offs[i][1]-52);
+      var tx=pts[i][0]+offs[i][0];move(tx,pts[i][1]+offs[i][1]-(stops[i].icon==='flag'?44:52));
       if(host.scrollWidth>host.clientWidth+4){var sw=host.scrollWidth,tgt=(tx-vx)/vw*sw-host.clientWidth/2;try{host.scrollTo({left:Math.max(0,tgt),behavior:'smooth'});}catch(e){host.scrollLeft=Math.max(0,tgt);}}}};
 }
-window.SAFARMAP={build:build,iconFor:iconFor};
+window.SAFARMAP={build:build,iconFor:iconFor,setGeo:function(g){GEO=g;}};
 })();
