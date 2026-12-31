@@ -1,6 +1,6 @@
 // 31-12-2026: in the isnad tree notes one book = one bracket with all numbers; Urdu name of the twin when the UI is Urdu
 const fs=require('fs');const h=fs.readFileSync('index.html','utf8');let bad=0;const ok=(c,m)=>{if(!c){bad++;console.log('FAIL',m)}};
-ok(/const grp = l =>/.test(h)&&/T\.nodata \+ ' ' \+ grp\(nd\)/.test(h)&&/T\.nobook \+ ' ' \+ grp\(nb\)/.test(h),'grouped lists');
+ok(/const grpN = l =>/.test(h)&&/refP\(T\.nodata, nd\)/.test(h)&&/refP\(T\.nobook, nb\)/.test(h),'grouped lists');
 ok(/const uiNm = r =>/.test(h)&&/nmx = uiNm\(c\)/.test(h),'Urdu twin name');
 (async()=>{const {chromium}=require('playwright');const b=await chromium.launch();const c=await b.newContext({viewport:{width:1100,height:900},serviceWorkers:'block'});const p=await c.newPage();
 await p.addInitScript(()=>{localStorage.setItem('ui','ur');localStorage.setItem('lang','ur');localStorage.setItem('tk_founder','1');localStorage.setItem('newsDay',new Date().toDateString())});
