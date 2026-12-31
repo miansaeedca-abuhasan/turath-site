@@ -212,7 +212,7 @@ function build(S,L,nameOf){
   vw=Math.min(vw,VW);vh=Math.min(vh,VH);
   var vx=Math.min(Math.max((bx0+bx1)/2-vw/2,0),VW-vw),vy=Math.min(Math.max((by0+by1)/2-vh/2,0),VH-vh);
   vx=Math.round(vx);vy=Math.round(vy);vw=Math.round(vw);vh=Math.round(vh);
-  var cs=Math.max(.8,Math.min(1.6,vw/900*1.6));
+  var cs=Math.max(.6,Math.min(1.1,vw/900*1.1));
   var svg='<svg viewBox="'+vx+' '+vy+' '+vw+' '+vh+'" role="img" class="sfm-svg" aria-label="'+esc(nameOf({ar:'خريطة',ur:'نقشہ',en:'Map'}))+'"><defs>'+mapDefs()+'</defs>';
   svg+='<rect x="0" y="0" width="900" height="560" fill="url(#seaGrad)"/>';
   for(var w=0;w<9;w++){var wy=44+w*60,wd='M-10 '+wy;for(var wx=0;wx<10;wx++)wd+=' q45 -13 90 0';svg+='<path d="'+wd+'" fill="none" stroke="#fff" stroke-width="1.6" opacity=".10"/>';}
@@ -244,7 +244,14 @@ function build(S,L,nameOf){
   svg+='<rect x="'+(vx+7)+'" y="'+(vy+7)+'" width="'+(vw-14)+'" height="'+(vh-14)+'" rx="14" fill="none" stroke="#e9c766" stroke-width="2.4" opacity=".9"/><rect x="'+(vx+13)+'" y="'+(vy+13)+'" width="'+(vw-26)+'" height="'+(vh-26)+'" rx="10" fill="none" stroke="#fdf6df" stroke-width="1" opacity=".55"/></svg>';
   var host=document.createElement('div');host.className='sfmap';host.innerHTML=svg;
   var zoomW=narrow&&vw>450?Math.min(230,Math.round(vw/300*100)):0;
-  if(zoomW){host.dir='ltr';host.style.overflowX='auto';host.style.webkitOverflowScrolling='touch';var sv=host.querySelector('svg');sv.style.width=zoomW+'%';sv.style.maxWidth='none';sv.style.display='block';}
+  host.dir='ltr';host.style.overflowX='auto';host.style.webkitOverflowScrolling='touch';
+  var sv=host.querySelector('svg'),zf=1,baseW=zoomW||100;sv.style.maxWidth='none';sv.style.display='block';
+  function applyZ(){sv.style.width=(baseW*zf)+'%';}applyZ();
+  var wrap=document.createElement('div');wrap.className='sfmapw';wrap.style.position='relative';
+  var zc=document.createElement('div');zc.className='sf-zoom';zc.setAttribute('dir','ltr');
+  [['+',1.4,'zoom in'],['\u2212',1/1.4,'zoom out'],['\u21BA',0,'reset']].forEach(function(b){var bt=document.createElement('button');bt.type='button';bt.textContent=b[0];bt.setAttribute('aria-label',b[2]);
+    bt.addEventListener('click',function(){var cx=(host.scrollLeft+host.clientWidth/2)/host.scrollWidth;zf=b[1]?Math.min(3,Math.max(1,zf*b[1])):1;applyZ();host.scrollLeft=cx*host.scrollWidth-host.clientWidth/2;});zc.appendChild(bt);});
+  wrap.appendChild(host);wrap.appendChild(zc);
   var tr=null,anim=null,pos=null;
   function move(x,y){
     if(!tr)return;var red=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -255,12 +262,12 @@ function build(S,L,nameOf){
   }
   tr=host.querySelector('#sfTraveler');
   var els=host.querySelectorAll('.j-stop');
-  return {el:host,icon:function(i){return mosqueSvg(stops[i].icon);},
+  return {el:wrap,icon:function(i){return mosqueSvg(stops[i].icon);},
     onPick:function(f){for(var a=0;a<els.length;a++)(function(a){els[a].addEventListener('click',function(){f(a)});els[a].addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f(a)}});})(a);},
     set:function(i){for(var a=0;a<els.length;a++){els[a].classList.toggle('active',a===i);els[a].classList.toggle('visited',a<i);}
       var sg=host.querySelectorAll('[data-seg]');for(var b=0;b<sg.length;b++)sg[b].classList.toggle('done',parseInt(sg[b].getAttribute('data-seg'),10)<i);
       var tx=pts[i][0]+offs[i][0];move(tx,pts[i][1]+offs[i][1]-52);
-      if(zoomW){var sw=host.scrollWidth,tgt=(tx-vx)/vw*sw-host.clientWidth/2;try{host.scrollTo({left:Math.max(0,tgt),behavior:'smooth'});}catch(e){host.scrollLeft=Math.max(0,tgt);}}}};
+      if(host.scrollWidth>host.clientWidth+4){var sw=host.scrollWidth,tgt=(tx-vx)/vw*sw-host.clientWidth/2;try{host.scrollTo({left:Math.max(0,tgt),behavior:'smooth'});}catch(e){host.scrollLeft=Math.max(0,tgt);}}}};
 }
 window.SAFARMAP={build:build,iconFor:iconFor};
 })();
