@@ -13014,7 +13014,8 @@ i.hzw{font-style:normal;letter-spacing:.1em}
       if (ul.childNodes.length) li.append(ul); return li;
     };
     const rb = el('div', {class: 'refbox', hidden: true});
-    const leafEl = c => { const nmx = (window.COLL && COLL.name(c.key)) || c.key;
+const uiNm = r => { let n = ''; try { const tw = typeof TWP !== 'undefined' ? TWP.find(p => p[1] === r.key) : null; if (tw && ui !== 'ar' && window.COLL) { const e = COLL.reg && COLL.reg(tw[0]); n = (!e || !e.langs || e.langs.includes(ui)) && ui !== 'en' ? '' : ''; n = COLL.name(tw[0]) || ''; } } catch (e) {} return n || (window.COLL && COLL.name(r.key)) || r.label || r.key; };
+    const leafEl = c => { const nmx = uiNm(c);
       const b = el('button', {type: 'button', class: 'chip on itr-leaf' + (c.fromText ? ' itr-ft' : ''), title: c.fromText ? T.ftx : ''}, nmx + ' ' + c.number + (c.fromText ? ' ✎' : ''));
       b.onclick = async () => { rb.hidden = false; rb.replaceChildren(el('b', {}, nmx + ' (' + c.number + ')')); try { await COLL.refBox(c.key, c.number, rb, c.n); } catch (e) {} };
       return el('li', {class: 'itr-leafli'}, b); };
@@ -13030,10 +13031,12 @@ i.hzw{font-style:normal;letter-spacing:.1em}
       out.push(bar, legend, tree, rb, el('p', {class: 'note itr-det'}, T.tmnote));
     }
     const nmOf = r => ((window.COLL && COLL.name(r.key)) || r.label || r.key) + ' ' + r.number;
+        const grp = l => { const m = new Map(); l.forEach(r => { const k = r.key || r.label, nmx = uiNm(r); if (!m.has(k)) m.set(k, {nm: nmx, ns: []}); const g = m.get(k); if (!g.ns.includes(String(r.number))) g.ns.push(String(r.number)); });
+      return [...m.values()].map(g => g.nm + ' (' + g.ns.join('، ') + ')'); };   // one book = one bracket, several numbers together (owner's takhrij form)
     const nb = R.noChain.filter(r => r.why === 'nobook'), nd = R.noChain.filter(r => r.why === 'nodata');
-    if (nd.length) out.push(el('p', {class: 'note'}, T.nodata + ' ' + nd.map(nmOf).join('، ')));
-    if (nb.length) out.push(el('p', {class: 'note'}, T.nobook + ' ' + nb.map(nmOf).join('، ')));
-    [['link', T.rlink], ['nocomp', T.rnocomp], [undefined, T.runk]].forEach(([w, tx]) => { const l = R.badRefs.filter(r => r.why === w); if (l.length) out.push(el('p', {class: 'note'}, tx + ' ' + l.map(nmOf).join('، '))); });
+    if (nd.length) out.push(el('p', {class: 'note'}, T.nodata + ' ' + grp(nd).join('، ')));
+    if (nb.length) out.push(el('p', {class: 'note'}, T.nobook + ' ' + grp(nb).join('، ')));
+    [['link', T.rlink], ['nocomp', T.rnocomp], [undefined, T.runk]].forEach(([w, tx]) => { const l = R.badRefs.filter(r => r.why === w); if (l.length) out.push(el('p', {class: 'note'}, tx + ' ' + grp(l).join('، '))); });
     if (R.loose) out.push(el('p', {class: 'note'}, {ur: R.loose + ' سند میں راویوں کے استاد شاگرد کا تعلق ہمارے رجسٹر میں درج نہیں؛ یہ سند کتاب کے اپنے ڈیٹا کے مطابق شامل ہے۔', ar: R.loose + ' من الأسانيد لم تُسجَّل فيها صلة الشيخ والتلميذ في سجلنا؛ وهي مثبتة كما وردت في الكتاب.', en: R.loose + ' chain(s) are shown as the book gives them; the register does not record every teacher-student link in them.'}[ui] || R.loose + ' chain(s) are shown as the book gives them.'));
     out.push(el('p', {class: 'note'}, T.note), el('p', {class: 'note'}, T.src));
     out.push(el('button', {type: 'button', class: 'btn lbtn', on: {click: () => { if (window.REPORT) window.REPORT.open({k: 'isnadtree', n: String(d.num), place: T.t + ' ' + d.num}); }}}, T.rpt));
