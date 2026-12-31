@@ -2289,7 +2289,12 @@ function row(r){
   if((r.fields||[]).length){const m=el('span',{class:'cs'});r.fields.forEach(f=>m.append(el('span',{class:'tag'},T('field')[f]||f)));a.append(m);}
   return a;
 }
-async function loadToc(){TOC=TOC||{};const k=(TL()||book==='jamik')?book:'jami';if(!TOC[k])TOC[k]=(await api('toc?book='+k)).kitabs;return TOC[k];}
+async function loadToc(){TOC=TOC||{};const k=(TL()||book==='jamik')?book:'jami';if(!TOC[k]){const ks=(await api('toc?book='+k)).kitabs;if(k==='jamik'){try{await jamikEnTitles(ks);}catch(e){}}if(!TOC[k])TOC[k]=ks;}return TOC[k];}
+/* owner 31-12-2026: the full Jami's kitab / bab / group titles show in English like Talkhis (kitabs match by number, babs and groups by the hadith numbers they hold; unmatched ones stay Arabic) */
+async function jamikEnTitles(ks){const j=(await api('toc?book=jami')).kitabs,gm=new Map();let hit=0,tot=0;
+  ks.forEach(k=>{const t=j.find(x=>x.no===k.no);if(!t)return;if(t.en&&/[A-Za-z]/.test(t.en))k.en=t.en;const bm=new Map();t.chapters.forEach(c=>{bm.set((c.nums||[]).join(','),c);if(c.group_en&&/[A-Za-z]/.test(c.group_en)&&c.group_ar)gm.set(c.group_ar,c.group_en);});
+    k.chapters.forEach(c=>{tot++;const m=bm.get((c.nums||[]).join(','));if(m&&/[A-Za-z]/.test(m.en||'')){c.en=m.en;hit++;}});});
+  ks.forEach(k=>k.chapters.forEach(c=>{if(c.group_ar&&gm.has(c.group_ar))c.group_en=gm.get(c.group_ar);}));window.JAMIK_EN_HIT=[hit,tot];}
 window.hbWarm=()=>loadToc().catch(()=>{});   // called quietly after the page is up, so the list of kitabs is ready before a hadith book is opened
 const rng=nums=>{if(!nums.length)return '';const a=Math.min(...nums),b=Math.max(...nums);return T('range')(a,b);};
 const kitNums=k=>k.chapters.flatMap(c=>c.nums);
