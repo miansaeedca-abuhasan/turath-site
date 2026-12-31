@@ -2592,7 +2592,11 @@ async function showSafar(id){
     const srch=el('input',{type:'search',class:'sf-search',placeholder:T.search||'','aria-label':T.search||'search'}),cnt=el('span',{class:'sf-count'}),box=el('div',{class:'sf-imams'});
     wrap.append(el('div',{class:'sf-tools'},srch,cnt),box);
     const nz=x=>String(x||'').toLowerCase().replace(/[\u064B-\u065F\u0670]/g,'');
-    const rows=SFD.imams.map((im,i)=>({im,key:nz([im.name.ar,im.name.ur,im.name.en].join(' ')),a:el('a',{class:'card sf-im',href:'#/safar/'+im.id},el('span',{class:'sf-no'},String(i+1)),el('span',{class:'sf-tx'},el('span',{class:'ct'},nameOf(im.name)),el('span',{class:'cs'},im.stops.length+' '+T.stops+' · '+nameOf(im.birth.place)+' → '+nameOf(im.death?im.death.place:im.birth.place))))}));
+    const FAM1=['malik','ahmad-ibn-hanbal','bukhari','muslim','abu-dawud','tirmidhi','nasai','ibn-majah'],FAM2=['abd-al-razzaq','ibn-abi-shayba','al-humaydi','al-tayalisi','al-darimi','ibn-khuzayma','ibn-hibban','al-tabarani','al-daraqutni','al-hakim','al-bayhaqi','al-baghawi','abu-yala','al-bazzar','ibn-al-jarud','said-ibn-mansur','ibn-abi-asim','abd-ibn-humayd','al-shafii','ishaq-ibn-rahwayh','al-harith-ibn-abi-usama','al-ruyani','al-tahawi','abu-awana','ibn-abi-dawud-al-sijistani'];
+    const yr=im=>{const d=im.death&&im.death.year_hijri,b=im.birth&&im.birth.year_hijri;return d!=null?d:(b!=null?b+60:99999)};
+    const grp=im=>{const a=FAM1.indexOf(im.id);if(a>=0)return[0,a];return FAM2.indexOf(im.id)>=0?[1,yr(im)]:[2,yr(im)]};
+    const ordered=SFD.imams.slice().sort((x,y)=>{const a=grp(x),b=grp(y);return a[0]-b[0]||a[1]-b[1]});
+    const rows=ordered.map((im,i)=>({im,key:nz([im.name.ar,im.name.ur,im.name.en].join(' ')),a:el('a',{class:'card sf-im',href:'#/safar/'+im.id},el('span',{class:'sf-no'},String(i+1)),el('span',{class:'sf-tx'},el('span',{class:'ct'},nameOf(im.name)),el('span',{class:'cs'},im.stops.length+' '+T.stops+' · '+nameOf(im.birth.place)+' → '+nameOf(im.death?im.death.place:im.birth.place))))}));
     const upd=()=>{const q=nz(srch.value.trim());let n=0;rows.forEach(r=>{const ok=!q||r.key.includes(q);r.a.hidden=!ok;if(ok)n++;});cnt.textContent=n+' / '+rows.length;};
     rows.forEach(r=>box.append(r.a));srch.addEventListener('input',upd);upd();return;}
   const im=SFD.imams.find(x=>x.id===id);if(!im){location.hash='#/safar';return;}

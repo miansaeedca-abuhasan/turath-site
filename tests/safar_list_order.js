@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c?'ok ':'FAIL ')+m);if(!c)bad=1};
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:420,height:900}});await p.addInitScript(()=>{localStorage.ui='ur';localStorage.tk_founder='1';localStorage.newsDay=new Date().toDateString()});
+await p.goto('http://localhost:8765/#/safar');await p.waitForSelector('.sfr a.card');await p.evaluate(()=>document.querySelectorAll('.sheetbg').forEach(x=>x.remove()));
+const hs=await p.$$eval('.sfr a.card',a=>a.map(x=>x.getAttribute('href').split('/').pop()));
+const first=['malik','ahmad-ibn-hanbal','bukhari','muslim','abu-dawud','tirmidhi','nasai','ibn-majah'];
+ok(JSON.stringify(hs.slice(0,8))===JSON.stringify(first),'famous authors first in set order');
+ok(hs.indexOf('al-hakim')<hs.indexOf('abu-bakr-al-siddiq'),'other famous mussannifin before the rest');
+const i1=hs.indexOf('said-ibn-al-musayyib'),i2=hs.indexOf('al-awzai'),i3=hs.indexOf('ibn-taymiyyah'),i4=hs.indexOf('zubayr-ali-zai');
+ok(i1<i2&&i2<i3&&i3<i4,'the rest in historical order up to the late scholars');
+ok(await p.$eval('.sfr a.card .sf-no',e=>e.textContent)==='1','numbered from 1');
+await b.close();process.exit(bad)})();
