@@ -12946,7 +12946,7 @@ i.hzw{font-style:normal;letter-spacing:.1em}
     await idx(); try { if (window.COLL && COLL.ready) await COLL.ready(); } catch (e) {}
     let extra = []; try { extra = window.drRefs ? await window.drRefs(d.num) : []; } catch (e) {}
     const have = new Set((d.refs || []).map(r => r && r.key + '|' + parseInt(r.number, 10)));
-    const refs = (d.refs || []).concat(extra.filter(r => !have.has(r.key + '|' + parseInt(r.number, 10)))).filter(r => r && r.key && r.number), keys = await hbooks(), chains = [], noChain = [], badRefs = []; let skipped = 0, unver = 0, fromText = 0;
+    const refs = (d.refs || []).concat(extra.filter(r => !have.has(r.key + '|' + parseInt(r.number, 10)))).filter(r => r && r.key && r.number), keys = await hbooks(), chains = [], noChain = [], badRefs = []; let skipped = 0, unver = 0, fromText = 0, loose = 0;
     for (const r of refs) {
       if (!keys.includes(r.key)) { noChain.push(Object.assign({why: 'nobook'}, r)); continue; }
       let n = r.n || 0; try { if (!n && window.COLL && COLL.toN) n = await COLL.toN(r.key, r.number); } catch (e) {} n = n || +r.number || 0;
@@ -12956,6 +12956,8 @@ i.hzw{font-style:normal;letter-spacing:.1em}
       else if (ids.some(i => !MAP.has(i))) why = 'unknown';
       else { vr = await verifyRun(ids); if (!vr.run) why = vr.why; }
       if (vr && vr.run) { chains.push({key: r.key, number: r.number, n, path: vr.run.slice().reverse()}); continue; }
+      if (why === 'link') { let end = ids.length; for (let i = 0; i < ids.length; i++) { const q = MAP.get(ids[i]); if (q && isSahabi(q)) { end = i + 1; break; } }   // the book's own chain, every narrator identified: kept even when the register lacks one teacher-student link
+        const run = ids.slice(0, end), last = MAP.get(run[run.length - 1]); if (last && isSahabi(last)) { loose++; chains.push({key: r.key, number: r.number, n, loose: true, path: run.slice().reverse()}); continue; } }
       const tc = await textChains(r, n, new Set([].concat(...chains.map(c => c.path))));   // fall back to the book's own text
       if (tc.length) { fromText += tc.length; tc.forEach(run => chains.push({key: r.key, number: r.number, n, fromText: true, path: run.slice().reverse()})); continue; }
       if (why === 'nodata') noChain.push(Object.assign({why: 'nodata', n}, r));
@@ -12964,7 +12966,7 @@ i.hzw{font-style:normal;letter-spacing:.1em}
     }
     const root = {kids: new Map(), leaves: []};
     chains.forEach(c => { let nd = root; c.path.forEach(id => { if (!nd.kids.has(id)) nd.kids.set(id, {id, kids: new Map(), leaves: []}); nd = nd.kids.get(id); }); nd.leaves.push(c); });
-    return {root, chains, noChain, skipped, unver, badRefs, fromText};
+    return {root, chains, noChain, skipped, unver, badRefs, fromText, loose};
   }
   function treeBox(d) {
     const T = TRT(), box = el('section', {class: 'card pad isntree', lang: ui, dir: ['ur', 'ar'].includes(ui) ? 'rtl' : 'ltr'});
@@ -13014,6 +13016,7 @@ i.hzw{font-style:normal;letter-spacing:.1em}
     if (nd.length) out.push(el('p', {class: 'note'}, T.nodata + ' ' + nd.map(nmOf).join('، ')));
     if (nb.length) out.push(el('p', {class: 'note'}, T.nobook + ' ' + nb.map(nmOf).join('، ')));
     [['link', T.rlink], ['nocomp', T.rnocomp], [undefined, T.runk]].forEach(([w, tx]) => { const l = R.badRefs.filter(r => r.why === w); if (l.length) out.push(el('p', {class: 'note'}, tx + ' ' + l.map(nmOf).join('، '))); });
+    if (R.loose) out.push(el('p', {class: 'note'}, {ur: R.loose + ' سند میں راویوں کے استاد شاگرد کا تعلق ہمارے رجسٹر میں درج نہیں؛ یہ سند کتاب کے اپنے ڈیٹا کے مطابق شامل ہے۔', ar: R.loose + ' من الأسانيد لم تُسجَّل فيها صلة الشيخ والتلميذ في سجلنا؛ وهي مثبتة كما وردت في الكتاب.', en: R.loose + ' chain(s) are shown as the book gives them; the register does not record every teacher-student link in them.'}[ui] || R.loose + ' chain(s) are shown as the book gives them.'));
     out.push(el('p', {class: 'note'}, T.note), el('p', {class: 'note'}, T.src));
     out.push(el('button', {type: 'button', class: 'btn lbtn', on: {click: () => { if (window.REPORT) window.REPORT.open({k: 'isnadtree', n: String(d.num), place: T.t + ' ' + d.num}); }}}, T.rpt));
     return out;
