@@ -2599,7 +2599,7 @@ async function showSafar(id){
     const isMod=im=>{if(isSah(im))return false;const d=im.death&&im.death.year_hijri,b=im.birth&&im.birth.year_hijri;return d!=null?d>=1240:(b!=null&&b>=1240)};
     const kind=im=>isSah(im)?0:isMod(im)?2:1;
     const ASHARA=['abu-bakr-al-siddiq','umar-ibn-al-khattab','uthman-ibn-affan','ali-ibn-abi-talib','talha-ibn-ubayd-allah','al-zubayr-ibn-al-awwam','abd-al-rahman-ibn-awf','sad-ibn-abi-waqqas','said-ibn-zayd','abu-ubayda-ibn-al-jarrah'],BADR=['abd-allah-ibn-masud','bilal-ibn-rabah','ubayy-ibn-kab','muadh-ibn-jabal','ammar-ibn-yasir','al-miqdad-ibn-al-aswad','hamza-ibn-abd-al-muttalib','abu-ayyub-al-ansari','sad-ibn-muadh','musab-ibn-umayr','ubada-ibn-al-samit','abu-talha-al-ansari','suhayb-al-rumi','khabbab-ibn-al-aratt'];
-    const sahT=im=>ASHARA.indexOf(im.id)>=0?0:BADR.indexOf(im.id)>=0?1:2;
+    const sahT=im=>ASHARA.indexOf(im.id)>=0||im.rank==='ashara_mubashshara'?0:(im.rank==='badri'||(!im.rank&&BADR.indexOf(im.id)>=0))?1:2;
     const grp=im=>{if(kind(im)===0)return[0,sahT(im),sahT(im)===0?ASHARA.indexOf(im.id):SFD.imams.indexOf(im)];const a=FAM1.indexOf(im.id);if(a>=0)return[kind(im),0,a];return FAM2.indexOf(im.id)>=0?[kind(im),1,yr(im)]:[kind(im),2,yr(im)]};
     const ordered=SFD.imams.slice().sort((x,y)=>{const a=grp(x),b=grp(y);return a[0]-b[0]||a[1]-b[1]||a[2]-b[2]});
     const HD=[{ur:'خیرالقرون',ar:'خير القرون',en:'Khair al-Quroon'},{ur:'ائمہ و محدثین',ar:'الأئمة والمحدّثون',en:'Imams and Muhaddithin'},{ur:'معاصرین (گزشتہ دو سو برس)',ar:'المعاصرون (القرنان الأخيران)',en:'Contemporaries (the last 200 years)'}];
@@ -2635,7 +2635,7 @@ async function showSafar(id){
   wrap.append(...[el('div',{class:'itr-head'},el('b',{},nameOf(im.name)),el('span',{class:'itr-rev'},T.rev)),
     el('p',{class:'note'},T.birth+': '+nameOf(im.birth.place)+(im.birth.year_hijri?' ('+im.birth.year_hijri+')':'')+(im.death&&im.death.place?' — '+T.death+': '+nameOf(im.death.place)+(im.death.year_hijri?' ('+im.death.year_hijri+')':''):'')),
     el('div',{class:'itr-modes'},playB,bt(T.prev,()=>{stopT();go(cur-1)}),bt(T.next,()=>{stopT();go(cur+1)}),bt(T.again,()=>{stopT();go(0)}),prog),
-    svg,detail,list,el('p',{class:'note'},nameOf(im.notes)),im.extra&&im.extra.detail?el('p',{class:'note'},nameOf(im.extra.detail)):null,...((im.extra&&im.extra.corrections)||[]).map(c=>el('p',{class:'note sf-corr'},'✎ '+nameOf(c))),im.extra&&im.extra.sources?el('p',{class:'note',lang:'ar',dir:'rtl'},T.src+': '+im.extra.sources.join(' · ')):null,el('p',{class:'note'},T.note),
+    svg,detail,list,im.virtues?el('p',{class:'note sf-virt'},nameOf(im.virtues)):null,el('p',{class:'note'},nameOf(im.notes)),im.extra&&im.extra.detail?el('p',{class:'note'},nameOf(im.extra.detail)):null,...((im.extra&&im.extra.corrections)||[]).map(c=>el('p',{class:'note sf-corr'},'✎ '+nameOf(c))),im.extra&&im.extra.sources?el('p',{class:'note',lang:'ar',dir:'rtl'},T.src+': '+im.extra.sources.join(' · ')):null,el('p',{class:'note'},T.note),
     el('button',{type:'button',class:'btn lbtn',on:{click:()=>{if(window.REPORT)window.REPORT.open({k:'safar',n:im.id,place:T.t+' '+im.id})}}},T.rpt)].filter(x=>x!=null));
   if(MAP)MAP.onPick(i=>{stopT();go(i)});
   draw();}
