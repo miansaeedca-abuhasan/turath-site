@@ -1,0 +1,14 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();let bad=0;
+const ids=JSON.parse(require('fs').readFileSync('data/imams_journeys.json','utf8')).imams.map(i=>i.id);
+for(const [w,h] of [[390,844],[1100,800]]){const cx=await b.newContext({viewport:{width:w,height:h}});await cx.addInitScript(()=>{localStorage.ui='ur';localStorage.newsDay=new Date().toDateString();localStorage.setItem('tk_founder','1')});
+const p=await cx.newPage();
+for(const id of ids){await p.goto('http://localhost:8765/#/safar/'+id);await p.waitForSelector('.j-stop',{timeout:8000});
+const r=await p.evaluate(()=>{const s=document.querySelector('.sfm-svg'),vb=s.viewBox.baseVal,out=[],bb=[];
+document.querySelectorAll('.j-stop .mosque').forEach(m=>{const q=m.getBBox(),c=m.parentNode.getCTM?null:null;const t=m.parentNode.transform.baseVal.consolidate().matrix;bb.push([t.e+q.x,t.f+q.y,t.e+q.x+q.width,t.f+q.y+q.height]);});
+bb.forEach(q=>{if(q[0]<vb.x||q[2]>vb.x+vb.width||q[1]<vb.y||q[3]>vb.y+vb.height)out.push('cut');});
+for(let i=0;i<bb.length;i++)for(let j=i+1;j<bb.length;j++){const a=bb[i],c=bb[j];const ox=Math.min(a[2],c[2])-Math.max(a[0],c[0]),oy=Math.min(a[3],c[3])-Math.max(a[1],c[1]);if(ox>6&&oy>6)out.push('overlap');}
+return out;});
+if(r.length){bad++;console.log('FAIL',w,id,r.join(','));}}
+await cx.close();}
+console.log(bad?'FAILED '+bad:'ok map not cut, icons not overlapping');await b.close();process.exit(bad?1:0)})();

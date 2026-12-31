@@ -2559,7 +2559,7 @@ async function showSafar(id){
     rows.forEach(r=>box.append(r.a));srch.addEventListener('input',upd);upd();return;}
   const im=SFD.imams.find(x=>x.id===id);if(!im){location.hash='#/safar';return;}
   const S=im.stops.slice().sort((a,b)=>a.order-b.order);let cur=0,timer=null;
-  if(!window.SAFARMAP){await new Promise(r=>{const sc=document.createElement('script');sc.src='safar-map.js?v=2';sc.onload=sc.onerror=r;document.head.append(sc);});}
+  if(!window.SAFARMAP){await new Promise(r=>{const sc=document.createElement('script');sc.src='safar-map.js?v=3';sc.onload=sc.onerror=r;document.head.append(sc);});}
   const MAP=window.SAFARMAP?SAFARMAP.build(S,L,nameOf):null;
   const svg=MAP?MAP.el:el('div');
   const bt=(t,f)=>el('button',{type:'button',class:'trbtn',on:{click:f}},t),playB=bt(T.play,()=>play()),prog=el('span',{class:'itr-cnt'}),detail=el('div',{class:'sf-detail card pad','aria-live':'polite'}),list=el('ol',{class:'sf-list'});
