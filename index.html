@@ -171,6 +171,10 @@ body[data-bk="saheefaaliur"] .bkitem.bkitem.bkitem .subh,body[data-bk="saheefaal
 .isntree .itr-cap{gap:.55rem .8rem;padding:.55rem 1.1rem}.isntree .itr-cap .itr-name{font-size:1.2rem;word-spacing:.3em}
 .isntree .itr-n{margin:.95rem 0}.isntree p{margin:.7rem 0;line-height:2.3}
 @media(max-width:640px){.isntree{overflow-x:hidden}.isntree .itr-ul{margin-inline-start:.25rem;padding-inline-start:.7rem}.isntree .itr-ul>.itr-n::before,.isntree .itr-ul>.itr-leafli::before{inset-inline-start:-.7rem;width:.7rem}.isntree .itr-cap{padding:.4rem .7rem;gap:.35rem .5rem;border-radius:1.4rem}.isntree .itr-cap .itr-name{font-size:1.05rem}.isntree .itr-pill{font-size:.82rem;padding:.05rem .55rem}.isntree .itr-n{margin:.7rem 0}}
+/*SFLIST*/.sfr .sf-tools{display:flex;gap:.7rem;align-items:center;margin:.8rem 0}.sfr .sf-search{flex:1;min-width:0;padding:.5rem 1rem;border-radius:999px;border:1.5px solid #cfe3d6;background:#fff;font:inherit;line-height:2;word-spacing:.2em}.sfr .sf-count{font-weight:700;font-size:.85rem;color:#5b6b62;white-space:nowrap}
+.sfr .sf-imams{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.6rem}.sfr .sf-im{display:flex;gap:.7rem;align-items:flex-start;margin:0;padding:.6rem .8rem}.sfr .sf-im[hidden]{display:none}
+.sfr .sf-no{flex:none;width:1.7rem;height:1.7rem;margin-top:.25rem;border-radius:50%;border:1.8px solid #c9a227;color:#8a6420;display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800}.sfr .sf-tx{display:block;min-width:0;line-height:2;word-spacing:.2em}.sfr .sf-tx .cs{display:block;font-size:.85rem}
+@media(max-width:600px){.sfr .sf-imams{grid-template-columns:1fr}}
 </style>
 <meta charset="utf-8">
 <meta name="theme-color" content="#2f7fc0">
@@ -2529,9 +2533,9 @@ const miscShBtn=(f,cls)=>el('button',{class:cls||'btn',type:'button','aria-label
 // in-app PDF reader (owner 28-11-2026): pdfreader.js + pdfjs/ are fetched only when a PDF is opened; the file comes through /api/pdf?b=<n>; the reading place is remembered (pdfpos_<n>)
 /* ---------- ائمہ کے اسفار (trial, founder only): data = owner's checked file data/imams_journeys.json; nothing is added from our side except the map projection ---------- */
 const SFR={
- ur:{t:'ائمہ کے اسفار',rev:'تجرباتی — زیرِ نظر ثانی',stops:'پڑاؤ',birth:'ولادت',death:'وفات',play:'▶ سفر چلائیں',pause:'⏸ روکیں',prev:'پچھلا',next:'اگلا',again:'دوبارہ',teachers:'اساتذہ',src:'مصادر',disp:'اس میں اختلاف ہے',note:'نقاط جدید شہروں کے ہیں، کتابوں سے نہیں۔ جس شہر یا سال کا ثبوت نہ ملا وہ شامل نہیں۔ بے تاریخ شہروں کی ترتیب تقریبی ہے۔',year:'سال',rpt:'غلطی کی اطلاع',none:'یہ فہرست دستیاب نہیں۔'},
- ar:{t:'أسفار الأئمة',rev:'تجريبي — قيد المراجعة',stops:'محطات',birth:'الولادة',death:'الوفاة',play:'▶ تشغيل الرحلة',pause:'⏸ إيقاف',prev:'السابق',next:'التالي',again:'من البداية',teachers:'الشيوخ',src:'المصادر',disp:'فيه خلاف',note:'الإحداثيات لمدن حديثة وليست من الكتب. ما لم يثبت من مدينة أو سنة لم يُذكر. ترتيب المدن غير المؤرخة تقريبي.',year:'السنة',rpt:'الإبلاغ عن خطأ',none:'القائمة غير متاحة.'},
- en:{t:'Journeys of the Imams',rev:'Trial — under review',stops:'stops',birth:'Born',death:'Died',play:'▶ Play journey',pause:'⏸ Pause',prev:'Previous',next:'Next',again:'Restart',teachers:'Teachers',src:'Sources',disp:'Disputed',note:'The map points are modern city coordinates, not from the books. A city or year with no proof is left out. The order of undated cities is approximate.',year:'Year',rpt:'Report an error',none:'The list is not available.'}};
+ ur:{search:'تلاش کریں…',t:'ائمہ کے اسفار',rev:'تجرباتی — زیرِ نظر ثانی',stops:'پڑاؤ',birth:'ولادت',death:'وفات',play:'▶ سفر چلائیں',pause:'⏸ روکیں',prev:'پچھلا',next:'اگلا',again:'دوبارہ',teachers:'اساتذہ',src:'مصادر',disp:'اس میں اختلاف ہے',note:'نقاط جدید شہروں کے ہیں، کتابوں سے نہیں۔ جس شہر یا سال کا ثبوت نہ ملا وہ شامل نہیں۔ بے تاریخ شہروں کی ترتیب تقریبی ہے۔',year:'سال',rpt:'غلطی کی اطلاع',none:'یہ فہرست دستیاب نہیں۔'},
+ ar:{search:'ابحث…',t:'أسفار الأئمة',rev:'تجريبي — قيد المراجعة',stops:'محطات',birth:'الولادة',death:'الوفاة',play:'▶ تشغيل الرحلة',pause:'⏸ إيقاف',prev:'السابق',next:'التالي',again:'من البداية',teachers:'الشيوخ',src:'المصادر',disp:'فيه خلاف',note:'الإحداثيات لمدن حديثة وليست من الكتب. ما لم يثبت من مدينة أو سنة لم يُذكر. ترتيب المدن غير المؤرخة تقريبي.',year:'السنة',rpt:'الإبلاغ عن خطأ',none:'القائمة غير متاحة.'},
+ en:{search:'Search…',t:'Journeys of the Imams',rev:'Trial — under review',stops:'stops',birth:'Born',death:'Died',play:'▶ Play journey',pause:'⏸ Pause',prev:'Previous',next:'Next',again:'Restart',teachers:'Teachers',src:'Sources',disp:'Disputed',note:'The map points are modern city coordinates, not from the books. A city or year with no proof is left out. The order of undated cities is approximate.',year:'Year',rpt:'Report an error',none:'The list is not available.'}};
 let SFD=null,SFT=null;
 async function showSafar(id){
   const v=$('#list');v.replaceChildren();const T=SFR[ui]||SFR.en,L=SFR[ui]?ui:'en',dir=(ui==='ur'||ui==='ar')?'rtl':'ltr';
@@ -2541,7 +2545,13 @@ async function showSafar(id){
   try{if(!SFD)SFD=await (await fetch('data/imams_journeys.json')).json();}catch(e){v.append(el('p',{class:'note'},T.none));return;}
   const wrap=el('div',{class:'sfr',lang:L,dir});v.append(wrap);
   const nameOf=o=>o[L]||o.en||'';
-  if(!id){wrap.append(el('p',{class:'itr-rev'},T.rev));SFD.imams.forEach(im=>wrap.append(el('a',{class:'card',href:'#/safar/'+im.id},el('span',{class:'ct'},nameOf(im.name)),el('span',{class:'cs'},im.stops.length+' '+T.stops+' · '+nameOf(im.birth.place)+' → '+nameOf(im.death.place)))));return;}
+  if(!id){wrap.append(el('p',{class:'itr-rev'},T.rev));
+    const srch=el('input',{type:'search',class:'sf-search',placeholder:T.search||'','aria-label':T.search||'search'}),cnt=el('span',{class:'sf-count'}),box=el('div',{class:'sf-imams'});
+    wrap.append(el('div',{class:'sf-tools'},srch,cnt),box);
+    const nz=x=>String(x||'').toLowerCase().replace(/[\u064B-\u065F\u0670]/g,'');
+    const rows=SFD.imams.map((im,i)=>({im,key:nz([im.name.ar,im.name.ur,im.name.en].join(' ')),a:el('a',{class:'card sf-im',href:'#/safar/'+im.id},el('span',{class:'sf-no'},String(i+1)),el('span',{class:'sf-tx'},el('span',{class:'ct'},nameOf(im.name)),el('span',{class:'cs'},im.stops.length+' '+T.stops+' · '+nameOf(im.birth.place)+' → '+nameOf(im.death.place))))}));
+    const upd=()=>{const q=nz(srch.value.trim());let n=0;rows.forEach(r=>{const ok=!q||r.key.includes(q);r.a.hidden=!ok;if(ok)n++;});cnt.textContent=n+' / '+rows.length;};
+    rows.forEach(r=>box.append(r.a));srch.addEventListener('input',upd);upd();return;}
   const im=SFD.imams.find(x=>x.id===id);if(!im){location.hash='#/safar';return;}
   const S=im.stops.slice().sort((a,b)=>a.order-b.order);let cur=0,timer=null;
   const proj=(la,lo)=>[Math.round((30+(lo-27)/45*840)*10)/10,Math.round((24+(44.5-la)/27*512)*10)/10];

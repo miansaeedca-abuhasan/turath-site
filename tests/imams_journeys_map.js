@@ -5,7 +5,7 @@ const {chromium}=require('playwright');
  const cx=await b.newContext();await cx.addInitScript(()=>{try{localStorage.setItem('tk_founder','1')}catch(e){}});
  p=await cx.newPage();p.on('pageerror',e=>errs.push(e.message));
  await p.goto('http://localhost:8765/#/safar');await p.waitForSelector('.sfr a.card',{timeout:15000});
- ok(await p.locator('.sfr a.card').count()===6,'six imams');
+ ok(await p.locator('.sfr a.card').count()===23,'23 imams');await p.fill('.sf-search','hanbal');await p.waitForTimeout(200);ok(await p.locator('.sfr a.card:visible').count()===1,'search filters to 1');await p.fill('.sf-search','');
  const exp={bukhari:17,muslim:11,'abu-dawud':17,tirmidhi:14,nasai:16,'ibn-majah':11};
  for(const id in exp){await p.goto('http://localhost:8765/#/safar/'+id);await p.waitForSelector('.sf-map',{timeout:10000});ok(await p.locator('.sf-pin').count()===exp[id],id+' '+exp[id]+' pins');}
  await p.goto('http://localhost:8765/#/safar/bukhari');await p.waitForSelector('.sf-map');
