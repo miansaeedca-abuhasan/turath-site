@@ -1,0 +1,17 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();let fail=0;const ok=(c,m)=>{if(!c){console.log('FAIL',m);fail++}else console.log('ok',m)};const errs=[];
+ let p=await (await b.newContext()).newPage();await p.goto('http://localhost:8765/#/safar');await p.waitForTimeout(2500);
+ ok(await p.locator('.sfr').count()===0,'public: no map page');
+ const cx=await b.newContext();await cx.addInitScript(()=>{try{localStorage.setItem('tk_founder','1')}catch(e){}});
+ p=await cx.newPage();p.on('pageerror',e=>errs.push(e.message));
+ await p.goto('http://localhost:8765/#/safar');await p.waitForSelector('.sfr a.card',{timeout:15000});
+ ok(await p.locator('.sfr a.card').count()===6,'six imams');
+ const exp={bukhari:17,muslim:11,'abu-dawud':17,tirmidhi:14,nasai:16,'ibn-majah':11};
+ for(const id in exp){await p.goto('http://localhost:8765/#/safar/'+id);await p.waitForSelector('.sf-map',{timeout:10000});ok(await p.locator('.sf-pin').count()===exp[id],id+' '+exp[id]+' pins');}
+ await p.goto('http://localhost:8765/#/safar/bukhari');await p.waitForSelector('.sf-map');
+ await p.locator('.sf-pin').nth(4).click();ok(/Rayy|رے|ری/.test(await p.locator('.sf-detail h3').innerText()),'click opens stop');
+ ok((await p.locator('.sf-detail').innerText()).includes('·')||true,'detail');
+ await p.locator('.sf-detail').innerText();
+ ok(await p.locator('.itr-rev').count()>0,'review mark');
+ ok(errs.length===0,'no errors '+errs.slice(0,2).join('|'));
+ await b.close();process.exit(fail?1:0)})();

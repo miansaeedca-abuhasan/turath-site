@@ -1,0 +1,2724 @@
+{
+  "imams": [
+    {
+      "id": "bukhari",
+      "name": {
+        "ar": "محمد بن إسماعيل البخاري رحمه الله",
+        "ur": "امام محمد بن اسماعیل بخاری رحمہ اللہ",
+        "en": "Imam Muhammad ibn Isma'il al-Bukhari"
+      },
+      "birth": {
+        "year_hijri": 194,
+        "place": {
+          "ar": "بخارى",
+          "ur": "بخارا",
+          "en": "Bukhara"
+        },
+        "lat": 39.7681,
+        "lng": 64.4556
+      },
+      "death": {
+        "year_hijri": 256,
+        "place": {
+          "ar": "خرتنك",
+          "ur": "خرتنک",
+          "en": "Khartank"
+        },
+        "lat": 39.813,
+        "lng": 66.97
+      },
+      "stops": [
+        {
+          "order": 1,
+          "city": {
+            "ar": "بخارى",
+            "ur": "بخارا",
+            "en": "Bukhara"
+          },
+          "lat": 39.7681,
+          "lng": 64.4556,
+          "year_hijri": 194,
+          "year_note": null,
+          "detail": {
+            "ar": "وُلد ببخارى في شوال سنة أربع وتسعين ومائة، وسمع بها قبل أن يرتحل.",
+            "ur": "آپ بخارا میں شوال ۱۹۴ھ میں پیدا ہوئے اور سفر سے پہلے وہیں سماع کیا۔",
+            "en": "Born in Bukhara in Shawwal 194 AH; he heard hadith there before travelling."
+          },
+          "teachers": [
+            {
+              "ar": "عبد الله بن محمد المسندي",
+              "ur": "عبداللہ بن محمد المسندی",
+              "en": "'Abdullah ibn Muhammad al-Musnadi"
+            },
+            {
+              "ar": "محمد بن سلام البيكندي",
+              "ur": "محمد بن سلام البیکندی",
+              "en": "Muhammad ibn Sallam al-Baykandi"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 12/392",
+            "تاريخ بغداد 2/4"
+          ]
+        },
+        {
+          "order": 2,
+          "city": {
+            "ar": "بلخ",
+            "ur": "بلخ",
+            "en": "Balkh"
+          },
+          "lat": 36.7569,
+          "lng": 66.8972,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع ببلخ من مكي بن إبراهيم، وأملى بها ألف حديث لألف رجل ممن كتب عنهم.",
+            "ur": "بلخ میں مکی بن ابراہیم سے سماع کیا اور وہاں ایک ہزار شیوخ کی ایک ہزار احادیث املا کرائیں۔",
+            "en": "He heard Makki ibn Ibrahim in Balkh and dictated 1,000 hadiths from 1,000 teachers there."
+          },
+          "teachers": [
+            {
+              "ar": "مكي بن إبراهيم",
+              "ur": "مکی بن ابراہیم",
+              "en": "Makki ibn Ibrahim"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 12/394"
+          ]
+        },
+        {
+          "order": 3,
+          "city": {
+            "ar": "مرو",
+            "ur": "مرو",
+            "en": "Merv"
+          },
+          "lat": 37.6642,
+          "lng": 62.1926,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بمرو من عبدان بن عثمان وعلي بن الحسن بن شقيق وصدقة بن الفضل.",
+            "ur": "مرو میں عبدان بن عثمان، علی بن حسن بن شقیق اور صدقہ بن فضل سے سماع کیا۔",
+            "en": "In Merv he heard 'Abdan ibn 'Uthman, 'Ali ibn al-Hasan ibn Shaqiq and Sadaqa ibn al-Fadl."
+          },
+          "teachers": [
+            {
+              "ar": "عبدان بن عثمان",
+              "ur": "عبدان بن عثمان",
+              "en": "'Abdan ibn 'Uthman"
+            },
+            {
+              "ar": "علي بن الحسن بن شقيق",
+              "ur": "علی بن حسن بن شقیق",
+              "en": "'Ali ibn al-Hasan ibn Shaqiq"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 12/394"
+          ]
+        },
+        {
+          "order": 4,
+          "city": {
+            "ar": "نيسابور",
+            "ur": "نیشاپور",
+            "en": "Nishapur"
+          },
+          "lat": 36.2133,
+          "lng": 58.7958,
+          "year_hijri": 209,
+          "year_note": null,
+          "detail": {
+            "ar": "ورد نيسابور أول مرة سنة تسع ومائتين، وسمع من يحيى بن يحيى وإسحاق بن راهويه.",
+            "ur": "پہلی بار ۲۰۹ھ میں نیشاپور آئے اور یحییٰ بن یحییٰ اور اسحاق بن راہویہ سے سماع کیا۔",
+            "en": "He first came to Nishapur in 209 AH and heard Yahya ibn Yahya and Ishaq ibn Rahawayh."
+          },
+          "teachers": [
+            {
+              "ar": "يحيى بن يحيى التميمي",
+              "ur": "یحییٰ بن یحییٰ تمیمی",
+              "en": "Yahya ibn Yahya al-Tamimi"
+            },
+            {
+              "ar": "إسحاق بن راهويه",
+              "ur": "اسحاق بن راہویہ",
+              "en": "Ishaq ibn Rahawayh"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 12/394"
+          ]
+        },
+        {
+          "order": 5,
+          "city": {
+            "ar": "الري",
+            "ur": "رے",
+            "en": "Rayy"
+          },
+          "lat": 35.5949,
+          "lng": 51.4347,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بالري من إبراهيم بن موسى.",
+            "ur": "رے میں ابراہیم بن موسیٰ سے سماع کیا۔",
+            "en": "In Rayy he heard Ibrahim ibn Musa."
+          },
+          "teachers": [
+            {
+              "ar": "إبراهيم بن موسى",
+              "ur": "ابراہیم بن موسیٰ",
+              "en": "Ibrahim ibn Musa"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 12/394",
+            "تهذيب الكمال"
+          ]
+        },
+        {
+          "order": 6,
+          "city": {
+            "ar": "مكة",
+            "ur": "مکہ مکرمہ",
+            "en": "Makkah"
+          },
+          "lat": 21.4225,
+          "lng": 39.8262,
+          "year_hijri": 210,
+          "year_note": null,
+          "detail": {
+            "ar": "حج مع أمه وأخيه سنة عشر ومائتين، وتخلف بمكة في طلب الحديث وسمع من الحميدي.",
+            "ur": "۲۱۰ھ میں والدہ اور بھائی کے ساتھ حج کیا، پھر مکہ میں طلبِ حدیث کے لیے ٹھہرے اور حمیدی سے سماع کیا۔",
+            "en": "He performed Hajj in 210 AH with his mother and brother, stayed in Makkah seeking hadith, and heard al-Humaydi."
+          },
+          "teachers": [
+            {
+              "ar": "عبد الله بن الزبير الحميدي",
+              "ur": "عبداللہ بن زبیر حمیدی",
+              "en": "'Abdullah ibn al-Zubayr al-Humaydi"
+            },
+            {
+              "ar": "أبو عبد الرحمن المقرئ",
+              "ur": "ابو عبدالرحمن مقری",
+              "en": "Abu 'Abd al-Rahman al-Muqri'"
+            },
+            {
+              "ar": "أحمد بن محمد الأزرقي",
+              "ur": "احمد بن محمد ازرقی",
+              "en": "Ahmad ibn Muhammad al-Azraqi"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 12/393",
+            "تاريخ بغداد 2/6",
+            "تذكرة الحفاظ 2/555"
+          ]
+        },
+        {
+          "order": 7,
+          "city": {
+            "ar": "المدينة",
+            "ur": "مدینہ منورہ",
+            "en": "Madinah"
+          },
+          "lat": 24.4672,
+          "lng": 39.6111,
+          "year_hijri": null,
+          "year_note": {
+            "ar": "كان ابن ثماني عشرة سنة حين صنف التاريخ، ولم تذكر السنة صراحة.",
+            "ur": "تاریخ کی تصنیف کے وقت عمر اٹھارہ سال تھی، سال صراحتاً مذکور نہیں۔",
+            "en": "He was eighteen when he compiled al-Tarikh; the year is not explicitly stated."
+          },
+          "detail": {
+            "ar": "صنف التاريخ بالمدينة عند قبر النبي صلى الله عليه وسلم في الليالي المقمرة، وسمع من إبراهيم بن المنذر وغيره.",
+            "ur": "مدینہ میں روضۂ رسول صلی اللہ علیہ وسلم کے پاس چاندنی راتوں میں تاریخ تصنیف کی اور ابراہیم بن منذر وغیرہ سے سماع کیا۔",
+            "en": "In Madinah he compiled al-Tarikh by the Prophet's grave, peace and blessings be upon him, on moonlit nights and heard Ibrahim ibn al-Mundhir and others."
+          },
+          "teachers": [
+            {
+              "ar": "إبراهيم بن المنذر الحزامي",
+              "ur": "ابراہیم بن منذر حزامی",
+              "en": "Ibrahim ibn al-Mundhir al-Hizami"
+            },
+            {
+              "ar": "إسماعيل بن أبي أويس",
+              "ur": "اسماعیل بن ابی اویس",
+              "en": "Isma'il ibn Abi Uways"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 12/393",
+            "تاريخ بغداد 2/6",
+            "تذكرة الحفاظ 2/555"
+          ]
+        },
+        {
+          "order": 8,
+          "city": {
+            "ar": "بغداد",
+            "ur": "بغداد",
+            "en": "Baghdad"
+          },
+          "lat": 33.3152,
+          "lng": 44.3661,
+          "year_hijri": 210,
+          "year_note": {
+            "ar": "سنة أول دخول العراق، ودخل بغداد ثماني مرات.",
+            "ur": "یہ عراق میں پہلی آمد کا سال ہے، بغداد آٹھ مرتبہ آئے۔",
+            "en": "Year of first entry into Iraq; he came to Baghdad eight times."
+          },
+          "detail": {
+            "ar": "دخل العراق في آخر سنة عشر ومائتين، ودخل بغداد ثماني مرات يجالس في كلها أحمد بن حنبل.",
+            "ur": "۲۱۰ھ کے آخر میں عراق داخل ہوئے اور آٹھ مرتبہ بغداد آئے؛ ہر مرتبہ امام احمد بن حنبل کی مجلس میں بیٹھے۔",
+            "en": "He entered Iraq at the end of 210 AH and came to Baghdad eight times, sitting with Ahmad ibn Hanbal each time."
+          },
+          "teachers": [
+            {
+              "ar": "أحمد بن حنبل",
+              "ur": "احمد بن حنبل",
+              "en": "Ahmad ibn Hanbal"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 12/395",
+            "سير أعلام النبلاء 12/403",
+            "تاريخ بغداد 2/22"
+          ]
+        },
+        {
+          "order": 9,
+          "city": {
+            "ar": "البصرة",
+            "ur": "بصرہ",
+            "en": "Basra"
+          },
+          "lat": 30.5085,
+          "lng": 47.7804,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "دخل البصرة أربع مرات وسمع من أبي عاصم النبيل وحجاج بن منهال وغيرهما.",
+            "ur": "چار مرتبہ بصرہ گئے اور ابو عاصم نبیل، حجاج بن منہال وغیرہ سے سماع کیا۔",
+            "en": "He entered Basra four times and heard Abu 'Asim al-Nabil, Hajjaj ibn Minhal and others."
+          },
+          "teachers": [
+            {
+              "ar": "أبو عاصم النبيل",
+              "ur": "ابو عاصم نبیل",
+              "en": "Abu 'Asim al-Nabil"
+            },
+            {
+              "ar": "حجاج بن منهال",
+              "ur": "حجاج بن منہال",
+              "en": "Hajjaj ibn Minhal"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 12/395",
+            "سير أعلام النبلاء 12/407"
+          ]
+        },
+        {
+          "order": 10,
+          "city": {
+            "ar": "الكوفة",
+            "ur": "کوفہ",
+            "en": "Kufa"
+          },
+          "lat": 32.034,
+          "lng": 44.4036,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "لم يحص كم دخل الكوفة، وسمع بها من عبيد الله بن موسى وأبي نعيم وغيرهما.",
+            "ur": "کوفہ میں آمد کی تعداد خود بھی شمار نہ کر سکے؛ وہاں عبیداللہ بن موسیٰ اور ابو نعیم وغیرہ سے سماع کیا۔",
+            "en": "He could not count his entries to Kufa, where he heard 'Ubaydullah ibn Musa, Abu Nu'aym and others."
+          },
+          "teachers": [
+            {
+              "ar": "عبيد الله بن موسى",
+              "ur": "عبیداللہ بن موسیٰ",
+              "en": "'Ubaydullah ibn Musa"
+            },
+            {
+              "ar": "أبو نعيم الفضل بن دكين",
+              "ur": "ابو نعیم فضل بن دکین",
+              "en": "Abu Nu'aym al-Fadl ibn Dukayn"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 12/395",
+            "سير أعلام النبلاء 12/407"
+          ]
+        },
+        {
+          "order": 11,
+          "city": {
+            "ar": "واسط",
+            "ur": "واسط",
+            "en": "Wasit"
+          },
+          "lat": 32.19,
+          "lng": 46.3,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "ذكر فيمن سمع منهم أهل واسط، وكتب بمدن العراق كلها.",
+            "ur": "واسط کے اہلِ علم سے بھی سماع مذکور ہے اور عراق کے تمام شہروں میں حدیث لکھی۔",
+            "en": "Wasit is included among the Iraqi cities whose scholars he heard."
+          },
+          "teachers": [],
+          "sources": [
+            "تاريخ بغداد 2/4",
+            "سير أعلام النبلاء"
+          ]
+        },
+        {
+          "order": 12,
+          "city": {
+            "ar": "الشام",
+            "ur": "شام",
+            "en": "al-Sham"
+          },
+          "lat": 33.5138,
+          "lng": 36.2765,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "لقي أهل الشام مرتين وسمع من الفريابي وأبي مسهر وأبي اليمان. والنقطة على دمشق، والشام في المصادر إقليم.",
+            "ur": "اہلِ شام سے دو مرتبہ ملاقات ہوئی اور فریابی، ابو مسہر اور ابو یمان سے سماع کیا۔ نشان دمشق پر ہے، مصادر میں شام علاقہ ہے۔",
+            "en": "He met the scholars of Sham twice and heard al-Firyabi, Abu Mushir and Abu al-Yaman. The pin is on Damascus; Sham in the sources is a region."
+          },
+          "teachers": [
+            {
+              "ar": "محمد بن يوسف الفريابي",
+              "ur": "محمد بن یوسف فریابی",
+              "en": "Muhammad ibn Yusuf al-Firyabi"
+            },
+            {
+              "ar": "أبو مسهر",
+              "ur": "ابو مسہر",
+              "en": "Abu Mushir"
+            },
+            {
+              "ar": "أبو اليمان الحكم بن نافع",
+              "ur": "ابو یمان حکم بن نافع",
+              "en": "Abu al-Yaman al-Hakam ibn Nafi'"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 12/395",
+            "سير أعلام النبلاء 12/407"
+          ],
+          "region": true
+        },
+        {
+          "order": 13,
+          "city": {
+            "ar": "مصر",
+            "ur": "مصر",
+            "en": "Egypt"
+          },
+          "lat": 30.0131,
+          "lng": 31.2089,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "لقي أهل مصر مرتين وسمع من سعيد بن أبي مريم وعبد الله بن يوسف وأصبغ بن الفرج. والنقطة على الفسطاط.",
+            "ur": "اہلِ مصر سے دو مرتبہ ملے اور سعید بن ابی مریم، عبداللہ بن یوسف اور اصبغ بن فرج سے سماع کیا۔ نشان فسطاط پر ہے۔",
+            "en": "He met Egypt's scholars twice and heard Sa'id ibn Abi Maryam, 'Abdullah ibn Yusuf and Asbagh ibn al-Faraj. The pin is on Fustat."
+          },
+          "teachers": [
+            {
+              "ar": "سعيد بن أبي مريم",
+              "ur": "سعید بن ابی مریم",
+              "en": "Sa'id ibn Abi Maryam"
+            },
+            {
+              "ar": "أصبغ بن الفرج",
+              "ur": "اصبغ بن فرج",
+              "en": "Asbagh ibn al-Faraj"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 12/395",
+            "سير أعلام النبلاء 12/407",
+            "تاريخ بغداد 2/4"
+          ],
+          "region": true
+        },
+        {
+          "order": 14,
+          "city": {
+            "ar": "الجزيرة",
+            "ur": "جزیرہ",
+            "en": "al-Jazira"
+          },
+          "lat": 36.8641,
+          "lng": 39.0314,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "قال إنه لقي أهل الجزيرة مرتين، وقال الذهبي إنه لم يدخل الجزيرة ولقي الحراني بالعراق، فدخولها مختلف فيه.",
+            "ur": "خود فرمایا کہ اہلِ جزیرہ سے دو مرتبہ ملے، مگر ذہبی کے نزدیک وہ جزیرہ داخل نہیں ہوئے اور حرانی سے عراق میں ملے، لہٰذا جزیرہ میں داخلہ متنازع ہے۔",
+            "en": "He said he met Jazira's scholars twice, but al-Dhahabi held that he never entered Jazira and met the Harrani teacher in Iraq, so entry into Jazira is disputed."
+          },
+          "teachers": [],
+          "sources": [
+            "سير أعلام النبلاء 12/396",
+            "سير أعلام النبلاء 12/407"
+          ],
+          "disputed": true,
+          "region": true
+        },
+        {
+          "order": 15,
+          "city": {
+            "ar": "نيسابور",
+            "ur": "نیشاپور",
+            "en": "Nishapur"
+          },
+          "lat": 36.2133,
+          "lng": 58.7958,
+          "year_hijri": 250,
+          "year_note": null,
+          "detail": {
+            "ar": "ورد نيسابور أخيرا سنة خمسين ومائتين فأقام بها خمس سنين يحدث.",
+            "ur": "آخری بار ۲۵۰ھ میں نیشاپور آئے اور پانچ سال حدیث بیان کرتے رہے۔",
+            "en": "He finally came to Nishapur in 250 AH and remained five years teaching hadith."
+          },
+          "teachers": [],
+          "sources": [
+            "سير أعلام النبلاء 12/403"
+          ]
+        },
+        {
+          "order": 16,
+          "city": {
+            "ar": "بخارى",
+            "ur": "بخارا",
+            "en": "Bukhara"
+          },
+          "lat": 39.7681,
+          "lng": 64.4556,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "رجع إلى بخارى ثم أخرج منها بعد خلافه مع أميرها.",
+            "ur": "نیشاپور کے بعد بخارا واپس آئے، پھر امیر سے اختلاف کے بعد وہاں سے نکالے گئے۔",
+            "en": "He returned to Bukhara and was later expelled after disagreement with its governor."
+          },
+          "teachers": [],
+          "sources": [
+            "سير أعلام النبلاء 12/463"
+          ]
+        },
+        {
+          "order": 17,
+          "city": {
+            "ar": "خرتنك",
+            "ur": "خرتنک",
+            "en": "Khartank"
+          },
+          "lat": 39.813,
+          "lng": 66.97,
+          "year_hijri": 256,
+          "year_note": null,
+          "detail": {
+            "ar": "نزل بخرتنك من قرى سمرقند عند أقربائه، ومات بها ليلة الفطر سنة ست وخمسين ومائتين.",
+            "ur": "سمرقند کے قریب خرتنک میں اقربا کے پاس ٹھہرے اور عید الفطر کی رات ۲۵۶ھ میں وفات پائی۔",
+            "en": "He stayed with relatives at Khartank near Samarkand and died there on the night of 'Id al-Fitr, 256 AH."
+          },
+          "teachers": [],
+          "sources": [
+            "سير أعلام النبلاء 12/467",
+            "تاريخ بغداد 2/33"
+          ]
+        }
+      ],
+      "notes": {
+        "ar": "ترتيب المدن غير المؤرخة تقريبي، والمؤرخ منها ثابت. ودخول الجزيرة مختلف فيه، وسماعه من أبي مسهر فيه نظر عند الذهبي.",
+        "ur": "بے تاریخ شہروں کی ترتیب تقریبی ہے، تاریخ والے پڑاؤ ثابت ہیں۔ جزیرہ میں داخلہ متنازع ہے اور ابو مسہر سے سماع میں ذہبی کو تردد ہے۔",
+        "en": "Order of undated cities is approximate; dated stops are established. Entry into al-Jazira is disputed, and al-Dhahabi doubted direct hearing from Abu Mushir."
+      }
+    },
+    {
+      "id": "muslim",
+      "name": {
+        "ar": "مسلم بن الحجاج القشيري النيسابوري رحمه الله",
+        "ur": "امام مسلم بن حجاج قشیری نیشاپوری رحمہ اللہ",
+        "en": "Imam Muslim ibn al-Hajjaj al-Qushayri al-Nisaburi"
+      },
+      "birth": {
+        "year_hijri": null,
+        "place": {
+          "ar": "نيسابور",
+          "ur": "نیشاپور",
+          "en": "Nishapur"
+        },
+        "lat": 36.2133,
+        "lng": 58.7958
+      },
+      "death": {
+        "year_hijri": 261,
+        "place": {
+          "ar": "نيسابور",
+          "ur": "نیشاپور",
+          "en": "Nishapur"
+        },
+        "lat": 36.2133,
+        "lng": 58.7958
+      },
+      "stops": [
+        {
+          "order": 1,
+          "city": {
+            "ar": "نيسابور",
+            "ur": "نیشاپور",
+            "en": "Nishapur"
+          },
+          "lat": 36.2133,
+          "lng": 58.7958,
+          "year_hijri": null,
+          "year_note": {
+            "ar": "قيل ولد سنة أربع ومائتين، وقيل سنة ست ومائتين، وقيل سنة إحدى ومائتين.",
+            "ur": "ایک قول ۲۰۴ھ، ایک ۲۰۶ھ اور ایک ۲۰۱ھ کا ہے۔",
+            "en": "Birth reported as 204 AH, also 206 AH and 201 AH."
+          },
+          "detail": {
+            "ar": "ولد بنيسابور واختلف في سنة مولده، وأول سماعه سنة ثمان عشرة ومائتين من يحيى بن يحيى.",
+            "ur": "نیشاپور میں پیدا ہوئے، سالِ ولادت میں اختلاف ہے؛ پہلا سماع ۲۱۸ھ میں یحییٰ بن یحییٰ سے ہوا۔",
+            "en": "Born in Nishapur, birth year disputed; his first hearing was in 218 AH from Yahya ibn Yahya."
+          },
+          "teachers": [
+            {
+              "ar": "يحيى بن يحيى التميمي",
+              "ur": "یحییٰ بن یحییٰ تمیمی",
+              "en": "Yahya ibn Yahya al-Tamimi"
+            },
+            {
+              "ar": "إسحاق بن راهويه",
+              "ur": "اسحاق بن راہویہ",
+              "en": "Ishaq ibn Rahawayh"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 12/557",
+            "تذكرة الحفاظ 2/588"
+          ]
+        },
+        {
+          "order": 2,
+          "city": {
+            "ar": "مكة",
+            "ur": "مکہ مکرمہ",
+            "en": "Makkah"
+          },
+          "lat": 21.4225,
+          "lng": 39.8262,
+          "year_hijri": 220,
+          "year_note": null,
+          "detail": {
+            "ar": "حج سنة عشرين ومائتين وهو أمرد، فسمع بمكة من القعنبي وهو أكبر شيوخه.",
+            "ur": "۲۲۰ھ میں کم عمری میں حج کیا اور مکہ میں اپنے سب سے بڑے شیخ قعنبی سے سماع کیا۔",
+            "en": "He performed Hajj in 220 AH while still beardless and heard al-Qa'nabi in Makkah, his oldest teacher."
+          },
+          "teachers": [
+            {
+              "ar": "عبد الله بن مسلمة القعنبي",
+              "ur": "عبداللہ بن مسلمہ قعنبی",
+              "en": "'Abdullah ibn Maslama al-Qa'nabi"
+            },
+            {
+              "ar": "سعيد بن منصور",
+              "ur": "سعید بن منصور",
+              "en": "Sa'id ibn Mansur"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 12/557",
+            "تذكرة الحفاظ 2/588"
+          ]
+        },
+        {
+          "order": 3,
+          "city": {
+            "ar": "المدينة",
+            "ur": "مدینہ منورہ",
+            "en": "Madinah"
+          },
+          "lat": 24.4672,
+          "lng": 39.6111,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بالحجاز من أبي مصعب الزهري وغيره، وارتحل إلى الحرمين مرة أخرى بعد أعوام.",
+            "ur": "حجاز میں ابو مصعب زہری وغیرہ سے سماع کیا اور چند سال بعد دوبارہ حرمین کا سفر کیا۔",
+            "en": "He heard Abu Mus'ab al-Zuhri and others in Hijaz and travelled to the Haramayn again after some years."
+          },
+          "teachers": [
+            {
+              "ar": "أبو مصعب الزهري",
+              "ur": "ابو مصعب زہری",
+              "en": "Abu Mus'ab al-Zuhri"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 12/557"
+          ]
+        },
+        {
+          "order": 4,
+          "city": {
+            "ar": "الكوفة",
+            "ur": "کوفہ",
+            "en": "Kufa"
+          },
+          "lat": 32.034,
+          "lng": 44.4036,
+          "year_hijri": 220,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بالكوفة من أحمد بن يونس وجماعة، ثم أسرع إلى وطنه.",
+            "ur": "کوفہ میں احمد بن یونس اور ایک جماعت سے سماع کیا، پھر جلد وطن واپس لوٹے۔",
+            "en": "He heard Ahmad ibn Yunus and a group in Kufa, then hastened back home."
+          },
+          "teachers": [
+            {
+              "ar": "أحمد بن يونس",
+              "ur": "احمد بن یونس",
+              "en": "Ahmad ibn Yunus"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 12/557"
+          ]
+        },
+        {
+          "order": 5,
+          "city": {
+            "ar": "بلخ",
+            "ur": "بلخ",
+            "en": "Balkh"
+          },
+          "lat": 36.7569,
+          "lng": 66.8972,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "كان أحمد بن سلمة رفيقه في الرحلة إلى بلخ وإلى قتيبة بن سعيد.",
+            "ur": "احمد بن سلمہ بلخ اور قتیبہ بن سعید کی طرف سفر میں ان کے رفیق تھے۔",
+            "en": "Ahmad ibn Salama accompanied him on the journey to Balkh, to Qutayba ibn Sa'id."
+          },
+          "teachers": [
+            {
+              "ar": "قتيبة بن سعيد",
+              "ur": "قتیبہ بن سعید",
+              "en": "Qutayba ibn Sa'id"
+            }
+          ],
+          "sources": [
+            "تذكرة الحفاظ 2/637",
+            "تاريخ بغداد"
+          ]
+        },
+        {
+          "order": 6,
+          "city": {
+            "ar": "بغداد",
+            "ur": "بغداد",
+            "en": "Baghdad"
+          },
+          "lat": 33.3152,
+          "lng": 44.3661,
+          "year_hijri": 259,
+          "year_note": {
+            "ar": "هذه سنة آخر قدومه، وقد قدمها غير مرة.",
+            "ur": "یہ آخری آمد کا سال ہے، بغداد کئی مرتبہ آئے۔",
+            "en": "Year of his last arrival; he came repeatedly."
+          },
+          "detail": {
+            "ar": "قدم بغداد غير مرة وحدث بها، وآخر قدومه سنة تسع وخمسين ومائتين.",
+            "ur": "کئی مرتبہ بغداد آئے اور وہاں حدیث بیان کی؛ آخری آمد ۲۵۹ھ میں ہوئی۔",
+            "en": "He came to Baghdad repeatedly and taught there; his last arrival was in 259 AH."
+          },
+          "teachers": [
+            {
+              "ar": "أحمد بن حنبل",
+              "ur": "احمد بن حنبل",
+              "en": "Ahmad ibn Hanbal"
+            },
+            {
+              "ar": "علي بن الجعد",
+              "ur": "علی بن جعد",
+              "en": "'Ali ibn al-Ja'd"
+            }
+          ],
+          "sources": [
+            "تاريخ بغداد 13/100",
+            "سير أعلام النبلاء 12/557"
+          ]
+        },
+        {
+          "order": 7,
+          "city": {
+            "ar": "البصرة",
+            "ur": "بصرہ",
+            "en": "Basra"
+          },
+          "lat": 30.5085,
+          "lng": 47.7804,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "رافقه أحمد بن سلمة في رحلته الثانية إلى البصرة.",
+            "ur": "دوسرے سفر میں احمد بن سلمہ بصرہ تک ان کے رفیق رہے۔",
+            "en": "Ahmad ibn Salama accompanied him on his second journey, to Basra."
+          },
+          "teachers": [],
+          "sources": [
+            "تذكرة الحفاظ 2/637",
+            "تاريخ بغداد"
+          ]
+        },
+        {
+          "order": 8,
+          "city": {
+            "ar": "الري",
+            "ur": "رے",
+            "en": "Rayy"
+          },
+          "lat": 35.5949,
+          "lng": 51.4347,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بالري من محمد بن مهران الجمال وأبي غسان محمد بن عمرو زنيج، وكتب عنه ابن أبي حاتم بالري.",
+            "ur": "رے میں محمد بن مہران جمال اور ابو غسان محمد بن عمرو زنیج سے سماع کیا؛ ابن ابی حاتم نے رے میں ان سے لکھا۔",
+            "en": "In Rayy he heard Muhammad ibn Mihran al-Jammal and Abu Ghassan Zunayj; Ibn Abi Hatim wrote from him in Rayy."
+          },
+          "teachers": [
+            {
+              "ar": "محمد بن مهران الجمال",
+              "ur": "محمد بن مہران جمال",
+              "en": "Muhammad ibn Mihran al-Jammal"
+            },
+            {
+              "ar": "أبو غسان محمد بن عمرو زنيج",
+              "ur": "ابو غسان محمد بن عمرو زنیج",
+              "en": "Abu Ghassan Muhammad ibn 'Amr Zunayj"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 12/557",
+            "تذكرة الحفاظ 2/588"
+          ]
+        },
+        {
+          "order": 9,
+          "city": {
+            "ar": "مصر",
+            "ur": "مصر",
+            "en": "Egypt"
+          },
+          "lat": 30.0131,
+          "lng": 31.2089,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بمصر من عمرو بن سواد وحرملة بن يحيى وغيرهما. والنقطة على الفسطاط.",
+            "ur": "مصر میں عمرو بن سواد، حرملہ بن یحییٰ وغیرہ سے سماع کیا۔ نشان فسطاط پر ہے۔",
+            "en": "In Egypt he heard 'Amr ibn Sawad, Harmala ibn Yahya and others. The pin is on Fustat."
+          },
+          "teachers": [
+            {
+              "ar": "عمرو بن سواد",
+              "ur": "عمرو بن سواد",
+              "en": "'Amr ibn Sawad"
+            },
+            {
+              "ar": "حرملة بن يحيى",
+              "ur": "حرملہ بن یحییٰ",
+              "en": "Harmala ibn Yahya"
+            },
+            {
+              "ar": "محمد بن رمح",
+              "ur": "محمد بن رمح",
+              "en": "Muhammad ibn Rumh"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 12/557",
+            "تاريخ بغداد 13/100"
+          ],
+          "region": true
+        },
+        {
+          "order": 10,
+          "city": {
+            "ar": "الشام",
+            "ur": "شام",
+            "en": "al-Sham"
+          },
+          "lat": 33.5138,
+          "lng": 36.2765,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "رحل إلى الشام، وقيل إنه سمع بدمشق من محمد بن خالد السكسكي، واستبعده الذهبي.",
+            "ur": "شام کا سفر مذکور ہے؛ دمشق میں محمد بن خالد سکسکی سے سماع کی روایت کو ذہبی نے بعید قرار دیا۔",
+            "en": "Travel to Sham is reported, but the claim that he heard Muhammad ibn Khalid al-Saksaki in Damascus was doubted by al-Dhahabi."
+          },
+          "teachers": [],
+          "sources": [
+            "تاريخ بغداد 13/100",
+            "تاريخ الإسلام"
+          ],
+          "disputed": true,
+          "region": true
+        },
+        {
+          "order": 11,
+          "city": {
+            "ar": "نيسابور",
+            "ur": "نیشاپور",
+            "en": "Nishapur"
+          },
+          "lat": 36.2133,
+          "lng": 58.7958,
+          "year_hijri": 261,
+          "year_note": null,
+          "detail": {
+            "ar": "توفي بنيسابور عشية الأحد ودفن يوم الاثنين لخمس بقين من رجب سنة إحدى وستين ومائتين.",
+            "ur": "نیشاپور میں اتوار کی شام وفات پائی اور رجب ۲۶۱ھ میں، مہینے کے پانچ دن باقی تھے، پیر کو دفن ہوئے۔",
+            "en": "He died in Nishapur on Sunday evening and was buried on Monday with five nights of Rajab remaining, 261 AH."
+          },
+          "teachers": [],
+          "sources": [
+            "سير أعلام النبلاء 12/579",
+            "تاريخ بغداد 13/101",
+            "تذكرة الحفاظ 2/588"
+          ]
+        }
+      ],
+      "notes": {
+        "ar": "سنة المولد مختلف فيها، وسماعه بدمشق مختلف فيه، وترتيب المدن غير المؤرخة تقريبي.",
+        "ur": "سالِ ولادت میں اختلاف ہے، دمشق میں سماع متنازع ہے، اور بے تاریخ شہروں کی ترتیب تقریبی ہے۔",
+        "en": "Birth year is disputed, hearing in Damascus is disputed, and order of undated cities is approximate."
+      }
+    },
+    {
+      "id": "abu-dawud",
+      "name": {
+        "ar": "سليمان بن الأشعث السجستاني رحمه الله",
+        "ur": "امام ابو داود سلیمان بن اشعث سجستانی رحمہ اللہ",
+        "en": "Imam Abu Dawud Sulayman ibn al-Ash'ath al-Sijistani"
+      },
+      "birth": {
+        "year_hijri": 202,
+        "place": {
+          "ar": "سجستان",
+          "ur": "سیستان",
+          "en": "Sijistan"
+        },
+        "lat": 30.96,
+        "lng": 62.2
+      },
+      "death": {
+        "year_hijri": 275,
+        "place": {
+          "ar": "البصرة",
+          "ur": "بصرہ",
+          "en": "Basra"
+        },
+        "lat": 30.5085,
+        "lng": 47.7804
+      },
+      "stops": [
+        {
+          "order": 1,
+          "city": {
+            "ar": "سجستان",
+            "ur": "سیستان",
+            "en": "Sijistan"
+          },
+          "lat": 30.96,
+          "lng": 62.2,
+          "year_hijri": 202,
+          "year_note": null,
+          "detail": {
+            "ar": "وُلد سنة اثنتين ومائتين ونُسب إلى سجستان، وكتب بخراسان قبل خروجه إلى العراق في بلده وهراة. والنقطة على زرنج عاصمة الإقليم.",
+            "ur": "۲۰۲ھ میں پیدا ہوئے اور سیستان کی طرف منسوب ہوئے؛ عراق جانے سے پہلے اپنے وطن اور ہرات میں لکھا۔ نشان علاقے کے دارالحکومت زرنج پر ہے۔",
+            "en": "Born in 202 AH and named after Sijistan; before leaving for Iraq he wrote in his own land and in Herat. The pin is on Zaranj, the region's capital."
+          },
+          "teachers": [],
+          "sources": [
+            "سير أعلام النبلاء 13/204",
+            "تاريخ بغداد 9/56",
+            "تهذيب الكمال 11/366"
+          ],
+          "region": true
+        },
+        {
+          "order": 2,
+          "city": {
+            "ar": "هراة",
+            "ur": "ہرات",
+            "en": "Herat"
+          },
+          "lat": 34.35,
+          "lng": 62.2,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "كتب بهراة قبل خروجه إلى العراق، كما قال الحاكم أبو عبد الله.",
+            "ur": "حاکم ابو عبد اللہ کے قول کے مطابق عراق روانہ ہونے سے پہلے ہرات میں احادیث لکھیں۔",
+            "en": "Al-Hakim states he wrote hadith in Herat before leaving Khurasan for Iraq."
+          },
+          "teachers": [],
+          "sources": [
+            "تهذيب الكمال 11/366",
+            "تاريخ الإسلام"
+          ]
+        },
+        {
+          "order": 3,
+          "city": {
+            "ar": "نيسابور",
+            "ur": "نیشاپور",
+            "en": "Nishapur"
+          },
+          "lat": 36.2133,
+          "lng": 58.7958,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "كان قد كتب قديمًا بنيسابور، ثم رحل بابنه أبي بكر إلى خراسان، وسمع من إسحاق بن راهويه وطبقته بخراسان.",
+            "ur": "قدیم زمانے میں نیشاپور میں لکھا تھا، پھر بیٹے ابو بکر کو لے کر خراسان کا سفر کیا؛ خراسان میں اسحاق بن راہویہ اور ان کے طبقے سے سماع کیا۔",
+            "en": "He wrote in Nishapur early on and later travelled to Khurasan with his son Abu Bakr; in Khurasan he heard Ishaq ibn Rahwayh and his generation."
+          },
+          "teachers": [
+            {
+              "ar": "إسحاق بن راهويه",
+              "ur": "اسحاق بن راہویہ",
+              "en": "Ishaq ibn Rahwayh"
+            }
+          ],
+          "sources": [
+            "تهذيب الكمال 11/366",
+            "سير أعلام النبلاء 13/204"
+          ]
+        },
+        {
+          "order": 4,
+          "city": {
+            "ar": "بغلان",
+            "ur": "بغلان",
+            "en": "Baghlan"
+          },
+          "lat": 36.76,
+          "lng": 67.9,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "كتب ببغلان عن قتيبة بن سعيد، وقال الذهبي إنه سمع من قتيبة ببلخ، وبغلان بلدة بنواحي بلخ. والنقطة على بلخ.",
+            "ur": "بغلان میں قتیبہ بن سعید سے لکھا؛ ذہبی نے اسے بلخ میں سماع کہا ہے، اور بغلان بلخ کے نواح کی بستی تھی۔ نشان بلخ پر ہے۔",
+            "en": "He wrote from Qutayba ibn Sa'id at Baghlan; al-Dhahabi phrases it as hearing Qutayba at Balkh, Baghlan being a town in Balkh's district. The pin is on Balkh."
+          },
+          "teachers": [
+            {
+              "ar": "قتيبة بن سعيد",
+              "ur": "قتیبہ بن سعید",
+              "en": "Qutayba ibn Sa'id"
+            }
+          ],
+          "sources": [
+            "تهذيب الكمال 11/366",
+            "سير أعلام النبلاء 13/205"
+          ]
+        },
+        {
+          "order": 5,
+          "city": {
+            "ar": "الري",
+            "ur": "رے",
+            "en": "Rayy"
+          },
+          "lat": 35.5949,
+          "lng": 51.4347,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "كتب بالري عن إبراهيم بن موسى الفراء.",
+            "ur": "رے میں ابراہیم بن موسیٰ فراء سے احادیث لکھیں۔",
+            "en": "He wrote from Ibrahim ibn Musa al-Farra' at Rayy."
+          },
+          "teachers": [
+            {
+              "ar": "إبراهيم بن موسى الفراء",
+              "ur": "ابراہیم بن موسیٰ فراء",
+              "en": "Ibrahim ibn Musa al-Farra'"
+            }
+          ],
+          "sources": [
+            "تهذيب الكمال 11/366"
+          ]
+        },
+        {
+          "order": 6,
+          "city": {
+            "ar": "بغداد",
+            "ur": "بغداد",
+            "en": "Baghdad"
+          },
+          "lat": 33.3152,
+          "lng": 44.3661,
+          "year_hijri": 220,
+          "year_note": {
+            "ar": "سنة أول دخوله، وقدمها غير مرة وآخر خروجه منها سنة إحدى وسبعين ومائتين.",
+            "ur": "یہ پہلی آمد کا سال ہے؛ کئی بار آئے اور آخری بار ۲۷۱ھ میں نکلے۔",
+            "en": "Year of first entry; he came repeatedly and last left in 271 AH."
+          },
+          "detail": {
+            "ar": "دخل بغداد سنة عشرين ومائتين وهو ابن ثماني عشرة سنة، وسمع بها من أحمد بن حنبل وطبقته، وقدمها غير مرة وروى بها كتابه السنن، ويقال إنه عرضه على أحمد فاستجاده واستحسنه، وخرج منها آخر مراته سنة إحدى وسبعين ومائتين.",
+            "ur": "۲۲۰ھ میں اٹھارہ سال کی عمر میں بغداد داخل ہوئے، وہاں امام احمد بن حنبل اور ان کے طبقے سے سماع کیا، کئی بار بغداد آئے اور وہاں اپنی سنن روایت کی؛ کہا جاتا ہے کہ سنن امام احمد پر پیش کی تو انہوں نے اسے عمدہ قرار دیا، اور آخری بار ۲۷۱ھ میں بغداد سے نکلے۔",
+            "en": "He entered Baghdad in 220 AH aged eighteen, heard Ahmad ibn Hanbal and his generation there, returned repeatedly and transmitted his Sunan there; it is said he presented the Sunan to Ahmad, who approved it. He left Baghdad for the last time in 271 AH."
+          },
+          "teachers": [
+            {
+              "ar": "أحمد بن حنبل",
+              "ur": "احمد بن حنبل",
+              "en": "Ahmad ibn Hanbal"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 13/204",
+            "سير أعلام النبلاء 13/221",
+            "تاريخ بغداد 9/56"
+          ]
+        },
+        {
+          "order": 7,
+          "city": {
+            "ar": "مكة",
+            "ur": "مکہ مکرمہ",
+            "en": "Makkah"
+          },
+          "lat": 21.4225,
+          "lng": 39.8262,
+          "year_hijri": 220,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بمكة في سنة عشرين ومائتين أيام الحج من القعنبي وسليمان بن حرب وجماعة.",
+            "ur": "۲۲۰ھ میں حج کے ایام میں مکہ مکرمہ میں قعنبی، سلیمان بن حرب اور ایک جماعت سے سماع کیا۔",
+            "en": "He heard al-Qa'nabi, Sulayman ibn Harb and others at Makkah during the Hajj of 220 AH."
+          },
+          "teachers": [
+            {
+              "ar": "عبد الله بن مسلمة القعنبي",
+              "ur": "عبد اللہ بن مسلمہ قعنبی",
+              "en": "'Abd Allah ibn Maslama al-Qa'nabi"
+            },
+            {
+              "ar": "سليمان بن حرب",
+              "ur": "سلیمان بن حرب",
+              "en": "Sulayman ibn Harb"
+            }
+          ],
+          "sources": [
+            "تاريخ الإسلام",
+            "سير أعلام النبلاء 13/204"
+          ]
+        },
+        {
+          "order": 8,
+          "city": {
+            "ar": "الكوفة",
+            "ur": "کوفہ",
+            "en": "Kufa"
+          },
+          "lat": 32.034,
+          "lng": 44.4036,
+          "year_hijri": 221,
+          "year_note": null,
+          "detail": {
+            "ar": "دخل الكوفة سنة إحدى وعشرين ومائتين، وسمع بها من الحسن بن الربيع البوراني وأحمد بن يونس اليربوعي وطائفة.",
+            "ur": "۲۲۱ھ میں کوفہ داخل ہوئے اور وہاں حسن بن ربیع بورانی، احمد بن یونس یربوعی اور ایک جماعت سے سماع کیا۔",
+            "en": "He entered Kufa in 221 AH and heard al-Hasan ibn al-Rabi' al-Burani, Ahmad ibn Yunus al-Yarbu'i and others there."
+          },
+          "teachers": [
+            {
+              "ar": "الحسن بن الربيع البوراني",
+              "ur": "حسن بن ربیع بورانی",
+              "en": "al-Hasan ibn al-Rabi' al-Burani"
+            },
+            {
+              "ar": "أحمد بن يونس اليربوعي",
+              "ur": "احمد بن یونس یربوعی",
+              "en": "Ahmad ibn Yunus al-Yarbu'i"
+            }
+          ],
+          "sources": [
+            "تاريخ بغداد",
+            "سير أعلام النبلاء 13/204"
+          ]
+        },
+        {
+          "order": 9,
+          "city": {
+            "ar": "دمشق",
+            "ur": "دمشق",
+            "en": "Damascus"
+          },
+          "lat": 33.5138,
+          "lng": 36.2765,
+          "year_hijri": 222,
+          "year_note": null,
+          "detail": {
+            "ar": "كتب بدمشق سنة اثنتين وعشرين ومائتين عن أبي النضر الفراديسي، وسمع بها من صفوان بن صالح وهشام بن عمار وطائفة.",
+            "ur": "۲۲۲ھ میں دمشق میں ابو نضر فرادیسی سے لکھا، اور وہاں صفوان بن صالح، ہشام بن عمار اور ایک جماعت سے سماع کیا۔",
+            "en": "He wrote from Abu al-Nadr al-Faradisi at Damascus in 222 AH and heard Safwan ibn Salih, Hisham ibn 'Ammar and others there."
+          },
+          "teachers": [
+            {
+              "ar": "إسحاق بن إبراهيم الفراديسي",
+              "ur": "اسحاق بن ابراہیم فرادیسی",
+              "en": "Ishaq ibn Ibrahim al-Faradisi"
+            },
+            {
+              "ar": "صفوان بن صالح",
+              "ur": "صفوان بن صالح",
+              "en": "Safwan ibn Salih"
+            },
+            {
+              "ar": "هشام بن عمار",
+              "ur": "ہشام بن عمار",
+              "en": "Hisham ibn 'Ammar"
+            }
+          ],
+          "sources": [
+            "تهذيب الكمال 11/366",
+            "سير أعلام النبلاء 13/204"
+          ]
+        },
+        {
+          "order": 10,
+          "city": {
+            "ar": "حمص",
+            "ur": "حمص",
+            "en": "Hims"
+          },
+          "lat": 34.73,
+          "lng": 36.72,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بحمص من حيوة بن شريح ويزيد بن عبد ربه وخلق.",
+            "ur": "حمص میں حیوہ بن شریح، یزید بن عبد ربہ اور بہت سے شیوخ سے سماع کیا۔",
+            "en": "He heard Haywa ibn Shurayh, Yazid ibn 'Abd Rabbih and many others at Hims."
+          },
+          "teachers": [
+            {
+              "ar": "حيوة بن شريح",
+              "ur": "حیوہ بن شریح",
+              "en": "Haywa ibn Shurayh"
+            },
+            {
+              "ar": "يزيد بن عبد ربه",
+              "ur": "یزید بن عبد ربہ",
+              "en": "Yazid ibn 'Abd Rabbih"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 13/204"
+          ]
+        },
+        {
+          "order": 11,
+          "city": {
+            "ar": "حلب",
+            "ur": "حلب",
+            "en": "Aleppo"
+          },
+          "lat": 36.2,
+          "lng": 37.13,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بحلب من أبي توبة الربيع بن نافع.",
+            "ur": "حلب میں ابو توبہ ربیع بن نافع سے سماع کیا۔",
+            "en": "He heard Abu Tawba al-Rabi' ibn Nafi' at Aleppo."
+          },
+          "teachers": [
+            {
+              "ar": "الربيع بن نافع",
+              "ur": "ربیع بن نافع",
+              "en": "al-Rabi' ibn Nafi'"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 13/204"
+          ]
+        },
+        {
+          "order": 12,
+          "city": {
+            "ar": "حران",
+            "ur": "حران",
+            "en": "Harran"
+          },
+          "lat": 36.86,
+          "lng": 39.03,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بحران من أبي جعفر النفيلي وأحمد بن أبي شعيب وعدة.",
+            "ur": "حران میں ابو جعفر نفیلی، احمد بن ابی شعیب اور کئی شیوخ سے سماع کیا۔",
+            "en": "He heard Abu Ja'far al-Nufayli, Ahmad ibn Abi Shu'ayb and others at Harran in al-Jazira."
+          },
+          "teachers": [
+            {
+              "ar": "عبد الله بن محمد النفيلي",
+              "ur": "عبد اللہ بن محمد نفیلی",
+              "en": "'Abd Allah ibn Muhammad al-Nufayli"
+            },
+            {
+              "ar": "أحمد بن أبي شعيب",
+              "ur": "احمد بن ابی شعیب",
+              "en": "Ahmad ibn Abi Shu'ayb"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 13/204"
+          ]
+        },
+        {
+          "order": 13,
+          "city": {
+            "ar": "طرسوس",
+            "ur": "طرسوس",
+            "en": "Tarsus"
+          },
+          "lat": 36.92,
+          "lng": 34.9,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "قال: أقمت بطرسوس عشرين سنة أكتب المسند، فكتبت أربعة آلاف حديث، ثم نظرت فإذا مدار الأربعة آلاف على أربعة أحاديث. ولم تذكر سنوات هذه الإقامة.",
+            "ur": "فرمایا: میں طرسوس میں بیس سال رہا اور مسند لکھتا رہا؛ چار ہزار احادیث لکھیں، پھر دیکھا تو ان چار ہزار کا مدار چار احادیث پر تھا۔ اس قیام کے سال مذکور نہیں۔",
+            "en": "He said he stayed twenty years at Tarsus writing al-Musnad, writing four thousand hadiths whose pivot he found to be four hadiths. The years of this stay are not stated."
+          },
+          "teachers": [],
+          "sources": [
+            "تهذيب الأسماء واللغات 2/226",
+            "معالم السنن 4/366"
+          ]
+        },
+        {
+          "order": 14,
+          "city": {
+            "ar": "مصر",
+            "ur": "مصر",
+            "en": "Egypt"
+          },
+          "lat": 30.0131,
+          "lng": 31.2089,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بمصر من أحمد بن صالح وخلق، وحمل ابنه عبد الله إلى مجلس أحمد بن صالح ليسمع منه وهو أمرد. والنقطة على الفسطاط.",
+            "ur": "مصر میں احمد بن صالح اور بہت سے شیوخ سے سماع کیا، اور اپنے کم سن بیٹے عبد اللہ کو احمد بن صالح کی مجلس میں سماع کے لیے لائے۔ نشان فسطاط پر ہے۔",
+            "en": "He heard Ahmad ibn Salih and many others in Egypt, and brought his young son 'Abd Allah to Ahmad ibn Salih's circle to hear from him. The pin is on Fustat."
+          },
+          "teachers": [
+            {
+              "ar": "أحمد بن صالح المصري",
+              "ur": "احمد بن صالح مصری",
+              "en": "Ahmad ibn Salih al-Misri"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 13/205",
+            "تاريخ بغداد"
+          ],
+          "region": true
+        },
+        {
+          "order": 15,
+          "city": {
+            "ar": "أصبهان",
+            "ur": "اصفہان",
+            "en": "Isfahan"
+          },
+          "lat": 32.65,
+          "lng": 51.68,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "رحل بابنه عبد الله يطوف به بخراسان والجبال وأصبهان وفارس وغيرها يسمع ويكتب.",
+            "ur": "اپنے بیٹے عبد اللہ کو خراسان، جبال، اصفہان، فارس وغیرہ میں گھماتے رہے تاکہ وہ سماع کرے اور لکھے۔",
+            "en": "He travelled with his son 'Abd Allah through Khurasan, al-Jibal, Isfahan, Fars and elsewhere so the boy could hear and write hadith."
+          },
+          "teachers": [],
+          "sources": [
+            "تاريخ بغداد",
+            "سير أعلام النبلاء"
+          ]
+        },
+        {
+          "order": 16,
+          "city": {
+            "ar": "المدينة",
+            "ur": "مدینہ منورہ",
+            "en": "Madinah"
+          },
+          "lat": 24.4672,
+          "lng": 39.6111,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "طاف بابنه عبد الله بمكة والمدينة والشام ومصر والجزيرة والثغور يسمع ويكتب.",
+            "ur": "بیٹے عبد اللہ کو مکہ، مدینہ، شام، مصر، جزیرہ اور سرحدی شہروں میں گھمایا تاکہ وہ سماع کرے اور لکھے۔",
+            "en": "He took his son 'Abd Allah through Makkah, Madinah, Sham, Egypt, al-Jazira and the frontier towns to hear and write hadith."
+          },
+          "teachers": [],
+          "sources": [
+            "تاريخ بغداد",
+            "سير أعلام النبلاء"
+          ]
+        },
+        {
+          "order": 17,
+          "city": {
+            "ar": "البصرة",
+            "ur": "بصرہ",
+            "en": "Basra"
+          },
+          "lat": 30.5085,
+          "lng": 47.7804,
+          "year_hijri": 275,
+          "year_note": {
+            "ar": "هذه سنة الوفاة، وأول دخوله البصرة سنة عشرين ومائتين.",
+            "ur": "یہ وفات کا سال ہے؛ بصرہ میں پہلی آمد ۲۲۰ھ میں ہوئی۔",
+            "en": "Year of death; he first entered Basra in 220 AH."
+          },
+          "detail": {
+            "ar": "دخل البصرة سنة عشرين ومائتين وسمع بها من مسلم بن إبراهيم وأبي الوليد الطيالسي وموسى بن إسماعيل وطبقتهم، ثم سكنها في آخر عمره بطلب الأمير الموفق بعد فتنة الزنج فنشر بها العلم، ومات بها في شوال سنة خمس وسبعين ومائتين.",
+            "ur": "۲۲۰ھ میں بصرہ داخل ہوئے اور وہاں مسلم بن ابراہیم، ابو ولید طیالسی، موسیٰ بن اسماعیل اور ان کے طبقے سے سماع کیا؛ پھر زنج کی فتنے کے بعد امیر موفق کی درخواست پر آخری عمر میں بصرہ میں سکونت اختیار کی اور وہاں علم پھیلایا، اور شوال ۲۷۵ھ میں وہیں وفات پائی۔",
+            "en": "He entered Basra in 220 AH and heard Muslim ibn Ibrahim, Abu al-Walid al-Tayalisi, Musa ibn Isma'il and their generation; late in life, after the Zanj revolt, he settled there at al-Muwaffaq's request and spread learning, dying there in Shawwal 275 AH."
+          },
+          "teachers": [
+            {
+              "ar": "مسلم بن إبراهيم",
+              "ur": "مسلم بن ابراہیم",
+              "en": "Muslim ibn Ibrahim"
+            },
+            {
+              "ar": "أبو الوليد الطيالسي",
+              "ur": "ابو ولید طیالسی",
+              "en": "Abu al-Walid al-Tayalisi"
+            },
+            {
+              "ar": "موسى بن إسماعيل التبوذكي",
+              "ur": "موسیٰ بن اسماعیل تبوذکی",
+              "en": "Musa ibn Isma'il al-Tabudhaki"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 13/204",
+            "سير أعلام النبلاء 13/221",
+            "تاريخ بغداد 9/56"
+          ]
+        }
+      ],
+      "notes": {
+        "ar": "المؤرخ من وقفاته دخول بغداد والبصرة ومكة سنة عشرين ومائتين، والكوفة سنة إحدى وعشرين، ودمشق سنة اثنتين وعشرين، وآخر خروجه من بغداد سنة إحدى وسبعين، ووفاته سنة خمس وسبعين. وما عدا ذلك فترتيبه تقريبي، وسنوات إقامته بطرسوس غير مذكورة، وسجستان ومصر إقليمان في المصادر.",
+        "ur": "تاریخ والے پڑاؤ یہ ہیں: بغداد، بصرہ اور مکہ ۲۲۰ھ، کوفہ ۲۲۱ھ، دمشق ۲۲۲ھ، بغداد سے آخری روانگی ۲۷۱ھ اور وفات ۲۷۵ھ۔ اس کے سوا ترتیب تقریبی ہے، طرسوس کے قیام کے سال مذکور نہیں، اور سیستان و مصر مصادر میں علاقے ہیں۔",
+        "en": "Dated stops: Baghdad, Basra and Makkah in 220 AH, Kufa in 221, Damascus in 222, last departure from Baghdad in 271, death in 275. Other order is approximate; the years at Tarsus are not stated, and Sijistan and Egypt are regions in the sources."
+      }
+    },
+    {
+      "id": "tirmidhi",
+      "name": {
+        "ar": "محمد بن عيسى بن سورة الترمذي رحمه الله",
+        "ur": "امام محمد بن عیسیٰ بن سورہ ترمذی رحمہ اللہ",
+        "en": "Imam Muhammad ibn 'Isa ibn Sawra al-Tirmidhi"
+      },
+      "birth": {
+        "year_hijri": null,
+        "place": {
+          "ar": "ترمذ",
+          "ur": "ترمذ",
+          "en": "Tirmidh"
+        },
+        "lat": 37.22,
+        "lng": 67.27
+      },
+      "death": {
+        "year_hijri": 279,
+        "place": {
+          "ar": "ترمذ",
+          "ur": "ترمذ",
+          "en": "Tirmidh"
+        },
+        "lat": 37.22,
+        "lng": 67.27
+      },
+      "stops": [
+        {
+          "order": 1,
+          "city": {
+            "ar": "ترمذ",
+            "ur": "ترمذ",
+            "en": "Tirmidh"
+          },
+          "lat": 37.22,
+          "lng": 67.27,
+          "year_hijri": null,
+          "year_note": {
+            "ar": "قيل ولد سنة تسع ومائتين، وقيل في حدود سنة عشر ومائتين.",
+            "ur": "ایک قول ۲۰۹ھ اور ایک ۲۱۰ھ کے قریب کا ہے۔",
+            "en": "Birth reported as 209 AH, and as around 210 AH."
+          },
+          "detail": {
+            "ar": "وُلد في حدود سنة عشر ومائتين، وارتحل فسمع بخراسان والعراق والحرمين، ولم يرحل إلى مصر والشام.",
+            "ur": "۲۱۰ھ کے قریب پیدا ہوئے؛ سفر کر کے خراسان، عراق اور حرمین میں سماع کیا، اور مصر و شام کا سفر نہیں کیا۔",
+            "en": "Born around 210 AH; he travelled and heard in Khurasan, Iraq and the two sanctuaries, but did not travel to Egypt or Sham."
+          },
+          "teachers": [],
+          "sources": [
+            "سير أعلام النبلاء 13/271",
+            "تذكرة الحفاظ"
+          ]
+        },
+        {
+          "order": 2,
+          "city": {
+            "ar": "بغلان",
+            "ur": "بغلان",
+            "en": "Baghlan"
+          },
+          "lat": 36.76,
+          "lng": 67.9,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بخراسان من قتيبة بن سعيد ومحمد بن عمرو السواق البلخي وغيرهما. والنقطة على بلخ.",
+            "ur": "خراسان میں قتیبہ بن سعید، محمد بن عمرو سواق بلخی اور دیگر شیوخ سے سماع کیا۔ نشان بلخ پر ہے۔",
+            "en": "He heard Qutayba ibn Sa'id, Muhammad ibn 'Amr al-Sawwaq al-Balkhi and others in Khurasan. The pin is on Balkh."
+          },
+          "teachers": [
+            {
+              "ar": "قتيبة بن سعيد",
+              "ur": "قتیبہ بن سعید",
+              "en": "Qutayba ibn Sa'id"
+            },
+            {
+              "ar": "محمد بن عمرو السواق البلخي",
+              "ur": "محمد بن عمرو سواق بلخی",
+              "en": "Muhammad ibn 'Amr al-Sawwaq al-Balkhi"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 13/271",
+            "التقييد لابن نقطة"
+          ]
+        },
+        {
+          "order": 3,
+          "city": {
+            "ar": "مرو",
+            "ur": "مرو",
+            "en": "Marw"
+          },
+          "lat": 37.6642,
+          "lng": 62.1926,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بخراسان من علي بن حجر ومحمد بن علي بن الحسن بن شقيق ومحمود بن غيلان في خلق كثير، وهم من أهل مرو.",
+            "ur": "خراسان میں علی بن حجر، محمد بن علی بن حسن بن شقیق، محمود بن غیلان اور بہت سے شیوخ سے سماع کیا؛ یہ اہلِ مرو میں سے ہیں۔",
+            "en": "He heard 'Ali ibn Hujr, Muhammad ibn 'Ali ibn al-Hasan ibn Shaqiq, Mahmud ibn Ghaylan and many others in Khurasan; these teachers were from Marw."
+          },
+          "teachers": [
+            {
+              "ar": "علي بن حجر",
+              "ur": "علی بن حجر",
+              "en": "'Ali ibn Hujr"
+            },
+            {
+              "ar": "محمود بن غيلان",
+              "ur": "محمود بن غیلان",
+              "en": "Mahmud ibn Ghaylan"
+            }
+          ],
+          "sources": [
+            "التقييد لابن نقطة",
+            "سير أعلام النبلاء 13/271"
+          ]
+        },
+        {
+          "order": 4,
+          "city": {
+            "ar": "نيسابور",
+            "ur": "نیشاپور",
+            "en": "Nishapur"
+          },
+          "lat": 36.2133,
+          "lng": 58.7958,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بخراسان من إسحاق بن راهويه ومحمد بن يحيى النيسابوري، وتفقه في الحديث بالبخاري وأكثر عنه، وروى عن مسلم بن الحجاج حديثًا واحدًا في جامعه، ولم يذكر موضع لقائه بهما.",
+            "ur": "خراسان میں اسحاق بن راہویہ اور محمد بن یحییٰ نیشاپوری سے سماع کیا؛ حدیث کی فقہ امام بخاری سے سیکھی اور ان سے بہت روایت کی، اور امام مسلم سے جامع میں ایک حدیث روایت کی؛ ان دونوں سے ملاقات کی جگہ مذکور نہیں۔",
+            "en": "He heard Ishaq ibn Rahwayh and Muhammad ibn Yahya al-Nisaburi in Khurasan; he learned hadith criticism from al-Bukhari and narrated much from him, and narrated a single hadith from Muslim in his Jami'; the places of those meetings are not stated."
+          },
+          "teachers": [
+            {
+              "ar": "إسحاق بن راهويه",
+              "ur": "اسحاق بن راہویہ",
+              "en": "Ishaq ibn Rahwayh"
+            },
+            {
+              "ar": "محمد بن يحيى الذهلي النيسابوري",
+              "ur": "محمد بن یحییٰ ذہلی نیشاپوری",
+              "en": "Muhammad ibn Yahya al-Dhuhli al-Nisaburi"
+            }
+          ],
+          "sources": [
+            "التقييد لابن نقطة",
+            "سير أعلام النبلاء 13/271"
+          ]
+        },
+        {
+          "order": 5,
+          "city": {
+            "ar": "الري",
+            "ur": "رے",
+            "en": "Rayy"
+          },
+          "lat": 35.5949,
+          "lng": 51.4347,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بالري من أبي زرعة الرازي، وأفاد منه في علل الحديث والرجال كما ذكر في آخر جامعه.",
+            "ur": "رے میں ابو زرعہ رازی سے سماع کیا اور عللِ حدیث و رجال میں ان سے فائدہ اٹھایا، جیسا کہ جامع کے آخر میں ذکر کیا۔",
+            "en": "He heard Abu Zur'a al-Razi at Rayy and benefited from him in hadith defects and narrator criticism, as he states at the end of his Jami'."
+          },
+          "teachers": [
+            {
+              "ar": "أبو زرعة الرازي",
+              "ur": "ابو زرعہ رازی",
+              "en": "Abu Zur'a al-Razi"
+            }
+          ],
+          "sources": [
+            "التقييد لابن نقطة"
+          ]
+        },
+        {
+          "order": 6,
+          "city": {
+            "ar": "بغداد",
+            "ur": "بغداد",
+            "en": "Baghdad"
+          },
+          "lat": 33.3152,
+          "lng": 44.3661,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع ببغداد من الحسن بن الصباح وأحمد بن حسان بن ميمون وأحمد بن منيع ومحمد بن إسحاق الصاغاني.",
+            "ur": "بغداد میں حسن بن صباح، احمد بن حسان بن میمون، احمد بن منیع اور محمد بن اسحاق صاغانی سے سماع کیا۔",
+            "en": "He heard al-Hasan ibn al-Sabbah, Ahmad ibn Hassan ibn Maymun, Ahmad ibn Mani' and Muhammad ibn Ishaq al-Saghani at Baghdad."
+          },
+          "teachers": [
+            {
+              "ar": "الحسن بن الصباح",
+              "ur": "حسن بن صباح",
+              "en": "al-Hasan ibn al-Sabbah"
+            },
+            {
+              "ar": "أحمد بن منيع",
+              "ur": "احمد بن منیع",
+              "en": "Ahmad ibn Mani'"
+            },
+            {
+              "ar": "محمد بن إسحاق الصاغاني",
+              "ur": "محمد بن اسحاق صاغانی",
+              "en": "Muhammad ibn Ishaq al-Saghani"
+            }
+          ],
+          "sources": [
+            "التقييد لابن نقطة"
+          ]
+        },
+        {
+          "order": 7,
+          "city": {
+            "ar": "الكوفة",
+            "ur": "کوفہ",
+            "en": "Kufa"
+          },
+          "lat": 32.034,
+          "lng": 44.4036,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بالكوفة من أبي كريب ومحمد بن عثمان بن كرامة وعبيد بن أسباط وعلي بن المنذر الطريقي في آخرين، وهناد بن السري من شيوخه الكوفيين.",
+            "ur": "کوفہ میں ابو کریب، محمد بن عثمان بن کرامہ، عبید بن اسباط، علی بن منذر طریقی اور دیگر شیوخ سے سماع کیا؛ ہناد بن سری بھی کوفی شیوخ میں سے ہیں۔",
+            "en": "He heard Abu Kurayb, Muhammad ibn 'Uthman ibn Karama, 'Ubayd ibn Asbat, 'Ali ibn al-Mundhir al-Tariqi and others at Kufa; Hannad ibn al-Sari was also among his Kufan teachers."
+          },
+          "teachers": [
+            {
+              "ar": "أبو كريب محمد بن العلاء",
+              "ur": "ابو کریب محمد بن علاء",
+              "en": "Abu Kurayb Muhammad ibn al-'Ala'"
+            },
+            {
+              "ar": "هناد بن السري",
+              "ur": "ہناد بن سری",
+              "en": "Hannad ibn al-Sari"
+            }
+          ],
+          "sources": [
+            "التقييد لابن نقطة",
+            "سير أعلام النبلاء 13/271"
+          ]
+        },
+        {
+          "order": 8,
+          "city": {
+            "ar": "واسط",
+            "ur": "واسط",
+            "en": "Wasit"
+          },
+          "lat": 32.19,
+          "lng": 46.3,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بواسط من أبي الشعثاء علي بن الحسن.",
+            "ur": "واسط میں ابو شعثاء علی بن حسن سے سماع کیا۔",
+            "en": "He heard Abu al-Sha'tha' 'Ali ibn al-Hasan at Wasit."
+          },
+          "teachers": [
+            {
+              "ar": "علي بن الحسن أبو الشعثاء",
+              "ur": "علی بن حسن ابو شعثاء",
+              "en": "'Ali ibn al-Hasan Abu al-Sha'tha'"
+            }
+          ],
+          "sources": [
+            "التقييد لابن نقطة"
+          ]
+        },
+        {
+          "order": 9,
+          "city": {
+            "ar": "البصرة",
+            "ur": "بصرہ",
+            "en": "Basra"
+          },
+          "lat": 30.5085,
+          "lng": 47.7804,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بالبصرة من محمد بن بشار بندار ومحمد بن المثنى وعمرو بن علي الفلاس وغيرهم.",
+            "ur": "بصرہ میں محمد بن بشار بندار، محمد بن مثنیٰ، عمرو بن علی فلاس اور دیگر شیوخ سے سماع کیا۔",
+            "en": "He heard Muhammad ibn Bashshar Bundar, Muhammad ibn al-Muthanna, 'Amr ibn 'Ali al-Fallas and others at Basra."
+          },
+          "teachers": [
+            {
+              "ar": "محمد بن بشار بندار",
+              "ur": "محمد بن بشار بندار",
+              "en": "Muhammad ibn Bashshar Bundar"
+            },
+            {
+              "ar": "محمد بن المثنى",
+              "ur": "محمد بن مثنیٰ",
+              "en": "Muhammad ibn al-Muthanna"
+            },
+            {
+              "ar": "عمرو بن علي الفلاس",
+              "ur": "عمرو بن علی فلاس",
+              "en": "'Amr ibn 'Ali al-Fallas"
+            }
+          ],
+          "sources": [
+            "التقييد لابن نقطة"
+          ]
+        },
+        {
+          "order": 10,
+          "city": {
+            "ar": "مكة",
+            "ur": "مکہ مکرمہ",
+            "en": "Makkah"
+          },
+          "lat": 21.4225,
+          "lng": 39.8262,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بالحجاز من محمد بن يحيى بن أبي عمر العدني، ووقع له في طريق مكة خبر الجزأين البياض الذي دل على قوة حفظه.",
+            "ur": "حجاز میں محمد بن یحییٰ بن ابی عمر عدنی سے سماع کیا؛ مکہ کے راستے میں دو سفید جزوں کا واقعہ پیش آیا جو حافظے کی قوت کی دلیل ہے۔",
+            "en": "He heard Muhammad ibn Yahya ibn Abi 'Umar al-'Adani in the Hijaz; on the road to Makkah occurred the incident of the two blank quires that displayed his prodigious memory."
+          },
+          "teachers": [
+            {
+              "ar": "محمد بن يحيى بن أبي عمر العدني",
+              "ur": "محمد بن یحییٰ بن ابی عمر عدنی",
+              "en": "Muhammad ibn Yahya ibn Abi 'Umar al-'Adani"
+            }
+          ],
+          "sources": [
+            "التقييد لابن نقطة",
+            "سير أعلام النبلاء 13/271"
+          ]
+        },
+        {
+          "order": 11,
+          "city": {
+            "ar": "المدينة",
+            "ur": "مدینہ منورہ",
+            "en": "Madinah"
+          },
+          "lat": 24.4672,
+          "lng": 39.6111,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بالحرمين، ومن شيوخه أبو مصعب الزهري المدني، ولم يذكر موضع سماعه منه.",
+            "ur": "حرمین میں سماع کیا؛ شیوخ میں مدنی شیخ ابو مصعب زہری بھی ہیں، مگر ان سے سماع کی جگہ مذکور نہیں۔",
+            "en": "He heard in the two sanctuaries; among his teachers was the Medinan Abu Mus'ab al-Zuhri, though the place he heard him is not stated."
+          },
+          "teachers": [
+            {
+              "ar": "أبو مصعب الزهري",
+              "ur": "ابو مصعب زہری",
+              "en": "Abu Mus'ab al-Zuhri"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 13/271",
+            "تذكرة الحفاظ"
+          ]
+        },
+        {
+          "order": 12,
+          "city": {
+            "ar": "بخارى",
+            "ur": "بخارا",
+            "en": "Bukhara"
+          },
+          "lat": 39.7681,
+          "lng": 64.4556,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "دخل بخارى وحدث بها، وهو صاحب الجامع والتاريخ.",
+            "ur": "بخارا داخل ہوئے اور وہاں حدیث بیان کی؛ وہ جامع اور تاریخ کے مصنف ہیں۔",
+            "en": "He entered Bukhara and narrated hadith there; he is the author of al-Jami' and al-Tarikh."
+          },
+          "teachers": [],
+          "sources": [
+            "تاريخ بخارى لغنجار",
+            "التقييد لابن نقطة"
+          ]
+        },
+        {
+          "order": 13,
+          "city": {
+            "ar": "سمرقند",
+            "ur": "سمرقند",
+            "en": "Samarkand"
+          },
+          "lat": 39.65,
+          "lng": 66.96,
+          "year_hijri": 270,
+          "year_note": null,
+          "detail": {
+            "ar": "صنف كتاب العلل بسمرقند، وكان فراغه منه في يوم عيد الأضحى سنة سبعين ومائتين.",
+            "ur": "کتاب العلل سمرقند میں تصنیف کی اور عید الاضحیٰ ۲۷۰ھ کے دن اس سے فارغ ہوئے۔",
+            "en": "He composed Kitab al-'Ilal at Samarkand, finishing it on Eid al-Adha in 270 AH."
+          },
+          "teachers": [],
+          "sources": [
+            "البداية والنهاية"
+          ]
+        },
+        {
+          "order": 14,
+          "city": {
+            "ar": "بوغ / ترمذ",
+            "ur": "بوغ / ترمذ",
+            "en": "Bugh / Tirmidh"
+          },
+          "lat": 37.22,
+          "lng": 67.27,
+          "year_hijri": 279,
+          "year_note": null,
+          "detail": {
+            "ar": "مات بترمذ ليلة الاثنين لثلاث عشرة ليلة مضت من رجب سنة تسع وسبعين ومائتين، وقال السمعاني: مات بقرية بوغ، وهي قرية من قرى ترمذ على ستة فراسخ منها، وكان قد أضر في كبره بعد رحلته وكتابته العلم. والنقطة على ترمذ لأن موضع بوغ غير معلوم.",
+            "ur": "پیر کی رات ۱۳ رجب ۲۷۹ھ کو ترمذ میں وفات پا گئے؛ سمعانی کے مطابق وفات بوغ نامی گاؤں میں ہوئی جو ترمذ سے چھ فرسخ پر تھا؛ بڑھاپے میں سفر اور کتابتِ علم کے بعد بینائی جاتی رہی تھی۔ نشان ترمذ پر ہے کیونکہ بوغ کی جگہ معلوم نہیں۔",
+            "en": "He died at Tirmidh on the night of Monday 13 Rajab 279 AH; al-Sam'ani places his death at Bugh, a village six farsakhs from Tirmidh; he had lost his sight in old age, after his travels and writing. The pin is on Tirmidh because Bugh's site is unknown."
+          },
+          "teachers": [],
+          "sources": [
+            "سير أعلام النبلاء 13/274",
+            "الأنساب للسمعاني",
+            "وفيات الأعيان 4/278"
+          ]
+        }
+      ],
+      "notes": {
+        "ar": "لا مؤرخ من وقفاته إلا سمرقند سنة سبعين ومائتين ووفاته سنة تسع وسبعين، وترتيب ما عدا ذلك تقريبي. وسنة مولده وموضع وفاته مختلف فيهما، ومواضع لقائه بالبخاري ومسلم وأبي داود غير مذكورة، ولم يرحل إلى مصر والشام.",
+        "ur": "تاریخ والے پڑاؤ صرف سمرقند ۲۷۰ھ اور وفات ۲۷۹ھ ہیں، باقی ترتیب تقریبی ہے۔ سالِ ولادت اور جگہِ وفات میں اختلاف ہے، امام بخاری، امام مسلم اور امام ابو داود سے ملاقات کی جگہ مذکور نہیں، اور مصر و شام کا سفر نہیں کیا۔",
+        "en": "Only Samarkand in 270 AH and his death in 279 AH are dated; other order is approximate. Birth year and death place are disputed, meeting places with al-Bukhari, Muslim and Abu Dawud are not stated, and he did not travel to Egypt or Sham."
+      }
+    },
+    {
+      "id": "nasai",
+      "name": {
+        "ar": "أحمد بن شعيب النسائي رحمه الله",
+        "ur": "امام احمد بن شعیب نسائی رحمہ اللہ",
+        "en": "Imam Ahmad ibn Shu'ayb al-Nasa'i"
+      },
+      "birth": {
+        "year_hijri": 215,
+        "place": {
+          "ar": "نسا",
+          "ur": "نسا",
+          "en": "Nasa"
+        },
+        "lat": 37.97,
+        "lng": 58.2
+      },
+      "death": {
+        "year_hijri": 303,
+        "place": {
+          "ar": "الرملة",
+          "ur": "رملہ",
+          "en": "Ramla"
+        },
+        "lat": 31.93,
+        "lng": 34.87
+      },
+      "stops": [
+        {
+          "order": 1,
+          "city": {
+            "ar": "نسا",
+            "ur": "نسا",
+            "en": "Nasa"
+          },
+          "lat": 37.97,
+          "lng": 58.2,
+          "year_hijri": 215,
+          "year_note": null,
+          "detail": {
+            "ar": "وُلد بنسا من بلاد خراسان سنة خمس عشرة ومائتين، وقيل سنة أربع عشرة ومائتين. وطلب العلم في صغره قبل رحلته الأولى.",
+            "ur": "خراسان کے شہر نسا میں ۲۱۵ھ میں پیدا ہوئے، ایک قول ۲۱۴ھ کا بھی ہے۔ کم عمری ہی میں طلبِ علم شروع کر دیا تھا۔",
+            "en": "Born in Nasa in Khurasan in 215 AH (214 AH also reported). He began seeking knowledge while still young."
+          },
+          "teachers": [],
+          "sources": [
+            "سير أعلام النبلاء 14/125",
+            "تهذيب الكمال 1/328"
+          ]
+        },
+        {
+          "order": 2,
+          "city": {
+            "ar": "بغلان",
+            "ur": "بغلان",
+            "en": "Baghlan"
+          },
+          "lat": 36.13,
+          "lng": 68.71,
+          "year_hijri": 230,
+          "year_note": null,
+          "detail": {
+            "ar": "ارتحل إلى قتيبة بن سعيد سنة ثلاثين ومائتين وهو ابن خمس عشرة سنة، فأقام عنده ببغلان سنة، وقيل سنة وشهرين، فأكثر عنه.",
+            "ur": "۲۳۰ھ میں پندرہ برس کی عمر میں قتیبہ بن سعید کے پاس بغلان گئے اور ایک سال، بقول دیگر ایک سال دو ماہ، ان کے پاس رہ کر کثرت سے سماع کیا۔",
+            "en": "In 230 AH, aged fifteen, he travelled to Qutayba ibn Sa'id at Baghlan and stayed a year (a year and two months in another report), hearing extensively from him."
+          },
+          "teachers": [
+            {
+              "ar": "قتيبة بن سعيد",
+              "ur": "قتیبہ بن سعید",
+              "en": "Qutayba ibn Sa'id"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 14/125",
+            "تهذيب الكمال"
+          ]
+        },
+        {
+          "order": 3,
+          "city": {
+            "ar": "مرو",
+            "ur": "مرو",
+            "en": "Marw"
+          },
+          "lat": 37.6642,
+          "lng": 62.1926,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "رحل إلى مرو في جملة رحلته بخراسان.",
+            "ur": "خراسان کے سفر میں مرو بھی گئے۔",
+            "en": "He travelled to Marw as part of his Khurasan journey."
+          },
+          "teachers": [],
+          "sources": [
+            "تاريخ الإسلام",
+            "سير أعلام النبلاء"
+          ]
+        },
+        {
+          "order": 4,
+          "city": {
+            "ar": "نيسابور",
+            "ur": "نیشاپور",
+            "en": "Nishapur"
+          },
+          "lat": 36.2133,
+          "lng": 58.7958,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بنيسابور من إسحاق بن راهويه والحسين بن منصور السلمي ومحمد بن رافع.",
+            "ur": "نیشاپور میں اسحاق بن راہویہ، حسین بن منصور سلمی اور محمد بن رافع سے سماع کیا۔",
+            "en": "At Nishapur he heard Ishaq ibn Rahwayh, al-Husayn ibn Mansur al-Sulami and Muhammad ibn Rafi'."
+          },
+          "teachers": [
+            {
+              "ar": "إسحاق بن راهويه",
+              "ur": "اسحاق بن راہویہ",
+              "en": "Ishaq ibn Rahwayh"
+            },
+            {
+              "ar": "محمد بن رافع",
+              "ur": "محمد بن رافع",
+              "en": "Muhammad ibn Rafi'"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء"
+          ]
+        },
+        {
+          "order": 5,
+          "city": {
+            "ar": "البصرة",
+            "ur": "بصرہ",
+            "en": "Basra"
+          },
+          "lat": 30.5085,
+          "lng": 47.7804,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بالبصرة من عباس بن عبد العظيم العنبري ومحمد بن المثنى ومحمد بن بشار بندار وعمرو بن علي الفلاس وغيرهم.",
+            "ur": "بصرہ میں عباس بن عبد العظیم عنبری، محمد بن مثنیٰ، محمد بن بشار بندار اور عمرو بن علی فلاس وغیرہ سے سماع کیا۔",
+            "en": "At Basra he heard 'Abbas ibn 'Abd al-'Azim al-'Anbari, Muhammad ibn al-Muthanna, Muhammad ibn Bashshar Bundar, 'Amr ibn 'Ali al-Fallas and others."
+          },
+          "teachers": [
+            {
+              "ar": "محمد بن المثنى",
+              "ur": "محمد بن مثنیٰ",
+              "en": "Muhammad ibn al-Muthanna"
+            },
+            {
+              "ar": "محمد بن بشار بندار",
+              "ur": "محمد بن بشار بندار",
+              "en": "Muhammad ibn Bashshar Bundar"
+            },
+            {
+              "ar": "عمرو بن علي الفلاس",
+              "ur": "عمرو بن علی فلاس",
+              "en": "'Amr ibn 'Ali al-Fallas"
+            }
+          ],
+          "sources": [
+            "تهذيب الكمال"
+          ]
+        },
+        {
+          "order": 6,
+          "city": {
+            "ar": "الكوفة",
+            "ur": "کوفہ",
+            "en": "Kufa"
+          },
+          "lat": 32.034,
+          "lng": 44.4036,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بالكوفة من أبي كريب محمد بن العلاء وهناد بن السري وعلي بن الحسن اللاني في طائفة.",
+            "ur": "کوفہ میں ابو کریب محمد بن علاء، ہناد بن سری اور علی بن حسن لانی سمیت ایک جماعت سے سماع کیا۔",
+            "en": "At Kufa he heard Abu Kurayb Muhammad ibn al-'Ala', Hannad ibn al-Sari, 'Ali ibn al-Hasan al-Lani and a group of others."
+          },
+          "teachers": [
+            {
+              "ar": "أبو كريب محمد بن العلاء",
+              "ur": "ابو کریب محمد بن علاء",
+              "en": "Abu Kurayb Muhammad ibn al-'Ala'"
+            },
+            {
+              "ar": "هناد بن السري",
+              "ur": "ہناد بن سری",
+              "en": "Hannad ibn al-Sari"
+            }
+          ],
+          "sources": [
+            "تهذيب الكمال"
+          ]
+        },
+        {
+          "order": 7,
+          "city": {
+            "ar": "بغداد",
+            "ur": "بغداد",
+            "en": "Baghdad"
+          },
+          "lat": 33.3152,
+          "lng": 44.3661,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع ببغداد من محمد بن إسحاق الصغاني وعباس بن محمد الدوري وأحمد بن منيع ومجاهد بن موسى الخوارزمي وجماعة.",
+            "ur": "بغداد میں محمد بن اسحاق صغانی، عباس بن محمد دوری، احمد بن منیع اور مجاہد بن موسیٰ خوارزمی سمیت ایک جماعت سے سماع کیا۔",
+            "en": "At Baghdad he heard Muhammad ibn Ishaq al-Saghani, 'Abbas ibn Muhammad al-Duri, Ahmad ibn Mani', Mujahid ibn Musa al-Khwarizmi and others."
+          },
+          "teachers": [
+            {
+              "ar": "عباس بن محمد الدوري",
+              "ur": "عباس بن محمد دوری",
+              "en": "'Abbas ibn Muhammad al-Duri"
+            },
+            {
+              "ar": "أحمد بن منيع",
+              "ur": "احمد بن منیع",
+              "en": "Ahmad ibn Mani'"
+            }
+          ],
+          "sources": [
+            "تهذيب الكمال"
+          ]
+        },
+        {
+          "order": 8,
+          "city": {
+            "ar": "مكة",
+            "ur": "مکہ مکرمہ",
+            "en": "Makkah"
+          },
+          "lat": 21.4225,
+          "lng": 39.8262,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بالحجاز من محمد بن زنبور بمكة. وقيل إنه حُمل إليها عليلا بعد محنته بدمشق فتوفي بها ودُفن بين الصفا والمروة، وهو قول مختلف فيه.",
+            "ur": "حجاز میں مکہ میں محمد بن زنبور سے سماع کیا۔ ایک متنازع قول یہ بھی ہے کہ دمشق کی آزمائش کے بعد بیمار حالت میں مکہ لے جائے گئے، وہیں وفات ہوئی اور صفا و مروہ کے درمیان دفن ہوئے۔",
+            "en": "In the Hijaz he heard Muhammad ibn Zanbur at Makkah. A disputed report also holds that after the Damascus ordeal he was carried ill to Makkah, died there and was buried between al-Safa and al-Marwa."
+          },
+          "teachers": [
+            {
+              "ar": "محمد بن زنبور",
+              "ur": "محمد بن زنبور",
+              "en": "Muhammad ibn Zanbur"
+            }
+          ],
+          "sources": [
+            "تذكرة الحفاظ 2/195"
+          ]
+        },
+        {
+          "order": 9,
+          "city": {
+            "ar": "بيت المقدس",
+            "ur": "بیت المقدس",
+            "en": "Jerusalem"
+          },
+          "lat": 31.78,
+          "lng": 35.22,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع ببيت المقدس من محمد بن عبد الله الخلنجي. وقيل إنه دُفن بها على قول من قال بوفاته بالرملة.",
+            "ur": "بیت المقدس میں محمد بن عبد اللہ خلنجی سے سماع کیا۔ رملہ میں وفات کے قول کے مطابق تدفین بیت المقدس میں بتائی جاتی ہے۔",
+            "en": "At Jerusalem he heard Muhammad ibn 'Abd Allah al-Khalanji. On the view that he died at Ramla, his burial is placed in Jerusalem."
+          },
+          "teachers": [
+            {
+              "ar": "محمد بن عبد الله الخلنجي",
+              "ur": "محمد بن عبد اللہ خلنجی",
+              "en": "Muhammad ibn 'Abd Allah al-Khalanji"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء",
+            "تذكرة الحفاظ"
+          ]
+        },
+        {
+          "order": 10,
+          "city": {
+            "ar": "حمص",
+            "ur": "حمص",
+            "en": "Hims"
+          },
+          "lat": 34.73,
+          "lng": 36.72,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "وُصف بأنه قاضي حمص في رواية أبي عوانة عنه. ولم يثبت تاريخ توليه القضاء بها ولا مدته.",
+            "ur": "ابو عوانہ کی روایت میں آپ کو قاضیِ حمص کہا گیا ہے۔ حمص میں قضا سنبھالنے کی تاریخ اور مدت ثابت نہیں۔",
+            "en": "Abu 'Awana's narration from him calls him judge of Hims. The date and duration of that judgeship are not established."
+          },
+          "teachers": [],
+          "sources": [
+            "سير أعلام النبلاء 14/132"
+          ]
+        },
+        {
+          "order": 11,
+          "city": {
+            "ar": "حلب",
+            "ur": "حلب",
+            "en": "Aleppo"
+          },
+          "lat": 36.2,
+          "lng": 37.13,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بحلب من أبي العباس الفضل بن العباس بن إبراهيم الحلبي، وروى عنه في السنن الكبرى.",
+            "ur": "حلب میں ابو العباس فضل بن عباس حلبی سے سماع کیا اور السنن الکبریٰ میں ان سے روایت کی۔",
+            "en": "At Aleppo he heard Abu al-'Abbas al-Fadl ibn al-'Abbas al-Halabi, from whom he narrates in al-Sunan al-Kubra."
+          },
+          "teachers": [
+            {
+              "ar": "الفضل بن العباس الحلبي",
+              "ur": "فضل بن عباس حلبی",
+              "en": "al-Fadl ibn al-'Abbas al-Halabi"
+            }
+          ],
+          "sources": [
+            "تهذيب الكمال"
+          ]
+        },
+        {
+          "order": 12,
+          "city": {
+            "ar": "المصيصة",
+            "ur": "مصیصہ",
+            "en": "al-Massisa"
+          },
+          "lat": 36.96,
+          "lng": 35.62,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بالمصيصة من قاضيها أحمد بن عبد الله بن علي بن أبي المضاء. وهي من الثغور التي جال فيها.",
+            "ur": "مصیصہ میں وہاں کے قاضی احمد بن عبد اللہ بن ابی مضاء سے سماع کیا۔ یہ ان سرحدی شہروں میں سے ہے جہاں سفر کیا۔",
+            "en": "At al-Massisa he heard its judge Ahmad ibn 'Abd Allah ibn Abi al-Mada'. It is one of the frontier towns he travelled through."
+          },
+          "teachers": [
+            {
+              "ar": "أحمد بن عبد الله بن أبي المضاء",
+              "ur": "احمد بن عبد اللہ بن ابی مضاء",
+              "en": "Ahmad ibn 'Abd Allah ibn Abi al-Mada'"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء"
+          ]
+        },
+        {
+          "order": 13,
+          "city": {
+            "ar": "طرسوس",
+            "ur": "طرسوس",
+            "en": "Tarsus"
+          },
+          "lat": 36.92,
+          "lng": 34.9,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "خرج إلى طرسوس مع جماعة من الحفاظ في سنة الفداء، فاجتمعوا على أن ينتقي لهم على الشيوخ فكتبوا بانتخابه. ولم تُعين سنة ذلك الفداء في الرواية.",
+            "ur": "قیدیوں کے فدیے کے سال حفاظ کی ایک جماعت کے ساتھ طرسوس گئے؛ سب نے اتفاق کیا کہ مشائخ سے انتخاب آپ کریں اور سب نے آپ کے انتخاب کے مطابق لکھا۔ روایت میں اس فدیے کا سال متعین نہیں۔",
+            "en": "He went to Tarsus with a group of hadith masters in the year of the prisoner ransom; they agreed he should select for them from the shaykhs and all wrote by his selection. The ransom year is not dated in the report."
+          },
+          "teachers": [],
+          "sources": [
+            "سير أعلام النبلاء 14/130",
+            "تهذيب الكمال 1/334"
+          ]
+        },
+        {
+          "order": 14,
+          "city": {
+            "ar": "مصر",
+            "ur": "مصر",
+            "en": "Egypt"
+          },
+          "lat": 30.0131,
+          "lng": 31.2089,
+          "year_hijri": 302,
+          "year_note": {
+            "ar": "هذه سنة خروجه من مصر، وسنة استيطانه إياها غير مذكورة.",
+            "ur": "یہ مصر سے روانگی کا سال ہے؛ سکونت اختیار کرنے کا سال مذکور نہیں۔",
+            "en": "Year he left Egypt; the year he settled there is not stated."
+          },
+          "detail": {
+            "ar": "استوطن مصر وسكن بزقاق القناديل، وحدث بها ورحل الحفاظ إليه، وسمع بها من يونس بن عبد الأعلى وعيسى بن حماد زغبة وأبي الطاهر بن السرح وغيرهم. وخرج منها في ذي القعدة سنة اثنتين وثلاثمائة. والنقطة على الفسطاط.",
+            "ur": "مصر میں سکونت اختیار کی، زقاق القنادیل میں رہے، وہاں حدیث بیان کی اور حفاظ آپ کے پاس سفر کر کے آئے۔ مصر میں یونس بن عبد الاعلیٰ، عیسیٰ بن حماد زغبہ اور ابو طاہر بن سرح وغیرہ سے سماع کیا۔ ذو القعدہ ۳۰۲ھ میں مصر سے روانہ ہوئے۔ نشان فسطاط پر ہے۔",
+            "en": "He settled in Egypt, living in Zuqaq al-Qanadil, taught hadith there and drew travelling masters to him. There he heard Yunus ibn 'Abd al-A'la, 'Isa ibn Hammad Zughba, Abu al-Tahir ibn al-Sarh and others. He left Egypt in Dhu al-Qa'da 302 AH. The pin is on Fustat."
+          },
+          "teachers": [
+            {
+              "ar": "يونس بن عبد الأعلى",
+              "ur": "یونس بن عبد الاعلیٰ",
+              "en": "Yunus ibn 'Abd al-A'la"
+            },
+            {
+              "ar": "عيسى بن حماد زغبة",
+              "ur": "عیسیٰ بن حماد زغبہ",
+              "en": "'Isa ibn Hammad Zughba"
+            },
+            {
+              "ar": "أبو الطاهر بن السرح",
+              "ur": "ابو طاہر بن سرح",
+              "en": "Abu al-Tahir ibn al-Sarh"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 14/125",
+            "تذكرة الحفاظ 2/195"
+          ],
+          "region": true
+        },
+        {
+          "order": 15,
+          "city": {
+            "ar": "دمشق",
+            "ur": "دمشق",
+            "en": "Damascus"
+          },
+          "lat": 33.5138,
+          "lng": 36.2765,
+          "year_hijri": 302,
+          "year_note": {
+            "ar": "دخلها في آخر عمره بعد خروجه من مصر سنة اثنتين وثلاثمائة، وسماعه الأول بها غير مؤرخ.",
+            "ur": "عمر کے آخر میں ۳۰۲ھ میں مصر سے روانگی کے بعد آئے؛ پہلا سماع بے تاریخ ہے۔",
+            "en": "He entered it late in life after leaving Egypt in 302 AH; his first hearing there is undated."
+          },
+          "detail": {
+            "ar": "سمع بدمشق من هشام بن عمار ودحيم والعباس بن الوليد بن مزيد. ودخلها في آخر عمره وقد صنف كتاب الخصائص، فسُئل عن فضائل معاوية رضي الله عنه فأمسك، فدُفع في خصيتيه حتى أُخرج من المسجد.",
+            "ur": "دمشق میں ہشام بن عمار، دحیم اور عباس بن ولید بن مزید سے سماع کیا۔ عمر کے آخر میں دوبارہ دمشق آئے؛ کتاب الخصائص تصنیف کر چکے تھے، سیدنا معاویہ رضی اللہ عنہ کے فضائل پوچھے گئے تو خاموش رہے، جس پر اذیت دے کر مسجد سے نکال دیا گیا۔",
+            "en": "At Damascus he heard Hisham ibn 'Ammar, Duhaym and al-'Abbas ibn al-Walid ibn Mazyad. He returned late in life having compiled Kitab al-Khasa'is; asked about the virtues of Sayyiduna Mu'awiya, may Allah be pleased with him, he withheld, and was assaulted and expelled from the mosque."
+          },
+          "teachers": [
+            {
+              "ar": "هشام بن عمار",
+              "ur": "ہشام بن عمار",
+              "en": "Hisham ibn 'Ammar"
+            },
+            {
+              "ar": "عبد الرحمن بن إبراهيم دحيم",
+              "ur": "عبد الرحمن بن ابراہیم دحیم",
+              "en": "'Abd al-Rahman ibn Ibrahim Duhaym"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 14/129",
+            "تذكرة الحفاظ 2/195"
+          ]
+        },
+        {
+          "order": 16,
+          "city": {
+            "ar": "الرملة",
+            "ur": "رملہ",
+            "en": "Ramla"
+          },
+          "lat": 31.93,
+          "lng": 34.87,
+          "year_hijri": 303,
+          "year_note": null,
+          "detail": {
+            "ar": "حُمل إلى الرملة بعد محنة دمشق فتوفي بها يوم الاثنين لثلاث عشرة خلت من صفر سنة ثلاث وثلاثمائة على القول الراجح، وقيل بفلسطين عموما، وقيل بمكة في شعبان من السنة نفسها.",
+            "ur": "دمشق کی آزمائش کے بعد رملہ لے جائے گئے اور راجح قول کے مطابق پیر کے دن ۱۳ صفر ۳۰۳ھ کو وہیں وفات ہوئی۔ ایک قول فلسطین عموماً کا ہے اور ایک قول اسی سال شعبان میں مکہ میں وفات کا ہے۔",
+            "en": "After the Damascus ordeal he was carried to Ramla and, on the preferred view, died there on Monday 13 Safar 303 AH. Other reports say Palestine generally, or Makkah in Sha'ban of the same year."
+          },
+          "teachers": [],
+          "sources": [
+            "تذكرة الحفاظ 2/195",
+            "سير أعلام النبلاء 14/132"
+          ]
+        }
+      ],
+      "notes": {
+        "ar": "المؤرخ من وقفاته مولده سنة خمس عشرة ومائتين ورحلته إلى قتيبة سنة ثلاثين، وخروجه من مصر سنة اثنتين وثلاثمائة ووفاته سنة ثلاث وثلاثمائة بالرملة على القول الراجح، وقيل بمكة. وترتيب ما بين ذلك تقريبي، ورحلته إلى الجزيرة ثابتة ولم يثبت اسم مدينة منها فلم تذكر.",
+        "ur": "تاریخ والے پڑاؤ: ولادت ۲۱۵ھ، قتیبہ کے پاس سفر ۲۳۰ھ، مصر سے روانگی ۳۰۲ھ اور وفات ۳۰۳ھ راجح قول کے مطابق رملہ میں، ایک قول مکہ کا ہے۔ درمیانی ترتیب تقریبی ہے، اور جزیرہ کا سفر ثابت ہے مگر وہاں کے کسی شہر کا نام ثابت نہیں ہوا اس لیے شامل نہیں کیا۔",
+        "en": "Dated stops: birth in 215 AH, journey to Qutayba in 230, leaving Egypt in 302, death in 303 at Ramla on the preferred view (Makkah also reported). Order between these is approximate; travel to al-Jazira is attested but no city there is established, so none is listed."
+      }
+    },
+    {
+      "id": "ibn-majah",
+      "name": {
+        "ar": "محمد بن يزيد بن ماجه القزويني رحمه الله",
+        "ur": "امام محمد بن یزید بن ماجہ قزوینی رحمہ اللہ",
+        "en": "Imam Muhammad ibn Yazid ibn Majah al-Qazwini"
+      },
+      "birth": {
+        "year_hijri": 209,
+        "place": {
+          "ar": "قزوين",
+          "ur": "قزوین",
+          "en": "Qazwin"
+        },
+        "lat": 36.27,
+        "lng": 50.0
+      },
+      "death": {
+        "year_hijri": 273,
+        "place": {
+          "ar": "قزوين",
+          "ur": "قزوین",
+          "en": "Qazwin"
+        },
+        "lat": 36.27,
+        "lng": 50.0
+      },
+      "stops": [
+        {
+          "order": 1,
+          "city": {
+            "ar": "قزوين",
+            "ur": "قزوین",
+            "en": "Qazwin"
+          },
+          "lat": 36.27,
+          "lng": 50.0,
+          "year_hijri": 209,
+          "year_note": null,
+          "detail": {
+            "ar": "وُلد بقزوين سنة تسع ومائتين، وسمع بها من علي بن محمد الطنافسي فأكثر عنه ومن عمرو بن رافع وإسماعيل بن توبة.",
+            "ur": "قزوین میں ۲۰۹ھ میں پیدا ہوئے اور وہیں علی بن محمد طنافسی سے کثرت سے، نیز عمرو بن رافع اور اسماعیل بن توبہ سے سماع کیا۔",
+            "en": "Born in Qazwin in 209 AH, he heard there 'Ali ibn Muhammad al-Tanafisi extensively, plus 'Amr ibn Rafi' and Isma'il ibn Tawba."
+          },
+          "teachers": [
+            {
+              "ar": "علي بن محمد الطنافسي",
+              "ur": "علی بن محمد طنافسی",
+              "en": "'Ali ibn Muhammad al-Tanafisi"
+            },
+            {
+              "ar": "عمرو بن رافع",
+              "ur": "عمرو بن رافع",
+              "en": "'Amr ibn Rafi'"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 13/277",
+            "تذكرة الحفاظ 2/155"
+          ]
+        },
+        {
+          "order": 2,
+          "city": {
+            "ar": "الري",
+            "ur": "رے",
+            "en": "Rayy"
+          },
+          "lat": 35.5949,
+          "lng": 51.4347,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "ارتحل إلى الري وسمع بها من محمد بن حميد الرازي. وعرض سننه على أبي زرعة الرازي فأثنى عليها، ولم يثبت موضع العرض بعينه.",
+            "ur": "رے گئے اور وہاں محمد بن حمید رازی سے سماع کیا۔ اپنی سنن ابو زرعہ رازی پر پیش کیں جنہوں نے تعریف کی، مگر پیش کرنے کی جگہ متعین طور پر ثابت نہیں۔",
+            "en": "He travelled to Rayy and heard Muhammad ibn Humayd al-Razi there. He presented his Sunan to Abu Zur'a al-Razi, who praised it, though the place of presentation is not pinned down."
+          },
+          "teachers": [
+            {
+              "ar": "محمد بن حميد الرازي",
+              "ur": "محمد بن حمید رازی",
+              "en": "Muhammad ibn Humayd al-Razi"
+            }
+          ],
+          "sources": [
+            "سير أعلام النبلاء 13/278",
+            "تهذيب الكمال"
+          ]
+        },
+        {
+          "order": 3,
+          "city": {
+            "ar": "نيسابور",
+            "ur": "نیشاپور",
+            "en": "Nishapur"
+          },
+          "lat": 36.2133,
+          "lng": 58.7958,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "ارتحل إلى نيسابور وسمع بها من محمد بن يحيى الذهلي. وهو من جملة سماعه بخراسان.",
+            "ur": "نیشاپور گئے اور وہاں محمد بن یحییٰ ذہلی سے سماع کیا۔ یہ خراسان میں ان کے سماع کا حصہ ہے۔",
+            "en": "He travelled to Nishapur and heard Muhammad ibn Yahya al-Dhuhli there, part of his hearing in Khurasan."
+          },
+          "teachers": [
+            {
+              "ar": "محمد بن يحيى الذهلي",
+              "ur": "محمد بن یحییٰ ذہلی",
+              "en": "Muhammad ibn Yahya al-Dhuhli"
+            }
+          ],
+          "sources": [
+            "تهذيب الكمال 27/40"
+          ]
+        },
+        {
+          "order": 4,
+          "city": {
+            "ar": "البصرة",
+            "ur": "بصرہ",
+            "en": "Basra"
+          },
+          "lat": 30.5085,
+          "lng": 47.7804,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "ارتحل إلى العراقين البصرة والكوفة وإلى بغداد لكتابة الحديث، وسمع بالعراق من أبي بكر وعثمان ابني أبي شيبة وأحمد بن عبدة وزهير بن حرب ومحمد بن عبد الله بن نمير وغيرهم، ولم يعين موضع سماع كل شيخ.",
+            "ur": "حدیث لکھنے کے لیے عراقین یعنی بصرہ و کوفہ اور بغداد گئے، اور عراق میں ابو بکر و عثمان ابنی ابی شیبہ، احمد بن عبدہ، زہیر بن حرب اور محمد بن عبد اللہ بن نمیر وغیرہ سے سماع کیا؛ ہر استاد کے سماع کا شہر متعین نہیں۔",
+            "en": "He travelled to the two Iraqs, Basra and Kufa, and to Baghdad to write hadith, hearing in Iraq Abu Bakr and 'Uthman ibn Abi Shayba, Ahmad ibn 'Abda, Zuhayr ibn Harb, Muhammad ibn 'Abd Allah ibn Numayr and others; each teacher's city is not pinned down."
+          },
+          "teachers": [],
+          "sources": [
+            "تهذيب الكمال 27/40",
+            "سير أعلام النبلاء 13/277"
+          ]
+        },
+        {
+          "order": 5,
+          "city": {
+            "ar": "الكوفة",
+            "ur": "کوفہ",
+            "en": "Kufa"
+          },
+          "lat": 32.034,
+          "lng": 44.4036,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "ارتحل إلى الكوفة في جملة رحلته إلى العراق لكتابة الحديث.",
+            "ur": "حدیث لکھنے کے لیے عراق کے سفر میں کوفہ بھی گئے۔",
+            "en": "He travelled to Kufa as part of his journey to Iraq to write hadith."
+          },
+          "teachers": [],
+          "sources": [
+            "تهذيب الكمال 27/40"
+          ]
+        },
+        {
+          "order": 6,
+          "city": {
+            "ar": "بغداد",
+            "ur": "بغداد",
+            "en": "Baghdad"
+          },
+          "lat": 33.3152,
+          "lng": 44.3661,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "ارتحل إلى بغداد في جملة رحلته إلى العراق لكتابة الحديث.",
+            "ur": "حدیث لکھنے کے لیے عراق کے سفر میں بغداد بھی گئے۔",
+            "en": "He travelled to Baghdad as part of his journey to Iraq to write hadith."
+          },
+          "teachers": [],
+          "sources": [
+            "تهذيب الكمال 27/40"
+          ]
+        },
+        {
+          "order": 7,
+          "city": {
+            "ar": "الشام",
+            "ur": "شام",
+            "en": "al-Sham"
+          },
+          "lat": 33.5138,
+          "lng": 36.2765,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "ارتحل إلى الشام وسمع بها من هشام بن عمار ودحيم ومحمد بن المصفى. والنقطة على دمشق، وهشام ودحيم من أهلها.",
+            "ur": "شام گئے اور وہاں ہشام بن عمار، دحیم اور محمد بن مصفیٰ سے سماع کیا۔ نشان دمشق پر ہے، ہشام اور دحیم اہلِ دمشق میں سے ہیں۔",
+            "en": "He travelled to al-Sham and heard there Hisham ibn 'Ammar, Duhaym and Muhammad ibn al-Musaffa. The pin is on Damascus; Hisham and Duhaym were Damascenes."
+          },
+          "teachers": [
+            {
+              "ar": "هشام بن عمار",
+              "ur": "ہشام بن عمار",
+              "en": "Hisham ibn 'Ammar"
+            },
+            {
+              "ar": "عبد الرحمن بن إبراهيم دحيم",
+              "ur": "عبد الرحمن بن ابراہیم دحیم",
+              "en": "'Abd al-Rahman ibn Ibrahim Duhaym"
+            }
+          ],
+          "sources": [
+            "تذكرة الحفاظ 2/155",
+            "تهذيب الكمال"
+          ],
+          "region": true
+        },
+        {
+          "order": 8,
+          "city": {
+            "ar": "مصر",
+            "ur": "مصر",
+            "en": "Egypt"
+          },
+          "lat": 30.0131,
+          "lng": 31.2089,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "ارتحل إلى مصر ولقي بها أبا طاهر بن السرح ومحمد بن رمح ويونس بن عبد الأعلى، وسمع أيضا من حرملة بن يحيى والربيع بن سليمان المرادي. والنقطة على الفسطاط.",
+            "ur": "مصر گئے اور وہاں ابو طاہر بن سرح، محمد بن رمح اور یونس بن عبد الاعلیٰ سے ملاقات و سماع کیا؛ حرملہ بن یحییٰ اور ربیع بن سلیمان مرادی سے بھی سماع کیا۔ نشان فسطاط پر ہے۔",
+            "en": "He travelled to Egypt and met there Abu Tahir ibn al-Sarh, Muhammad ibn Rumh and Yunus ibn 'Abd al-A'la, also hearing Harmala ibn Yahya and al-Rabi' ibn Sulayman al-Muradi. The pin is on Fustat."
+          },
+          "teachers": [
+            {
+              "ar": "أبو طاهر بن السرح",
+              "ur": "ابو طاہر بن سرح",
+              "en": "Abu Tahir ibn al-Sarh"
+            },
+            {
+              "ar": "محمد بن رمح",
+              "ur": "محمد بن رمح",
+              "en": "Muhammad ibn Rumh"
+            },
+            {
+              "ar": "يونس بن عبد الأعلى",
+              "ur": "یونس بن عبد الاعلیٰ",
+              "en": "Yunus ibn 'Abd al-A'la"
+            }
+          ],
+          "sources": [
+            "تذكرة الحفاظ 2/155"
+          ],
+          "region": true
+        },
+        {
+          "order": 9,
+          "city": {
+            "ar": "مكة",
+            "ur": "مکہ مکرمہ",
+            "en": "Makkah"
+          },
+          "lat": 21.4225,
+          "lng": 39.8262,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "ارتحل إلى مكة وسمع بها من محمد بن يحيى بن أبي عمر وأبي مروان العثماني.",
+            "ur": "مکہ گئے اور وہاں محمد بن یحییٰ بن ابی عمر اور ابو مروان عثمانی سے سماع کیا۔",
+            "en": "He travelled to Makkah and heard there Muhammad ibn Yahya ibn Abi 'Umar and Abu Marwan al-'Uthmani."
+          },
+          "teachers": [
+            {
+              "ar": "محمد بن يحيى بن أبي عمر",
+              "ur": "محمد بن یحییٰ بن ابی عمر",
+              "en": "Muhammad ibn Yahya ibn Abi 'Umar"
+            }
+          ],
+          "sources": [
+            "تذكرة الحفاظ 2/155",
+            "تهذيب الكمال"
+          ]
+        },
+        {
+          "order": 10,
+          "city": {
+            "ar": "المدينة",
+            "ur": "مدینہ منورہ",
+            "en": "Madinah"
+          },
+          "lat": 24.4672,
+          "lng": 39.6111,
+          "year_hijri": null,
+          "year_note": null,
+          "detail": {
+            "ar": "سمع بالمدينة من إبراهيم بن المنذر الحزامي وأبي مصعب الزهري، وهو من جملة سماعه بالحجاز.",
+            "ur": "مدینہ میں ابراہیم بن منذر حزامی اور ابو مصعب زہری سے سماع کیا؛ یہ حجاز میں ان کے سماع کا حصہ ہے۔",
+            "en": "At Madinah he heard Ibrahim ibn al-Mundhir al-Hizami and Abu Mus'ab al-Zuhri, part of his hearing in the Hijaz."
+          },
+          "teachers": [
+            {
+              "ar": "إبراهيم بن المنذر الحزامي",
+              "ur": "ابراہیم بن منذر حزامی",
+              "en": "Ibrahim ibn al-Mundhir al-Hizami"
+            },
+            {
+              "ar": "أبو مصعب الزهري",
+              "ur": "ابو مصعب زہری",
+              "en": "Abu Mus'ab al-Zuhri"
+            }
+          ],
+          "sources": [
+            "تهذيب الكمال"
+          ]
+        },
+        {
+          "order": 11,
+          "city": {
+            "ar": "قزوين",
+            "ur": "قزوین",
+            "en": "Qazwin"
+          },
+          "lat": 36.27,
+          "lng": 50.0,
+          "year_hijri": 273,
+          "year_note": null,
+          "detail": {
+            "ar": "عاد إلى قزوين بعد رحلته فحدث وصنف، ومات بها في رمضان سنة ثلاث وسبعين ومائتين، وقيل سنة خمس وسبعين.",
+            "ur": "سفر کے بعد قزوین واپس آ کر حدیث بیان کی اور تصنیف کی، اور رمضان ۲۷۳ھ میں وہیں وفات ہوئی؛ ایک قول ۲۷۵ھ کا بھی ہے۔",
+            "en": "He returned to Qazwin after his travels, taught and compiled there, and died there in Ramadan 273 AH (275 AH also reported)."
+          },
+          "teachers": [],
+          "sources": [
+            "سير أعلام النبلاء 13/279",
+            "تذكرة الحفاظ 2/155"
+          ]
+        }
+      ],
+      "notes": {
+        "ar": "المؤرخ مولده بقزوين سنة تسع ومائتين ووفاته بها في رمضان سنة ثلاث وسبعين ومائتين على الراجح، وترتيب مدن رحلته تقريبي، ولم يعين موضع سماع شيوخ العراق، والشام ومصر إقليمان في المصادر.",
+        "ur": "تاریخ والے پڑاؤ قزوین میں ولادت ۲۰۹ھ اور راجح قول کے مطابق رمضان ۲۷۳ھ میں وہیں وفات ہیں، سفر کے شہروں کی ترتیب تقریبی ہے، عراق کے شیوخ کے سماع کا شہر متعین نہیں، اور شام و مصر مصادر میں علاقے ہیں۔",
+        "en": "Dated: birth in Qazwin in 209 AH and death there in Ramadan 273 AH on the preferred view. Order of journey cities is approximate, Iraqi teachers' cities are not pinned down, and Sham and Egypt are regions in the sources."
+      }
+    }
+  ]
+}
