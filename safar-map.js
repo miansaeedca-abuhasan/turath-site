@@ -283,7 +283,7 @@ function build(S,L,nameOf){
     if(!tr)return;var red=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(!pos||red){pos=[x,y];tr.setAttribute('transform','translate('+x+' '+y+')');return;}
     var from=pos.slice(),start=null;if(anim)cancelAnimationFrame(anim);
-    function step(ts){if(!start)start=ts;var k=Math.min(1,(ts-start)/950),e=1-Math.pow(1-k,3);tr.setAttribute('transform','translate('+(from[0]+(x-from[0])*e)+' '+(from[1]+(y-from[1])*e-Math.sin(e*Math.PI)*26)+')');if(k<1)anim=requestAnimationFrame(step);else pos=[x,y];}
+    function step(ts){if(!start)start=ts;var k=Math.min(1,(ts-start)/2600),e=1-Math.pow(1-k,3);tr.setAttribute('transform','translate('+(from[0]+(x-from[0])*e)+' '+(from[1]+(y-from[1])*e-Math.sin(e*Math.PI)*26)+')');if(k<1)anim=requestAnimationFrame(step);else pos=[x,y];}
     anim=requestAnimationFrame(step);
   }
   tr=host.querySelector('#sfTraveler');
