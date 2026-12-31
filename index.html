@@ -141,6 +141,12 @@ body[data-bk="saheefaaliur"] .bkitem.bkitem.bkitem .subh,body[data-bk="saheefaal
 .sr-calbox{margin:1rem 0;padding:1.6rem 1rem;border:2px solid var(--srg);border-radius:1rem;text-align:center;background:linear-gradient(var(--srtan),var(--srbg))}.sr-calar{font:1.9em/2.4 var(--quran);color:var(--srm)}.sr-caltr{margin:.3rem 0;color:var(--ink)}
 .sr-gl .sr-gp{padding:.4rem .7rem;border-bottom:1px dashed var(--line)}.sr-term{color:#8a5a2b;margin-inline-end:.3rem}
 .sr .pfnbox{border:1px solid var(--srb);border-radius:.6rem;background:var(--srbg);padding:.3rem .7rem;font-size:.9em}
+/*ISNTREE*/
+.isntree .itr-head{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:.5rem}.isntree .itr-rev{font-size:.78rem;padding:.1rem .6rem;border-radius:99px;background:#fff3cd;color:#8a5a00;border:1px solid #e6c36a}
+.itr-ul{list-style:none;margin:0;padding-inline-start:1.1rem;border-inline-start:2px solid #cfe3d6}.itr-top{padding-inline-start:0;border:0}.itr-n{margin:.35rem 0;position:relative}
+.itr-name{font-weight:600;color:#0b6b4b;text-decoration:none}.itr-br>.itr-name{color:#9b1c1c}.itr-meta{font-size:.78rem;opacity:.7}.itr-tag{font-size:.72rem;margin-inline-start:.4rem;padding:0 .4rem;border-radius:6px;background:#fde8e8;color:#9b1c1c}
+.itr-leafli{margin:.3rem 0}.itr-leaf{cursor:pointer}.itr-modes{display:flex;gap:.4rem;align-items:center;margin:.5rem 0;flex-wrap:wrap}.itr-cnt{font-size:.8rem;opacity:.7}
+.itr-simple .itr-meta{display:none}
 </style>
 <meta charset="utf-8">
 <meta name="theme-color" content="#2f7fc0">
@@ -2201,6 +2207,7 @@ function hadithCard(d,scope){
     if(tr){box.replaceChildren(...tr.paras.map(t=>el('p',{class:tr.lang,lang:tr.lang,dir:DIR(tr.lang)},...rich(t,tr.lang))));const tn0=TKTN(tr.lang);if(tn0){nm.textContent=tn0;nm.style.display='';}}else if(cur)fill(cur).then(()=>{if(!box.firstChild&&cur===ui&&ui!=='en')fill('en');});
   } else
   if(tr){const TN=TKTN(tr.lang);if(TN)c.append(el('div',{class:'trrow',lang:tr.lang,dir:DIR(tr.lang)},el('span',{class:'trlab'},T('pTr')+' :'),el('span',{class:'trbtn on static'},TN)));const box=el('div',{class:'tr'});tr.paras.forEach(t=>box.append(el('p',{class:tr.lang,lang:tr.lang,dir:DIR(tr.lang)},...rich(t,tr.lang))));c.append(box);}
+  try{if((scope==='jami'||scope==='jamik'||book==='jamik')&&localStorage.getItem('tk_founder')&&window.NAR&&NAR.treeBox)c.append(NAR.treeBox(d));}catch(e){}
   c.append(actions(d,scope,true));return c;
 }
 /* ---------- lists ---------- */
@@ -3127,6 +3134,7 @@ async function showHadith(num){
   else if(TKX){const t=el('p',{class:'tk ar',lang:'ar'});if(d.grade)t.append(el('span',{class:'grade'},d.grade+': '));t.append(...refRich(TKX.replace(d.grade?d.grade+':':'','').trim(),d.num));v.append(t);}
   if(sbN&&!sbDone)v.append(sbN);
   v.append(...refBlock(d));
+  try{if((scope==='jami'||scope==='jamik')&&localStorage.getItem('tk_founder')&&window.NAR&&NAR.treeBox)v.append(NAR.treeBox(d));}catch(e){}
   if(window.COLL_SH){const shh=el('div',{class:'shhold'});v.append(shh);COLL_SH.forRefs(d.refs).then(bx=>{if(bx)shh.append(bx);});}
   if(ui==='ur'&&window.TODAY){const u=TODAY.urOf(d.num);if(u){d.content=d.content||{};d.content.translation=Object.assign({},d.content.translation,{ur:[u]});}}
   const kinds=book==='jamik'?KIND_ORDER.filter(k=>k==='translation'&&d.content&&d.content[k]):KIND_ORDER.filter(k=>d.content[k]);   /* Al-Jami al-Kamil: only the translation (owner 04-12-2026), the same one the chapter list shows */
@@ -12688,7 +12696,98 @@ i.hzw{font-style:normal;letter-spacing:.1em}
     clearTimeout(lpT); lpT = setTimeout(() => { if (a._row) { a._lp = Date.now(); tipShow(a, true); } }, 420); }, {passive: true});
   ['touchend', 'touchmove', 'touchcancel'].forEach(t => document.addEventListener(t, () => clearTimeout(lpT), {passive: true}));
   document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('a.rawi')) e.preventDefault(); }, true);
-  window.NAR = {openSheet, render: showNarrator, route, title: () => L().title, idForTK, linkChips};
+  /* ---------- شجرۃ الاسانید (trial, founder only): built only from the chains stored with narrator ids; a chain with an id the register does not know is left out, nothing is guessed ---------- */
+  const TRL = {
+    ur: {t: 'شجرۃ الاسانید', rev: 'تجرباتی — زیرِ نظر ثانی', open: 'شجرہ دکھائیں', hide: 'شجرہ چھپائیں', simple: 'سادہ', full: 'مفصل', load: 'شجرہ بن رہا ہے…',
+      unver: n => n + ' سند شامل نہیں کی گئی کیونکہ اس کے راویوں کا آپس میں استاد شاگرد کا تعلق ہمارے رجسٹر سے ثابت نہیں ہوا، یا وہ صحابی تک نہیں پہنچتی۔',
+      none: 'اس حدیث کے حوالوں میں سے کسی کی سند ہمارے ڈیٹا میں راوی کی id کے ساتھ محفوظ نہیں، اس لیے شجرہ نہیں بنایا گیا۔', skipped: n => n + ' سند کو شامل نہیں کیا گیا کیونکہ اس میں ایسا راوی ہے جو ہمارے رجسٹر میں نہیں۔',
+      nochain: 'ان حوالوں کی سند ہمارے ڈیٹا میں نہیں، اس لیے انہیں شجرے میں نہیں جوڑا گیا:', note: 'راوی کا درجہ سند کا درجہ نہیں۔ راوی کے نام پر دبائیں تو اس کا تعارف کھلے گا۔ شجرہ صرف ان سندوں سے بنا ہے جو کتاب کے متن سے راوی id کے ساتھ ملیں۔',
+      comp: 'صحابی', branch: 'یہاں سے شاخیں الگ ہوتی ہیں', mid: n => '… درمیان میں ' + n + ' راوی', rpt: 'غلطی کی اطلاع', chains: n => n + ' اسانید', d: 'وفات', tb: 'طبقہ', src: 'ماخذ: موسوعۃ الرواۃ اور کتب کی اسانید'},
+    ar: {t: 'شجرة الأسانيد', rev: 'تجريبي — قيد المراجعة', open: 'عرض الشجرة', hide: 'إخفاء الشجرة', simple: 'مبسّط', full: 'مفصّل', load: 'جارٍ بناء الشجرة…',
+      unver: n => 'استُبعد ' + n + ' من الأسانيد لأن اتصال رواتها لم يثبت من سجل الرواة أو لأنها لا تنتهي بصحابي.',
+      none: 'لا توجد في بياناتنا أسانيد مخزّنة بمعرّفات الرواة لمصادر هذا الحديث، فلم تُبنَ الشجرة.', skipped: n => 'استُبعد ' + n + ' من الأسانيد لأن فيها راويًا غير موجود في السجل.',
+      nochain: 'لا توجد في بياناتنا أسانيد هذه المصادر فلم تُربط بالشجرة:', note: 'حكم الراوي ليس حكم السند. اضغط على اسم الراوي لعرض ترجمته. بُنيت الشجرة من الأسانيد المطابقة لنصوص الكتب بمعرّفات الرواة فقط.',
+      comp: 'صحابي', branch: 'تتفرع الأسانيد من هنا', mid: n => '… ' + n + ' رواة في الوسط', rpt: 'الإبلاغ عن خطأ', chains: n => n + ' أسانيد', d: 'ت', tb: 'الطبقة', src: 'المصدر: موسوعة الرواة وأسانيد الكتب'},
+    en: {t: 'Isnad tree', rev: 'Trial — under review', open: 'Show tree', hide: 'Hide tree', simple: 'Simple', full: 'Detailed', load: 'Building the tree…',
+      unver: n => n + ' chain(s) left out because the register does not confirm the teacher\u2013student links of their narrators, or they do not reach a Companion.',
+      none: 'None of this hadith\u2019s sources has a chain stored with narrator ids in our data, so no tree was built.', skipped: n => n + ' chain(s) left out because they contain a narrator missing from the register.',
+      nochain: 'The chains of these sources are not in our data, so they are not joined to the tree:', note: 'A narrator\u2019s grade is not the grade of the chain. Tap a narrator for his profile. The tree is built only from chains matched to the books\u2019 texts by narrator id.',
+      comp: 'Companion', branch: 'The chains part here', mid: n => '… ' + n + ' narrators between', rpt: 'Report an error', chains: n => n + ' chains', d: 'd.', tb: 'Tabaqa', src: 'Source: Mawsu\u2018at al-Ruwat and the books\u2019 chains'}
+  };
+  const TRT = () => TRL[ui] || TRL.en;
+  /* a stored list holds the narrators of the whole hadith text, so a second route («ح») can be joined to the first. Only a verified run is used: it ends at the first Companion and every link
+     (narrator → his shaykh) must be confirmed by the register's own teacher / student lists; otherwise the chain is left out and counted */
+  async function verifyRun(ids) {
+    let end = ids.length; for (let i = 0; i < ids.length; i++) { const r = MAP.get(ids[i]); if (r && isSahabi(r)) { end = i + 1; break; } }
+    const run = ids.slice(0, end), last = MAP.get(run[run.length - 1]); if (!last || !isSahabi(last)) return null;
+    for (let i = 0; i + 1 < run.length; i++) {
+      let okk = false;
+      try { const a = (await chunk(run[i]))[run[i]], b = (await chunk(run[i + 1]))[run[i + 1]]; okk = ((a && a[10]) || []).includes(run[i + 1]) || ((b && b[11]) || []).includes(run[i]); } catch (e) {}
+      if (!okk) return null;
+    }
+    return run;
+  }
+  async function buildTree(d) {
+    await idx(); try { if (window.COLL && COLL.ready) await COLL.ready(); } catch (e) {}
+    const refs = (d.refs || []).filter(r => r && r.key && r.number), keys = await hbooks(), chains = [], noChain = []; let skipped = 0, unver = 0;
+    for (const r of refs) {
+      if (!keys.includes(r.key)) { noChain.push(r); continue; }
+      let n = r.n || 0; try { if (!n && window.COLL && COLL.toN) n = await COLL.toN(r.key, r.number); } catch (e) {} n = n || +r.number || 0;
+      const ids = n ? await chainIds(r.key, n) : null;
+      if (!ids || !ids.length) { noChain.push(r); continue; }
+      if (ids.some(i => !MAP.has(i))) { skipped++; continue; }
+      const run = await verifyRun(ids); if (!run) { unver++; continue; }
+      chains.push({key: r.key, number: r.number, n, path: run.slice().reverse()});   // from the Companion down to the book's shaykh
+    }
+    const root = {kids: new Map(), leaves: []};
+    chains.forEach(c => { let nd = root; c.path.forEach(id => { if (!nd.kids.has(id)) nd.kids.set(id, {id, kids: new Map(), leaves: []}); nd = nd.kids.get(id); }); nd.leaves.push(c); });
+    return {root, chains, noChain, skipped, unver};
+  }
+  function treeBox(d) {
+    const T = TRT(), box = el('section', {class: 'card pad isntree', lang: ui, dir: ['ur', 'ar'].includes(ui) ? 'rtl' : 'ltr'});
+    const head = el('div', {class: 'itr-head'}, el('b', {}, T.t), el('span', {class: 'itr-rev'}, T.rev));
+    const btn = el('button', {type: 'button', class: 'btn lbtn'}, T.open), body = el('div', {class: 'itr-body', hidden: true});
+    box.append(head, btn, body); let done = false;
+    btn.onclick = async () => {
+      body.hidden = !body.hidden; btn.textContent = body.hidden ? T.open : T.hide;
+      if (body.hidden || done) return; done = true; body.replaceChildren(el('p', {class: 'note'}, T.load));
+      try { const R = await buildTree(d); body.replaceChildren(...renderTree(R, d, T)); } catch (e) { done = false; body.replaceChildren(el('p', {class: 'note'}, '…')); }
+    };
+    return box;
+  }
+  function renderTree(R, d, T) {
+    const out = [], full = {on: false}, nm = id => { const r = MAP.get(id); return r ? (r[2] || r[1]) : String(id); };
+    const nodeEl = (nd, depth) => {
+      const r = MAP.get(nd.id), branch = nd.kids.size + nd.leaves.length >= 2, li = el('li', {class: 'itr-n' + (branch ? ' itr-br' : '') + (depth === 0 ? ' itr-root' : '')});
+      const a = el('a', {class: 'itr-name', href: '#/n/' + nd.id, lang: 'ar', on: {click: e => { e.preventDefault(); if (window.NAR && NAR.openSheet) NAR.openSheet(nd.id); }}}, nm(nd.id));
+      const meta = el('span', {class: 'itr-meta'}, [depth === 0 ? T.comp : '', IDX.rk[r[4]] || '', r[5] ? T.tb + ' ' + r[5] : '', r[6] ? T.d + ' ' + r[6] : ''].filter(Boolean).join(' · '));
+      li.append(a, ' ', meta); if (branch && depth > 0) li.append(el('span', {class: 'itr-tag'}, T.branch));
+      const ul = el('ul', {class: 'itr-ul'});
+      nd.kids.forEach(k => ul.append(nodeEl(k, depth + 1)));
+      nd.leaves.forEach(c => ul.append(leafEl(c)));
+      if (ul.childNodes.length) li.append(ul); return li;
+    };
+    const rb = el('div', {class: 'refbox', hidden: true});
+    const leafEl = c => { const nmx = (window.COLL && COLL.name(c.key)) || c.key;
+      const b = el('button', {type: 'button', class: 'chip on itr-leaf'}, nmx + ' ' + c.number);
+      b.onclick = async () => { rb.hidden = false; rb.replaceChildren(el('b', {}, nmx + ' (' + c.number + ')')); try { await COLL.refBox(c.key, c.number, rb, c.n); } catch (e) {} };
+      return el('li', {class: 'itr-leafli'}, b); };
+    if (!R.chains.length) out.push(el('p', {class: 'note'}, T.none));
+    else {
+      const bar = el('div', {class: 'itr-modes'}), b1 = el('button', {type: 'button', class: 'trbtn on'}, T.simple), b2 = el('button', {type: 'button', class: 'trbtn'}, T.full);
+      const tree = el('ul', {class: 'itr-ul itr-top itr-simple'}); R.root.kids.forEach(k => tree.append(nodeEl(k, 0)));
+      const set = f => { b1.classList.toggle('on', !f); b2.classList.toggle('on', f); tree.classList.toggle('itr-simple', !f); }; b1.onclick = () => set(false); b2.onclick = () => set(true);
+      bar.append(b1, b2, el('span', {class: 'itr-cnt'}, T.chains(R.chains.length)));
+      out.push(bar, tree, rb);
+    }
+    if (R.skipped) out.push(el('p', {class: 'note'}, T.skipped(R.skipped)));
+    if (R.unver) out.push(el('p', {class: 'note'}, T.unver(R.unver)));
+    if (R.noChain.length) out.push(el('p', {class: 'note'}, T.nochain + ' ' + R.noChain.map(r => ((window.COLL && COLL.name(r.key)) || r.label || r.key) + ' ' + r.number).join('، ')));
+    out.push(el('p', {class: 'note'}, T.note), el('p', {class: 'note'}, T.src));
+    out.push(el('button', {type: 'button', class: 'btn lbtn', on: {click: () => { if (window.REPORT) window.REPORT.open({k: 'isnadtree', n: String(d.num), place: T.t + ' ' + d.num}); }}}, T.rpt));
+    return out;
+  }
+  window.NAR = {openSheet, render: showNarrator, route, title: () => L().title, idForTK, linkChips, treeBox, buildTree};
 })();
 
 </script>
