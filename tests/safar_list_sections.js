@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c?'ok ':'FAIL ')+m);if(!c)bad=1};
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:900,height:900}});await p.addInitScript(()=>{localStorage.ui='ur';localStorage.tk_founder='1';localStorage.newsDay=new Date().toDateString()});
+await p.goto('http://localhost:8765/#/safar');await p.waitForSelector('.sf-hd');
+const h=await p.$$eval('.sf-hd',a=>a.map(x=>x.textContent));ok(h.join('|')==='خیرالقرون|ائمہ و محدثین|معاصرین (گزشتہ دو سو برس)',h.join('|'));
+const first=await p.$$eval('.sf-imams>*',a=>a.slice(0,3).map(x=>x.tagName+x.textContent.slice(0,30)));console.log(first);
+const kinds=await p.$$eval('.sf-imams>*',a=>{let k=-1,o=[];a.forEach(x=>{if(x.tagName=='H3')k++;else o.push(k+':'+/رضی اللہ عن/.test(x.textContent))});return o});
+ok(!kinds.some(x=>x=='0:false')&&!kinds.some(x=>x!='0:true'&&x.startsWith('0:')),'section 1 = only Companions');ok(!kinds.some(x=>x!='0:true'&&/^[12]:true/.test(x)),'no Companion outside first section');
+await p.fill('.sf-tools input','بخاری');await p.waitForTimeout(200);ok(await p.$$eval('.sf-hd',a=>a.filter(x=>!x.hidden).length)===1,'empty sections hide their heading');
+ok((await p.title()).includes('سلف صالحین')||await p.locator('text=سلف صالحین، ائمہ').count()>0,'title');
+await b.close();process.exit(bad)})();

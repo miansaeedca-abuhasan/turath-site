@@ -11,6 +11,6 @@ await p.locator('.isntree button.btn').first().click();await p.waitForSelector('
 const f=await p.evaluate(()=>({n:getComputedStyle(document.querySelector('.itr-name')).fontFamily,r:(document.querySelector('.itr-rk')||{}).lang,rf:document.querySelector('.itr-rk')?getComputedStyle(document.querySelector('.itr-rk')).fontFamily:''}));
 ok(/Amiri/.test(f.n),'narrator names in the Arabic font');ok(f.r==='ar'&&/Amiri/.test(f.rf),'rank words in the Arabic font');
 await p.goto('http://localhost:8765/#/safar');await p.waitForTimeout(3000);
-const t=await p.evaluate(()=>document.title+'|'+(document.querySelector('#t1')||{}).textContent);ok(/ائمہ و محدثین کے اسفار کا نقشہ/.test(t),'map page title');
+const t=await p.evaluate(()=>document.title+'|'+(document.querySelector('#t1')||{}).textContent);ok(/سلف صالحین، ائمہ و محدثین کے اسفار کا نقشہ/.test(t),'map page title');
 ok(await p.evaluate(()=>SAFAR_STEP_MS>=5000),'map steps are slow');
 ok(!er.length,'no page errors '+er.join(';'));await b.close();process.exit(bad?1:0)})();
