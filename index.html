@@ -150,6 +150,13 @@ body[data-bk="saheefaaliur"] .bkitem.bkitem.bkitem .subh,body[data-bk="saheefaal
 .sfr .itr-head{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:.5rem}.sfr .itr-rev{font-size:.78rem;padding:.1rem .6rem;border-radius:99px;background:#fff3cd;color:#8a5a00;border:1px solid #e6c36a}.itr-safar{display:inline-block;margin-top:.6rem;margin-inline-start:.6rem;font-size:.9rem}/*SAFAR*/.sf-map{width:100%;max-width:56rem;height:auto;background:#eaf3ee;border-radius:12px;display:block;margin:.6rem auto}.sf-land{fill:#f6f0dc;stroke:#cdbd8a}.sf-sea{fill:#cfe6f2}.sf-base{fill:none;stroke:#b9c8bf;stroke-width:2;stroke-dasharray:4 4}.sf-seg{fill:none;stroke:#0b6b4b;stroke-width:3;opacity:0}.sf-seg.done{opacity:1}
 .sf-pin{cursor:pointer}.sf-pin circle{fill:#fff;stroke:#0b6b4b;stroke-width:2}.sf-pin.vis circle{fill:#d9efe3}.sf-pin.on circle{fill:#0b6b4b}.sf-n{font-size:13px;text-anchor:middle;dominant-baseline:central;fill:#0b6b4b;font-weight:700}.sf-pin.on .sf-n{fill:#fff}.sf-lab{font-size:17px;font-weight:700;fill:#7a1d1d;paint-order:stroke;stroke:#fff;stroke-width:4px}
 .sf-detail h3{margin:.2rem 0}.sf-yr{display:inline-block;padding:0 .6rem;border-radius:99px;background:#e3f3ea;color:#0b6b4b;font-size:.85rem}.sf-disp{color:#9b1c1c;font-weight:600}.sf-list{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:.6rem 0;list-style:decimal inside}.sf-list li{cursor:pointer;padding:.15rem .6rem;border:1px solid #cfe3d6;border-radius:99px}.sf-list li.on{background:#0b6b4b;color:#fff}
+/*ITRDESIGN*/.isntree{line-height:2.1}.isntree .itr-head{gap:.9rem;margin-bottom:.9rem}.isntree .itr-head b{font-size:1.25rem}.isntree>.btn{margin-bottom:.4rem}
+.itr-modes{gap:.8rem;margin:.8rem 0 1rem}.itr-modes .trbtn{padding:.25rem 1.1rem}.itr-cnt{margin-inline-start:.4rem}
+.itr-ul{padding-inline-start:1.4rem;margin:.2rem 0;border-inline-start:2px solid #bcd9c8}.itr-n{margin:.7rem 0;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .8rem}.itr-n>.itr-ul{flex:0 0 100%}
+.itr-name{font-size:1.1rem;padding:.1rem .8rem;border-radius:10px;background:#f1f8f4;border:1px solid #cfe3d6}.itr-root>.itr-name{background:#e3f3ea;border-color:#9fcdb2}.itr-br>.itr-name{background:#fdf1f1;border-color:#e8bcbc}
+.itr-meta{display:inline-flex;flex-wrap:wrap;gap:.3rem .5rem;opacity:1}.itr-pill{font-size:.82rem;padding:0 .65rem;border-radius:99px;background:#eef2f0;color:#3d4b44;border:1px solid #dbe4df;line-height:1.9}
+.itr-tag{margin-inline-start:0;padding:0 .7rem;line-height:1.9}.itr-leafli{margin:.8rem 0 .4rem}.itr-leaf{font-size:1rem;padding:.2rem 1.1rem;line-height:2}
+.isntree .note{margin:.7rem 0;line-height:2.2}.itr-safar{display:block;margin:1rem 0 0;font-size:.95rem}.isntree .itr-body>.btn{margin-top:.6rem}
 </style>
 <meta charset="utf-8">
 <meta name="theme-color" content="#2f7fc0">
@@ -12820,8 +12827,8 @@ i.hzw{font-style:normal;letter-spacing:.1em}
     const nodeEl = (nd, depth, par) => {
       const r = MAP.get(nd.id), branch = nd.kids.size + nd.leaves.length >= 2, li = el('li', {class: 'itr-n' + (branch ? ' itr-br' : '') + (depth === 0 ? ' itr-root' : '')});
       const a = el('a', {class: 'itr-name', href: '#/n/' + nd.id, lang: 'ar', on: {click: e => { e.preventDefault(); if (window.NAR && NAR.openSheet) NAR.openSheet(nd.id); }}}, nm(nd.id));
-      const meta = el('span', {class: 'itr-meta'}, [depth === 0 ? T.comp : '', IDX.rk[r[4]] || '', r[5] ? T.tb + ' ' + r[5] : '', r[6] ? T.d + ' ' + r[6] : ''].filter(Boolean).join(' · '));
-      li.append(a, ' ', meta); if (branch && depth > 0) li.append(el('span', {class: 'itr-tag'}, T.branch));
+      const meta = el('span', {class: 'itr-meta'}, ...[depth === 0 ? T.comp : '', IDX.rk[r[4]] || '', r[5] ? T.tb + ' ' + r[5] : '', r[6] ? T.d + ' ' + r[6] : ''].filter(Boolean).map(x => el('span', {class: 'itr-pill'}, x)));
+      li.append(a, meta); if (branch && depth > 0) li.append(el('span', {class: 'itr-tag'}, T.branch));
       { const sib = par ? par.kids.size : R.root.kids.size; if (R.chains.length > 1) li.append(el('span', {class: 'itr-tag itr-det ' + (sib > 1 ? 'itr-mut' : 'itr-taf')}, sib > 1 ? T.mut : T.taf)); }
       const ul = el('ul', {class: 'itr-ul'});
       nd.kids.forEach(k => ul.append(nodeEl(k, depth + 1, nd)));
