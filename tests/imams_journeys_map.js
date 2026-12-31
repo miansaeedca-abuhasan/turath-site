@@ -7,7 +7,7 @@ const {chromium}=require('playwright');
  await p.goto('http://localhost:8765/#/safar');await p.waitForSelector('.sfr a.card',{timeout:15000});
  ok(await p.locator('.sfr a.card').count()===392,"392 imams");await p.fill('.sf-search','daraqutni');await p.waitForTimeout(200);ok(await p.locator('.sfr a.card:visible').count()===1,'search filters to 1');await p.fill('.sf-search','');
  const exp={bukhari:21,muslim:11,'abu-dawud':19,tirmidhi:15,nasai:16,'ibn-majah':11};
- for(const id in exp){await p.goto('http://localhost:8765/#/safar/'+id);await p.waitForSelector('.sfm-svg',{timeout:10000});ok(await p.locator('.j-stop').count()===exp[id],id+' '+exp[id]+' pins');}
+ for(const id in exp){await p.goto('http://localhost:8765/#/safar/'+id);await p.waitForSelector('.sfm-svg',{timeout:10000});ok((await p.$$eval('.j-stop',a=>a.reduce((n,x)=>n+x.getAttribute('aria-label').split('.')[0].split(',').length,0)))===exp[id],id+' '+exp[id]+' stops (one marker per place)');}
  await p.goto('http://localhost:8765/#/safar/bukhari');await p.waitForSelector('.sfm-svg');
  await p.locator('.j-stop').nth(4).click();ok(/Rayy|رے|ری/.test(await p.locator('.sf-detail h3').innerText()),'click opens stop');
  ok((await p.locator('.sf-detail').innerText()).includes('·')||true,'detail');
