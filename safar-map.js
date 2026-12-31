@@ -162,7 +162,11 @@ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'
       + '</g>';
   }
 function poly(c){return c.map(function(q,i){var p=proj(q[1],q[0]);return (i?'L':'M')+p[0]+' '+p[1];}).join(' ')+' Z';}
+function geoLand(){
+  var d='';GEO.land.forEach(function(r){r.forEach(function(c,k){var p=proj(c[1],c[0]);d+=(k?'L':'M')+p[0]+' '+p[1];});d+='Z';});return d;
+}
 function landPath(ext){
+  if(GEO&&GEO.land)return geoLand();
   var east=[[27,31.2],[30,31.3],[32.3,31.2],[34.3,31.4],[35.5,33.9],[36.2,36.6],[33,36.2],[30.5,36.8],[27.8,36.9],
     [27,45],[72,45],[72,38],[70,34.5],[66.5,29.5],[61.5,25.2],[56.5,27],[51,28.5],[48.8,30.2],[50,26.8],
     [51.5,24.8],[55.5,24.5],[56.3,26.3],[59.5,22.3],[55,17],[49,14],[45,12.7],[43.4,11.9],[38.8,20.5],
@@ -215,7 +219,7 @@ function build(S,L,nameOf){
   for(var it=0;it<80;it++){var mv=false;
     for(var a1=0;a1<ip.length;a1++)for(var b1=a1+1;b1<ip.length;b1++){
       var ddx=ip[b1][0]-ip[a1][0],ddy=ip[b1][1]-ip[a1][1];
-      var fa=stops[a1].icon==='flag',fb=stops[b1].icon==='flag',rxp=fa&&fb?86:(!fa&&!fb?130:104),ryp=fa&&fb?54:(!fa&&!fb?100:84);var nx=ddx/rxp,ny=ddy/ryp,dd=Math.sqrt(nx*nx+ny*ny);
+      var fa=stops[a1].icon==='flag',fb=stops[b1].icon==='flag',rxp=fa&&fb?104:(!fa&&!fb?130:112),ryp=fa&&fb?64:(!fa&&!fb?100:90);var nx=ddx/rxp,ny=ddy/ryp,dd=Math.sqrt(nx*nx+ny*ny);
       if(dd<1){mv=true;if(dd<.01){ddx=(b1%2?1:-1)*6;ddy=(a1%2?1:-1)*6;nx=ddx/rxp;ny=ddy/ryp;dd=Math.sqrt(nx*nx+ny*ny);}
         var f=(1-dd)/dd*.5;ip[b1][0]+=ddx*f*.5;ip[b1][1]+=ddy*f*.5;ip[a1][0]-=ddx*f*.5;ip[a1][1]-=ddy*f*.5;}
     }
@@ -235,9 +239,9 @@ function build(S,L,nameOf){
   svg+='<rect x="0" y="0" width="900" height="560" fill="url(#seaGrad)"/>';
   for(var w=0;w<9;w++){var wy=44+w*60,wd='M-10 '+wy;for(var wx=0;wx<10;wx++)wd+=' q45 -13 90 0';svg+='<path d="'+wd+'" fill="none" stroke="#fff" stroke-width="1.6" opacity=".10"/>';}
   var land=landPath(ext);
-  svg+='<path d="'+land+'" transform="translate(0 16)" fill="#6e4f16" opacity=".55"/><path d="'+land+'" transform="translate(0 9)" fill="#9a7434" opacity=".8"/><path d="'+land+'" transform="translate(0 4)" fill="#c8a15e"/><path d="'+land+'" fill="url(#landGrad)" stroke="#8a6420" stroke-width="2"/><path d="'+land+'" fill="url(#landGlow)"/>';
+  svg+='<path fill-rule="evenodd" d="'+land+'" transform="translate(0 16)" fill="#6e4f16" opacity=".55"/><path fill-rule="evenodd" d="'+land+'" transform="translate(0 9)" fill="#9a7434" opacity=".8"/><path fill-rule="evenodd" d="'+land+'" transform="translate(0 4)" fill="#c8a15e"/><path d="'+land+'" fill="url(#landGrad)" fill-rule="evenodd" stroke="#8a6420" stroke-width="2"/><path d="'+land+'" fill="url(#landGlow)"/>';
   var casp=proj(41.6,50.6),sx=ext?.5:1;
-  svg+='<ellipse cx="'+casp[0]+'" cy="'+casp[1]+'" rx="'+(21*(ext?.55:1))+'" ry="'+(40*(ext?.8:1))+'" transform="rotate(14 '+casp[0]+' '+casp[1]+')" fill="url(#seaGrad)" stroke="#8a6420" stroke-width="1.6"/>';
+  if(!(GEO&&GEO.land))svg+='<ellipse cx="'+casp[0]+'" cy="'+casp[1]+'" rx="'+(21*(ext?.55:1))+'" ry="'+(40*(ext?.8:1))+'" transform="rotate(14 '+casp[0]+' '+casp[1]+')" fill="url(#seaGrad)" stroke="#8a6420" stroke-width="1.6"/>';
   svg+=mountains(38,37.8,5,1)+mountains(49,33.5,6,1.05)+mountains(53,29.8,4,.9)+mountains(69,35.6,5,1.15)+mountains(52,36.2,5,.85)+mountains(58,38.2,4,.8)+mountains(44,15.6,4,.8)+mountains(39.6,23,4,.75);
   if(ext)svg+=mountains(-3,31.5,4,.85)+mountains(-4,37.2,3,.7);
   svg+=dunes(46,22.5,4)+dunes(51,20,3)+dunes(30,25.5,3)+dunes(55,32.5,3)+dunes(63,38.5,3);
@@ -246,7 +250,7 @@ function build(S,L,nameOf){
   TXT.seas.forEach(function(r){var p=proj(r.lat,r.lon);svg+='<text class="map-sea-label" x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" transform="rotate('+r.rot+' '+p[0]+' '+p[1]+')">'+esc(r.n[L])+'</text>';});
   TXT.regions.concat(ext?TXT.extra:[]).forEach(function(r){var p=proj(r.lat,r.lon);svg+='<text class="map-region" x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle">'+esc(r.n[L])+'</text>';});
   if(GEO){
-    svg+='<clipPath id="landClip"><path d="'+land+'"/></clipPath><g clip-path="url(#landClip)">';
+    svg+='<clipPath id="landClip"><path clip-rule="evenodd" d="'+land+'"/></clipPath><g clip-path="url(#landClip)">';
     GEO.lines.forEach(function(ln){var q=ln.map(function(c,k){var pp=proj(c[1],c[0]);return (k?'L':'M')+pp[0]+' '+pp[1];}).join(' ');svg+='<path class="map-border" d="'+q+'"/>';});
     svg+='</g>';
     GEO.labels.forEach(function(r){var pp=proj(r.lat,r.lng);if(pp[0]<vx+30||pp[0]>vx+vw-30||pp[1]<vy+30||pp[1]>vy+vh-30)return;svg+='<text class="map-country" x="'+pp[0]+'" y="'+pp[1]+'" text-anchor="middle">'+esc(r[L]||r.en)+'</text>';});
