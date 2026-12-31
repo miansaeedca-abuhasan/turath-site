@@ -3,7 +3,7 @@ const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c
 await p.goto('http://localhost:8765/#/safar');await p.waitForSelector('.sfr a.card');await p.evaluate(()=>document.querySelectorAll('.sheetbg').forEach(x=>x.remove()));
 const hs=await p.$$eval('.sfr a.card',a=>a.map(x=>x.getAttribute('href').split('/').pop()));
 const first=['malik','ahmad-ibn-hanbal','bukhari','muslim','abu-dawud','tirmidhi','nasai','ibn-majah'];
-const o=hs.indexOf('malik');ok(o>=80&&hs.indexOf('abu-bakr-al-siddiq')<o&&hs.indexOf('khadija-bint-khuwaylid')<o,'Companions come first');ok(JSON.stringify(hs.slice(o,o+8))===JSON.stringify(first),'famous authors first in set order');
+const o=hs.indexOf('malik');ok(o>=90&&hs.indexOf('abu-bakr-al-siddiq')<o&&hs.indexOf('khadija-bint-khuwaylid')<o,'Companions come first');ok(JSON.stringify(hs.slice(o,o+8))===JSON.stringify(first),'famous authors first in set order');
 ok(hs.indexOf('al-hakim')<hs.indexOf('al-awzai'),'other famous mussannifin before the rest');
 const i1=hs.indexOf('said-ibn-al-musayyib'),i2=hs.indexOf('al-awzai'),i3=hs.indexOf('ibn-taymiyyah'),i4=hs.indexOf('zubayr-ali-zai');
 ok(i1<i2&&i2<i3&&i3<i4,'the rest in historical order up to the late scholars');

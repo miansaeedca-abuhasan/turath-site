@@ -208,7 +208,7 @@ function build(S,L,nameOf){
   S.forEach(function(s,i){var ic=iconFor(s.city&&s.city.en),k=ic!=='flag'?ic:(nrmC(s.city)||(Math.round(s.lat*10)+','+Math.round(s.lng*10)));
     if(gk[k]===undefined){gk[k]=stops.length;stops.push({lat:s.lat,lng:s.lng,name:nameOf(s.city),icon:ic,idx:[]});}
     stopG[i]=gk[k];stops[gk[k]].idx.push(i);});
-  var narrowIc=window.innerWidth<700,LH=narrowIc?72:70;
+  var narrowIc=window.innerWidth<700,LH=narrowIc?40:46;
   var pts=stops.map(function(s){return proj(s.lat,s.lng);});
   var seen={},offs=stops.map(function(s){var k=s.lat+','+s.lng,n=seen[k]||0;seen[k]=n+1;return (s.icon==='flag'?[[0,0],[-34,22],[34,22],[0,44]]:[[0,0],[-46,30],[46,30],[0,58]])[Math.min(n,3)];});
   var ip=pts.map(function(p,i){return [p[0]+offs[i][0],p[1]+offs[i][1]];});
@@ -254,7 +254,7 @@ function build(S,L,nameOf){
   svg+='<g transform="translate('+(vx+vw-48*cs)+' '+(vy+54*cs)+') scale('+cs+')"><circle r="27" fill="rgba(253,246,223,.88)" stroke="#c9a227" stroke-width="2"/><circle r="21" fill="none" stroke="#c9a227" stroke-width="1"/><path d="M0 -19 L4.5 0 L0 19 L-4.5 0Z" fill="#7a1f2b"/><path d="M-19 0 L0 4.5 L19 0 L0 -4.5Z" fill="#0f5a46"/><circle r="3" fill="url(#goldGrad)" stroke="#7c5a14"/><text y="-31" text-anchor="middle" font-size="13" font-weight="700" fill="#fdf6df" stroke="rgba(10,70,80,.5)" stroke-width="2.5" paint-order="stroke">'+esc(TXT.north[L])+'</text></g>';
   for(var i=0;i<S.length-1;i++){var d0=segPath(stops[stopG[i]],stops[stopG[i+1]]);svg+='<path class="j-route-base" d="'+d0+'"/><path class="j-route-dash" d="'+d0+'"/>';}
   for(var j=0;j<S.length-1;j++){var d=segPath(stops[stopG[j]],stops[stopG[j+1]]);svg+='<path class="j-seg-shadow" data-seg="'+j+'" d="'+d+'" transform="translate(0 3.5)"/><path class="j-seg" data-seg="'+j+'" d="'+d+'"/><path class="j-seg-flow" data-seg="'+j+'" d="'+d+'"/>';}
-  var pinsOf=function(s,px,py,dirn){var o='';s.idx.forEach(function(k,n){var x=px+n*dirn*34;o+='<g class="pinw" data-s="'+k+'"><circle class="j-pulse" cx="'+x+'" cy="'+py+'" r="15"/><circle class="pin" cx="'+x+'" cy="'+py+'" r="14.5"/><text class="num" x="'+x+'" y="'+(py+1)+'">'+(k+1)+'</text></g>';});return o;};
+  var pinsOf=function(s,px,py,dirn){var o='';s.idx.forEach(function(k,n){var x=px+n*dirn*22;o+='<g class="pinw" data-s="'+k+'"><circle class="j-pulse" cx="'+x+'" cy="'+py+'" r="10"/><circle class="pin" cx="'+x+'" cy="'+py+'" r="9.5"/><text class="num" x="'+x+'" y="'+(py+1)+'">'+(k+1)+'</text></g>';});return o;};
   stops.forEach(function(s,i){
     var p=pts[i],o=offs[i],ix=p[0]+o[0],iy=p[1]+o[1],fl=s.icon==='flag',nm=s.idx.map(function(k){return k+1;}).join(', ');
     if(Math.abs(o[0])+Math.abs(o[1])>8)svg+='<path d="M'+p[0]+' '+p[1]+' L'+ix+' '+(iy+(fl?0:13))+'" stroke="#7a1f2b" stroke-width="1.6" stroke-dasharray="3 3" fill="none" opacity=".85"/>';
@@ -268,7 +268,7 @@ function build(S,L,nameOf){
         +(s.idx.length>1?'<text class="multi" x="'+(ix+(dir>0?22:-22))+'" y="'+(iy-30)+'" text-anchor="'+(dir>0?'start':'end')+'">'+esc(nm)+'</text>':'')
         +'<text class="city" x="'+ix+'" y="'+(iy+17)+'" text-anchor="middle">'+esc(s.name)+'</text></g>';
     }else{
-      var dirn=ix>VW-160?-1:1,px=ix+dirn*(LH*.36+10),py=iy+6;
+      var dirn=ix>VW-160?-1:1,px=ix+dirn*(LH*.36+8),py=iy+6;
       svg+='<g class="j-stop lmk" data-i="'+i+'" tabindex="0" role="button" aria-label="'+nm+'. '+esc(s.name)+'">'
         +'<circle class="hit" cx="'+ix+'" cy="'+(iy-LH/2)+'" r="'+(LH*.62)+'"/><ellipse cx="'+ix+'" cy="'+(iy+11)+'" rx="'+(LH*.46)+'" ry="4" fill="rgba(70,45,10,.30)"/>'
         +'<g transform="translate('+ix+' '+iy+')"><g class="mark mosque">'+lmImg(s.icon,LH)+'</g></g>'
