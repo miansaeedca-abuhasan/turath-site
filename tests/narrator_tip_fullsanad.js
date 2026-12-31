@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();let fail=0;const ok=(c,m)=>{if(!c){console.log('FAIL',m);fail++}else console.log('ok',m)};
+ const p=await (await b.newContext({viewport:{width:1200,height:900}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.goto('http://localhost:8765/#/h/1732?one');await p.waitForSelector('.mtabs button',{timeout:15000});
+ await p.locator('.mtabs button').nth(1).click();await p.waitForSelector('a.snlink',{timeout:15000});await p.waitForTimeout(3000);
+ const st=await p.evaluate(()=>[...document.querySelectorAll('a.snlink')].map(a=>a.textContent.slice(0,14)+':'+(a._row?'R':'-')));console.log(st.join(' | '));
+ await p.evaluate(()=>document.querySelectorAll('.sheetbg').forEach(x=>x.remove()));const q=p.locator('a.snlink',{hasText:'قَيْس'}).first();
+ await q.hover();await p.waitForSelector('.ntip',{timeout:5000}).catch(()=>{});
+ ok(await p.locator('.ntip').count()>0,'tip shows on a narrator of the full-sanad block');
+ ok(errs.length===0,'no errors '+errs.slice(0,2).join('|'));
+ await b.close();process.exit(fail?1:0)})();
