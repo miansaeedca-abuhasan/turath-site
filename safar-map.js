@@ -201,7 +201,7 @@ function build(S,L,nameOf){
       if(dd<1){mv=true;if(dd<.01){ddx=(b1%2?1:-1)*6;ddy=(a1%2?1:-1)*6;nx=ddx/96;ny=ddy/92;dd=Math.sqrt(nx*nx+ny*ny);}
         var f=(1-dd)/dd*.5;ip[b1][0]+=ddx*f*.5;ip[b1][1]+=ddy*f*.5;ip[a1][0]-=ddx*f*.5;ip[a1][1]-=ddy*f*.5;}
     }
-    ip.forEach(function(q){q[0]=Math.min(Math.max(q[0],ext?-1e9:58),ext?1e9:VW-58);q[1]=Math.min(Math.max(q[1],72),VH-52);});
+    ip.forEach(function(q){q[0]=Math.min(Math.max(q[0],58),VW-58);q[1]=Math.min(Math.max(q[1],72),VH-52);});
     if(!mv)break;}
   offs=ip.map(function(q,i){return [q[0]-pts[i][0],q[1]-pts[i][1]];});
   var narrow=window.innerWidth<700,asp=narrow?0.95:VW/VH;
