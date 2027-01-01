@@ -219,6 +219,7 @@ function build(S,L,nameOf){
     if(gk[k]===undefined){gk[k]=stops.length;stops.push({lat:s.lat,lng:s.lng,name:nameOf(s.city),icon:ic,idx:[]});}
     stopG[i]=gk[k];stops[gk[k]].idx.push(i);});
   var narrow=window.innerWidth<700,hostW=(function(){var e=document.querySelector('.sfr'),w=e&&e.clientWidth;return Math.max(280,(w>200?w:Math.min(960,window.innerWidth-40))-18);})(),k=1.6,zz=1,LH,pts,offs,stopsDone;
+  for(var att=0;att<2;att++){k=1.6;zz=1;
   for(var pass=0;pass<4;pass++){
   LH=(narrow?38:44)*k;
   var pts=stops.map(function(s){return proj(s.lat,s.lng);});
@@ -234,18 +235,21 @@ function build(S,L,nameOf){
     ip.forEach(function(q){q[0]=Math.min(Math.max(q[0],50*k),VW-50*k);q[1]=Math.min(Math.max(q[1],62*k),VH-44*k);});
     if(!mv)break;}
   offs=ip.map(function(q,i){return [q[0]-pts[i][0],q[1]-pts[i][1]];});
-  var asp=narrow?0.95:VW/VH;
+  var asp=narrow?(pts.length>14?0.62:(pts.length>8?0.8:0.95)):VW/VH;
   var bx0=1e9,bx1=-1e9,by0=1e9,by1=-1e9;
   pts.forEach(function(p,i){var o=offs[i];var fl=stops[i].icon==='flag',pw=(fl?56:66)*k,pt=(fl?42:62)*k,pb=(fl?34:44)*k;bx0=Math.min(bx0,p[0]+o[0]-pw);bx1=Math.max(bx1,p[0]+o[0]+pw);by0=Math.min(by0,p[1]+o[1]-pt);by1=Math.max(by1,p[1]+o[1]+pb);});
   var vw=Math.max(bx1-bx0,narrow?300:520),vh=Math.max(by1-by0,narrow?280:320);
   if(vw/vh>asp)vh=vw/asp;else if(!narrow)vw=vh*asp;
   vw=Math.min(vw,VW);vh=Math.min(vh,VH);
   var vx=Math.min(Math.max((bx0+bx1)/2-vw/2,0),VW-vw),vy=Math.min(Math.max((by0+by1)/2-vh/2,0),VH-vh);
-  if(pass<3){var cpx=Math.min(vw,VW)/k;zz=narrow?Math.min(2.4,Math.max(1,cpx/hostW)):1;k=Math.min(vw,VW)/(hostW*zz);}
+  if(pass<3){var cpx=Math.min(vw,VW)/k;zz=(att&&narrow)?Math.min(2.4,Math.max(1,cpx/hostW)):1;k=Math.min(vw,VW)/(hostW*zz);}
   }
+  /* fit the phone width; only if icons would still overlap, fall back to a wider, sideways-scrolling map */
+  var ovl=false;if(narrow&&!att){for(var o1=0;o1<pts.length&&!ovl;o1++)for(var o2=o1+1;o2<pts.length;o2++){var f1=stops[o1].icon==='flag',f2=stops[o2].icon==='flag',rx2=(f1&&f2?92:(!f1&&!f2?120:104))*k*.8,ry2=(f1&&f2?48:(!f1&&!f2?84:66))*k*.8;if(Math.abs(pts[o2][0]+offs[o2][0]-pts[o1][0]-offs[o1][0])<rx2&&Math.abs(pts[o2][1]+offs[o2][1]-pts[o1][1]-offs[o1][1])<ry2){ovl=true;break;}}}
+  if(!ovl)break;}
   vx=Math.round(vx);vy=Math.round(vy);vw=Math.round(vw);vh=Math.round(vh);
   var kk=k.toFixed(3);
-  var tsz=function(px,sw){return ' style="font-size:'+(px*k).toFixed(1)+'px'+(sw?';stroke-width:'+(sw*k).toFixed(1)+'px':'')+'"';},cpx=L==='ar'?17:(L==='ur'?16:15);
+  var tsz=function(px,sw){return ' style="font-size:'+(px*k).toFixed(1)+'px'+(sw?';stroke-width:'+(sw*k).toFixed(1)+'px':'')+'"';},cpx=narrow?(L==='ar'?15:(L==='ur'?14.5:14)):(L==='ar'?17:(L==='ur'?16:15));
   var svg='<svg style="--k:'+kk+'" viewBox="'+vx+' '+vy+' '+vw+' '+vh+'" role="img" class="sfm-svg" aria-label="'+esc(nameOf({ar:'خريطة',ur:'نقشہ',en:'Map'}))+'"><defs>'+mapDefs()+'</defs>';
   svg+='<rect x="-3000" y="-3000" width="7000" height="7000" fill="#14586b"/>';
   var land=landPath(ext);

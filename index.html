@@ -2611,7 +2611,7 @@ async function showSafar(id){
     srch.addEventListener('input',upd2);upd2();return;}
   const im=SFD.imams.find(x=>x.id===id);if(!im){location.hash='#/safar';return;}
   const S=im.stops.slice().sort((a,b)=>a.order-b.order);let cur=0,timer=null;
-  if(!window.SAFARMAP){await new Promise(r=>{const sc=document.createElement('script');sc.src='safar-map.js?v=14';sc.onload=sc.onerror=r;document.head.append(sc);});}
+  if(!window.SAFARMAP){await new Promise(r=>{const sc=document.createElement('script');sc.src='safar-map.js?v=18';sc.onload=sc.onerror=r;document.head.append(sc);});}
   if(window.SAFARMAP&&!window.__sfGeo){try{window.__sfGeo=await (await fetch('data/borders.json?v=2')).json();SAFARMAP.setGeo(window.__sfGeo);}catch(e){}}
   const MAP=window.SAFARMAP?SAFARMAP.build(S,L,nameOf):null;
   const svg=MAP?MAP.el:el('div');
@@ -7618,6 +7618,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       for (const k of [n - 1, n, n + 1]) st.append(k < 1 || k > b.count ? el('span', {class: 'hs'}) : el(k === n ? 'span' : 'a', {class: 'hs' + (k === n ? ' on' : ''), href: k === n ? null : '#/s/' + b.key + '/n/' + k}, bname(b) + ' ' + (ui === 'ar' ? fmtN(k) : String(k))));
       box.append(st); }
     box.append(row(b, 'ar', n) ? card(b, n, lang) : el('p', {class: 'note'}, T('cNotHere')));
+    try { if (!own && !b.prose && !b.parts && !b.atraf && GEM_CATS.has(window.HB_CAT ? window.HB_CAT[b.key] : (typeof HB_CAT !== 'undefined' ? HB_CAT[b.key] : -1)) && localStorage.getItem('tk_founder') && window.NAR && NAR.treeBox && row(b, 'ar', n)) box.append(NAR.treeBox({num: n, book: b.key, refs: [{key: b.key, number: n, n: n}]})); } catch (e) {}
     if (own) {
       const nav = el('div', {class: 'nav'});
       nav.append(n > 1 ? el('a', {href: '#/s/' + b.key + '/n/' + (n - 1)}, T('prevSec')) : el('span'), n < b.count ? el('a', {href: '#/s/' + b.key + '/n/' + (n + 1)}, T('nextSec')) : el('span'));
@@ -12963,7 +12964,7 @@ i.hzw{font-style:normal;letter-spacing:.1em}
   }
   async function buildTree(d) {
     await idx(); try { if (window.COLL && COLL.ready) await COLL.ready(); } catch (e) {}
-    let extra = []; try { extra = window.drRefs ? await window.drRefs(d.num) : []; } catch (e) {}
+    let extra = []; try { extra = window.drRefs && !d.book ? await window.drRefs(d.num) : []; } catch (e) {}
     const have = new Set((d.refs || []).map(r => r && r.key + '|' + parseInt(r.number, 10)));
     const refs = (d.refs || []).concat(extra.filter(r => !have.has(r.key + '|' + parseInt(r.number, 10)))).filter(r => r && r.key && r.number), keys = await hbooks(), chains = [], noChain = [], badRefs = []; let skipped = 0, unver = 0, fromText = 0, loose = 0;
     for (const r of refs) {
