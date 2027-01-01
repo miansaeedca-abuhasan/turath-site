@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();let fail=0;const ok=(c,m)=>{if(!c){console.log('FAIL',m);fail++}else console.log('ok',m)};const errs=[];
  let p=await (await b.newContext()).newPage();await p.goto('http://localhost:8765/#/safar');await p.waitForTimeout(2500);
- ok(await p.locator('.sfr').count()===0,'public: no map page');
+ ok(await p.locator('.sfr').count()===1,'public: map page is live');
  const cx=await b.newContext();await cx.addInitScript(()=>{try{localStorage.setItem('tk_founder','1')}catch(e){}});
  p=await cx.newPage();p.on('pageerror',e=>errs.push(e.message));
  await p.goto('http://localhost:8765/#/safar');await p.waitForSelector('.sfr a.card',{timeout:15000});

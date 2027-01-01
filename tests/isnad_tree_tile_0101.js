@@ -1,0 +1,17 @@
+const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c?'ok ':'FAIL ')+m);if(!c)bad=1};
+(async()=>{const b=await chromium.launch();const cx=await b.newContext({serviceWorkers:'block'});await cx.addInitScript(()=>{localStorage.ui='ur';localStorage.lang='ur';localStorage.newsDay=new Date().toDateString()});
+const p=await cx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:8765/#/');await p.waitForSelector('.tiles .tile');
+const t=await p.evaluate(()=>[...document.querySelectorAll('.tiles .tile img')].map(i=>i.getAttribute('src')));
+ok(t.some(x=>/isnad_tree/.test(x))&&!t.some(x=>/rijal_search/.test(x)),'home: isnad tree tile replaces narrators tile');
+const lab=await p.evaluate(()=>{const a=[...document.querySelectorAll('.tiles a.tile')].find(a=>a.getAttribute('href')==='#/safar');return a&&a.innerText.trim()});
+ok(lab==='شجرۃ الاسانید','label '+lab);
+await p.goto('http://localhost:8765/#/nar');await p.waitForSelector('.nrj');
+ok(await p.locator('a.nrj[href="#/s/rijal"]').count()===1,'narrators page holds the Ruwat-e-Hadith link');
+await p.goto('http://localhost:8765/#/safar');await p.waitForSelector('.sf-tab');
+ok(await p.locator('.sf-tab').count()===3,'three tabs');
+const tx=await p.locator('.sf-tab').allInnerTexts();ok(/خیرالقرون/.test(tx[0])&&/ائمہ و محدثین/.test(tx[1])&&/معاصرین/.test(tx[2]),tx.join('|'));
+const n0=await p.locator('.sf-im:visible').count();await p.locator('.sf-tab').nth(1).click();const n1=await p.locator('.sf-im:visible').count();
+ok(n0>0&&n1>0&&n0!==n1,'tabs switch lists '+n0+'/'+n1);
+await p.fill('.sf-search','daraqutni');await p.waitForTimeout(200);ok(await p.locator('.sf-im:visible').count()>=1,'search covers all parts');
+ok(!errs.length,'no page errors '+errs.join(';'));await b.close();process.exit(bad)})();
