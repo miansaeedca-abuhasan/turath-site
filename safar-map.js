@@ -187,7 +187,7 @@ function landPath(ext){
   return d;
 }
 function segPath(a,b){
-  var p1=proj(a.lat,a.lng),p2=proj(b.lat,b.lng),mx=(p1[0]+p2[0])/2,my=(p1[1]+p2[1])/2,dx=p2[0]-p1[0],dy=p2[1]-p1[1],len=Math.sqrt(dx*dx+dy*dy)||1,bend=Math.min(44,len*0.15);
+  var p1=a.xy||proj(a.lat,a.lng),p2=b.xy||proj(b.lat,b.lng),mx=(p1[0]+p2[0])/2,my=(p1[1]+p2[1])/2,dx=p2[0]-p1[0],dy=p2[1]-p1[1],len=Math.sqrt(dx*dx+dy*dy)||1,bend=Math.min(44,len*0.15);
   return 'M'+p1[0]+' '+p1[1]+' Q'+Math.round(mx-dy/len*bend)+' '+Math.round(my+dx/len*bend)+' '+p2[0]+' '+p2[1];
 }
 function iconFor(en){
@@ -278,6 +278,8 @@ function build(S,L,nameOf){
     var busy=stops.map(function(st,i){var o=offs[i],ix=pts[i][0]+o[0],iy=pts[i][1]+o[1],fl=st.icon==='flag',n=st.idx.length;return fl?[ix-62*k,ix+62*k,iy-46*k,iy+26*k]:[ix-64*k,ix+(60+27*n)*k,iy-LH-10*k,iy+30*k];});
     GEO.labels.forEach(function(r){var pp=proj(r.lat,r.lng);if(pp[0]<vx+30||pp[0]>vx+vw-30||pp[1]<vy+30||pp[1]>vy+vh-30)return;var hw=(String(r[L]||r.en).length*4.2+6)*k,hh=8*k;if(busy.some(function(b){return pp[0]+hw>b[0]&&pp[0]-hw<b[1]&&pp[1]+hh>b[2]&&pp[1]-hh<b[3];}))return;svg+='<text class="map-country" x="'+pp[0]+'" y="'+pp[1]+'" text-anchor="middle"'+tsz(L==='ar'?13:11,2)+'>'+esc(r[L]||r.en)+'</text>';});
   }
+  /* owner 01-01-2027: the route joins the icons that are SHOWN (an icon pushed aside keeps its line), so the track always visibly runs from stop to stop */
+  stops.forEach(function(st,q){st.xy=[pts[q][0]+offs[q][0],pts[q][1]+offs[q][1]-(st.icon==='flag'?6*k:LH*.35)];});
   for(var i=0;i<S.length-1;i++){var d0=segPath(stops[stopG[i]],stops[stopG[i+1]]);svg+='<path class="j-route-base" style="stroke-width:'+(4.5*k).toFixed(1)+'px" d="'+d0+'"/><path class="j-route-dash" style="stroke-width:'+(1.4*k).toFixed(1)+'px;stroke-dasharray:'+(1*k).toFixed(1)+' '+(7*k).toFixed(1)+'" d="'+d0+'"/>';}
   for(var j=0;j<S.length-1;j++){var d=segPath(stops[stopG[j]],stops[stopG[j+1]]);svg+='<path class="j-seg-shadow" data-seg="'+j+'" d="'+d+'" transform="translate(0 3.5)"/><path class="j-seg" style="stroke-width:'+(3*k).toFixed(1)+'px" data-seg="'+j+'" d="'+d+'"/><path class="j-seg-flow" style="stroke-width:'+(1.2*k).toFixed(1)+'px;stroke-dasharray:'+(2*k).toFixed(1)+' '+(11*k).toFixed(1)+'" data-seg="'+j+'" d="'+d+'"/>';}
   var pinsOf=function(s,px,py,dirn){var o='';s.idx.forEach(function(kx,n){var x=px+n*dirn*27*k;o+='<g class="pinw" data-s="'+kx+'"><circle class="j-pulse" cx="'+x+'" cy="'+py+'" r="'+(12*k).toFixed(1)+'"/><circle class="pin" style="stroke-width:'+(1.5*k).toFixed(1)+'px" cx="'+x+'" cy="'+py+'" r="'+(12*k).toFixed(1)+'"/><text class="num"'+tsz(14)+' x="'+x+'" y="'+(py+.5*k)+'">'+(kx+1)+'</text></g>';});return o;};
