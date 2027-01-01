@@ -30,10 +30,23 @@ def sharh(s):
         out.append(clean(ln))
     return '\n'.join(out)
 A={}
+ATT={int(k):v for k,v in json.load(open('/tmp/mal_attach.json'))['att'].items()} if os.path.exists('/tmp/mal_attach.json') else {}
+DG2=str.maketrans('0123456789','۰۱۲۳۴۵۶۷۸۹')
+def one(x):
+    return clean(x['urdu']),sharh(x['sharh']),x['takhreej'].strip()
+def lab(x):
+    m=re.match(r'\[([\d۰-۹]+)\]',x['number']);return '['+m.group(1).translate(DG2)+']' if m else ''
 for hi,(bid,sc) in res.items():
-    x=d[hi]
-    u=clean(x['urdu']);f=sharh(x['sharh']);k=x['takhreej'].strip()
-    A[bid]=(u,f,k)
+    if bid not in ATT:
+        A[bid]=one(d[hi]);continue
+    # the Turkish row holds several narrations: all Alawi entries of it, each under its own [number]
+    U=[];F=[];K=[]
+    for j in sorted([hi]+ATT[bid]):
+        x=d[j];u,f,k=one(x);l=lab(x)
+        U.append(l+' '+u if l else u)
+        if f:F.append('§حدیث '+l+'\n'+f)
+        if k:K.append(l+' '+k if l else k)
+    A[bid]=('\n'.join(U),'\n'.join(F),'\n'.join(K))
 # existing rows
 rows=[]
 for fn in sorted(glob.glob('coll/%s_ur_*.js'%KEY),key=lambda p:int(re.search(r'_ur_(\d+)_',p).group(1))):

@@ -7,6 +7,8 @@ SRC=sys.argv[1];KEY='muslim'
 d=json.load(open(SRC,encoding='utf-8'))
 res={int(k):v for k,v in json.load(open('/tmp/mal_align.json')).items()}
 res.pop(24,None);res[19]=[7,1.0]   # site row 7 holds narrations [8]-[14] glued together; Alawi [8] is its first
+res.pop(12,None);res[13]=[1,1.0]   # row 1 is Alawi [2] (Ali), Alawi [1] is not in the Turkish edition
+res.pop(87,None);res[27]=[9,1.0]   # site row 9 holds the whole chapter of the weak narrators (about 75 narrations) glued together; Alawi [16] is its first
 B2A={v[0]:k for k,v in res.items()}
 DG=str.maketrans('۰۱۲۳۴۵۶۷۸۹','0123456789')
 def clean(t):
@@ -36,6 +38,32 @@ x=d[19];ex={'u2':clean(x['urdu'])};f=sharh(x['sharh']);t=x['takhreej'].strip()
 if f:ex['f2']=f
 if t:ex['k']=t
 ur[6]=ur[6][:3]+[ex];assert ur[6][0]==7
+x=d[13];ex={'u2':clean(x['urdu'])};f=sharh(x['sharh']);t=x['takhreej'].strip()
+if f:ex['f2']=f
+if t:ex['k']=t
+assert ur[0][0]==1;ur[0]=ur[0][:3]+[ex]
+# row 9 holds [16]...[92] glued; it keeps its first narration, the rest are separate rows below
+def wordsof(t):
+    out=[]
+    for m in re.finditer(r'[\u0621-\u0652\u0670]+',t):
+        w=re.sub('[\u064b-\u065f\u0670\u0640]','',m.group(0)).translate(str.maketrans('أإآىةؤئ','ااايهوي'))
+        if w:out.append((w,m.start()))
+    return out
+def cut_first(row,nxt):
+    hw=wordsof(row[1]);nw=[w for w,_ in wordsof(d[nxt]['arabic'])][:3]
+    for k in range(3,len(hw)-2):
+        if [w for w,_ in hw[k:k+3]]==nw:return [row[0],row[1][:hw[k][1]].strip()]+row[2:]
+    raise SystemExit('cut point not found for row %d'%row[0])
+assert ar[0][0]==1 and ar[8][0]==9
+ar[8]=cut_first(ar[8],28)
+print('row9',len(ar[8][1]))
+x=d[27];ex={'u2':clean(x['urdu']),'only2':1};f=sharh(x['sharh']);t=x['takhreej'].strip()
+if f:ex['f2']=f
+if t:ex['k']=t
+k9=[i for i,r in enumerate(ur) if r[0]==9]
+if k9:ur[k9[0]]=ur[k9[0]][:3]+[ex]
+else:
+    pos=[i for i,r in enumerate(ur) if r[0]>9][0];ur.insert(pos,[9,ex['u2'],'',ex])
 # ---- 1. missing muqaddima hadith
 miss=[i for i in range(12,104) if i not in res]
 print('missing muqaddima',len(miss))
@@ -110,7 +138,7 @@ def write(lang,rows,maxc):
 fu=write('ur',ur,90000)
 # ar: file 1 is rewritten only for row 7, file 2 untouched, add a third one
 a1=E['files']['ar'][0];t1=open('coll/'+a1[2],encoding='utf-8').read();rows1=json.loads(t1[t1.index(',[[')+1:t1.rindex(')')])
-rows1[6]=ar[6];b1='COLLDATA("%s","ar",%s)'%(KEY,json.dumps(rows1,ensure_ascii=False,separators=(',',':')))
+rows1[6]=ar[6];rows1[8]=ar[8];b1='COLLDATA("%s","ar",%s)'%(KEY,json.dumps(rows1,ensure_ascii=False,separators=(',',':')))
 h1=hashlib.md5(b1.encode()).hexdigest();n1='%s_ar_1_%s.js'%(KEY,h1[:6]);os.remove('coll/'+a1[2]);open('coll/'+n1,'w',encoding='utf8').write(b1);old1=a1[2];a1[2]=n1
 for f in glob.glob('coll/%s_ar_3_*'%KEY):os.remove(f)
 body='COLLDATA("%s","ar",%s)'%(KEY,json.dumps(newar,ensure_ascii=False,separators=(',',':')))

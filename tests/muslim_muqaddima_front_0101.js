@@ -13,6 +13,11 @@ const r7=await p.evaluate(async()=>{const r=await fetch('coll/index.js').then(x=
  let ar,ur;window.COLLDATA=(k,l,rows)=>{if(l==='ar')ar=rows;else ur=rows};
  for(const l of['ar','ur']){const f=e.files[l].find(f=>f[0]<=7&&7<=f[1]);const t=await fetch('coll/'+f[2]).then(x=>x.text());(0,eval)(t)}
  return{n:(ar.find(x=>x[0]===7)[1].match(/وَحَدَّثَنَا/g)||[]).length,u2:ur.find(x=>x[0]===7)[3].u2.slice(0,60)}});
+const r9=await p.evaluate(async()=>{const r=await fetch('coll/index.js').then(x=>x.text());const a=JSON.parse(r.slice(r.indexOf('COLLS(')+6,r.lastIndexOf(')')));const e=a.find(x=>x.key==='muslim');
+ let ar,ur;window.COLLDATA=(k,l,rows)=>{if(l==='ar')ar=rows;else ur=rows};
+ for(const l of['ar','ur']){const f=e.files[l].find(f=>f[0]<=9&&9<=f[1]);const t=await fetch('coll/'+f[2]).then(x=>x.text());(0,eval)(t)}
+ return{n:ar.find(x=>x[0]===9)[1].length,u:!!ur.find(x=>x[0]===9)}});
+if(r9.n>1500||!r9.u)throw new Error('row 9 still glued / no translation '+JSON.stringify(r9));
 await p.goto('http://localhost:8765/robots.txt');
 if(r7.n>2)throw new Error('row 7 still glued '+JSON.stringify(r7));
 // new section shows hadith with Alawi text and bab title
