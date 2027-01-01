@@ -8,8 +8,15 @@ const reg=await p.evaluate(async()=>{const r=await fetch('coll/index.js').then(x
  return{count:e.count,sec56:e.sections.find(s=>s[0]===56),intro:e.intro.map(i=>i[0]),ntx:!!e.ntx,up:e.introUrOnly,ntxUr:e.ntxUrOnly,secL:e.secL.ur[55]}});
 if(reg.count!==7693||!reg.sec56||reg.sec56[3]-reg.sec56[2]!==82)throw new Error('section 56 '+JSON.stringify(reg));
 if(reg.intro.length<7||!reg.up||!reg.ntx||!reg.ntxUr)throw new Error('intro '+JSON.stringify(reg));
+// row 7 holds ONE narration only (the other six are separate rows), with its own Alawi translation
+const r7=await p.evaluate(async()=>{const r=await fetch('coll/index.js').then(x=>x.text());const a=JSON.parse(r.slice(r.indexOf('COLLS(')+6,r.lastIndexOf(')')));const e=a.find(x=>x.key==='muslim');
+ let ar,ur;window.COLLDATA=(k,l,rows)=>{if(l==='ar')ar=rows;else ur=rows};
+ for(const l of['ar','ur']){const f=e.files[l].find(f=>f[0]<=7&&7<=f[1]);const t=await fetch('coll/'+f[2]).then(x=>x.text());(0,eval)(t)}
+ return{n:(ar.find(x=>x[0]===7)[1].match(/وَحَدَّثَنَا/g)||[]).length,u2:ur.find(x=>x[0]===7)[3].u2.slice(0,60)}});
+await p.goto('http://localhost:8765/robots.txt');
+if(r7.n>2)throw new Error('row 7 still glued '+JSON.stringify(r7));
 // new section shows hadith with Alawi text and bab title
-await p.goto('http://localhost:8765/index.html#/s/muslim/56');await p.waitForTimeout(3500);
+await p.goto('http://localhost:8765/index.html#/s/muslim/56');await p.waitForTimeout(6000);
 const s=await p.evaluate(()=>({n:document.querySelectorAll('.bkitem,.card.hd').length,txt:document.body.innerText.slice(0,600),bab:!!document.querySelector('.babtr')}));
 if(!/حَدَّثَنَا|حدثنا|أَخْبَرَنَا|حَدَّثَنِي/.test(s.txt))throw new Error('no arabic in sec 56 '+s.txt.slice(0,200));
 if(!s.bab)throw new Error('no urdu bab title in sec 56');

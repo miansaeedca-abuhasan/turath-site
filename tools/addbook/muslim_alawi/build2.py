@@ -6,6 +6,7 @@ from common import quotes,sayyidna
 SRC=sys.argv[1];KEY='muslim'
 d=json.load(open(SRC,encoding='utf-8'))
 res={int(k):v for k,v in json.load(open('/tmp/mal_align.json')).items()}
+res.pop(24,None);res[19]=[7,1.0]   # site row 7 holds narrations [8]-[14] glued together; Alawi [8] is its first
 B2A={v[0]:k for k,v in res.items()}
 DG=str.maketrans('۰۱۲۳۴۵۶۷۸۹','0123456789')
 def clean(t):
@@ -26,7 +27,15 @@ def load(lang):
 REG=json.loads((lambda s:s[s.index('COLLS(')+6:s.rindex(')')])(open('coll/index.js',encoding='utf8').read()))
 E=[e for e in REG if e['key']==KEY][0]
 assert E['count']==7610,E['count']
+
 ur=load('ur');ar=load('ar')
+# row 7: keep only the first narration, with Alawi [8] as its second translation (the rest are separate rows below)
+cut=ar[6][1].index('بِمِثْلِ ذَلِكَ')+len('بِمِثْلِ ذَلِكَ');assert 'يَحْيَى بْنُ يَحْيَى' in ar[6][1][cut:cut+60];assert ar[6][0]==7
+ar[6]=[7,ar[6][1][:cut].strip()+' .']+ar[6][2:]
+x=d[19];ex={'u2':clean(x['urdu'])};f=sharh(x['sharh']);t=x['takhreej'].strip()
+if f:ex['f2']=f
+if t:ex['k']=t
+ur[6]=ur[6][:3]+[ex];assert ur[6][0]==7
 # ---- 1. missing muqaddima hadith
 miss=[i for i in range(12,104) if i not in res]
 print('missing muqaddima',len(miss))
@@ -99,7 +108,10 @@ def write(lang,rows,maxc):
         if size>maxc:flush()
     flush();return files
 fu=write('ur',ur,90000)
-# ar: keep the two old files untouched, add a third one
+# ar: file 1 is rewritten only for row 7, file 2 untouched, add a third one
+a1=E['files']['ar'][0];t1=open('coll/'+a1[2],encoding='utf-8').read();rows1=json.loads(t1[t1.index(',[[')+1:t1.rindex(')')])
+rows1[6]=ar[6];b1='COLLDATA("%s","ar",%s)'%(KEY,json.dumps(rows1,ensure_ascii=False,separators=(',',':')))
+h1=hashlib.md5(b1.encode()).hexdigest();n1='%s_ar_1_%s.js'%(KEY,h1[:6]);os.remove('coll/'+a1[2]);open('coll/'+n1,'w',encoding='utf8').write(b1);old1=a1[2];a1[2]=n1
 for f in glob.glob('coll/%s_ar_3_*'%KEY):os.remove(f)
 body='COLLDATA("%s","ar",%s)'%(KEY,json.dumps(newar,ensure_ascii=False,separators=(',',':')))
 h=hashlib.md5(body.encode()).hexdigest();an='%s_ar_3_%s.js'%(KEY,h[:6]);open('coll/'+an,'w',encoding='utf8').write(body)
@@ -135,9 +147,9 @@ h=hashlib.md5(body.encode()).hexdigest();nn='%s_nt_1_%s.js'%(KEY,h[:6]);open('co
 E['ntx']=[[1,60,nn]];E['ntxUrOnly']=True
 open('coll/index.js','w',encoding='utf8').write('COLLS('+json.dumps(REG,ensure_ascii=False,separators=(',',':'))+')')
 o=json.load(open('offline.json'));g=[x for x in o['groups'] if x['id']=='c_'+KEY][0]
-g['f']=[x for x in g['f'] if '_ur_' not in x[0] and '_ar_3_' not in x[0] and '_nt_' not in x[0]]
+g['f']=[x for x in g['f'] if '_ur_' not in x[0] and old1 not in x[0] and '_ar_3_' not in x[0] and '_nt_' not in x[0]]
 for a,b,n,sz,hh in fu:g['f'].append(['coll/'+n,hh,'coll/'+n,sz])
-for n in(an,nn):
+for n in(an,nn,n1):
     bb=open('coll/'+n,'rb').read();g['f'].append(['coll/'+n,hashlib.md5(bb).hexdigest()[:10],'coll/'+n,len(bb)])
 g['b']=sum(x[3] for x in g['f'])
 json.dump(o,open('offline.json','w'),ensure_ascii=False,separators=(',',':'))
