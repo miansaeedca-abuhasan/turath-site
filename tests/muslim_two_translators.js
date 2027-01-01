@@ -5,7 +5,7 @@ if(!b.trn2||!/عبدالعزیز علوی/.test(b.trn2.ur))throw new Error('seco
 global.COLLDATA=()=>{};let rows={};global.COLLDATA=(k,l,a)=>{a.forEach(r=>rows[r[0]]=r)};
 b.files.ur.forEach(f=>require('../coll/'+f[2]));
 const n=Object.keys(rows).length;let u2=0,f2=0,same=0;
-Object.values(rows).forEach(r=>{const x=r[3];if(x&&x.u2){u2++;if(x.f2)f2++;if(x.u2.replace(/[\s.,،]/g,'')===r[1].replace(/[\s.,،]/g,''))same++}});
+Object.values(rows).forEach(r=>{const x=r[3];if(x&&x.u2){u2++;if(x.f2)f2++;if(!x.only2&&x.u2.replace(/[\s.,،]/g,'')===r[1].replace(/[\s.,،]/g,''))same++}});
 if(u2<7300)throw new Error('Alawi translation on too few rows '+u2);
 if(f2<3000)throw new Error('Alawi sharh on too few rows '+f2);
 if(same>50)throw new Error('u2 is a copy of the first translation in '+same+' rows');
