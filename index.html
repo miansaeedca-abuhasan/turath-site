@@ -6814,6 +6814,27 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       mb.addEventListener('click', add); out.append(host, mb); add();
     };
     f.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(run, 300); });
+    /* owner 01-01-2027: words inside the text of all entries (second box); the first box keeps searching names / numbers */
+    const X2 = ui === 'ur' ? {ph: 'الفاظ لکھ کر تمام تذکروں کے متن میں تلاش کریں', res: 'متن میں نتائج', none: 'ان الفاظ کا کوئی نتیجہ نہیں ملا۔', more: X.more, ld: X.ld}
+      : {ph: 'Search words inside the text of all entries', res: 'Results in the text', none: 'No result found.', more: X.more, ld: X.ld};
+    const f2 = el('input', {type: 'search', class: 'filter', placeholder: X2.ph, 'aria-label': X2.ph, id: 'csearch2', autocomplete: 'off'});
+    const out2 = el('div', {class: 'asb-out asb-txt'});
+    f.closest('.filterbox').after(el('div', {class: 'card pad0 filterbox'}, icon('search'), f2), out2);
+    let tm2; const run2 = async () => {
+      const v = f2.value.trim(); if (!v) return out2.replaceChildren();
+      const q = norm(v.replace(/[&+،,]/g, ' ')).split(' ').filter(Boolean); if (!q.length) return out2.replaceChildren();
+      out2.replaceChildren(el('p', {class: 'note'}, X2.ld));
+      const lang = getLang(b) || 'ur', hits = await findIn(b, q, lang); if (f2.value.trim() !== v) return;
+      out2.replaceChildren(el('h3', {class: 'grp asb-lh', dir: 'rtl', lang: 'ur'}, X2.res + ': ' + fmtN(hits.length)));
+      if (!hits.length) { out2.append(el('p', {class: 'note'}, X2.none)); return; }
+      const mb = el('button', {class: 'btn more', type: 'button'}, X2.more); let at = 0;
+      const snip = t => { const ws = t.split(/\s+/); let i = ws.findIndex(w => q.some(x => norm(w).includes(x))); if (i < 0) i = 0; return (i > 12 ? '… ' : '') + ws.slice(Math.max(0, i - 12), i + 24).join(' ') + ' …'; };
+      const add = () => { hits.slice(at, at + 30).forEach(n => { const r = row(b, lang, n) || row(b, 'ar', n); if (!r) return; const lines = String(r[1]).split('\n'), h = (lines[0] || '').replace(/^§/, '').trim(), body = lines.filter((l, k) => k && !/^§/.test(l)).join(' ');
+          const c = el('a', {class: 'card asb-hit', href: '#/s/' + b.key + '/n/' + n, dir: 'rtl', lang: 'ur'}, el('span', {class: 'asb-nm', style: 'display:block'}, h), el('span', {class: 'asb-sn', style: 'display:block;font-size:.92em;opacity:.85;margin-top:.25em'}, snip(body || h)));
+          try { hlHits(c, q, false); } catch (e) {} out2.insertBefore(c, mb); }); at += 30; if (at >= hits.length) mb.remove(); };
+      mb.addEventListener('click', add); out2.append(mb); add();
+    };
+    f2.addEventListener('input', () => { clearTimeout(tm2); tm2 = setTimeout(run2, 350); });
     if (cur >= 0) await showLetter(cur);
   }
   // owner 27-11-2026: every Urdu-translated sub-book of Al-Jami al-Kamil names its author; the link opens his biography
