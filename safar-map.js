@@ -119,8 +119,13 @@ var VW=900,VH=560;
   }
 var GEO=null;
 var V={lon0:27,lon1:72,lat0:12,lat1:45};
+var P={x0:30,y0:20,kx:18.7,ky:15.8};
+function setView(){
+  var c=Math.cos((V.lat0+V.lat1)/2*Math.PI/180),s=Math.min(840/((V.lon1-V.lon0)*c),520/(V.lat1-V.lat0));
+  P.kx=s*c;P.ky=s;P.x0=30+(840-(V.lon1-V.lon0)*P.kx)/2;P.y0=20+(520-(V.lat1-V.lat0)*P.ky)/2;
+}
 function proj(lat,lon){
-  var x=30+(lon-V.lon0)/(V.lon1-V.lon0)*840, y=20+(V.lat1-lat)/(V.lat1-V.lat0)*520;
+  var x=P.x0+(lon-V.lon0)*P.kx, y=P.y0+(V.lat1-lat)*P.ky;
   return [Math.round(x*10)/10,Math.round(y*10)/10];
 }
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
@@ -206,20 +211,21 @@ function build(S,L,nameOf){
     if(la1-la0<22){var cy=(la0+la1)/2;la0=cy-11;la1=cy+11;}
     V={lon0:lo0,lon1:lo1,lat0:la0,lat1:la1};
   }else V={lon0:27,lon1:72,lat0:12,lat1:45};
+  setView();
   /* one marker per PLACE: all stops of the same city (or the same landmark city) share a single marker that carries all their numbers */
   var nrmC=function(c){return String((c&&c.en)||'').toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z]/g,'');};
   var stops=[],stopG=[],gk={};
   S.forEach(function(s,i){var ic=iconFor(s.city&&s.city.en),k=ic!=='flag'?ic:(nrmC(s.city)||(Math.round(s.lat*10)+','+Math.round(s.lng*10)));
     if(gk[k]===undefined){gk[k]=stops.length;stops.push({lat:s.lat,lng:s.lng,name:nameOf(s.city),icon:ic,idx:[]});}
     stopG[i]=gk[k];stops[gk[k]].idx.push(i);});
-  var narrowIc=window.innerWidth<700,LH=narrowIc?40:46;
+  var narrowIc=window.innerWidth<700,LH=narrowIc?26:30;
   var pts=stops.map(function(s){return proj(s.lat,s.lng);});
-  var seen={},offs=stops.map(function(s){var k=s.lat+','+s.lng,n=seen[k]||0;seen[k]=n+1;return (s.icon==='flag'?[[0,0],[-34,22],[34,22],[0,44]]:[[0,0],[-46,30],[46,30],[0,58]])[Math.min(n,3)];});
+  var seen={},offs=stops.map(function(s){var k=s.lat+','+s.lng,n=seen[k]||0;seen[k]=n+1;return (s.icon==='flag'?[[0,0],[-22,14],[22,14],[0,28]]:[[0,0],[-30,18],[30,18],[0,36]])[Math.min(n,3)];});
   var ip=pts.map(function(p,i){return [p[0]+offs[i][0],p[1]+offs[i][1]];});
   for(var it=0;it<80;it++){var mv=false;
     for(var a1=0;a1<ip.length;a1++)for(var b1=a1+1;b1<ip.length;b1++){
       var ddx=ip[b1][0]-ip[a1][0],ddy=ip[b1][1]-ip[a1][1];
-      var fa=stops[a1].icon==='flag',fb=stops[b1].icon==='flag',rxp=fa&&fb?104:(!fa&&!fb?130:112),ryp=fa&&fb?64:(!fa&&!fb?100:90);var nx=ddx/rxp,ny=ddy/ryp,dd=Math.sqrt(nx*nx+ny*ny);
+      var fa=stops[a1].icon==='flag',fb=stops[b1].icon==='flag',rxp=fa&&fb?64:(!fa&&!fb?84:72),ryp=fa&&fb?34:(!fa&&!fb?56:48);var nx=ddx/rxp,ny=ddy/ryp,dd=Math.sqrt(nx*nx+ny*ny);
       if(dd<1){mv=true;if(dd<.01){ddx=(b1%2?1:-1)*6;ddy=(a1%2?1:-1)*6;nx=ddx/rxp;ny=ddy/ryp;dd=Math.sqrt(nx*nx+ny*ny);}
         var f=(1-dd)/dd*.5;ip[b1][0]+=ddx*f*.5;ip[b1][1]+=ddy*f*.5;ip[a1][0]-=ddx*f*.5;ip[a1][1]-=ddy*f*.5;}
     }
@@ -228,7 +234,7 @@ function build(S,L,nameOf){
   offs=ip.map(function(q,i){return [q[0]-pts[i][0],q[1]-pts[i][1]];});
   var narrow=window.innerWidth<700,asp=narrow?0.95:VW/VH;
   var bx0=1e9,bx1=-1e9,by0=1e9,by1=-1e9;
-  pts.forEach(function(p,i){var o=offs[i];var fl=stops[i].icon==='flag',pw=fl?48:60,pt=fl?44:70,pb=fl?36:55;bx0=Math.min(bx0,p[0]+o[0]-pw);bx1=Math.max(bx1,p[0]+o[0]+pw);by0=Math.min(by0,p[1]+o[1]-pt);by1=Math.max(by1,p[1]+o[1]+pb);});
+  pts.forEach(function(p,i){var o=offs[i];var fl=stops[i].icon==='flag',pw=fl?40:48,pt=fl?30:42,pb=fl?26:36;bx0=Math.min(bx0,p[0]+o[0]-pw);bx1=Math.max(bx1,p[0]+o[0]+pw);by0=Math.min(by0,p[1]+o[1]-pt);by1=Math.max(by1,p[1]+o[1]+pb);});
   var vw=Math.max(bx1-bx0,narrow?300:520),vh=Math.max(by1-by0,narrow?280:320);
   if(vw/vh>asp)vh=vw/asp;else if(!narrow)vw=vh*asp;
   vw=Math.min(vw,VW);vh=Math.min(vh,VH);
@@ -236,29 +242,18 @@ function build(S,L,nameOf){
   vx=Math.round(vx);vy=Math.round(vy);vw=Math.round(vw);vh=Math.round(vh);
   var cs=Math.max(.6,Math.min(1.1,vw/900*1.1));
   var svg='<svg viewBox="'+vx+' '+vy+' '+vw+' '+vh+'" role="img" class="sfm-svg" aria-label="'+esc(nameOf({ar:'خريطة',ur:'نقشہ',en:'Map'}))+'"><defs>'+mapDefs()+'</defs>';
-  svg+='<rect x="0" y="0" width="900" height="560" fill="url(#seaGrad)"/>';
-  for(var w=0;w<9;w++){var wy=44+w*60,wd='M-10 '+wy;for(var wx=0;wx<10;wx++)wd+=' q45 -13 90 0';svg+='<path d="'+wd+'" fill="none" stroke="#fff" stroke-width="1.6" opacity=".10"/>';}
+  svg+='<rect x="-3000" y="-3000" width="7000" height="7000" fill="#cfe2ec"/>';
   var land=landPath(ext);
-  svg+='<path fill-rule="evenodd" d="'+land+'" transform="translate(0 16)" fill="#6e4f16" opacity=".55"/><path fill-rule="evenodd" d="'+land+'" transform="translate(0 9)" fill="#9a7434" opacity=".8"/><path fill-rule="evenodd" d="'+land+'" transform="translate(0 4)" fill="#c8a15e"/><path d="'+land+'" fill="url(#landGrad)" fill-rule="evenodd" stroke="#8a6420" stroke-width="2"/><path d="'+land+'" fill="url(#landGlow)"/>';
-  var casp=proj(41.6,50.6),sx=ext?.5:1;
-  if(!(GEO&&GEO.land))svg+='<ellipse cx="'+casp[0]+'" cy="'+casp[1]+'" rx="'+(21*(ext?.55:1))+'" ry="'+(40*(ext?.8:1))+'" transform="rotate(14 '+casp[0]+' '+casp[1]+')" fill="url(#seaGrad)" stroke="#8a6420" stroke-width="1.6"/>';
-  svg+=mountains(38,37.8,5,1)+mountains(49,33.5,6,1.05)+mountains(53,29.8,4,.9)+mountains(69,35.6,5,1.15)+mountains(52,36.2,5,.85)+mountains(58,38.2,4,.8)+mountains(44,15.6,4,.8)+mountains(39.6,23,4,.75);
-  if(ext)svg+=mountains(-3,31.5,4,.85)+mountains(-4,37.2,3,.7);
-  svg+=dunes(46,22.5,4)+dunes(51,20,3)+dunes(30,25.5,3)+dunes(55,32.5,3)+dunes(63,38.5,3);
-  svg+=river([[31,31.2],[31.1,28],[30.9,25],[32,22.5]])+river([[38.5,38.3],[41,35.5],[44.4,33.3],[46.5,31],[47.8,30.2]])+river([[39,38.6],[42,36.8],[44.4,33.3]])+river([[68,37.2],[64,38.6],[60,41],[58.8,43.5]]);
-  svg+=palm(44.5,15.2,1)+palm(47.5,29.6,.9)+palm(58.5,23.6,.9)+palm(31.6,29,.85);
-  TXT.seas.forEach(function(r){var p=proj(r.lat,r.lon);svg+='<text class="map-sea-label" x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" transform="rotate('+r.rot+' '+p[0]+' '+p[1]+')">'+esc(r.n[L])+'</text>';});
-  TXT.regions.concat(ext?TXT.extra:[]).forEach(function(r){var p=proj(r.lat,r.lon);svg+='<text class="map-region" x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle">'+esc(r.n[L])+'</text>';});
+  svg+='<path d="'+land+'" fill="#f5f1e6" fill-rule="evenodd" stroke="#9fb2bd" stroke-width=".9" stroke-linejoin="round"/>';
   if(GEO){
     svg+='<clipPath id="landClip"><path clip-rule="evenodd" d="'+land+'"/></clipPath><g clip-path="url(#landClip)">';
     GEO.lines.forEach(function(ln){var q=ln.map(function(c,k){var pp=proj(c[1],c[0]);return (k?'L':'M')+pp[0]+' '+pp[1];}).join(' ');svg+='<path class="map-border" d="'+q+'"/>';});
     svg+='</g>';
     GEO.labels.forEach(function(r){var pp=proj(r.lat,r.lng);if(pp[0]<vx+30||pp[0]>vx+vw-30||pp[1]<vy+30||pp[1]>vy+vh-30)return;svg+='<text class="map-country" x="'+pp[0]+'" y="'+pp[1]+'" text-anchor="middle">'+esc(r[L]||r.en)+'</text>';});
   }
-  svg+='<g transform="translate('+(vx+vw-48*cs)+' '+(vy+54*cs)+') scale('+cs+')"><circle r="27" fill="rgba(253,246,223,.88)" stroke="#c9a227" stroke-width="2"/><circle r="21" fill="none" stroke="#c9a227" stroke-width="1"/><path d="M0 -19 L4.5 0 L0 19 L-4.5 0Z" fill="#7a1f2b"/><path d="M-19 0 L0 4.5 L19 0 L0 -4.5Z" fill="#0f5a46"/><circle r="3" fill="url(#goldGrad)" stroke="#7c5a14"/><text y="-31" text-anchor="middle" font-size="13" font-weight="700" fill="#fdf6df" stroke="rgba(10,70,80,.5)" stroke-width="2.5" paint-order="stroke">'+esc(TXT.north[L])+'</text></g>';
   for(var i=0;i<S.length-1;i++){var d0=segPath(stops[stopG[i]],stops[stopG[i+1]]);svg+='<path class="j-route-base" d="'+d0+'"/><path class="j-route-dash" d="'+d0+'"/>';}
   for(var j=0;j<S.length-1;j++){var d=segPath(stops[stopG[j]],stops[stopG[j+1]]);svg+='<path class="j-seg-shadow" data-seg="'+j+'" d="'+d+'" transform="translate(0 3.5)"/><path class="j-seg" data-seg="'+j+'" d="'+d+'"/><path class="j-seg-flow" data-seg="'+j+'" d="'+d+'"/>';}
-  var pinsOf=function(s,px,py,dirn){var o='';s.idx.forEach(function(k,n){var x=px+n*dirn*22;o+='<g class="pinw" data-s="'+k+'"><circle class="j-pulse" cx="'+x+'" cy="'+py+'" r="10"/><circle class="pin" cx="'+x+'" cy="'+py+'" r="9.5"/><text class="num" x="'+x+'" y="'+(py+1)+'">'+(k+1)+'</text></g>';});return o;};
+  var pinsOf=function(s,px,py,dirn){var o='';s.idx.forEach(function(k,n){var x=px+n*dirn*15;o+='<g class="pinw" data-s="'+k+'"><circle class="j-pulse" cx="'+x+'" cy="'+py+'" r="7"/><circle class="pin" cx="'+x+'" cy="'+py+'" r="6.5"/><text class="num" x="'+x+'" y="'+(py+1)+'">'+(k+1)+'</text></g>';});return o;};
   stops.forEach(function(s,i){
     var p=pts[i],o=offs[i],ix=p[0]+o[0],iy=p[1]+o[1],fl=s.icon==='flag',nm=s.idx.map(function(k){return k+1;}).join(', ');
     if(Math.abs(o[0])+Math.abs(o[1])>8)svg+='<path d="M'+p[0]+' '+p[1]+' L'+ix+' '+(iy+(fl?0:13))+'" stroke="#7a1f2b" stroke-width="1.6" stroke-dasharray="3 3" fill="none" opacity=".85"/>';
@@ -266,22 +261,22 @@ function build(S,L,nameOf){
     if(fl){
       var dir=ix>VW-120?-1:1;
       svg+='<g class="j-stop flagstop" data-i="'+i+'" tabindex="0" role="button" aria-label="'+nm+'. '+esc(s.name)+'">'
-        +'<circle class="hit" cx="'+ix+'" cy="'+(iy-14)+'" r="30"/>'
-        +'<g transform="translate('+ix+' '+iy+')"><g class="mark flag">'+flagIcon(s.idx[0]+1,dir)+'</g></g>'
-        +'<circle class="j-pulse" cx="'+ix+'" cy="'+(iy-22)+'" r="15"/>'
-        +(s.idx.length>1?'<text class="multi" x="'+(ix+(dir>0?22:-22))+'" y="'+(iy-30)+'" text-anchor="'+(dir>0?'start':'end')+'">'+esc(nm)+'</text>':'')
-        +'<text class="city" x="'+ix+'" y="'+(iy+17)+'" text-anchor="middle">'+esc(s.name)+'</text></g>';
+        +'<circle class="hit" cx="'+ix+'" cy="'+(iy-10)+'" r="20"/>'
+        +'<g transform="translate('+ix+' '+iy+') scale(.6)"><g class="mark flag">'+flagIcon(s.idx[0]+1,dir)+'</g></g>'
+        +'<circle class="j-pulse" cx="'+ix+'" cy="'+(iy-14)+'" r="9"/>'
+        +(s.idx.length>1?'<text class="multi" x="'+(ix+(dir>0?15:-15))+'" y="'+(iy-20)+'" text-anchor="'+(dir>0?'start':'end')+'">'+esc(nm)+'</text>':'')
+        +'<text class="city" x="'+ix+'" y="'+(iy+13)+'" text-anchor="middle">'+esc(s.name)+'</text></g>';
     }else{
-      var dirn=ix>VW-160?-1:1,px=ix+dirn*(LH*.36+8),py=iy+6;
+      var dirn=ix>VW-160?-1:1,px=ix+dirn*(LH*.36+7),py=iy+4;
       svg+='<g class="j-stop lmk" data-i="'+i+'" tabindex="0" role="button" aria-label="'+nm+'. '+esc(s.name)+'">'
         +'<circle class="hit" cx="'+ix+'" cy="'+(iy-LH/2)+'" r="'+(LH*.62)+'"/><ellipse cx="'+ix+'" cy="'+(iy+11)+'" rx="'+(LH*.46)+'" ry="4" fill="rgba(70,45,10,.30)"/>'
         +'<g transform="translate('+ix+' '+iy+')"><g class="mark mosque">'+lmImg(s.icon,LH)+'</g></g>'
         +pinsOf(s,px,py,dirn)
-        +'<text class="city" x="'+ix+'" y="'+(iy+32)+'" text-anchor="middle">'+esc(s.name)+'</text></g>';
+        +'<text class="city" x="'+ix+'" y="'+(iy+20)+'" text-anchor="middle">'+esc(s.name)+'</text></g>';
     }
   });
-  svg+='<g class="j-traveler" id="sfTraveler"><circle class="halo" r="15"/><circle r="9.5" fill="url(#orbGrad)" stroke="#7c5a14" stroke-width="1.4"/><path d="M3.6 -4.6 a5 5 0 1 0 0 9.2 a4 4 0 1 1 0 -9.2Z" fill="#7a1f2b"/></g>';
-  svg+='<rect x="'+(vx+7)+'" y="'+(vy+7)+'" width="'+(vw-14)+'" height="'+(vh-14)+'" rx="14" fill="none" stroke="#e9c766" stroke-width="2.4" opacity=".9"/><rect x="'+(vx+13)+'" y="'+(vy+13)+'" width="'+(vw-26)+'" height="'+(vh-26)+'" rx="10" fill="none" stroke="#fdf6df" stroke-width="1" opacity=".55"/></svg>';
+  svg+='<g class="j-traveler" id="sfTraveler"><g transform="scale(.6)"><circle class="halo" r="15"/><circle r="9.5" fill="url(#orbGrad)" stroke="#7c5a14" stroke-width="1.4"/><path d="M3.6 -4.6 a5 5 0 1 0 0 9.2 a4 4 0 1 1 0 -9.2Z" fill="#7a1f2b"/></g></g>';
+  svg+='</svg>';
   var host=document.createElement('div');host.className='sfmap';host.innerHTML=svg;
   var zoomW=narrow&&vw>450?Math.min(230,Math.round(vw/300*100)):0;
   host.dir='ltr';host.style.overflowX='auto';host.style.webkitOverflowScrolling='touch';
@@ -307,7 +302,7 @@ function build(S,L,nameOf){
     set:function(i){curI=i;var g=stopG[i];for(var a=0;a<els.length;a++){els[a].classList.toggle('active',a===g);els[a].classList.toggle('visited',stops[a].idx[0]<i);}
       var pw=host.querySelectorAll('.pinw');for(var c=0;c<pw.length;c++){var k=parseInt(pw[c].getAttribute('data-s'),10);pw[c].classList.toggle('cur',k===i);pw[c].classList.toggle('v',k<i);}
       var sg=host.querySelectorAll('[data-seg]');for(var b=0;b<sg.length;b++)sg[b].classList.toggle('done',parseInt(sg[b].getAttribute('data-seg'),10)<i);
-      var tx=pts[g][0]+offs[g][0];move(tx,pts[g][1]+offs[g][1]-(stops[g].icon==='flag'?44:LH+6));
+      var tx=pts[g][0]+offs[g][0];move(tx,pts[g][1]+offs[g][1]-(stops[g].icon==='flag'?26:LH+4));
       if(host.scrollWidth>host.clientWidth+4){var sw=host.scrollWidth,tgt=(tx-vx)/vw*sw-host.clientWidth/2;try{host.scrollTo({left:Math.max(0,tgt),behavior:'smooth'});}catch(e){host.scrollLeft=Math.max(0,tgt);}}}};
 }
 window.SAFARMAP={build:build,iconFor:iconFor,setGeo:function(g){GEO=g;}};
