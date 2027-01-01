@@ -2619,7 +2619,7 @@ async function showSafar(id){
     srch.addEventListener('input',upd2);upd2();return;}
   const im=SFD.imams.find(x=>x.id===id);if(!im){location.hash='#/safar';return;}
   const S=im.stops.slice().sort((a,b)=>a.order-b.order);let cur=0,timer=null;
-  if(!window.SAFARMAP){await new Promise(r=>{const sc=document.createElement('script');sc.src='safar-map.js?v=18';sc.onload=sc.onerror=r;document.head.append(sc);});}
+  if(!window.SAFARMAP){await new Promise(r=>{const sc=document.createElement('script');sc.src='safar-map.js?v=19';sc.onload=sc.onerror=r;document.head.append(sc);});}
   if(window.SAFARMAP&&!window.__sfGeo){try{window.__sfGeo=await (await fetch('data/borders.json?v=2')).json();SAFARMAP.setGeo(window.__sfGeo);}catch(e){}}
   const MAP=window.SAFARMAP?SAFARMAP.build(S,L,nameOf):null;
   const svg=MAP?MAP.el:el('div');
@@ -6264,6 +6264,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     while (lo <= hi) { const m = (lo + hi) >> 1; if (r[2 * m] <= n) { at = m; lo = m + 1; } else hi = m - 1; }
     if (at < 0 || r[2 * at + 1] < 0) return ''; return d.c[r[2 * at + 1]].map(i => d.t[i]).join(' - '); };
   const bname = b => ui === 'ar' ? (b.ar || b.ur) : (ui !== 'ur' && ui !== 'en' && b[ui]) ? b[ui] : LTR() ? b.en : b.ur;
+  window.__collName = k => { try { const b = (C.idx || []).find(x => x.key === k); return b ? bname(b) : ''; } catch (e) { return ''; } };   // owner 01-01-2027: the copy reference names the OPEN book
   const fmtN = n => ui === 'en' ? Number(n).toLocaleString('en-US') : NUM(n);
   // chosen translation language for these books
   // each interface language keeps its own choice; by default the translation in that language, none for Arabic
@@ -13465,7 +13466,7 @@ const uiNm = r => { let n = ''; try { const tw = typeof TWP !== 'undefined' ? TW
   function refText(){
     var h=document.querySelector('#view h1,#view h2,#view .hh,#view .ttl');var t=h?h.textContent.trim():'';
     var bn='';try{bn=curBookName()}catch(e){}
-    if(/^#\/s\//.test(location.hash)){var t2=document.getElementById('t2');if(t2&&t2.textContent.trim())bn=t2.textContent.trim();}   // a library / prose book: its own name (not the default Talkhis)
+    if(/^#\/s\//.test(location.hash)){var t2=document.getElementById('t2'),ck=(location.hash.match(/^#\/s\/([^\/?]+)/)||[])[1],cn=ck&&window.__collName?window.__collName(ck):'';if(cn)bn=cn;else if(t2&&t2.textContent.trim())bn=t2.textContent.trim();else bn='';}   // a library / prose book: its own name (not the default Talkhis)
     var parts=[bn,t].filter(function(x,i,a){return x&&a.indexOf(x)===i});
     return parts.join(' — ');
   }
