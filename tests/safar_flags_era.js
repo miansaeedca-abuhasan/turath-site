@@ -6,7 +6,7 @@ await p.goto('http://localhost:8765/#/safar/bukhari');await p.waitForSelector('.
 const r=await p.evaluate(()=>({fl:document.querySelectorAll('.j-stop .mark.flag').length,mo:document.querySelectorAll('.j-stop .mark.mosque').length,bd:document.querySelectorAll('.map-border').length,co:document.querySelectorAll('.map-country').length,era:(document.querySelector('.sf-era')||{}).textContent||''}));
 ok(r.fl>10,'small flags on ordinary cities');ok(r.mo===2,'3D landmark only for Makkah and Madinah in this route (found '+r.mo+')');
 ok(r.bd>20,'thin border lines drawn');ok(r.co>5,'faint country names drawn');ok(/اس دور میں/.test(r.era)&&/آج/.test(r.era),'detail shows then/today');
-const d=JSON.parse(require('fs').readFileSync('data/imams_journeys.json','utf8')).imams;
-ok(d.length===2662,'2662 imams');ok(d.every(i=>i.stops.every(s=>s.modern_country)),'every stop has a modern country');
+const d=require('./_safar')().imams;
+ok(d.length===3412,'3412 imams');ok(d.every(i=>i.stops.every(s=>s.modern_country)),'every stop has a modern country');
 ok(errs.length===0,'no page errors '+errs.join(';'));
 await b.close();process.exit(bad?1:0)})();

@@ -1,5 +1,5 @@
 const fs=require('fs');let bad=0;const ok=(c,m)=>{console.log((c?'ok ':'FAIL ')+m);if(!c)bad=1};
-const full=JSON.parse(fs.readFileSync('data/imams_journeys.json','utf8')).imams,L=JSON.parse(fs.readFileSync('data/safar/list.json','utf8'));
+const full=require('./_safar')().imams,L=JSON.parse(fs.readFileSync('data/safar/list.json','utf8'));
 ok(L.imams.length===full.length,'list has all persons '+full.length);
 let all=[];for(let k=0;fs.existsSync('data/safar/b'+k+'.json');k++)all=all.concat(JSON.parse(fs.readFileSync('data/safar/b'+k+'.json','utf8')));
 ok(all.length===full.length&&all.every((x,i)=>x.id===full[i].id&&x.id===L.imams[i].id&&L.imams[i].n===x.stops.length),'buckets equal the full file, same order');
@@ -7,6 +7,6 @@ ok(fs.statSync('data/safar/list.json').size<2e6,'list is light');
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({serviceWorkers:'block'});const big=[];p.on('request',r=>{if(/imams_journeys\.json/.test(r.url()))big.push(r.url())});
 await p.addInitScript(()=>{localStorage.ui='ur';localStorage.lang='ur';localStorage.newsDay=new Date().toDateString()});
 await p.goto('http://localhost:8765/#/safar');await p.waitForSelector('.sf-tab');
-ok(/2662/.test(await p.textContent('.sf-total')),'total shown');
+ok(new RegExp(String(full.length)).test(await p.textContent('.sf-total')),'total shown');
 await p.goto('http://localhost:8765/#/safar/'+L.imams[120].id);await p.waitForSelector('.sf-map,.sfm-svg',{timeout:15000});
 ok(big.length===0,'the 22 MB file is not fetched');await b.close();process.exit(bad)})();

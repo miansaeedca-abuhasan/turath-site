@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();let bad=0;
-const ids=JSON.parse(require('fs').readFileSync('data/imams_journeys.json','utf8')).imams.map(i=>i.id);
+const ids=require('./_safar')().imams.map(i=>i.id);
 for(const [w,h] of [[390,844],[1100,800]]){const cx=await b.newContext({viewport:{width:w,height:h}});await cx.addInitScript(()=>{localStorage.ui='ur';localStorage.newsDay=new Date().toDateString();localStorage.setItem('tk_founder','1')});
 const p=await cx.newPage();
 for(const id of ids){await p.goto('http://localhost:8765/#/safar/'+id);await p.waitForSelector('.j-stop',{timeout:8000});

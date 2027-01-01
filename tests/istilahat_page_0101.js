@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c?'ok ':'FAIL ')+m);if(!c)bad=1};
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:400,height:900},serviceWorkers:'block'});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.addInitScript(()=>{localStorage.ui='ur';localStorage.lang='ur';localStorage.newsDay=new Date().toDateString()});
+await p.goto('http://localhost:8765/#/hb');await p.waitForSelector('.tile');
+ok(await p.locator('a.tile[href="#/ist"]').count()===1,'tile in hadith books page');
+await p.goto('http://localhost:8765/#/ist');await p.waitForSelector('.ist-card');
+ok(await p.locator('.ist-card').count()===113,'113 terms');ok(await p.locator('.ist-g').count()===15,'15 groups');
+await p.fill('.ist-q','متواتر');await p.waitForTimeout(200);const n=await p.locator('.ist-card:visible').count();ok(n>=1&&n<10,'search filters ('+n+')');
+await p.fill('.ist-q','zzzz');await p.waitForTimeout(200);ok(await p.locator('.ist-none:visible').count()===1,'no-result message');
+ok(!errs.length,'no page errors');
+const p2=await b.newPage({serviceWorkers:'block'});await p2.addInitScript(()=>{localStorage.ui='en';localStorage.lang='en';localStorage.newsDay=new Date().toDateString()});await p2.goto('http://localhost:8765/#/hb');await p2.waitForSelector('.tile');
+ok(await p2.locator('a.tile[href="#/ist"]').count()===0,'Urdu-only tile hidden in English UI');
+await b.close();process.exit(bad)})();
