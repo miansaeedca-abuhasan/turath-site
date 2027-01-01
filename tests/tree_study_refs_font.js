@@ -3,7 +3,7 @@ const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c
 const p=await cx.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));
 await p.goto('http://localhost:8765/#/h/1732?one');await p.waitForTimeout(3500);await p.evaluate(()=>document.querySelectorAll('.sheetbg').forEach(x=>x.remove()));
 const lk=await p.evaluate(()=>[...document.querySelectorAll('a.itr-safar')].map(a=>a.textContent));
-ok(lk.some(t=>t==='ائمہ و محدثین کے اسفار کا نقشہ'),'link title renamed');
+ok(lk.some(t=>t==='سلف صالحین، ائمہ و محدثین کے اسفار کا نقشہ'),'link title renamed');
 // refs found in the detailed study (any hadith that has some)
 const cnt=await p.evaluate(async()=>{let tot=0,ex=0;for(const n of [1732,1,2,3,10,50,100,500]){try{const r=await window.drRefs(n);tot+=r.length;if(r.length)ex++;}catch(e){}}return {tot,ex};});
 ok(cnt.tot>0,'refs are read out of the detailed study ('+cnt.tot+')');

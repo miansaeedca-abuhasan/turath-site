@@ -12990,7 +12990,7 @@ i.hzw{font-style:normal;letter-spacing:.1em}
     const T = TRT(), box = el('section', {class: 'card pad isntree', lang: ui, dir: ['ur', 'ar'].includes(ui) ? 'rtl' : 'ltr'});
     const head = el('div', {class: 'itr-head'}, el('b', {}, T.t), el('span', {class: 'itr-rev'}, T.rev));
     const btn = el('button', {type: 'button', class: 'btn lbtn'}, T.open), body = el('div', {class: 'itr-body', hidden: true});
-    box.append(head, btn, body, el('a', {class: 'itr-safar', href: '#/safar'}, {ur: 'ائمہ و محدثین کے اسفار کا نقشہ', ar: 'خريطة أسفار الأئمة والمحدّثين', en: 'Map of the Journeys of Imams and Muhaddithin'}[ui] || 'Map of the Journeys of Imams and Muhaddithin')); let done = false;
+    box.append(head, btn, body, el('a', {class: 'itr-safar', href: '#/safar'}, {ur: 'سلف صالحین، ائمہ و محدثین کے اسفار کا نقشہ', ar: 'خريطة أسفار السلف الصالح والأئمة والمحدّثين', en: 'Map of the Journeys of the Righteous Predecessors, Imams and Muhaddithin'}[ui] || 'Map of the Journeys of the Righteous Predecessors, Imams and Muhaddithin')); let done = false;
     btn.onclick = async () => {
       body.hidden = !body.hidden; btn.textContent = body.hidden ? T.open : T.hide;
       if (body.hidden || done) return; done = true; body.replaceChildren(el('p', {class: 'note'}, T.load));
