@@ -214,6 +214,14 @@ body[data-bk="saheefaaliur"] .bkitem.bkitem.bkitem .subh,body[data-bk="saheefaal
 .sf-dhead{display:flex;gap:.9rem;align-items:center}.sf-dicon{flex:none;width:3.4rem;height:3.4rem}.sf-dicon svg{width:100%;height:100%;overflow:visible}.sf-dhead h3{margin:.2rem 0 0;line-height:2}
 .sfr .sf-detail{word-spacing:.15em;line-height:2.1}
 
+
+/* compact search results (owner 01-01-2027): number, 3-4 lines with the word marked, one reference line */
+a.card.hitrow{display:block;position:relative;padding:.7rem .8rem .6rem .8rem;padding-inline-start:2.8rem;margin:.5rem 0;text-decoration:none;color:inherit}
+a.card.hitrow .hr-n{position:absolute;top:.6rem;inset-inline-start:.6rem;min-width:1.5rem;height:1.5rem;border-radius:50%;background:#1f7a8c;color:#fff;font:600 .72rem/1.5rem system-ui,sans-serif;text-align:center}
+a.card.hitrow .hr-h{display:block;font-weight:700;color:#0f6b4e;font-size:.95em;margin-bottom:.15rem}
+a.card.hitrow .hr-t{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;line-height:1.85;font-size:1rem}
+a.card.hitrow .hr-r{display:block;margin-top:.3rem;font-size:.78rem;color:#7a6a3a;border-top:1px dotted #d8cfae;padding-top:.25rem}
+a.card.hitrow mark.qhit{background:#ffe28a;color:inherit;border-radius:3px;padding:0 .08em}
 </style>
 <meta charset="utf-8">
 <meta name="theme-color" content="#2f7fc0">
@@ -6828,10 +6836,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       out2.replaceChildren(el('h3', {class: 'grp asb-lh', dir: 'rtl', lang: 'ur'}, X2.res + ': ' + fmtN(hits.length)));
       if (!hits.length) { out2.append(el('p', {class: 'note'}, X2.none)); return; }
       const mb = el('button', {class: 'btn more', type: 'button'}, X2.more); let at = 0;
-      const snip = t => { const ws = t.split(/\s+/); let i = ws.findIndex(w => q.some(x => norm(w).includes(x))); if (i < 0) i = 0; return (i > 12 ? '… ' : '') + ws.slice(Math.max(0, i - 12), i + 24).join(' ') + ' …'; };
-      const add = () => { hits.slice(at, at + 30).forEach(n => { const r = row(b, lang, n) || row(b, 'ar', n); if (!r) return; const lines = String(r[1]).split('\n'), h = (lines[0] || '').replace(/^§/, '').trim(), body = lines.filter((l, k) => k && !/^§/.test(l)).join(' ');
-          const c = el('a', {class: 'card asb-hit', href: '#/s/' + b.key + '/n/' + n, dir: 'rtl', lang: 'ur'}, el('span', {class: 'asb-nm', style: 'display:block'}, h), el('span', {class: 'asb-sn', style: 'display:block;font-size:.92em;opacity:.85;margin-top:.25em'}, snip(body || h)));
-          try { hlHits(c, q, false); } catch (e) {} out2.insertBefore(c, mb); }); at += 30; if (at >= hits.length) mb.remove(); };
+      const add = () => { hits.slice(at, at + 30).forEach(n => { const c = hitRow(b, n, lang, q, out2.querySelectorAll('.hitrow').length + 1); if (c) out2.insertBefore(c, mb); }); at += 30; if (at >= hits.length) mb.remove(); };
       mb.addEventListener('click', add); out2.append(mb); add();
     };
     f2.addEventListener('input', () => { clearTimeout(tm2); tm2 = setTimeout(run2, 350); });
@@ -6979,7 +6984,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       if (b.key === 'siyar' && b.sections) { const gs = siyarGroups(b, hits); out.firstChild.firstChild.textContent = T('results') + ': ' + fmtN(gs.length);
         const add = () => { gs.slice(shown, shown + 20).forEach(g => out.insertBefore(siyarHitEl(b, g), more)); shown += 20; if (shown >= gs.length) more.remove(); };
         out.append(more); more.addEventListener('click', add); add(); return; }
-      const add = () => { hits.slice(shown, shown + 30).forEach((n, i) => { const c = card(b, n, lang, q); hlHits(c, q, false); c.prepend(el('span', {class: 'rno'}, fmtN(shown + i + 1) + '.')); out.insertBefore(c, more); }); shown += 30; if (shown >= hits.length) more.remove(); };
+      const add = () => { hits.slice(shown, shown + 30).forEach((n, i) => { const c = hitRow(b, n, lang, q, shown + i + 1) || card(b, n, lang, q); out.insertBefore(c, more); }); shown += 30; if (shown >= hits.length) more.remove(); };
       out.append(more); more.addEventListener('click', add); add();
     };
     f.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(run, 350); });
@@ -7010,6 +7015,18 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
   const modeBar = redo => { const box = el('div', {class: 'seg gsmode', role: 'group'});
     const draw = () => box.replaceChildren(...[['exact', T('mExact')], ['all', T('mAll')], ['similar', T('mSimilar')]].map(([k, l]) => el('button', {type: 'button', class: 'segb', 'aria-pressed': String(k === GSMODE()), on: {click: () => { try { localStorage.gsmode = k; } catch (e) {} draw(); redo(); }}}, l)));
     draw(); return box; };
+  /* owner 01-01-2027 (his video of the reference app): a search result = a few lines around the word (word marked) + one reference line,
+     then the next result; a tap opens that place. Used by the in-book search. */
+  function hitRow(b, n, lang, q, idx) {
+    const r0 = row(b, 'ar', n), r1 = lang ? row(b, lang, n) : null, has = r => r && q.every(w => (' ' + norm(r[1]) + ' ').includes(w));
+    const r = has(r1) ? r1 : has(r0) ? r0 : (r1 || r0); if (!r) return null;
+    const raw = String(r[1]).split('\n').filter(l => !/^§/.test(l)).join(' ').replace(/\s+/g, ' ').trim(), head = (String(r[1]).split('\n').find(l => /^§/.test(l)) || '').replace(/^§\s*/, '');
+    const ws = (raw || head).split(' '); let i = ws.findIndex(w => q.some(x => norm(w).includes(x))); if (i < 0) i = 0;
+    const from = Math.max(0, i - 14), txt = (from > 0 ? '… ' : '') + ws.slice(from, from + 42).join(' ') + (from + 42 < ws.length ? ' …' : '');
+    const sc = (b.sections || []).find(x => !(x[5] && x[5].src) && x[2] <= n && n <= x[3]), num = !b.prose && !(b.nn && b.nn[n]) ? ((b.an && b.an[n]) || n) : null;
+    const ref = [bname(b), sc ? secT(b, sc) : '', num != null ? '#' + (ui === 'ar' ? NUM(num) : fmtN(num)) : ''].filter(Boolean).join(' — ');
+    const c = el('a', {class: 'card hitrow', href: '#/s/' + b.key + '/n/' + n}, el('span', {class: 'hr-n'}, fmtN(idx)), head && raw ? el('span', {class: 'hr-h', dir: 'auto'}, head.length > 120 ? head.slice(0, 120) + ' …' : head) : '', el('span', {class: 'hr-t', dir: 'auto'}, txt), el('span', {class: 'hr-r', dir: 'auto'}, ref));
+    try { hlHits(c, q, false); } catch (e) {} return c; }
   async function findIn(b, q, lang, mode) {
     await needAll(b, 'ar'); if (lang) await needAll(b, lang);
     const hits = [], test = modeTest(mode || 'all', q);
