@@ -6992,7 +6992,9 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
   async function findIn(b, q, lang, mode) {
     await needAll(b, 'ar'); if (lang) await needAll(b, lang);
     const hits = [], test = modeTest(mode || 'all', q);
-    for (const [n, r] of C.data[b.key + '|ar'] || []) { const tr = lang ? row(b, lang, n) : null; if (test(r[1]) || (tr && test(tr[1]))) hits.push(n); }
+    /* books of ONE language only (Urdu prose books: no Arabic layer) are searched through their own layer: owner 31-12-2026 */
+    const keysOf = () => { const m = C.data[b.key + '|ar'], l = lang ? C.data[b.key + '|' + lang] : null; if (m && m.size && (!l || l.size <= m.size)) return [...m.keys()]; return [...new Set([...(m ? m.keys() : []), ...(l ? l.keys() : [])])].sort((x, y) => x - y); };
+    for (const n of keysOf()) { const r = row(b, 'ar', n), tr = lang ? row(b, lang, n) : null; if ((r && test(r[1])) || (tr && test(tr[1]))) hits.push(n); }
     // «The Salaf» is a book of biographies: a search by a person's name lists that person's own entry first, then every other place he is mentioned
     // rows that no longer belong to any person's section (an old short entry taken over by the detailed one) are not searched
     if (b.key === 'siyar' && b.sections) { if (!b.__cov) { const cv = new Set(); b.sections.forEach(s => { if (!(s[5] && s[5].src)) for (let n = s[2]; n <= s[3]; n++) cv.add(n); }); b.__cov = cv; } hits.splice(0, hits.length, ...hits.filter(n => b.__cov.has(n))); }
@@ -7029,7 +7031,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       try {
         while (p.more && p.ok.length < target) {
           if (!ns) {      // every row of the book: text and translation (an interface language other than Arabic)
-            if (!p.rows) { await needAll(b, 'ar'); if (lang) await needAll(b, lang); p.rows = [...(C.data[b.key + '|ar'] || new Map()).keys()]; }
+            if (!p.rows) { await needAll(b, 'ar'); if (lang) await needAll(b, lang); { const m = C.data[b.key + '|ar'], l = lang ? C.data[b.key + '|' + lang] : null; p.rows = (m && m.size && (!l || l.size <= m.size)) ? [...m.keys()] : [...new Set([...(m ? m.keys() : []), ...(l ? l.keys() : [])])].sort((x, y) => x - y); } }
             const part = p.rows.slice(p.pos, p.pos + 1500); p.pos += part.length;
             for (const n of part) { const r = row(b, 'ar', n), tr = lang ? row(b, lang, n) : null; if (((r && test(r[1])) || (tr && test(tr[1]))) && gOk(r)) p.ok.push(n); }
             if (p.pos >= p.rows.length) p.more = false;
