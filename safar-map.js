@@ -99,9 +99,9 @@ var VW=900,VH=560;
   }
   function mapDefs(){
     return '<linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">'
-      + '<stop offset="0" stop-color="#2b8a94"/><stop offset=".55" stop-color="#176b78"/><stop offset="1" stop-color="#0d4a5e"/></linearGradient>'
+      + '<stop offset="0" stop-color="#1e6f80"/><stop offset=".55" stop-color="#14586b"/><stop offset="1" stop-color="#0d4356"/></linearGradient>'
       + '<linearGradient id="landGrad" x1="0" y1="0" x2=".7" y2="1">'
-      + '<stop offset="0" stop-color="#f7e8c3"/><stop offset=".45" stop-color="#eed9a8"/><stop offset=".8" stop-color="#e3c98d"/><stop offset="1" stop-color="#d9ba76"/></linearGradient>'
+      + '<stop offset="0" stop-color="#f8ecc9"/><stop offset=".45" stop-color="#f0dcab"/><stop offset=".8" stop-color="#e6cd92"/><stop offset="1" stop-color="#dbbd7c"/></linearGradient>'
       + '<radialGradient id="landGlow" cx=".5" cy=".38" r=".75">'
       + '<stop offset="0" stop-color="#fff6da" stop-opacity=".85"/><stop offset=".6" stop-color="#fff6da" stop-opacity="0"/></radialGradient>'
       + '<linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="0">'
@@ -242,9 +242,9 @@ function build(S,L,nameOf){
   vx=Math.round(vx);vy=Math.round(vy);vw=Math.round(vw);vh=Math.round(vh);
   var cs=Math.max(.6,Math.min(1.1,vw/900*1.1));
   var svg='<svg viewBox="'+vx+' '+vy+' '+vw+' '+vh+'" role="img" class="sfm-svg" aria-label="'+esc(nameOf({ar:'خريطة',ur:'نقشہ',en:'Map'}))+'"><defs>'+mapDefs()+'</defs>';
-  svg+='<rect x="-3000" y="-3000" width="7000" height="7000" fill="#cfe2ec"/>';
+  svg+='<rect x="-3000" y="-3000" width="7000" height="7000" fill="#14586b"/>';
   var land=landPath(ext);
-  svg+='<path d="'+land+'" fill="#f5f1e6" fill-rule="evenodd" stroke="#9fb2bd" stroke-width=".9" stroke-linejoin="round"/>';
+  svg+='<path d="'+land+'" transform="translate(0 3)" fill="rgba(101,67,20,.30)" fill-rule="evenodd"/><path d="'+land+'" fill="url(#landGrad)" fill-rule="evenodd" stroke="#8f6f35" stroke-width="1.1" stroke-linejoin="round"/>';
   if(GEO){
     svg+='<clipPath id="landClip"><path clip-rule="evenodd" d="'+land+'"/></clipPath><g clip-path="url(#landClip)">';
     GEO.lines.forEach(function(ln){var q=ln.map(function(c,k){var pp=proj(c[1],c[0]);return (k?'L':'M')+pp[0]+' '+pp[1];}).join(' ');svg+='<path class="map-border" d="'+q+'"/>';});
@@ -276,6 +276,8 @@ function build(S,L,nameOf){
     }
   });
   svg+='<g class="j-traveler" id="sfTraveler"><g transform="scale(.6)"><circle class="halo" r="15"/><circle r="9.5" fill="url(#orbGrad)" stroke="#7c5a14" stroke-width="1.4"/><path d="M3.6 -4.6 a5 5 0 1 0 0 9.2 a4 4 0 1 1 0 -9.2Z" fill="#7a1f2b"/></g></g>';
+  svg+='<rect x="'+(vx+5)+'" y="'+(vy+5)+'" width="'+(vw-10)+'" height="'+(vh-10)+'" rx="8" fill="none" stroke="#c9a227" stroke-width="2" pointer-events="none"/><rect x="'+(vx+10)+'" y="'+(vy+10)+'" width="'+(vw-20)+'" height="'+(vh-20)+'" rx="6" fill="none" stroke="#c9a227" stroke-width=".8" opacity=".75" pointer-events="none"/>';
+  [[vx+5,vy+5],[vx+vw-5,vy+5],[vx+5,vy+vh-5],[vx+vw-5,vy+vh-5]].forEach(function(c){svg+='<path fill="#c9a227" d="M'+c[0]+' '+(c[1]-6)+' L'+(c[0]+6)+' '+c[1]+' L'+c[0]+' '+(c[1]+6)+' L'+(c[0]-6)+' '+c[1]+' Z"/>';});
   svg+='</svg>';
   var host=document.createElement('div');host.className='sfmap';host.innerHTML=svg;
   var zoomW=narrow&&vw>450?Math.min(230,Math.round(vw/300*100)):0;
