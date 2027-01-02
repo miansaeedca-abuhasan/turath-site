@@ -6587,6 +6587,11 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     if (rjx) c.append(rjBlock(rjx));
     else if (arParas.length) { const reps = b.grp === 'ar' ? splitReps(arParas.join('\n')) : null;
       if (reps && reps.length > 1) reps.forEach((r, k) => c.append(el('div', {class: 'mt ar' + (k ? ' rsub' : ''), lang: 'ar'}, k ? el('span', {class: 'rsubn', lang: 'en', dir: 'ltr'}, String(r.n)) : null, ...r.t.split('\n').filter(t => t.trim()).map(t => paraEl(t, 'ar')))));
+      else if (b.key === 'muslim' && (row(b, 'ar', n) || [])[3] && (row(b, 'ar', n)[3].sg || []).length > 1 && (row(b, 'ar', n)[1] || '') === (d.matn[0] || '')) {
+        // several narrations that the Turkish edition prints in one row: each is its own hadith card with its own number (the Alawi number) and its own narrators
+        const tx = row(b, 'ar', n)[1], sg = row(b, 'ar', n)[3].sg;
+        sg.forEach((x, k) => { const part = tx.slice(x[0], k + 1 < sg.length ? sg[k + 1][0] : undefined).trim(); if (!part) return;
+          c.append(el('div', {class: 'mt ar' + (k ? ' rsub' : '')}, k ? el('span', {class: 'rsubn', lang: 'en', dir: 'ltr'}, '[' + x[1] + ']') : null, ...part.split('\n').filter(t => t.trim()).map(t => paraEl(t, 'ar')))); }); }
       else c.append(el('div', {class: 'mt ar', lang: 'ar'}, ...arParas.map(t => paraEl(t, 'ar')))); }
     // the narrators of the isnad are coloured names inside the text (companions in green); a tap opens the narrator in the encyclopedia
     if (arParas.length && !rjx && (gemOk(b) || (ui === 'ur' && ['bukhari', 'muslim', 'sh9771', 'kubranasai'].includes(b.key) && b.langs.includes('ur') && !(((row(b, 'ur', n) || [])[1] || '').trim())))) c.append(gemBox(b, arParas.join('\n')));
