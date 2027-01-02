@@ -2622,7 +2622,7 @@ async function showSafar(id){
     srch.addEventListener('input',upd2);upd2();return;}
   const ix=SFD.imams.findIndex(x=>x.id===id);if(ix<0){location.hash='#/safar';return;}const bn=Math.floor(ix/SFD.b);let im=null;try{if(!SFD.bk[bn])SFD.bk[bn]=await (await fetch('data/safar/b'+bn+'.json')).json();im=SFD.bk[bn].find(x=>x.id===id);}catch(e){}if(!im){v.append(el('p',{class:'note'},T.none));return;}
   const S=im.stops.slice().sort((a,b)=>a.order-b.order);let cur=0,timer=null;
-  if(!window.SAFARMAP){await new Promise(r=>{const sc=document.createElement('script');sc.src='safar-map.js?v=20';sc.onload=sc.onerror=r;document.head.append(sc);});}
+  if(!window.SAFARMAP){await new Promise(r=>{const sc=document.createElement('script');sc.src='safar-map.js?v=26';sc.onload=sc.onerror=r;document.head.append(sc);});}
   if(window.SAFARMAP&&!window.__sfGeo){try{window.__sfGeo=await (await fetch('data/borders.json?v=2')).json();SAFARMAP.setGeo(window.__sfGeo);}catch(e){}}
   const MAP=window.SAFARMAP?SAFARMAP.build(S,L,nameOf):null;
   const svg=MAP?MAP.el:el('div');

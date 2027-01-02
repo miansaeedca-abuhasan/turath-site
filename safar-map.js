@@ -205,12 +205,24 @@ var TXT={
 };
 function build(S,L,nameOf){
   var ext=S.some(function(s){return s.lng<27||s.lng>72||s.lat<12||s.lat>45;});
-  if(ext){var mn=function(k){return Math.min.apply(null,S.map(function(s){return s[k];}));},mx=function(k){return Math.max.apply(null,S.map(function(s){return s[k];}));};
+  var smallJ=S.length>0&&(Math.max.apply(null,S.map(function(s){return s.lng;}))-Math.min.apply(null,S.map(function(s){return s.lng;}))<16)&&(Math.max.apply(null,S.map(function(s){return s.lat;}))-Math.min.apply(null,S.map(function(s){return s.lat;}))<11);
+  if(ext&&!smallJ){var mn=function(k){return Math.min.apply(null,S.map(function(s){return s[k];}));},mx=function(k){return Math.max.apply(null,S.map(function(s){return s[k];}));};
     var lo0=mn('lng')-8,lo1=mx('lng')+8,la0=mn('lat')-6,la1=mx('lat')+6;
     if(lo1-lo0<34){var cx=(lo0+lo1)/2;lo0=cx-17;lo1=cx+17;}
     if(la1-la0<22){var cy=(la0+la1)/2;la0=cy-11;la1=cy+11;}
     V={lon0:lo0,lon1:lo1,lat0:la0,lat1:la1};
-  }else V={lon0:27,lon1:72,lat0:12,lat1:45};
+  }else{
+    /* a journey inside one small region (e.g. one province): zoom the map onto it so the route fills the picture instead of a tiny corner of a big country map */
+    var mn2=function(k){return Math.min.apply(null,S.map(function(s){return s[k];}));},mx2=function(k){return Math.max.apply(null,S.map(function(s){return s[k];}));};
+    var a0=mn2('lng'),a1=mx2('lng'),b0=mn2('lat'),b1=mx2('lat');
+    if(S.length&&a1-a0<16&&b1-b0<11){
+      var ax=(a1-a0)*0.3+0.5,ay=(b1-b0)*0.42+0.75,cxx=(a0+a1)/2,cyy=(b0+b1)/2,cc=Math.cos(cyy*Math.PI/180);
+      var hw=Math.max((a1-a0)/2+ax,1.6),hh=Math.max((b1-b0)/2+ay,1.3);
+      /* keep the map's 840:520 proportions */
+      if(hw*cc/hh>840/520)hh=hw*cc*520/840;else hw=hh*840/520/cc;
+      V={lon0:cxx-hw,lon1:cxx+hw,lat0:cyy-hh,lat1:cyy+hh};
+    }else V={lon0:27,lon1:72,lat0:12,lat1:45};
+  }
   setView();
   /* one marker per PLACE: all stops of the same city (or the same landmark city) share a single marker that carries all their numbers */
   var nrmC=function(c){return String((c&&c.en)||'').toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z]/g,'');};
@@ -276,7 +288,16 @@ function build(S,L,nameOf){
     GEO.lines.forEach(function(ln){var q=ln.map(function(c,k){var pp=proj(c[1],c[0]);return (k?'L':'M')+pp[0]+' '+pp[1];}).join(' ');svg+='<path class="map-border" d="'+q+'"/>';});
     svg+='</g>';
     var busy=stops.map(function(st,i){var o=offs[i],ix=pts[i][0]+o[0],iy=pts[i][1]+o[1],fl=st.icon==='flag',n=st.idx.length;return fl?[ix-62*k,ix+62*k,iy-46*k,iy+26*k]:[ix-64*k,ix+(60+27*n)*k,iy-LH-10*k,iy+30*k];});
-    GEO.labels.forEach(function(r){var pp=proj(r.lat,r.lng);if(pp[0]<vx+30||pp[0]>vx+vw-30||pp[1]<vy+30||pp[1]>vy+vh-30)return;var hw=(String(r[L]||r.en).length*4.2+6)*k,hh=8*k;if(busy.some(function(b){return pp[0]+hw>b[0]&&pp[0]-hw<b[1]&&pp[1]+hh>b[2]&&pp[1]-hh<b[3];}))return;svg+='<text class="map-country" x="'+pp[0]+'" y="'+pp[1]+'" text-anchor="middle"'+tsz(L==='ar'?13:11,2)+'>'+esc(r[L]||r.en)+'</text>';});
+    var cxs=0,cys=0;pts.forEach(function(q){cxs+=q[0];cys+=q[1];});cxs/=Math.max(1,pts.length);cys/=Math.max(1,pts.length);
+    var prim=null,pd=1e18;GEO.labels.forEach(function(r){var q=proj(r.lat,r.lng),dd=Math.pow(q[0]-cxs,2)+Math.pow(q[1]-cys,2);if(dd<pd){pd=dd;prim=r;}});
+    GEO.labels.forEach(function(r){var pp=proj(r.lat,r.lng);if(pp[0]<vx+30||pp[0]>vx+vw-30||pp[1]<vy+30||pp[1]>vy+vh-30)return;var hw=(String(r[L]||r.en).length*4.2+6)*k,hh=8*k;
+      var hit=function(x,y){return busy.some(function(b){return x+hw>b[0]&&x-hw<b[1]&&y+hh>b[2]&&y-hh<b[3];});};
+      if(hit(pp[0],pp[1])){
+        /* the country the journey is in must always be named: slide its name to the nearest free spot */
+        if(r!==prim)return;var ok=false,ds=[[0,-1],[0,1],[-1,0],[1,0],[-1,-1],[1,-1],[-1,1],[1,1]];
+        for(var m=1;m<=10&&!ok;m++)for(var q=0;q<ds.length&&!ok;q++){var nx=pp[0]+ds[q][0]*m*30*k,ny=pp[1]+ds[q][1]*m*24*k;if(nx<vx+hw+14||nx>vx+vw-hw-14||ny<vy+24||ny>vy+vh-24)continue;if(!hit(nx,ny)){pp=[nx,ny];ok=true;}}
+        if(!ok)return;}
+      svg+='<text class="map-country" x="'+pp[0]+'" y="'+pp[1]+'" text-anchor="middle"'+tsz(r===prim?(L==='ar'?20:17):(L==='ar'?13:11),2)+'>'+esc(r[L]||r.en)+'</text>';});
   }
   /* owner 01-01-2027: the route joins the icons that are SHOWN (an icon pushed aside keeps its line), so the track always visibly runs from stop to stop */
   stops.forEach(function(st,q){st.xy=[pts[q][0]+offs[q][0],pts[q][1]+offs[q][1]-(st.icon==='flag'?6*k:LH*.35)];});
