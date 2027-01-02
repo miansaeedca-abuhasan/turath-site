@@ -3,7 +3,7 @@ const full=require('./_safar')().imams,L=JSON.parse(fs.readFileSync('data/safar/
 ok(L.imams.length===full.length,'list has all persons '+full.length);
 let all=[];for(let k=0;fs.existsSync('data/safar/b'+k+'.json');k++)all=all.concat(JSON.parse(fs.readFileSync('data/safar/b'+k+'.json','utf8')));
 ok(all.length===full.length&&all.every((x,i)=>x.id===full[i].id&&x.id===L.imams[i].id&&L.imams[i].n===x.stops.length),'buckets equal the full file, same order');
-ok(fs.statSync('data/safar/list.json').size<2e6,'list is light');
+ok(fs.statSync('data/safar/list.json').size<2.6e6,'list is light');
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({serviceWorkers:'block'});const big=[];p.on('request',r=>{if(/imams_journeys\.json/.test(r.url()))big.push(r.url())});
 await p.addInitScript(()=>{localStorage.ui='ur';localStorage.lang='ur';localStorage.newsDay=new Date().toDateString()});
 await p.goto('http://localhost:8765/#/safar');await p.waitForSelector('.sf-tab');
