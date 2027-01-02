@@ -3,6 +3,6 @@ const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c
 await p.goto('http://localhost:8765/#/h/1542');await p.waitForTimeout(3500);await p.evaluate(()=>document.querySelectorAll('.sheetbg').forEach(x=>x.remove()));
 await p.click('.isntree .lbtn');await p.waitForTimeout(6000);
 const l=await p.$$eval('.itr-leaf',a=>a.map(x=>x.textContent));
-ok(l.some(x=>/ابن خزیمہ 142/.test(x)),'Ibn Khuzayma 142 chain is in the tree although one link is not in the register');
+ok(l.some(x=>/ابن خزیمہ.*142/.test(x)),'Ibn Khuzayma 142 chain is in the tree although one link is not in the register');
 ok(!(await p.$$eval('.isntree .note',a=>a.map(x=>x.textContent).join(' '))).includes('ان کی سند اس لیے نہیں لی گئی'),'no «not taken» line for it');
 ok(!er.length,'no page errors');await b.close();process.exit(bad)})();

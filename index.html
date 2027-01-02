@@ -6330,7 +6330,17 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
   const LNAME = LNAMES[ui] || LNAMES.en;
 
   const MTR = {ur: 'زبانیں', ar: 'اللغات', en: 'Languages', bn: 'ভাষা', hi: 'ज़बानें', gu: 'ઝબાનેં', fr: 'Langues', rur: 'Zabanein', ta: 'மொழிகள்', id: 'Bahasa', tr: 'Diller', de: 'Sprachen', bs: 'Jezici'};
-  function langChips(b, redraw) {
+  // Sahih Muslim (owner 02-01-2027): two numberings – the general (Shamela) order is the default; the button «ترقیم عبد الباقی» shows Fuad Abd al-Baqi's number (b.an) in place of the general one
+  const abHas = b => !!(b && (b.key === 'muslim' || b.abno) && b.an && Object.keys(b.an).length);
+  const abOn = b => { try { return abHas(b) && localStorage['hnum_' + b.key] === 'ab'; } catch (e) { return false; } };
+  const AB_L = {ur: ['عام ترتیب (شاملہ)', 'ترقیم عبد الباقی'], ar: ['الترتيب العام (الشاملة)', 'ترقيم عبد الباقي'], en: ['General (Shamela) order', 'Abd al-Baqi numbering'], bn: ['সাধারণ (শামেলা) ক্রম', 'আব্দুল বাকীর নম্বর'], hi: ['सामान्य (शामिला) क्रम', 'अब्दुल बाक़ी क्रमांक'], gu: ['સામાન્ય (શામિલા) ક્રમ', 'અબ્દુલ બાકી ક્રમાંક'], fr: ['Ordre général (Shamela)', 'Numérotation d’Abd al-Baqi']};
+  function abToggle(b, redraw) {
+    const L = AB_L[ui] || AB_L.en, on = abOn(b), set = v => { try { localStorage['hnum_' + b.key] = v; } catch (e) {} redraw(); };
+    return el('div', {class: 'trrow abtoggle', style: 'margin:.35rem 0'}, el('span', {class: 'trtabs', role: 'tablist'},
+      el('button', {class: 'trbtn' + (on ? '' : ' on'), type: 'button', role: 'tab', 'aria-selected': String(!on), 'data-ab': 'gen', on: {click: () => set('gen')}}, L[0]),
+      el('button', {class: 'trbtn' + (on ? ' on' : ''), type: 'button', role: 'tab', 'aria-selected': String(on), 'data-ab': 'ab', on: {click: () => set('ab')}}, L[1]))); }
+  function langChips(b, redraw) { const bx = langChips0(b, redraw); if (!abHas(b)) return bx; const w = el('div', {class: 'lchipwrap'}, bx, abToggle(b, redraw)); return w; }
+  function langChips0(b, redraw) {
     const box = el('div', {class: 'chips lchips'}), cur = getSel(b);
     if (b.langs.length < 2 || oneTr(b)) return box;
     const own = ui !== 'ar' && b.langs.includes(ui) ? ui : '', others = b.langs.filter(l => l !== 'ar' && l !== own);
@@ -6443,6 +6453,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
   const RNG = b => b.key === 'shadharat' || b.key === 'siyar' ? (x, y) => T(b.key === 'siyar' ? 'cParaNo' : 'cNasNo')(x === y ? fmtN(x) : fmtN(x) + '–' + fmtN(y))
     // books from Talkhis al-Jami al-Kamil: the book's own printed numbers (the notes between them have none)
     : b.jami ? (x, y) => { const p = []; for (let k = x; k <= y; k++) if (!(b.nn && b.nn[k])) p.push(+(b.an[k] || k)); return p.length ? T('range')(Math.min(...p), Math.max(...p)) : ''; }
+    : b.key === 'muslim' || b.abno ? (x, y) => { if (!abOn(b)) return T('range')(x, y); const p = []; for (let k = x; k <= y; k++) if (b.an[k] && !(b.nn && b.nn[k])) p.push(+b.an[k]); return p.length ? T('range')(Math.min(...p), Math.max(...p)) : T('range')(x, y); }
     : T('range');
   // prose books: the footnote marks «(1)» in the text become small blue circles; the notes (ext.fn) come under the part, the same style as everywhere
   const fnLim = r => String(r[3].fn).split('\n').reduce((m, l) => { const q = l.match(/^\(([\d\u0660-\u0669]{1,3})\)/); return q ? Math.max(m, +AIN(q[1])) : m; }, 0);
@@ -6576,7 +6587,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
     const jx = b.jami && b.jami[n];
     if (jx) c.append(el('div', {class: 'bkcirc'}, el('a', {class: 'bkc', href: '#/s/' + b.key + '/n/' + n}, note ? '٭' : (ui === 'ar' ? NUM(own && !b.abno ? pn : n) : String(own && !b.abno ? pn : n))))); 
     // the number stands in front of the Arabic text, plain and red, like the printed Jami: «12345- عن ...» (English digits; Arabic digits in the Arabic interface)
-    const hnTxt = x => ui === 'ar' ? NUM(x) : String(x), ownNo = (own && !b.abno ? pn : n);
+    const hnTxt = x => ui === 'ar' ? NUM(x) : String(x), ownNo = (abOn(b) ? pn : own && !b.abno ? pn : n);
     const hnEl = note ? null : jx ? el('a', {class: 'hn jn', href: '#/h/' + jx, on: {click: e => { e.preventDefault(); const h = '#/h/' + jx; if (window.hbOpen) window.hbOpen('jamik', h); else { try { localStorage.book = 'jamik'; } catch (x) {} location.hash = h; } }}}, hnTxt(jx) + '-')
       : el('a', {class: 'hn', href: '#/s/' + b.key + '/n/' + n}, hnTxt(ownNo) + '-');
     c.append(el('div', {class: 'top'}, note ? el('a', {class: 'big qnote', href: '#/s/' + b.key + '/n/' + n, style: 'text-decoration:none'}, '٭') : null, printed,
@@ -7687,12 +7698,13 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       return; }
     const lang = getLang(b); await needRange(b, 'ar', n, n); if (lang) await needRange(b, lang, n, n); await needChap(b);
     const s = b.sections.find(x => !(x[5] && x[5].src) && x[2] <= n && n <= x[3]);
-    bar(bname(b), T(b.key === 'shadharat' ? 'cNasNo' : b.key === 'siyar' ? 'cParaNo' : 'hadith')(fmtN(n)), true);
+    bar(bname(b), T(b.key === 'shadharat' ? 'cNasNo' : b.key === 'siyar' ? 'cParaNo' : 'hadith')(fmtN(abOn(b) && b.an[n] ? b.an[n] : n)), true);
     box.append(langChips(b, () => showOne(b, n)), pubBar(b, lang, () => showOne(b, n)));
     if (s) box.append(el('a', {class: 'grp', href: '#/s/' + b.key + '/' + s[0], dir: 'auto'}, ...ttl(fmtN(secNo(b, s)) + '. ' + secT(b, s))));
     const own = b.key === 'shadharat' || b.key === 'siyar';
+    const dnum = k => abOn(b) && b.an[k] ? b.an[k] : k;   // Muslim in the Abd al-Baqi mode: the Fuad number is shown, the link still opens the row
     const pager = () => { const a = Math.max(1, Math.min(n - 2, b.count - 4)), z = Math.min(b.count, a + 4), r = el('div', {class: 'hpg'});
-      for (let k = a; k <= z; k++) r.append(k === n ? el('span', {class: 'on', 'aria-current': 'page'}, ui === 'ar' ? fmtN(k) : String(k)) : el('a', {href: '#/s/' + b.key + '/n/' + k}, ui === 'ar' ? fmtN(k) : String(k)));
+      for (let k = a; k <= z; k++) r.append(k === n ? el('span', {class: 'on', 'aria-current': 'page'}, ui === 'ar' ? fmtN(dnum(k)) : String(dnum(k))) : el('a', {href: '#/s/' + b.key + '/n/' + k}, ui === 'ar' ? fmtN(dnum(k)) : String(dnum(k))));
       return r; };
     // the installed app (or an app window) gets the reading strip + a floating counter; the website gets the number row below
     const IS_APP = (() => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone || /^android-app:/.test(document.referrer) || /; wv\)/.test(navigator.userAgent); } catch (e) { return false; } })();
@@ -7707,7 +7719,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&document.
       box.append(nav);
     } else {
       const g = k => () => { location.hash = '#/s/' + b.key + '/n/' + k; }, bt = (t, k, lb) => el('button', {type: 'button', class: 'hpb', disabled: k < 1 || k > b.count || k === n ? '' : null, 'aria-label': lb, on: {click: g(k)}}, t);
-      box.append(el('div', {class: 'hpill', dir: 'ltr'}, bt('⏮', 1, 'first'), bt('‹', n - 1, 'previous'), el('b', {class: 'hpn'}, el('i', {}, String(n)), el('i', {}, '/'), el('i', {}, String(b.count))), bt('›', n + 1, 'next'), bt('⏭', b.count, 'last')));
+      box.append(el('div', {class: 'hpill', dir: 'ltr'}, bt('⏮', 1, 'first'), bt('‹', n - 1, 'previous'), el('b', {class: 'hpn'}, el('i', {}, String(dnum(n))), el('i', {}, '/'), el('i', {}, String(abOn(b) ? Math.max(...Object.values(b.an).map(x => parseInt(x, 10) || 0)) : b.count))), bt('›', n + 1, 'next'), bt('⏭', b.count, 'last')));
       box.append(pager());   /* the row of neighbouring numbers, in the app too */
     }
     // flipping the page: a swipe to the left moves to the next hadith, to the right to the previous one (the same in every language)
