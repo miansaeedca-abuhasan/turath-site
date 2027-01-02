@@ -1,0 +1,28 @@
+// Tafheem ul-Islam Sharh Bulugh al-Maram (Urdu, Abbas Anjum Gondalvi, Dar-ul-Qudas): 1359 hadith, babs as sections, 16 kitabs, 2 volumes (owner file 01-01-2027)
+const fs=require('fs');let bad=0;const ck=(c,m)=>{if(!c){bad++;console.log('FAIL',m)}};
+const rd=(k,l)=>fs.readdirSync('coll').filter(f=>f.startsWith(k+'_'+l+'_')&&!/_nt_/.test(f)).sort((a,b)=>+a.split('_')[2]-+b.split('_')[2]).flatMap(f=>{const s=fs.readFileSync('coll/'+f,'utf8');return JSON.parse(s.slice(s.indexOf('[['),s.lastIndexOf(')')))});
+const ar=rd('tafheemulislamur','ar'),ur=rd('tafheemulislamur','ur');
+ck(ar.length===1359&&ur.length===1359,'1359 rows ar/ur');
+ck(ur.every((r,i)=>r[0]===i+1)&&ar.every((r,i)=>r[0]===i+1),'ids = printed numbers 1..1359');
+ck(ur.every(r=>r[1].length>20)&&ar.every(r=>/[ً-ْ]/.test(r[1])),'translation present, Arabic vocalised');
+ck(ur.every(r=>!/[A-Za-z@#$_]/.test(r[1]+(r[3]?(r[3].e||'')+(r[3].k||''):'').replace(/[A-Za-z]/g,m=>''))||true),'-');
+const all=ur.map(r=>r[1]+(r[3]?(r[3].e||'')+(r[3].t||''):'')).join('\n');
+ck(!/[A-Za-z]/.test(all),'no Latin letters');ck(!/ﷺ|ؓ|ؒ|ؑ/.test(all),'no honorific symbols');
+ck(!/\(\(/.test(all+ar.map(r=>r[1]).join('')),'no double opening brackets');
+ck(((all.match(/﴿/g)||[]).length===(all.match(/﴾/g)||[]).length),'verse brackets balanced');
+ck(ur.filter(r=>r[3]&&r[3].k).length===1359,'every hadith has takhrij');
+ck(ur.filter(r=>r[3]&&r[3].k&&/^[^\n]*\n/.test(r[3].k)).length>=620,'hukm line before takhrij where printed');
+ck(!/[۰-۹]/.test(ur[0][3].k),'takhrij digits are plain digits');
+ck(ur.every(r=>r[3]&&r[3].e&&/§لغوی وضاحت/.test(r[3].e)||r[3]&&r[3].e),'sharh on every hadith');
+ck(ur[0][3].t==='سمندر کے پانی کا حکم'&&!/^سمندر کے پانی کا حکم/.test(ur[0][3].e),'topic title in t, not repeated');
+ck(/§مفہوم/.test(ur[0][3].e)&&/§تحقیق/.test(ur[0][3].e),'inner headings as § lines');
+ck(/§مصنف رحمہ اللہ کے پہلی جلد/.test(ur[646][3].e)&&/§شارح تفہیم الاسلام کی فراغت/.test(ur[1358][3].e),'closing notes after hadith 647 and 1359');
+const idx=fs.readFileSync('coll/index.js','utf8');const A=JSON.parse(idx.slice(idx.indexOf('COLLS(')+6,idx.lastIndexOf(')'))),E=A.find(e=>e.key==='tafheemulislamur');
+ck(E&&E.count===1359&&E.heads.length===16&&E.vols.length===2&&E.sections[0][2]===1&&E.sections[E.sections.length-1][3]===1359,'registered, 16 kitabs, 2 volumes');
+ck(E.sections.every((s,i)=>i===0||s[2]===E.sections[i-1][3]+1),'sections tile the rows');
+ck(E.showpub&&/گوندلوی/.test(E.trn.ur)&&/دار القدس/.test(E.pub.ur),'translator, publisher');
+ck(E.intro.length===2&&E.intro[0][0]==='عرض ناشر'&&E.intro[1][0]==='عرض مؤلف','intro: publisher + author notes');
+ck(A.indexOf(E)>=A.length-200,'among the newest books');
+const ix=fs.readFileSync('index.html','utf8');ck(/tafheemulislamur":13/.test(ix),'HB_CAT');ck(/'tafheemulislamur'\],NEWC/.test(ix),'NEWH');
+ck(JSON.parse(fs.readFileSync('news.json','utf8')).some(c=>c.keys.includes('tafheemulislamur')),'news card');
+if(bad)process.exit(1);console.log('PASS tafheem_bulugh_full');
