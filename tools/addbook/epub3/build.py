@@ -30,7 +30,7 @@ def is_notes(f):
         if not(c is not None and getattr(c,'name',None)=='a' and MK.fullmatch(c.get_text()) and c.get_text(strip=True)): return False
     return True
 targets={f for f in spine if is_notes(f)}
-def clean(s): return re.sub(r'\s+',' ',s.replace('\xa0',' ')).strip()
+def clean(s): return re.sub(r'\s+',' ',s.replace('\xa0',' ').replace('ﷺ','صلى الله عليه وسلم')).strip()   # no ﷺ symbol (owner rule)
 _nc={}
 def notes_of(f):
     if f in _nc: return _nc[f]
@@ -106,12 +106,15 @@ import itertools
 keep=[];remap={}
 for i,r in enumerate(rows,1):
     if re.search(r' — [٠-٩]{1,3}$',r) and len(r)<160: remap[i]=None;continue
+    if re.fullmatch(r'الصفحة: ?\d+',r): remap[i]=None;continue   # turath page footer («الصفحة: 75»): not text; the page numbers come from tools/pages/build.py
     keep.append(r);remap[i]=len(keep)
 def newidx(i):
     while i<=len(rows) and remap.get(i) is None: i+=1
     return remap.get(i,len(keep)+1)
 fileat={k:newidx(v) for k,v in fileat.items()};idat={k:newidx(v) for k,v in idat.items()}
 rows=keep
+for i in range(len(rows)-1):   # a heading cut by the EPUB in the middle of a bracket «… [» + «آل عمران: ٣٧]» = one heading
+    if rows[i].startswith('§') and rows[i].rstrip().endswith('[') and re.fullmatch(r'[^\[\]]{1,60}\]',rows[i+1]): rows[i]=rows[i].rstrip()+rows[i+1];rows[i+1]=''
 for i in range(len(rows)):
     m=re.match(r'^(\([٠-٩]+\)) ([.،؛:])',rows[i])
     if m and i>0:
@@ -146,6 +149,9 @@ for lab,st in secs:
 if not out or out[0][2]>1: out.insert(0,[0,'مقدمة',1,0])
 for i,s in enumerate(out): s[0]=i+1; s[3]=(out[i+1][2]-1) if i+1<len(out) else len(rows)
 out=[s for s in out if s[3]>=s[2]]
+for s_ in out:   # contents label cut by the EPUB in the middle of a bracket: take the joined heading row
+    if s_[1].rstrip().endswith('[') and rows[s_[2]-1].startswith('§'): s_[1]=rows[s_[2]-1][1:].strip()
+
 for i,s in enumerate(out): s[0]=i+1
 print('rows',len(rows),'secs',len(out))
 data=[[i+1,r] for i,r in enumerate(rows)]
