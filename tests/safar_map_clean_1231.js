@@ -7,6 +7,6 @@ for(const vp of [{width:400,height:800},{width:1280,height:900}]){
  const r=await p.evaluate(()=>{const h=document.querySelector('.sfmap').innerHTML;return {palm:/#2e7d4f/.test(h),mt:/#c8a15e/.test(h),wave:/opacity="\.10"/.test(h),compass:/rgba\(253,246,223,\.88\)/.test(h),pr:document.querySelector('circle.pin').getBoundingClientRect().width,borders:document.querySelectorAll('.map-border').length,ctry:document.querySelectorAll('.map-country').length,lm:document.querySelectorAll('.j-stop image').length}});
  ok(!r.palm&&!r.mt&&!r.wave&&!r.compass,'no decorations '+vp.width);ok(r.pr>=16&&r.pr<=26,'number circles 16-26px on screen ('+r.pr+')');ok(r.borders>5,'borders');ok(r.ctry>0,'country names');ok(r.lm>=2,'3D landmarks kept');
  await cx.close();}
-const d=require('./_safar')().imams;ok(d.length===5212,'5212');
+const d=require('./_safar')().imams;ok(d.length===5512,'5512');
 const bd=d.find(x=>x.id==='abu-hudhayfa-ibn-utba').stops.find(s=>/Badr/.test(s.city.en));ok(bd.lat>23&&bd.lat<24.5&&bd.lng>38&&bd.lng<39.5,'Badr coords in Hijaz');
 await b.close();process.exit(fail?1:0)})()
