@@ -7,6 +7,6 @@ const r=await p.evaluate(()=>({fl:document.querySelectorAll('.j-stop .mark.flag'
 ok(r.fl>10,'small flags on ordinary cities');ok(r.mo===2,'3D landmark only for Makkah and Madinah in this route (found '+r.mo+')');
 ok(r.bd>20,'thin border lines drawn');ok(r.co>5,'faint country names drawn');ok(/اس دور میں/.test(r.era)&&/آج/.test(r.era),'detail shows then/today');
 const d=require('./_safar')().imams;
-ok(d.length===4912,'4912 imams');ok(d.every(i=>i.stops.every(s=>s.modern_country)),'every stop has a modern country');
+ok(d.length===5212,'5212 imams');ok(d.every(i=>i.stops.every(s=>s.modern_country)),'every stop has a modern country');
 ok(errs.length===0,'no page errors '+errs.join(';'));
 await b.close();process.exit(bad?1:0)})();
